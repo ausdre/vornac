@@ -107,7 +107,7 @@
                               {% set dActive = (i18nKey == ('research-' + d.id)) %}
                               <li>
                                   <a href="/{% if locale == 'en' %}en/{% endif %}research/{{ d.id }}/" class="v-dv-drop-link{% if dActive %} is-active{% endif %}"{% if dActive %} aria-current="page"{% endif %}>
-                                      <span class="v-dv-drop-link-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+                                      <span class="v-dv-drop-link-num">{{ loop.index }}</span>
                                       <span class="v-dv-drop-link-label">{{ d.title[locale] }}</span>
                                   </a>
                               </li>
