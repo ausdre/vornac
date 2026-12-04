@@ -10,19 +10,32 @@
 {% for c in press.coverage %}
   {% set itemUrl = c.url if c.url else (c.pdf | absoluteUrl(site.domain) if c.pdf else "") %}
   {% if itemUrl %}
+  {% set author = ({ "@type": "Person", "name": c.author } if c.author else null) %}
+  {# A podcast episode belongs to a series and has no publishing organisation
+     named after the show; everything else is an article of its outlet. #}
+  {% set work = ({
+    "@type": "PodcastEpisode",
+    "name": c.title,
+    "url": itemUrl,
+    "datePublished": c.date,
+    "inLanguage": c.lang,
+    "author": author,
+    "partOfSeries": { "@type": "PodcastSeries", "name": c.outlet },
+    "about": { "@id": site.organizationId }
+  } if c.type == "podcast" else {
+    "@type": ("ScholarlyArticle" if c.type == "fachbeitrag" or c.type == "paper" else "NewsArticle"),
+    "headline": c.title,
+    "url": itemUrl,
+    "datePublished": c.date,
+    "inLanguage": c.lang,
+    "author": author,
+    "publisher": { "@type": "Organization", "name": c.outlet },
+    "about": { "@id": site.organizationId }
+  }) %}
   {% set items = (items.push({
     "@type": "ListItem",
     "position": loop.index,
-    "item": {
-      "@type": ("ScholarlyArticle" if c.type == "fachbeitrag" or c.type == "paper" else "NewsArticle"),
-      "headline": c.title,
-      "url": itemUrl,
-      "datePublished": c.date,
-      "inLanguage": c.lang,
-      "author": ({ "@type": "Person", "name": c.author } if c.author else null),
-      "publisher": { "@type": "Organization", "name": c.outlet },
-      "about": { "@id": site.organizationId }
-    }
+    "item": work
   }), items) %}
   {% endif %}
 {% endfor %}

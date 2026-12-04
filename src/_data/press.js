@@ -9,11 +9,16 @@
  * page or article image, cropped to the tile). PDF covers are rendered once
  * with pdftoppm (first page, 60 dpi) and committed as press-thumb-*.jpg.
  * Award marks: award-eurocloud.svg (eurocloud.de, 2026-10-09) and
- * award-wirtschaftswoche.png (award.wiwo.de, 2026-10-09).
+ * award-wirtschaftswoche.png (award.wiwo.de, 2026-10-09). A coverage entry
+ * without `thumb` shows its outlet name in the display face on the same
+ * tile; third-party marks and covers only enter the repo once approved.
  *
  * Coverage entries: `date` is YYYY-MM-DD, YYYY-MM or YYYY; the label per
  * locale is derived below. `type` is one of the keys in `types`. `url` is
- * the public source; `pdf` an optional local copy. Newest first.
+ * the public source; `pdf` an optional local copy. Newest first. `added`
+ * (YYYY-MM-DD) is the day an entry went onto the page: the templates do not
+ * change with a new entry, so `updated` below, read by src/_data/dates.js,
+ * moves the page's dateModified and sitemap lastmod instead.
  *
  * Facts confirmed in the repo: founded 2026 in Heidelberg (corrected 2026-11-10, previously 2025), HRB 757584
  * Amtsgericht Mannheim, both founders are managing directors (see
@@ -62,8 +67,37 @@ function dateLabel(date) {
 
 const withDates = (list) => list.map((x) => Object.assign({}, x, { dateLabel: dateLabel(x.date) }));
 
-/* Sources checked 2026-10-09 (see docs/presse-recherche-2026-10-09.md). */
+/** Latest day an entry was added (`added`, else its full `date`), or null. */
+function latestEntryDate(lists) {
+  const days = [];
+  for (const list of lists) {
+    for (const x of list) {
+      const day = x.added || x.date;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(day || "")) days.push(day);
+    }
+  }
+  return days.sort().pop() || null;
+}
+
+/* Sources checked 2026-10-09 (see docs/presse-recherche-2026-10-09.md); the
+   podcast episode of 2026-12-03 against the show's feed and show notes on
+   2026-12-04 (section 7 there). */
 const coverage = withDates([
+  {
+    date: "2026-12-03",
+    added: "2026-12-04",
+    outlet: "Wirtschaft mit Weisbach",
+    title: "Europa bereitet sich auf Le Pen vor und AI skaliert Cyberangriffe: Guntram Wolff (Bruegel) und Arthur Raess (VORNAC) im Gespräch",
+    url: "https://open.spotify.com/episode/4ZuIOYRc8VvqzVHCGgONA7",
+    type: "podcast",
+    author: "Annette Weisbach",
+    summary: {
+      de: "Im zweiten Teil der Folge spricht Arthur Raess mit Annette Weisbach über KI als Verstärker von Cyberangriffen: Mit KI-Agenten greift auch ein ungeübter Hacker an einem Tag Hunderte Unternehmen an. Dazu Pentesting und die Vorgaben aus NIS2, DORA und KRITIS.",
+      en: "In the second part of the episode, Arthur Raess talks to Annette Weisbach about AI as an amplifier of cyberattacks: with AI agents, even an unskilled hacker attacks hundreds of companies in a single day. Also covered: pentesting and the requirements of NIS2, DORA and KRITIS."
+    },
+    note: { de: "Spotify, 23 Minuten", en: "Spotify, 23 minutes" },
+    lang: "de"
+  },
   {
     date: "2026-09-25",
     outlet: "CIO",
@@ -250,6 +284,9 @@ module.exports = {
   awards,
   publications,
   kit,
+
+  /** Day of the newest entry in the three lists; see `added` above. */
+  updated: latestEntryDate([coverage, awards, publications]),
 
   /** UI strings for partials/press-render.njk. */
   ui: {

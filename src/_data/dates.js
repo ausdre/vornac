@@ -1,7 +1,8 @@
 /**
  * Publish and last-modified dates for every page, derived once from the git
- * history (scripts/page-dates.js writes src/_data/pageDates.json) and from the
- * per-note fields in src/_data/research.js.
+ * history (scripts/page-dates.js writes src/_data/pageDates.json), from the
+ * per-note fields in src/_data/research.js and, for the press page, from the
+ * newest entry in src/_data/press.js.
  *
  * Nothing here reads the clock or the file system, so a rebuild never moves a
  * date. The dates only change when the underlying edit is committed and the
@@ -11,12 +12,14 @@
  *   byStem["/de/pentesting"]           -> { created, modified }   (from git)
  *   byKey["pentesting"].de             -> { created, modified }   (per registry key and locale)
  *   byKey["research-note-<id>"].de     -> { created, modified }   (from research.js)
+ *   byKey["press"].de                  -> { created, modified }   (git, or press.js if later)
  *
  * Templates get the current page's values as `published` and `updated`
  * through src/src.11tydata.js and can override both in front matter.
  */
 const pageDates = require("./pageDates.json");
 const research = require("./research.js");
+const press = require("./press.js");
 
 /** Registry key -> file stem per locale, for the static templates. */
 function stemsForKey(key) {
@@ -45,6 +48,15 @@ byKey.research = {
   de: pageDates["/de/research"] ? { created: researchDates.created, modified: latest(pageDates["/de/research"].modified, researchDates.modified) } : researchDates,
   en: pageDates["/research"] ? { created: researchDates.created, modified: latest(pageDates["/research"].modified, researchDates.modified) } : researchDates
 };
+
+// Press page: its lists live in press.js, so a new entry leaves the templates
+// untouched. Modified on the day of the newest entry, if that is later.
+if (byKey.press) {
+  for (const locale of Object.keys(byKey.press)) {
+    const d = byKey.press[locale];
+    byKey.press[locale] = { created: d.created, modified: latest(d.modified, press.updated) };
+  }
+}
 
 // Research domains and notes: same dates in both locales, the content is
 // maintained as one bilingual record.

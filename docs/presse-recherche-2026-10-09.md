@@ -70,3 +70,9 @@ Northdata (HRB 757584, Eintragung 06.03.2026), online-handelsregister.de, handel
 4. Computerwoche-BrandPost vom 11.06.2026: nicht auf der Seite (Link tot).
 5. CSO Online: bleibt draußen.
 6. Telefonnummer: die Website führt seit dem 25.08.2026 die neue Nummer 06221 6479525; der German-Pavilion-Eintrag trägt noch die alte. Auf der Site ist nichts zu ändern.
+
+## 7. Nachtrag vom 04.12.2026
+
+| Datum | Medium | Titel | Host | Typ | Link | Hinweis |
+|---|---|---|---|---|---|---|
+| 03.12.2026 | Wirtschaft mit Weisbach | Europa bereitet sich auf Le Pen vor und AI skaliert Cyberangriffe: Guntram Wolff (Bruegel) und Arthur Raess (VORNAC) im Gespräch | Annette Weisbach | Podcast, 23 Minuten | https://open.spotify.com/episode/4ZuIOYRc8VvqzVHCGgONA7 | Auftrag André vom 04.12.2026 mit dem Spotify-Link, auf der Seite eingetragen. Titel, Datum und Dauer aus dem Feed der Sendung (https://feeds.captivate.fm/wirtschaft-mit-weisbach/), Inhalt aus den Shownotes (https://wirtschaft-mit-weisbach.captivate.fm/episode/europa-bereitet-sich-auf-le-pen-vor-und-ai-skaliert-cyberangriffe-guntram-wolff-bruegel-und-arthur-raess-vornac-im-gesprach): erst Guntram Wolff, dann Arthur Raess, vorgestellt als Mitgründer und Geschäftsführer der VORNAC GmbH aus Heidelberg. Verlinkt ist Spotify ohne den Parameter `si`. Das Cover der Sendung liegt nicht im Repo, die Kachel zeigt den Namen der Sendung in der Display-Schrift |

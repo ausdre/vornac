@@ -100,6 +100,14 @@
 - `well-known/security.txt` ist die Datei aus demselben Drive-Ordner, Byte für Byte: Kontakt security@vornac.com, zwei `Policy`-Zeilen auf die beiden Seiten, `Expires: 2027-11-24T00:00:00.000Z`. Vor dem 24. November 2027 das Datum verlängern, höchstens um ein Jahr. Ändert sich ein Pfad der Seite, die `Policy`-Zeilen mit ändern.
 - `data-no-crosslink` am Textblock hält die automatischen Glossar-Links aus dem Regeltext heraus. Titel und Meta-Beschreibungen stehen nicht im Dokument, sie sind Voreinstellung der Umsetzung.
 
+## Presseseite: neue Einträge (seit 2026-12-04)
+
+- Ein Bericht, Podcast oder Fachbeitrag ist ein Datensatz in `coverage` in `src/_data/press.js`, neueste zuerst, Typ aus `types`. Titel, Datum und Autor stehen so da wie in der Quelle (bei Podcasts der Feed der Sendung), die Zusammenfassung sagt nur, was die Quelle belegt. Quelle und Abrufdatum kommen in `docs/presse-recherche-2026-10-09.md`.
+- Fremde Logos und Cover kommen nur mit Freigabe von André ins Repo (wie die Award-Logos am 2026-10-09). Ohne `thumb` setzt `press-render.njk` den Namen des Mediums in der Display-Schrift auf die Kachel (`.ps-thumb--name` in `press.css`).
+- `press-schema.njk` gibt den Typ `podcast` als `PodcastEpisode` mit `partOfSeries` aus, alles andere als `NewsArticle` oder `ScholarlyArticle`.
+- Ein neuer Eintrag ändert kein Template, `pageDates.json` bleibt also stehen. Jeder neue Eintrag trägt deshalb `added` (Tag der Aufnahme); `press.updated` ist der späteste Tag aller Einträge, und `src/_data/dates.js` nimmt ihn als Änderungsdatum der Presseseite, wenn er nach dem Template-Datum liegt (wie `research.updated` beim Research-Index).
+- Erster Fall: die Folge von "Wirtschaft mit Weisbach" vom 2026-12-03 mit Arthur Raess, Auftrag André 2026-12-04 mit dem Spotify-Link (verlinkt ohne den Parameter `si`). Kachel, Schema und Datumsregel sind Voreinstellung der Umsetzung.
+
 ## Werkzeuge
 
 - `.mcp.json` bringt `peec-ai` (https://api.peec.ai/mcp) und `vercel` (https://mcp.vercel.com) mit. Beim ersten Start `/mcp` und beide per OAuth freigeben.

@@ -4,11 +4,16 @@
 {% set ui = press.ui[locale] %}
 
 {#- Thumbnail tile for a linked item: outlet or award mark contained on a
-    soft tile, or a page/article image cropped to it. -#}
+    soft tile, or a page/article image cropped to it. An item without a
+    visual on file shows its outlet name in the display face instead. -#}
 {% macro thumb(item, href, cls) %}
   {% if item.thumb %}
     {% if href %}<a class="ps-thumb ps-thumb--{{ item.thumbKind or 'logo' }}{% if cls %} {{ cls }}{% endif %}" href="{{ href }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% else %}<div class="ps-thumb ps-thumb--{{ item.thumbKind or 'logo' }}{% if cls %} {{ cls }}{% endif %}" aria-hidden="true">{% endif %}
       <img src="{{ item.thumb }}" alt="" loading="lazy" decoding="async">
+    {% if href %}</a>{% else %}</div>{% endif %}
+  {% elif item.outlet %}
+    {% if href %}<a class="ps-thumb ps-thumb--name{% if cls %} {{ cls }}{% endif %}" href="{{ href }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% else %}<div class="ps-thumb ps-thumb--name{% if cls %} {{ cls }}{% endif %}" aria-hidden="true">{% endif %}
+      <span class="ps-thumb-name">{{ item.outlet }}</span>
     {% if href %}</a>{% else %}</div>{% endif %}
   {% endif %}
 {% endmacro %}
