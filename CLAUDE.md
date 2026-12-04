@@ -100,6 +100,14 @@
 - `well-known/security.txt` ist die Datei aus demselben Drive-Ordner, Byte für Byte: Kontakt security@vornac.com, zwei `Policy`-Zeilen auf die beiden Seiten, `Expires: 2027-11-24T00:00:00.000Z`. Vor dem 24. November 2027 das Datum verlängern, höchstens um ein Jahr. Ändert sich ein Pfad der Seite, die `Policy`-Zeilen mit ändern.
 - `data-no-crosslink` am Textblock hält die automatischen Glossar-Links aus dem Regeltext heraus. Titel und Meta-Beschreibungen stehen nicht im Dokument, sie sind Voreinstellung der Umsetzung.
 
+## Datenstandort und Geltungsbereich (seit 2026-12-04)
+
+- Anlass: Peec Brand Perception, Einwände "Datensouveränitätsbedenken" und "Begrenzte Transparenz". Die Einwand-Antworten zitierten die Startseite ("Keine US-Clouds") neben der Datenschutzerklärung, die für die Website Formspree, HubSpot und Google nennt.
+- Entscheidung André 2026-12-04: Als Ort von Betrieb und Datenhaltung der Plattform nennt die Website die Open Telekom Cloud (Rechenzentren in Deutschland) und für Evidenz und Zugangsdaten aus den Tests eigene Hardware in Heidelberg. Andere Betreiber nennt sie nicht; der frühere Zusatz "(Hetzner, Centron)" im `FAQPage`-JSON-LD und in der `llms.txt` ist ersetzt.
+- Betriebsmodelle: Cloud und auf Wunsch im Netz des Kunden. Der Satz zur eigenen Hardware in Heidelberg gilt für den Cloud-Betrieb.
+- Aussagen wie "kein US-Cloud-Anbieter" gelten für die Plattform und die Kundendaten, nicht für die Website. Das sagen ausdrücklich: der Souveränitäts-Block der Startseite, die FAQ-Antwort "Wo werden VORNAC-Daten gespeichert?" und der Absatz "Geltungsbereich" in Abschnitt 1 der Datenschutzerklärung auf `/legal`. Neue Texte übernehmen die Abgrenzung. Die Wortlaute hat André am 2026-12-04 freigegeben; die englischen Fassungen sind Übersetzung der Umsetzung.
+- Sichtbarer FAQ-Text und `FAQPage`-JSON-LD sind wortgleich, Links ausgenommen.
+
 ## Werkzeuge
 
 - `.mcp.json` bringt `peec-ai` (https://api.peec.ai/mcp) und `vercel` (https://mcp.vercel.com) mit. Beim ersten Start `/mcp` und beide per OAuth freigeben.
