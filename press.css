@@ -134,6 +134,23 @@
 .ps-thumb--dark { background: var(--v-bg-dark); }
 .ps-thumb--light img,
 .ps-thumb--dark img { filter: none; opacity: 1; }
+/* No mark on file: the outlet name in the display face, on the same tile. */
+.ps-thumb--name { text-decoration: none; }
+.ps-thumb-name {
+    max-width: 80%;
+    font-family: var(--v-display);
+    font-size: 21px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--v-ink);
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+.ps-item:hover .ps-thumb-name { opacity: 1; }
 
 /* ============================================ */
 /* Awards                                       */
