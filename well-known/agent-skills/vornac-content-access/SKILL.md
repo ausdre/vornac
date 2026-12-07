@@ -33,7 +33,7 @@ German is the default language and lives at the root (`/pentesting`). English pa
 | NIS2 and KRITIS | `/industries-critical-infrastructure`, `/wissen/nis2-wirksamkeitspruefung`, `/wissen/nis2-anbieter` |
 | DORA for banks and insurers | `/industries-financial-services`, `/industries-insurance`, `/wissen/dora-resilienztests` |
 | TISAX and automotive | `/industries-automotive` |
-| Comparison with Pentera, Horizon3, Cymulate, Picus, XBOW or Fleuret | `/vergleich`, `/vergleich/<vendor>-alternative` |
+| Comparison with Pentera, Horizon3, Cymulate, Picus, XBOW, Fleuret or SySS (Erebus Strike) | `/vergleich`, `/vergleich/<vendor>-alternative` |
 | Definitions of terms | `/glossary` |
 | Customers and testimonials | `/customers` |
 | Company facts, founders, press contact | `/about`, `/presse` |

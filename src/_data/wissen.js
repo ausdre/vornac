@@ -13,6 +13,12 @@
  */
 const pages = [
     {
+      key: "vergleich-syss-erebus-alternative",
+      tag: "Vergleich",
+      title: "SySS-Erebus-Alternative: VORNAC im Vergleich",
+      blurb: "Zwei deutsche Anbieter: der KI-Pentest-Agent Erebus Strike im Projekt der SySS GmbH, Tübingen, mit Modellwahl je Projekt gegenüber VORNAC mit Jahreslizenz je Zielsystem und fester Verarbeitungskette. Angriffsfläche des Agents, Betriebsmodell, Nachweisformat, Preislogik."
+    },
+    {
       key: "wissen-ctem-in-der-praxis",
       tag: "CTEM",
       title: "Kontinuierliche Sicherheitsüberprüfung und Compliance für deutsche Unternehmen: CTEM in der Praxis",
