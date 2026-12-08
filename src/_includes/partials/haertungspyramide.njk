@@ -1,0 +1,333 @@
+{# Härtungspyramide: the six levels of hardening as an interactive diagram.
+
+   A dark full-width band of the homepage, between "how we work" and the
+   sovereignty section (two white sections). Its styles are a partial of
+   their own, included in the extraHead block of the page:
+
+     {% include "partials/haertungspyramide-styles.njk" %}
+     ...
+     {% include "partials/haertungspyramide.njk" %}
+
+   Structure:
+     .hp-header  headline and intro. They carry .v-reveal and come in with the
+                 reveal of the page, like every other section head.
+     .hp-figure  the pyramid. Six shapes cut with clip-path, aria-hidden,
+                 pointer only. Nothing in it is content.
+     .hp-list    the content: a definition list, one entry per level, top to
+                 bottom. Each term carries its level number for screen readers
+                 and for the Markdown twin ("Stufe 6: Kontinuität"), because a list
+                 that reads top to bottom cannot show the order by itself.
+
+   Layouts (see haertungspyramide-styles.njk):
+     from 1180px  pyramid on the left, one text row per level on the same
+                  grid rows, stepping out along the flank
+     below        pyramid on top, pinned while the list scrolls beneath it
+
+   Behaviour (script below, no dependencies):
+     - One entrance when the diagram scrolls into view: the pyramid stands
+       unlit, then the light rises from the base to the tip and the rows
+       follow it. A pointer or the keyboard on the unlit pyramid starts it
+       at once.
+     - A level becomes active on hover, on click or tap (it stays until the
+       next press) and, in the stacked layout, when its entry reaches the
+       reading line. Everything above the active level steps back, everything
+       below it stays: each level rests on the ones beneath it.
+     - In the stacked layout a tap on a level scrolls to its entry.
+     - Without JavaScript and with reduced motion the diagram is complete and
+       static.
+
+   Copy: `locale` (de | en) picks the strings. Level names and descriptions
+   are set copy, not placeholder text: change them only on request and in
+   both languages together. <strong> marks the term a level leads with; it
+   is printed in amber.
+   Square brackets in a description keep a term on one line ("[Least
+   Privilege]", "[E-Mail-Security]"): the rows are short, and a compound that
+   breaks at its hyphen or a two-word term split over two lines reads badly.
+   The brackets are not printed.
+   `label` is optional and only used inside the shape: the name as HTML, with
+   &shy; where a long single word may break when the pyramid is small
+   ("Angreifer&shy;perspektive"). Without it the name is used as it is.
+   The descriptions take part in the glossary cross-linking like any prose;
+   the level names, in the figure and in the list, do not (data-no-crosslink).
+#}
+{% set HP = {
+  de: {
+    id: "haertungspyramide",
+    title: "Die Härtungspyramide",
+    sub: "Härtungsmaßnahmen nach Maslow: Jede Stufe setzt die darunter voraus.",
+    level: "Stufe",
+    foot: "Wer oben ansetzt, bevor unten steht, misst nur die Lücken im Fundament.",
+    tiers: [
+      { n: 6, name: "Kontinuität",
+        desc: "<strong>Kontinuierliche Validierung</strong>, kein Projektgeschäft mehr." },
+      { n: 5, name: "Angreiferperspektive", label: "Angreifer&shy;perspektive",
+        desc: "<strong>ABS</strong>: [Assumed Breach], der Angriff beginnt hinter dem Perimeter. [TLPT auf Anfrage]." },
+      { n: 4, name: "Angriffsfläche",
+        desc: "<strong>Threat Exposure Management</strong>. [Dauerhafte Sicht] auf die externe Angriffsfläche." },
+      { n: 3, name: "Abwehr & Erkennung",
+        desc: "[EDR/XDR], SIEM und Logging, [E-Mail-Security], WAF, Schwachstellenscanner, [Awareness-Trainings], [Incident Response]." },
+      { n: 2, name: "Identität & Zugriff",
+        desc: "PAM und [Admin-Tiering], [Conditional Access], [Just-in-Time-Rechte], Passkeys, [Härtung von Active Directory] und [Entra ID]." },
+      { n: 1, name: "Grundschutz",
+        desc: "[Asset-Inventar], [Patch-Management], Backups, MFA, Firewall und Segmentierung, [Least Privilege], [Härtungs-Baselines] nach CIS und BSI." }
+    ]
+  },
+  en: {
+    id: "hardening-pyramid",
+    title: "The Hardening Pyramid",
+    sub: "Hardening measures after Maslow: every level requires the one beneath it.",
+    level: "Level",
+    foot: "Start at the top before the base is in place, and you only measure the gaps in the foundation.",
+    tiers: [
+      { n: 6, name: "Continuity",
+        desc: "<strong>Continuous validation</strong>, no more one-off projects." },
+      { n: 5, name: "Attacker's perspective",
+        desc: "<strong>ABS</strong>: [Assumed Breach], the attack starts behind the perimeter. [TLPT on request]." },
+      { n: 4, name: "Attack surface",
+        desc: "<strong>Threat Exposure Management</strong>. [A permanent view] of the external attack surface." },
+      { n: 3, name: "Defense & detection",
+        desc: "[EDR/XDR], SIEM and logging, [email security], WAF, vulnerability scanners, [awareness training], [incident response]." },
+      { n: 2, name: "Identity & access",
+        desc: "PAM and [admin tiering], [conditional access], [just-in-time privileges], passkeys, [hardening of Active Directory] and [Entra ID]." },
+      { n: 1, name: "Baseline protection",
+        desc: "[Asset inventory], [patch management], backups, MFA, firewall and segmentation, [least privilege], hardening baselines based on CIS and BSI." }
+    ]
+  }
+} %}
+{% set L = HP[locale] or HP.de %}
+
+<section class="hp" id="{{ L.id }}" aria-labelledby="{{ L.id }}-title" data-hp>
+    <div class="hp-inner">
+        <header class="hp-header v-reveal">
+            <h2 class="hp-headline" id="{{ L.id }}-title">{{ L.title }}</h2>
+            <p class="hp-sub">{{ L.sub }}</p>
+        </header>
+
+        <div class="hp-stage">
+            <div class="hp-figure" aria-hidden="true" data-no-crosslink>
+                <div class="hp-tiers">
+                    {%- for t in L.tiers %}
+                    <span class="hp-tier hp-tier--{{ t.n }}" data-hp-tier="{{ t.n }}"><span class="hp-tier-label">{{ (t.label or t.name | escape) | safe }}</span></span>
+                    {%- endfor %}
+                </div>
+            </div>
+
+            <dl class="hp-list">
+                {%- for t in L.tiers %}
+                <div class="hp-item hp-item--{{ t.n }}" data-hp-item="{{ t.n }}">
+                    <dt class="hp-name" data-no-crosslink><span class="hp-sr">{{ L.level }} {{ t.n }}: </span>{{ t.name }}</dt>
+                    <dd class="hp-desc">{{ t.desc | replace(r/\[([^\]]+)\]/g, "<span class=\"hp-nb\">$1</span>") | safe }}</dd>
+                </div>
+                {%- endfor %}
+            </dl>
+        </div>
+
+        <p class="hp-foot">{{ L.foot }}</p>
+    </div>
+</section>
+
+<script>
+(function () {
+    'use strict';
+
+    var WIDE = '(min-width: 1180px)';   // same breakpoint as haertungspyramide-styles.njk
+    var BUILD_MS = 1900;                // entrance: ten units of 0.12s, then the foot line
+    var DWELL_MS = 1400;                // longest wait in front of a partly visible, unlit pyramid
+
+    function setup(root) {
+        if (root.hasAttribute('data-hp-ready')) return;
+        root.setAttribute('data-hp-ready', '');
+
+        var stage = root.querySelector('.hp-stage');
+        var figure = root.querySelector('.hp-figure');
+        var tiers = Array.prototype.slice.call(root.querySelectorAll('[data-hp-tier]'));
+        var items = Array.prototype.slice.call(root.querySelectorAll('[data-hp-item]'));
+        if (!stage || !figure || !tiers.length || tiers.length !== items.length) return;
+        root.classList.add('is-live');
+
+        var mm = window.matchMedia ? window.matchMedia.bind(window) : null;
+        var wide = mm ? mm(WIDE) : { matches: true };
+        var reduce = mm ? mm('(prefers-reduced-motion: reduce)').matches : false;
+
+        var hovered = 0;   // level under a mouse, or holding keyboard focus
+        var pinned = 0;    // level held by a click or tap
+        var spied = 0;     // level at the reading line (stacked layout)
+        var shown = -1;
+
+        function levelOf(el) {
+            return Number(el.getAttribute('data-hp-tier') || el.getAttribute('data-hp-item')) || 0;
+        }
+
+        // The entrance (set up below). Until then a no-op.
+        var build = function () {};
+
+        function render() {
+            var active = wide.matches ? (hovered || pinned) : spied;
+            if (active === shown) return;
+            shown = active;
+            // Whoever reaches for the unlit pyramid does not wait for it.
+            if (active > 0) build();
+            root.classList.toggle('has-active', active > 0);
+            tiers.concat(items).forEach(function (el) {
+                var n = levelOf(el);
+                el.classList.toggle('is-active', active > 0 && n === active);
+                el.classList.toggle('is-above', active > 0 && n > active);
+            });
+        }
+
+        // Entrance: the pyramid stands unlit, then the light rises from the
+        // base to the tip, once, the first time the diagram is on screen.
+        // The classes come off again afterwards so the resting state is
+        // plain CSS.
+        if (!reduce && 'IntersectionObserver' in window) {
+            root.classList.add('is-armed');
+            var dwell = 0;
+            var seen = new IntersectionObserver(function (entries) {
+                var entry = entries[entries.length - 1];
+                var view = entry.rootBounds ? entry.rootBounds.height : window.innerHeight;
+                // Most of the pyramid is on screen, or it fills most of a low
+                // viewport: the light starts at the base, so this is the view
+                // to wait for.
+                if (entry.intersectionRatio >= 0.7 || entry.intersectionRect.height >= view * 0.6) {
+                    build();
+                    return;
+                }
+                // Less than that, but somebody stopped here: they are not
+                // kept waiting in front of an unlit diagram.
+                if (entry.intersectionRatio >= 0.3) {
+                    if (!dwell) dwell = window.setTimeout(function () { build(); }, DWELL_MS);
+                } else if (dwell) {
+                    window.clearTimeout(dwell);
+                    dwell = 0;
+                }
+            }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+            build = function () {
+                build = function () {};
+                window.clearTimeout(dwell);
+                seen.disconnect();
+                root.classList.add('is-in');
+                window.setTimeout(function () {
+                    root.classList.remove('is-armed', 'is-in');
+                }, BUILD_MS);
+            };
+            seen.observe(figure);
+        }
+
+        // Mouse: a level stays active until the pointer reaches another one
+        // or leaves the diagram, so crossing the gaps between shapes and the
+        // space between shape and text does not flicker.
+        function enter(e) {
+            if (e.pointerType === 'touch') return;
+            hovered = levelOf(e.currentTarget);
+            render();
+        }
+        tiers.concat(items).forEach(function (el) {
+            el.addEventListener('pointerenter', enter);
+        });
+        stage.addEventListener('pointerleave', function () {
+            hovered = 0;
+            render();
+        });
+
+        // Keyboard: an entry that holds focus (a glossary link inside it) is
+        // the active one.
+        items.forEach(function (el) {
+            el.addEventListener('focusin', function () { hovered = levelOf(el); render(); });
+            el.addEventListener('focusout', function () { hovered = 0; render(); });
+        });
+
+        // Click or tap. Side by side: hold the level, release it with a
+        // second click, a press anywhere else or Escape. Stacked: go to the
+        // entry.
+        function readingOffset() {
+            if (window.getComputedStyle(figure).position !== 'sticky') return 24;
+            return figure.getBoundingClientRect().height + 12;
+        }
+        function goTo(level) {
+            var target = items.filter(function (el) { return levelOf(el) === level; })[0];
+            if (!target) return;
+            var y = target.getBoundingClientRect().top + window.pageYOffset - readingOffset();
+            window.scrollTo(0, Math.max(0, Math.round(y)));
+        }
+        stage.addEventListener('click', function (e) {
+            var el = e.target.closest ? e.target.closest('[data-hp-tier], [data-hp-item]') : null;
+            if (!el || !stage.contains(el)) return;
+            if (e.target.closest('a')) return;
+            var level = levelOf(el);
+            if (!wide.matches) {
+                if (el.hasAttribute('data-hp-tier')) goTo(level);
+                return;
+            }
+            var sel = window.getSelection ? String(window.getSelection()) : '';
+            if (sel) return;
+            pinned = pinned === level ? 0 : level;
+            render();
+        });
+        // pointerdown, not click: Safari on iOS sends no click to the document
+        // for a tap on plain text.
+        document.addEventListener('pointerdown', function (e) {
+            if (!pinned) return;
+            var t = e.target;
+            if (t && t.closest && stage.contains(t) && t.closest('[data-hp-tier], [data-hp-item]')) return;
+            pinned = 0;
+            render();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape' || !pinned) return;
+            pinned = 0;
+            render();
+        });
+
+        // Stacked layout: the entry at the reading line, a third of the way
+        // down the space left under the pinned pyramid, sets the level.
+        var ticking = false;
+        var watching = false;
+        function spy() {
+            ticking = false;
+            if (wide.matches) return;
+            var top = Math.max(0, figure.getBoundingClientRect().bottom);
+            var line = top + (window.innerHeight - top) * 0.33;
+            var next = 0;
+            for (var i = 0; i < items.length; i++) {
+                var r = items[i].getBoundingClientRect();
+                if (r.top <= line && r.bottom > line) { next = levelOf(items[i]); break; }
+            }
+            if (next !== spied) { spied = next; render(); }
+        }
+        function onScroll() {
+            if (ticking || !watching || wide.matches) return;
+            ticking = true;
+            window.requestAnimationFrame(spy);
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                watching = entries[0].isIntersecting;
+                if (watching) onScroll();
+            }).observe(root);
+        } else {
+            watching = true;
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+
+        function relayout() {
+            hovered = 0;
+            pinned = 0;
+            spied = 0;
+            render();
+            onScroll();
+        }
+        if (wide.addEventListener) wide.addEventListener('change', relayout);
+        else if (wide.addListener) wide.addListener(relayout);
+    }
+
+    function init() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-hp]'), setup);
+    }
+
+    // Runs right after the markup, before the first paint, so the entrance
+    // never flashes the finished diagram.
+    init();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
