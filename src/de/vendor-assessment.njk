@@ -42,13 +42,16 @@ faq:
      Klasse A bis E.
    - Ergebnis auf der Bestätigung: offene kritische Befunde, ja oder nein.
    - Fundstellen der Regelwerke-Tabelle am 2026-12-09 geprüft (siehe
-     CLAUDE.md); TISAX verweist auf VDA ISA2027.
+     CLAUDE.md); TISAX verweist auf VDA ISA2027. Die Spalte "Beitrag" hat
+     André am 2026-12-09 freigegeben.
 
    Was nicht fest ist:
-   - Jeder Block der Klasse `va-open` (Makro `offen`) ist eine offene
-     Entscheidung, kein Inhalt. Vor der Veröffentlichung muss jeder davon weg
-     sein, ebenso das Banner `va-draft-banner`.
-   - Der Wortlaut aller Texte ist Entwurf und von André nicht freigegeben.
+   - Offene Entscheidungen gibt es seit 2026-12-09 keine mehr. Kommt eine
+     neue dazu, steht sie als Block der Klasse `va-open` (Makro `offen`) an
+     ihrer Stelle.
+   - Der Wortlaut der Texte ist Entwurf und von André nicht freigegeben,
+     ausgenommen die Spalte "Beitrag". Vor der Veröffentlichung muss das
+     Banner `va-draft-banner` weg.
 
    Solange das Gerüst steht: meta noindex, `noindex: true` in der Registry,
    kein Eintrag in der `llms.txt`, kein Service- und kein FAQPage-JSON-LD,
@@ -252,7 +255,6 @@ faq:
                     </tbody>
                 </table>
             </div>
-            {{ offen("Die Spalte „Beitrag“ ist Entwurf und braucht eine Freigabe.") }}
         </div>
     </div>
 </section>
