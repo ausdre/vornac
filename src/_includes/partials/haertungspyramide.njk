@@ -12,16 +12,22 @@
    no closing line (decision André, 2026-12-09). The pyramid stands centred
    and as large as the column and the screen allow; the text of a level
    appears when the level is pressed, and the levels above and below it
-   move apart to make room (decision André, 2026-12-09). The look is taken
-   from the homepage itself, see the styles partial.
+   move apart to make room (decision André, 2026-12-09). It is drawn as a
+   solid with a lit front face and a shaded side face, not as flat shapes
+   (decision André, 2026-12-09); ground, type and colours are those of the
+   homepage. See the styles partial.
 
    Structure: one <details> per level, top to bottom, like the accordion of
    the FAQ page.
-     summary.hp-tier  the shape of the level with its name. The name stands
-                      twice: once for screen readers and the Markdown twin,
-                      with the level number ("Stufe 6: Kontinuität"), and
-                      once as the visible label (aria-hidden), which may
-                      carry soft hyphens.
+     summary.hp-tier  the row of the level. The name stands in it twice:
+                      once for screen readers and the Markdown twin, with
+                      the level number ("Stufe 6: Kontinuität"), and once
+                      as the visible label, which may carry soft hyphens.
+     .hp-shape        what is drawn and pressed: the two faces of the level
+                      with the visible label and, on the side face, the
+                      number of the level as a roman numeral (.hp-num).
+                      aria-hidden, so neither is read twice and the twin
+                      keeps one heading per level.
      .hp-panel        the text of the level. It opens under the shape.
    Headline and stage carry .v-reveal: they come in with the reveal of the
    page, like every other section.
@@ -41,6 +47,8 @@
        hovers (phones, tablets) the script opens the tip, because nothing
        else shows there that the levels open. `open` on a <details> in the
        markup would start with that level open everywhere.
+     - The first time the pyramid stands in view the script sets is-lit on
+       the band, and a bar of light crosses the pyramid once (styles).
 
    Copy: `locale` (de | en) picks the strings. Level names and descriptions
    are set copy, not placeholder text: change them only on request and in
@@ -67,7 +75,7 @@
       { n: 5, name: "Angreiferperspektive", label: "Angreifer&shy;perspektive",
         desc: "<strong>ABS</strong>: [Assumed Breach], der Angriff beginnt hinter dem Perimeter. [TLPT auf Anfrage]." },
       { n: 4, name: "Angriffsfläche",
-        desc: "<strong>Threat Exposure Management</strong>. [Dauerhafte Sicht] auf die externe Angriffsfläche." },
+        desc: "<strong>CTEM</strong>: Continuous Threat Exposure Management. [Dauerhafte Sicht] auf die externe Angriffsfläche." },
       { n: 3, name: "Abwehr & Erkennung",
         desc: "[EDR/XDR], SIEM und Logging, [E-Mail-Security], WAF, Schwachstellenscanner, [Awareness-Trainings], [Incident Response]." },
       { n: 2, name: "Identität & Zugriff",
@@ -86,7 +94,7 @@
       { n: 5, name: "Attacker's perspective",
         desc: "<strong>ABS</strong>: [Assumed Breach], the attack starts behind the perimeter. [TLPT on request]." },
       { n: 4, name: "Attack surface",
-        desc: "<strong>Threat Exposure Management</strong>. [A permanent view] of the external attack surface." },
+        desc: "<strong>CTEM</strong>: Continuous Threat Exposure Management. [A permanent view] of the external attack surface." },
       { n: 3, name: "Defense & detection",
         desc: "[EDR/XDR], SIEM and logging, [email security], WAF, vulnerability scanners, [awareness training], [incident response]." },
       { n: 2, name: "Identity & access",
@@ -97,6 +105,8 @@
   }
 } %}
 {% set L = HP[locale] or HP.de %}
+{# The number of a level as it stands on its flank, counted from the base. #}
+{% set ROMAN = ["I", "II", "III", "IV", "V", "VI"] %}
 
 <section class="hp" id="{{ L.id }}" aria-labelledby="{{ L.id }}-title" data-hp>
     <div class="hp-inner">
@@ -106,7 +116,7 @@
             <div class="hp-pyramid">
                 {%- for t in L.tiers %}
                 <details class="hp-level hp-level--{{ t.n }}" name="{{ L.id }}">
-                    <summary class="hp-tier" data-no-crosslink><span class="hp-sr">{{ L.level }} {{ t.n }}: {{ t.name }}</span><span class="hp-tier-box" aria-hidden="true"><span class="hp-tier-label">{{ (t.label or t.name | escape) | safe }}</span></span></summary>
+                    <summary class="hp-tier" data-no-crosslink><span class="hp-sr">{{ L.level }} {{ t.n }}: {{ t.name }}</span><span class="hp-shape" aria-hidden="true"><span class="hp-tier-box"><span class="hp-tier-label">{{ (t.label or t.name | escape) | safe }}</span></span><span class="hp-num">{{ ROMAN[t.n - 1] }}</span></span></summary>
                     <div class="hp-panel"><div class="hp-panel-inner"><p class="hp-desc">{{ t.desc | replace(r/\[([^\]]+)\]/g, "<span class=\"hp-nb\">$1</span>") | safe }}</p></div></div>
                 </details>
                 {%- endfor %}
@@ -219,6 +229,18 @@
         if (touchOnly && !root.querySelector('.hp-level.is-open')) {
             levels[0].open = true;
             levels[0].classList.add('is-open');
+        }
+
+        // The sheen crosses the pyramid once, the first time most of it
+        // stands in view (styles: .hp.is-lit).
+        var stage = root.querySelector('.hp-stage');
+        if (stage && 'IntersectionObserver' in window) {
+            var seen = new IntersectionObserver(function (entries) {
+                if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+                seen.disconnect();
+                root.classList.add('is-lit');
+            }, { threshold: 0.45 });
+            seen.observe(stage);
         }
 
         // The room the tallest text needs. The stage reserves it, so the
