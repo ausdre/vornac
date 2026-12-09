@@ -5,7 +5,7 @@ i18nKey: vendor-assessment
 ogType: website
 faq:
   - q: "Can VORNAC test a supplier's systems without the supplier's consent?"
-    a: "No. Every test requires the supplier's written authorization. VORNAC obtains it directly from the supplier."
+    a: "No. Every test requires the supplier's written authorization. VORNAC obtains it directly from the supplier. The rating of the first tier is not a test: it evaluates what is visible from outside and needs no consent."
   - q: "Who receives the report?"
     a: "Only the supplier receives the technical report with the individual findings. The organization receives the confirmation by VORNAC with date, scope and result."
   - q: "Does the vendor assessment replace the supplier's questionnaire or certificate?"
@@ -119,7 +119,7 @@ faq:
             <ol class="va-steps va-steps--tiers">
                 <li>
                     <h3>Rating</h3>
-                    <p>A rating of the supplier's externally visible attack surface, without an attack. The organization sees it for all its suppliers in the portal, with its history.</p>
+                    <p>A rating of the supplier's externally visible attack surface, without an attack and without the supplier having to consent: a score from 0 to 100 and, derived from it, a class from A to E, A being the best. The organization sees both for all its suppliers in the portal, with their history. The supplier sees its own rating.</p>
                 </li>
                 <li>
                     <h3>Test of the supplied system</h3>
@@ -130,7 +130,6 @@ faq:
                     <p>Penetration test of everything of the supplier that is reachable from the internet, including systems unrelated to the delivery.</p>
                 </li>
             </ol>
-            {{ open("Rating: which scale (grade, score or traffic light)? Does it need the supplier's consent, and does the supplier see its own rating?") }}
         </div>
     </div>
 </section>
@@ -138,7 +137,7 @@ faq:
 <section class="va-section va-anchor" id="process">
     <div class="va-section-inner">
         <h2 class="va-headline">A test in six steps</h2>
-        <p class="va-sub">VORNAC recommends a deadline for each step.</p>
+        <p class="va-sub">VORNAC recommends deadlines for the individual steps case by case.</p>
 
         <div class="va-body">
             <ol class="va-steps">
@@ -149,7 +148,6 @@ faq:
                 <li>The supplier fixes the findings. A retest confirms the remediation.</li>
                 <li>VORNAC issues the updated confirmation. It is valid until a new test replaces it.</li>
             </ol>
-            {{ open("The recommended deadlines themselves: for which steps, how long, and whether remediation is staggered by severity.") }}
         </div>
     </div>
 </section>
@@ -160,12 +158,11 @@ faq:
 
         <div class="va-body va-body--narrow">
             <dl class="va-compare">
-                <div class="va-compare-row"><dt>Form</dt><dd>A confirmation by VORNAC with date, scope and result. It contains no individual findings.</dd></div>
+                <div class="va-compare-row"><dt>Form</dt><dd>A confirmation by VORNAC with date, scope and result. The result reads: open critical findings, yes or no. It contains no individual findings.</dd></div>
                 <div class="va-compare-row"><dt>Timing</dt><dd>Right after the test with the status as of the test date, after the retest in an updated version.</dd></div>
                 <div class="va-compare-row"><dt>Validity</dt><dd>Until a new test replaces the confirmation.</dd></div>
                 <div class="va-compare-row"><dt>Authenticity</dt><dd>Signed PDF. The signature can be verified in the document.</dd></div>
             </dl>
-            {{ open('Wording of the result on the confirmation if it names neither findings nor figures, for example "tested on", "open critical findings: yes or no".') }}
         </div>
     </div>
 </section>
@@ -189,7 +186,7 @@ faq:
                         <tr><th scope="row">Technical report with findings and proof</th><td>yes</td><td>no</td></tr>
                         <tr><th scope="row">Confirmation with date, scope and result</th><td>yes</td><td>yes</td></tr>
                         <tr><th scope="row">Updated confirmation after the retest</th><td>yes</td><td>yes</td></tr>
-                        <tr><th scope="row">Rating of the visible attack surface</th><td>open</td><td>yes</td></tr>
+                        <tr><th scope="row">Rating of the visible attack surface</th><td>yes, its own</td><td>yes</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -204,7 +201,7 @@ faq:
         <div class="va-body">
             <div class="va-table-wrap">
                 <table class="va-table">
-                    <caption>Requirements for the security of suppliers and the contribution of the vendor assessment.</caption>
+                    <caption>Requirements for the security of suppliers and the contribution of the vendor assessment. As of 9 December 2026.</caption>
                     <thead>
                         <tr>
                             <th scope="col">Framework</th>
@@ -217,11 +214,11 @@ faq:
                         <tr><th scope="row">NIS2</th><td>Section 30(2) sentence 2 no. 4 BSIG</td><td>Supply chain security, including security-related aspects of the relationships with direct suppliers or service providers</td><td>Confirmation per supplier as evidence in the documentation of the measure</td></tr>
                         <tr><th scope="row">DORA</th><td>Art. 28(4), Art. 30(2) and (3) DORA</td><td>Risk assessment before signing; contractual provisions, with access and audit rights for critical or important functions</td><td>Technical evidence for the risk assessment before signing and for ongoing monitoring</td></tr>
                         <tr><th scope="row">ISO/IEC 27001:2022</th><td>Annex A 5.19 to 5.22</td><td>Information security in supplier relationships, in supplier agreements and in the ICT supply chain; monitoring of supplier services</td><td>Evidence for the monitoring of supplier services under A 5.22</td></tr>
-                        <tr><th scope="row">TISAX</th><td>VDA ISA 6.1.1</td><td>Information security at contractors and cooperation partners</td><td>Evidence per contractor</td></tr>
+                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, control question 6.1.1</td><td>Information security among contractors and cooperation partners; for high protection needs, documented, regular and event-driven review of the evidence</td><td>Evidence per contractor that can be documented and renewed with every test</td></tr>
                     </tbody>
                 </table>
             </div>
-            {{ open('The column "Contribution" is a draft and needs approval. The number 6.1.1 comes from VDA ISA 6 and has to be checked against the ISA2027 edition, as do all other references against their source.') }}
+            {{ open('The column "Contribution" is a draft and needs approval.') }}
         </div>
     </div>
 </section>

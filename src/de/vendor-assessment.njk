@@ -5,7 +5,7 @@ i18nKey: vendor-assessment
 ogType: website
 faq:
   - q: "Darf VORNAC die Systeme eines Lieferanten ohne dessen Zustimmung testen?"
-    a: "Nein. Jeder Test setzt die schriftliche Testerlaubnis des Lieferanten voraus. VORNAC holt sie direkt beim Lieferanten ein."
+    a: "Nein. Jeder Test setzt die schriftliche Testerlaubnis des Lieferanten voraus. VORNAC holt sie direkt beim Lieferanten ein. Die Bewertung der ersten Stufe ist kein Test: Sie wertet aus, was von außen sichtbar ist, und braucht keine Zustimmung."
   - q: "Wer erhält den Bericht?"
     a: "Den technischen Bericht mit den einzelnen Befunden erhält nur der Lieferant. Die Organisation erhält die Bestätigung von VORNAC mit Datum, Scope und Ergebnis."
   - q: "Ersetzt die Lieferantenprüfung den Fragebogen oder das Zertifikat des Lieferanten?"
@@ -36,7 +36,13 @@ faq:
      aktualisiert; gilt, bis ein neuer Test sie ersetzt.
    - Die Lieferantenprüfung ersetzt den Fragebogen, das Zertifikat bleibt.
    - Regelwerke: NIS2, DORA, ISO/IEC 27001, TISAX.
-   - VORNAC gibt Frist-Empfehlungen; die Werte stehen aus.
+   - VORNAC gibt Frist-Empfehlungen individuell, die Seite nennt keine Werte.
+   - Die Bewertung braucht keine Zustimmung des Lieferanten; der Lieferant
+     sieht seine eigene Bewertung. Skala: Punktwert 0 bis 100, daraus eine
+     Klasse A bis E.
+   - Ergebnis auf der Bestätigung: offene kritische Befunde, ja oder nein.
+   - Fundstellen der Regelwerke-Tabelle am 2026-12-09 geprüft (siehe
+     CLAUDE.md); TISAX verweist auf VDA ISA2027.
 
    Was nicht fest ist:
    - Jeder Block der Klasse `va-open` (Makro `offen`) ist eine offene
@@ -147,7 +153,7 @@ faq:
             <ol class="va-steps va-steps--tiers">
                 <li>
                     <h3>Bewertung</h3>
-                    <p>Bewertung der von außen sichtbaren Angriffsfläche des Lieferanten, ohne Angriff. Die Organisation sieht sie für alle ihre Lieferanten im Portal, mit Verlauf.</p>
+                    <p>Bewertung der von außen sichtbaren Angriffsfläche des Lieferanten, ohne Angriff und ohne dass der Lieferant zustimmen muss: ein Punktwert von 0 bis 100 und daraus eine Klasse von A bis E, A ist die beste. Die Organisation sieht beides für alle ihre Lieferanten im Portal, mit Verlauf. Der Lieferant sieht seine eigene Bewertung.</p>
                 </li>
                 <li>
                     <h3>Test des gelieferten Systems</h3>
@@ -158,7 +164,6 @@ faq:
                     <p>Penetrationstest von allem, was vom Lieferanten aus dem Internet erreichbar ist, auch von Systemen, die mit der Lieferung nichts zu tun haben.</p>
                 </li>
             </ol>
-            {{ offen("Bewertung: Welche Skala (Note, Score oder Ampel)? Braucht sie die Zustimmung des Lieferanten, und sieht der Lieferant seine eigene Bewertung?") }}
         </div>
     </div>
 </section>
@@ -166,7 +171,7 @@ faq:
 <section class="va-section va-anchor" id="ablauf">
     <div class="va-section-inner">
         <h2 class="va-headline">Ablauf eines Tests in sechs Schritten</h2>
-        <p class="va-sub">Für jeden Schritt empfiehlt VORNAC eine Frist.</p>
+        <p class="va-sub">Fristen für die einzelnen Schritte empfiehlt VORNAC individuell.</p>
 
         <div class="va-body">
             <ol class="va-steps">
@@ -177,7 +182,6 @@ faq:
                 <li>Der Lieferant behebt die Befunde. Ein Re-Test bestätigt die Behebung.</li>
                 <li>VORNAC stellt die aktualisierte Bestätigung aus. Sie gilt, bis ein neuer Test sie ersetzt.</li>
             </ol>
-            {{ offen("Die Frist-Empfehlungen selbst: für welche Schritte, mit welcher Dauer, und ob die Behebung nach Schweregrad gestaffelt ist.") }}
         </div>
     </div>
 </section>
@@ -188,12 +192,11 @@ faq:
 
         <div class="va-body va-body--narrow">
             <dl class="va-compare">
-                <div class="va-compare-row"><dt>Form</dt><dd>Eine Bestätigung von VORNAC mit Datum, Scope und Ergebnis. Einzelne Befunde stehen nicht darin.</dd></div>
+                <div class="va-compare-row"><dt>Form</dt><dd>Eine Bestätigung von VORNAC mit Datum, Scope und Ergebnis. Das Ergebnis lautet: offene kritische Befunde, ja oder nein. Einzelne Befunde stehen nicht darin.</dd></div>
                 <div class="va-compare-row"><dt>Zeitpunkt</dt><dd>Direkt nach dem Test mit dem Stand zum Testdatum, nach dem Re-Test in aktualisierter Fassung.</dd></div>
                 <div class="va-compare-row"><dt>Gültigkeit</dt><dd>Bis ein neuer Test die Bestätigung ersetzt.</dd></div>
                 <div class="va-compare-row"><dt>Echtheit</dt><dd>Signiertes PDF. Die Signatur lässt sich im Dokument prüfen.</dd></div>
             </dl>
-            {{ offen("Wortlaut des Ergebnisses auf der Bestätigung, wenn sie weder Befunde noch Kennzahlen nennt, etwa „getestet am“, „offene kritische Befunde: ja oder nein“.") }}
         </div>
     </div>
 </section>
@@ -217,7 +220,7 @@ faq:
                         <tr><th scope="row">Technischer Bericht mit Befunden und Nachweisen</th><td>ja</td><td>nein</td></tr>
                         <tr><th scope="row">Bestätigung mit Datum, Scope und Ergebnis</th><td>ja</td><td>ja</td></tr>
                         <tr><th scope="row">Aktualisierte Bestätigung nach dem Re-Test</th><td>ja</td><td>ja</td></tr>
-                        <tr><th scope="row">Bewertung der sichtbaren Angriffsfläche</th><td>offen</td><td>ja</td></tr>
+                        <tr><th scope="row">Bewertung der sichtbaren Angriffsfläche</th><td>ja, die eigene</td><td>ja</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -232,7 +235,7 @@ faq:
         <div class="va-body">
             <div class="va-table-wrap">
                 <table class="va-table">
-                    <caption>Anforderungen an die Sicherheit von Lieferanten und der Beitrag der Lieferantenprüfung.</caption>
+                    <caption>Anforderungen an die Sicherheit von Lieferanten und der Beitrag der Lieferantenprüfung. Stand: 9. Dezember 2026.</caption>
                     <thead>
                         <tr>
                             <th scope="col">Regelwerk</th>
@@ -245,11 +248,11 @@ faq:
                         <tr><th scope="row">NIS2</th><td>§ 30 Abs. 2 Satz 2 Nr. 4 BSIG</td><td>Sicherheit der Lieferkette einschließlich sicherheitsbezogener Aspekte der Beziehungen zu unmittelbaren Anbietern oder Diensteanbietern</td><td>Bestätigung je Lieferant als Beleg in der Dokumentation der Maßnahme</td></tr>
                         <tr><th scope="row">DORA</th><td>Art. 28 Abs. 4, Art. 30 Abs. 2 und 3 DORA</td><td>Risikoprüfung vor Vertragsschluss; Vertragsbestimmungen, bei kritischen oder wichtigen Funktionen mit Zugangs- und Prüfrechten</td><td>Technischer Beleg für die Risikoprüfung vor Vertragsschluss und für die laufende Überwachung</td></tr>
                         <tr><th scope="row">ISO/IEC 27001:2022</th><td>Anhang A 5.19 bis 5.22</td><td>Informationssicherheit in Lieferantenbeziehungen, in Lieferantenvereinbarungen und in der IKT-Lieferkette; Überwachung der Lieferantenleistungen</td><td>Beleg für die Überwachung der Lieferantenleistungen nach A 5.22</td></tr>
-                        <tr><th scope="row">TISAX</th><td>VDA ISA 6.1.1</td><td>Informationssicherheit bei Auftragnehmern und Kooperationspartnern</td><td>Beleg je Auftragnehmer</td></tr>
+                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, Kontrollfrage 6.1.1</td><td>Informationssicherheit bei Auftragnehmern und Kooperationspartnern; bei hohem Schutzbedarf dokumentierte, regelmäßige und anlassbezogene Prüfung der Nachweise</td><td>Nachweis je Auftragnehmer, der sich dokumentieren und mit jedem Test erneuern lässt</td></tr>
                     </tbody>
                 </table>
             </div>
-            {{ offen("Die Spalte „Beitrag“ ist Entwurf und braucht eine Freigabe. Die Nummer 6.1.1 stammt aus VDA ISA 6 und ist gegen die Fassung ISA2027 zu prüfen, ebenso alle übrigen Fundstellen gegen die Quelle.") }}
+            {{ offen("Die Spalte „Beitrag“ ist Entwurf und braucht eine Freigabe.") }}
         </div>
     </div>
 </section>
