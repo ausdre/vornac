@@ -79,8 +79,8 @@ module.exports = {
      * Site path of this page's Markdown twin (scripts/markdown-twins.js
      * writes one for every sitemap URL after the build): the canonical path
      * plus ".md", the root as /index.md. null for pages outside the registry
-     * (404, thank-you) and for registry entries marked noindex (the giveaway
-     * terms), which the sitemap skips as well.
+     * (404, thank-you) and for registry entries marked noindex, which the
+     * sitemap skips as well.
      */
     markdownTwin: (data) => {
       if (!data.i18nKey) return null;
