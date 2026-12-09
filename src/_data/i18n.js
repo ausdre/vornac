@@ -41,12 +41,20 @@ module.exports = {
     },
     /** Mega-menu section headings (small uppercase labels above each column). */
     navHeadings: {
+      pentesting: "Services",
       research: "Research domains",
       industries: "Industries",
       about: "About",
       glossary: "Reference",
       legal: "Legal"
     },
+    /** Entries of the Pentesting dropdown (desktop) and group (mobile): the four offers. */
+    pentestingNav: [
+      { key: "pentesting",        label: "Pentesting" },
+      { key: "ot-pentesting",     label: "OT Pentesting" },
+      { key: "ctem",              label: "CTEM" },
+      { key: "vendor-assessment", label: "Vendor Assessment" }
+    ],
     navOverview: "All sectors",
     navResearchHome: "Research index",
     /** Industries shown in the Industries dropdown. `fw` is the regulator/framework
@@ -141,12 +149,19 @@ module.exports = {
       privacy: "datenschutz"
     },
     navHeadings: {
+      pentesting: "Leistungen",
       research: "Research-Domänen",
       industries: "Branchen",
       about: "Über uns",
       glossary: "Referenz",
       legal: "Rechtliches"
     },
+    pentestingNav: [
+      { key: "pentesting",        label: "Pentesting" },
+      { key: "ot-pentesting",     label: "OT Pentesting" },
+      { key: "ctem",              label: "CTEM" },
+      { key: "vendor-assessment", label: "Vendor Assessment" }
+    ],
     navOverview: "Alle Branchen",
     navResearchHome: "Research-Übersicht",
     industriesNav: [

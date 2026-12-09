@@ -310,6 +310,7 @@
     background: var(--v-amber);
 }
 .va-side-actions { text-align: center; margin-top: 44px; }
+.va-side-rest > .va-side-actions:first-child { margin-top: 8px; }
 .va-side--sup .va-side-headline { color: #fff; }
 .va-side--sup .va-side-sub { color: rgba(255, 255, 255, 0.68); }
 .va-side--sup .va-side-list li { color: rgba(255, 255, 255, 0.9); }
@@ -360,29 +361,6 @@
 .va-body { margin-top: 56px; }
 .va-body--narrow { max-width: 820px; margin-left: auto; margin-right: auto; }
 
-/* Scope: two candidate scopes side by side */
-.va-scope {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 64px;
-    margin-bottom: 40px;
-}
-.va-scope h3 {
-    font-family: var(--v-display);
-    font-size: 30px;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    font-weight: 900;
-    color: var(--v-ink);
-    margin: 0 0 12px;
-}
-.va-scope p {
-    font-size: 16.5px;
-    line-height: 1.55;
-    color: var(--v-ink-2);
-    margin: 0;
-}
-
 /* Steps: a real sequence, so it is numbered */
 .va-steps {
     list-style: none;
@@ -409,6 +387,17 @@
     color: var(--v-ink);
     margin-bottom: 14px;
 }
+/* Tiers: the same numbered grid, each item with its own heading */
+.va-steps--tiers h3 {
+    font-family: var(--v-display);
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 900;
+    color: var(--v-ink);
+    margin: 0 0 12px;
+}
+.va-steps--tiers p { margin: 0; }
 
 /* Tables */
 .va-table-wrap { overflow-x: auto; margin: 0 0 30px; }
@@ -502,7 +491,6 @@
     .va-headline { font-size: clamp(25px, 7vw, 34px); }
     .va-sub { font-size: 15px; }
     .va-body { margin-top: 40px; }
-    .va-scope { grid-template-columns: 1fr; }
     .va-steps { grid-template-columns: 1fr; gap: 36px; }
     .va-steps li::before { font-size: 52px; margin-bottom: 8px; }
     .va-compare-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
