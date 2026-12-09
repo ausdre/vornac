@@ -1249,7 +1249,7 @@ a.x-term:focus-visible {
 }
 .v-tag,
 :root .rs-note-page.is-tier-1 .rs-note-hero-tier { display: inline-block; }
-/* Legal citations keep their case: "§8a BSIG" must not become "§8A". */
+/* Legal citations keep their case: "§ 31 Abs. 2 BSIG" must not become "§ 31 ABS. 2 BSIG". */
 :root .otp-oblig-duty-name {
     font-size: 12px;
     letter-spacing: 0.02em;
