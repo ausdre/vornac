@@ -13,28 +13,6 @@
 
 .va-anchor { scroll-margin-top: 96px; }
 
-/* Skeleton markers. Both go when the last open decision is closed. */
-.va-draft-banner {
-    background: var(--v-ink);
-    color: #fff;
-    font-family: var(--v-sans);
-    font-size: 14px;
-    text-align: center;
-    margin: 0;
-    padding: 10px 16px;
-}
-.va-open {
-    background: var(--v-amber-soft);
-    color: var(--v-ink);
-    font-family: var(--v-sans);
-    font-size: 15px;
-    line-height: 1.5;
-    text-align: left;
-    margin: 0 0 10px;
-    padding: 12px 16px;
-}
-.va-open strong { font-weight: 700; }
-
 /* ============================================ */
 /* Hero (white, centered)                       */
 /* ============================================ */
@@ -60,7 +38,11 @@
     color: var(--v-ink);
     margin: 0 auto 36px;
     text-transform: uppercase;
-    hyphens: manual;
+    overflow-wrap: anywhere;
+}
+/* The German headline is one long word: below 375px it needs a smaller size to stay on one line. */
+@media (max-width: 374px) {
+    .va-hero-headline { font-size: 34px; }
 }
 .va-hero-subline {
     font-size: 18px;
@@ -483,7 +465,7 @@
 }
 .va-faq details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
 .va-faq-body { padding: 0 0 18px; }
-.va-faq-body p:not(.va-open) { margin: 0 0 10px; font-size: 16px; line-height: 1.55; color: var(--v-ink-2); }
+.va-faq-body p { margin: 0 0 10px; font-size: 16px; line-height: 1.55; color: var(--v-ink-2); }
 
 @media (max-width: 768px) {
     .va-section-inner { padding: 72px 24px 0; }

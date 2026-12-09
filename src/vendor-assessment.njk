@@ -3,6 +3,7 @@ title: "Vendor Assessment: penetration tests for suppliers and service providers
 description: "Vendor assessment by VORNAC: rating and penetration test of the systems of a supplier or service provider. For regulated organizations that have to assess their suppliers, and for suppliers who want to show evidence to their customers."
 i18nKey: vendor-assessment
 ogType: website
+author: andre
 faq:
   - q: "Can VORNAC test a supplier's systems without the supplier's consent?"
     a: "No. Every test requires the supplier's written authorization. VORNAC obtains it directly from the supplier. The rating of the first tier is not a test: it evaluates what is visible from outside and needs no consent."
@@ -15,28 +16,67 @@ faq:
   - q: "How can a recipient check that a confirmation is genuine?"
     a: "The confirmation is a signed PDF. The signature can be verified in the document."
 ---
-{# Vendor Assessment: page skeleton, as of 2026-12-09. English version of
-   src/de/vendor-assessment.njk; change both together. The decisions from the
-   interview of 2026-12-09, what is still open and what has to be reversed
-   before publication are documented there and in CLAUDE.md, "Vendor
-   Assessment".
+{# Vendor Assessment, ready for publication since 2026-12-09. English version
+   of src/de/vendor-assessment.njk; change both together. The decisions
+   behind the content and the state of the framework references are
+   documented there and in CLAUDE.md, "Vendor Assessment". The copy is a
+   translation of the German page.
 
-   No open decisions are left as of 2026-12-09; a new one goes in as a
-   `va-open` block (macro `open`). The copy is a draft and a translation of
-   the German draft. #}
+   Visible FAQ and FAQPage JSON-LD both come from `faq` in the front matter. #}
 {% extends "layouts/base.njk" %}
 
 {% block extraHead %}
-<meta name="robots" content="noindex">
 <link rel="stylesheet" href="/vendor-assessment.css">
-{% set schemaType = "WebPage" %}
-{% include "partials/page-schema.njk" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include "partials/webpage-node.njk" %},
+    {
+      "@type": "Service",
+      "@id": "{{ canonicalPath | absoluteUrl(site.domain) }}#service",
+      "dateModified": "{{ updated }}",
+      "name": "VORNAC Vendor Assessment",
+      "serviceType": "Vendor assessment",
+      "inLanguage": "en",
+      "description": "Rating and penetration test of the systems of suppliers and service providers in three tiers: rating of the externally visible attack surface, test of the supplied system, test of the entire external attack surface. The regulated organization receives a confirmation per supplier with date, scope and result as a signed PDF; the technical report stays with the supplier. For evidence of supply chain security under NIS2, DORA, ISO/IEC 27001 and TISAX. Developed and operated in Germany.",
+      "provider": { "@id": "https://www.vornac.com/#organization" },
+      "areaServed": [
+        { "@type": "Country", "name": "Germany" },
+        { "@type": "Country", "name": "Austria" },
+        { "@type": "Country", "name": "Switzerland" },
+        { "@type": "Place", "name": "European Union" }
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Regulated organizations that have to evidence the security of their supply chain; suppliers and service providers who show security evidence to their customers"
+      },
+      "url": "{{ canonicalPath | absoluteUrl(site.domain) }}",
+      "category": "Cybersecurity"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ pageUrls.index | absoluteUrl(site.domain) }}" },
+        { "@type": "ListItem", "position": 2, "name": "Vendor Assessment", "item": "{{ canonicalPath | absoluteUrl(site.domain) }}" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canonicalPath | absoluteUrl(site.domain) }}#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {%- for item in faq %}
+        { "@type": "Question", "name": {{ item.q | jsonString | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonString | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>
 {% endblock %}
 
 {% block content %}
-{% macro open(text) %}<p class="va-open"><strong>Open:</strong> {{ text }}</p>{% endmacro %}
-<p class="va-draft-banner" data-no-wordmark>Skeleton for review. Not published, not indexed.</p>
-
 <section class="va-hero" data-no-crosslink>
     <div class="va-hero-inner">
         <h1 class="va-hero-headline">Vendor Assessment</h1>
@@ -74,7 +114,7 @@ faq:
 <div class="va-split">
     <section class="va-side va-side--org va-anchor" id="organizations">
         <h2 class="va-side-headline">For regulated organizations</h2>
-        <p class="va-side-sub">Organizations under NIS2, DORA or TISAX have to evidence the security of their suppliers. The vendor assessment provides evidence per supplier that comes from an attack, not from a self-assessment.</p>
+        <p class="va-side-sub">NIS2, DORA and TISAX require an organization to manage the security of its suppliers and to evidence it. The vendor assessment provides evidence per supplier that comes from an attack, not from a self-assessment.</p>
 
         <ul class="va-side-list">
             <li>The organization names its suppliers. The portal shows a rating of each supplier's externally visible attack surface and how it develops.</li>
@@ -145,7 +185,7 @@ faq:
                 <li>The organization names its suppliers, or the supplier comes forward itself.</li>
                 <li>VORNAC obtains the written test authorization from the supplier. The supplier names the target system.</li>
                 <li>VORNAC tests the target system.</li>
-                <li>The supplier receives the technical report. The confirmation with the status as of the test date is issued.</li>
+                <li>The supplier receives the technical report. VORNAC issues the confirmation with the status as of the test date.</li>
                 <li>The supplier fixes the findings. A retest confirms the remediation.</li>
                 <li>VORNAC issues the updated confirmation. It is valid until a new test replaces it.</li>
             </ol>
@@ -215,7 +255,7 @@ faq:
                         <tr><th scope="row">NIS2</th><td>Section 30(2) sentence 2 no. 4 BSIG</td><td>Supply chain security, including security-related aspects of the relationships with direct suppliers or service providers</td><td>Confirmation per supplier as evidence in the documentation of the measure</td></tr>
                         <tr><th scope="row">DORA</th><td>Art. 28(4), Art. 30(2) and (3) DORA</td><td>Risk assessment before signing; contractual provisions, with access and audit rights for critical or important functions</td><td>Technical evidence for the risk assessment before signing and for ongoing monitoring</td></tr>
                         <tr><th scope="row">ISO/IEC 27001:2022</th><td>Annex A 5.19 to 5.22</td><td>Information security in supplier relationships, in supplier agreements and in the ICT supply chain; monitoring of supplier services</td><td>Evidence for the monitoring of supplier services under A 5.22</td></tr>
-                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, control question 6.1.1</td><td>Information security among contractors and cooperation partners; for high protection needs, documented, regular and event-driven review of the evidence</td><td>Evidence per contractor that can be documented and renewed with every test</td></tr>
+                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, control question 6.1.1</td><td>Information security among contractors and cooperation partners; for high protection needs, the supplier's level of compliance with the required evidence is documented and reviewed regularly and on changes</td><td>Evidence per contractor that can be documented and renewed with every test</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -245,11 +285,10 @@ faq:
         <div class="va-body va-body--narrow">
             <div class="va-faq">
                 {% for item in faq %}
-                <details open>
+                <details>
                     <summary>{{ item.q }}</summary>
                     <div class="va-faq-body">
-                        {% if item.a %}<p>{{ item.a }}</p>{% endif %}
-                        {% if item.draft %}{{ open(item.draft) }}{% endif %}
+                        <p>{{ item.a }}</p>
                     </div>
                 </details>
                 {% endfor %}
