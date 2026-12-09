@@ -45,7 +45,7 @@ priorities:
     build date. A registry entry without dates falls back to the newest
     research date so the value still points at a real edit. -#}
 {%- for entry in pages -%}
-  {#- noindex entries (the giveaway terms) carry meta noindex; a sitemap must not list them. -#}
+  {#- noindex entries carry meta noindex; a sitemap must not list them. -#}
   {%- if not entry.noindex -%}
   {%- set priority = priorities[entry.key] or "0.5" -%}
   {%- set entryDates = dates.byKey[entry.key] -%}
