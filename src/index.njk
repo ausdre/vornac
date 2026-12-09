@@ -10,6 +10,8 @@ permalink: /en/index.html
 {% block extraHead %}
 {# The Organization and WebSite JSON-LD comes from layouts/base.njk. #}
 {% include "partials/index-styles.njk" %}
+{# Styles of the Härtungspyramide band, see partials/haertungspyramide.njk. #}
+{% include "partials/haertungspyramide-styles.njk" %}
 {# pentesting.css only feeds the final contact + thankyou-overlay block at the
    bottom of the page. Load it asynchronously so it doesn't block first paint. #}
 <link rel="stylesheet" href="/pentesting.css" media="print" onload="this.media='all'">
@@ -160,6 +162,10 @@ permalink: /en/index.html
         </div>
     </div>
 </section>
+
+{# Dark band between two white sections. Copy for both languages lives in
+   the partial. #}
+{% include "partials/haertungspyramide.njk" %}
 
 <section class="v-sovereignty">
     <div class="v-sovereignty-inner">

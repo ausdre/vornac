@@ -1,0 +1,298 @@
+{# Härtungspyramide: the six levels of hardening as a pyramid that opens.
+
+   A dark full-width band of the homepage, between "how we work" and the
+   sovereignty section (two white sections). Its styles are a partial of
+   their own, included in the extraHead block of the page:
+
+     {% include "partials/haertungspyramide-styles.njk" %}
+     ...
+     {% include "partials/haertungspyramide.njk" %}
+
+   The band has a headline and the pyramid, nothing else: no intro line and
+   no closing line (decision André, 2026-12-09). The pyramid stands centred
+   and as large as the column and the screen allow; the text of a level
+   appears when the level is pressed, and the levels above and below it
+   move apart to make room (decision André, 2026-12-09). It is drawn as a
+   solid with a lit front face and a shaded side face, not as flat shapes
+   (decision André, 2026-12-09); ground, type and colours are those of the
+   homepage. See the styles partial.
+
+   Structure: one <details> per level, top to bottom, like the accordion of
+   the FAQ page.
+     summary.hp-tier  the row of the level. The name stands in it twice:
+                      once for screen readers and the Markdown twin, with
+                      the level number ("Stufe 6: Kontinuität"), and once
+                      as the visible label, which may carry soft hyphens.
+     .hp-shape        what is drawn and pressed: the two faces of the level
+                      with the visible label and, on the side face, the
+                      number of the level as a roman numeral (.hp-num).
+                      aria-hidden, so neither is read twice and the twin
+                      keeps one heading per level.
+     .hp-panel        the text of the level. It opens under the shape.
+   Headline and stage carry .v-reveal: they come in with the reveal of the
+   page, like every other section.
+
+   Behaviour:
+     - Without JavaScript the levels open and close as native <details>;
+       the name attribute lets the browser keep one level open at a time.
+     - The script below (no dependencies) takes that over to animate it:
+       a level opens, the one that was open closes, and from 769px the
+       upper part of the pyramid moves up and the lower part down by the
+       same amount. The band keeps its height: the room for the tallest
+       text is reserved (--hp-reserve), so nothing outside the band moves.
+       Below 769px the pyramid stays where it is and only the part under
+       the open level moves down. A level that opens at the edge of the
+       screen is scrolled into view.
+     - All levels are closed on load. On a screen without a pointer that
+       hovers (phones, tablets) the script opens the tip, because nothing
+       else shows there that the levels open. `open` on a <details> in the
+       markup would start with that level open everywhere.
+     - The first time the pyramid stands in view the script sets is-lit on
+       the band, and a bar of light crosses the pyramid once (styles).
+
+   Copy: `locale` (de | en) picks the strings. Level names and descriptions
+   are set copy, not placeholder text: change them only on request and in
+   both languages together. <strong> marks the term a level leads with; it
+   is printed in amber.
+   Square brackets in a description keep a term on one line ("[Least
+   Privilege]", "[E-Mail-Security]"): a compound that breaks at its hyphen
+   or a two-word term split over two lines reads badly. The brackets are
+   not printed.
+   `label` is optional and only used for the visible label: the name as
+   HTML, with &shy; where a long single word may break when the pyramid is
+   small. Without it the name is used as it is.
+   The descriptions take part in the glossary cross-linking like any prose;
+   the level names do not (data-no-crosslink).
+#}
+{% set HP = {
+  de: {
+    id: "haertungspyramide",
+    title: "Die Härtungspyramide",
+    level: "Stufe",
+    tiers: [
+      { n: 6, name: "Kontinuität",
+        desc: "<strong>Kontinuierliche Validierung</strong>, kein Projektgeschäft mehr." },
+      { n: 5, name: "Angreiferperspektive", label: "Angreifer&shy;perspektive",
+        desc: "<strong>ABS</strong>: [Assumed Breach], der Angriff beginnt hinter dem Perimeter. [TLPT auf Anfrage]." },
+      { n: 4, name: "Angriffsfläche",
+        desc: "<strong>CTEM</strong>: Continuous Threat Exposure Management. [Dauerhafte Sicht] auf die externe Angriffsfläche." },
+      { n: 3, name: "Abwehr & Erkennung",
+        desc: "[EDR/XDR], SIEM und Logging, [E-Mail-Security], WAF, Schwachstellenscanner, [Awareness-Trainings], [Incident Response]." },
+      { n: 2, name: "Identität & Zugriff",
+        desc: "PAM und [Admin-Tiering], [Conditional Access], [Just-in-Time-Rechte], Passkeys, [Härtung von Active Directory] und [Entra ID]." },
+      { n: 1, name: "Grundschutz",
+        desc: "[Asset-Inventar], [Patch-Management], Backups, MFA, Firewall und Segmentierung, [Least Privilege], [Härtungs-Baselines] nach CIS und BSI." }
+    ]
+  },
+  en: {
+    id: "hardening-pyramid",
+    title: "The Hardening Pyramid",
+    level: "Level",
+    tiers: [
+      { n: 6, name: "Continuity",
+        desc: "<strong>Continuous validation</strong>, no more one-off projects." },
+      { n: 5, name: "Attacker's perspective",
+        desc: "<strong>ABS</strong>: [Assumed Breach], the attack starts behind the perimeter. [TLPT on request]." },
+      { n: 4, name: "Attack surface",
+        desc: "<strong>CTEM</strong>: Continuous Threat Exposure Management. [A permanent view] of the external attack surface." },
+      { n: 3, name: "Defense & detection",
+        desc: "[EDR/XDR], SIEM and logging, [email security], WAF, vulnerability scanners, [awareness training], [incident response]." },
+      { n: 2, name: "Identity & access",
+        desc: "PAM and [admin tiering], [conditional access], [just-in-time privileges], passkeys, [hardening of Active Directory] and [Entra ID]." },
+      { n: 1, name: "Baseline protection",
+        desc: "[Asset inventory], [patch management], backups, MFA, firewall and segmentation, [least privilege], hardening baselines based on CIS and BSI." }
+    ]
+  }
+} %}
+{% set L = HP[locale] or HP.de %}
+{# The number of a level as it stands on its flank, counted from the base. #}
+{% set ROMAN = ["I", "II", "III", "IV", "V", "VI"] %}
+
+<section class="hp" id="{{ L.id }}" aria-labelledby="{{ L.id }}-title" data-hp>
+    <div class="hp-inner">
+        <h2 class="hp-headline v-reveal" id="{{ L.id }}-title">{{ L.title }}</h2>
+
+        <div class="hp-stage v-reveal" data-reveal-delay="1">
+            <div class="hp-pyramid">
+                {%- for t in L.tiers %}
+                <details class="hp-level hp-level--{{ t.n }}" name="{{ L.id }}">
+                    <summary class="hp-tier" data-no-crosslink><span class="hp-sr">{{ L.level }} {{ t.n }}: {{ t.name }}</span><span class="hp-shape" aria-hidden="true"><span class="hp-tier-box"><span class="hp-tier-label">{{ (t.label or t.name | escape) | safe }}</span></span><span class="hp-num">{{ ROMAN[t.n - 1] }}</span></span></summary>
+                    <div class="hp-panel"><div class="hp-panel-inner"><p class="hp-desc">{{ t.desc | replace(r/\[([^\]]+)\]/g, "<span class=\"hp-nb\">$1</span>") | safe }}</p></div></div>
+                </details>
+                {%- endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    'use strict';
+
+    var WIDE = '(min-width: 769px)';   // same breakpoint as haertungspyramide-styles.njk
+
+    function setup(root) {
+        if (root.hasAttribute('data-hp-ready')) return;
+        var levels = Array.prototype.slice.call(root.querySelectorAll('.hp-level'));
+        if (!levels.length || !('open' in levels[0])) return;
+        root.setAttribute('data-hp-ready', '');
+
+        // From here on the script keeps one level open at a time, so the
+        // closing one can run its transition. With the name attribute the
+        // browser would shut it at once.
+        levels.forEach(function (level) {
+            level.removeAttribute('name');
+            if (level.open) level.classList.add('is-open');
+        });
+
+        function panelOf(level) {
+            return level.querySelector('.hp-panel');
+        }
+
+        // Length of the panel's transition in ms. 0 with reduced motion and
+        // in a browser that cannot animate grid rows.
+        function duration(el) {
+            var value = window.getComputedStyle(el).transitionDuration || '';
+            var first = parseFloat(value.split(',')[0]) || 0;
+            return /ms/.test(value.split(',')[0]) ? first : first * 1000;
+        }
+
+        // Closing takes two steps: the class goes at once and the panel
+        // shuts, then the element itself closes, which takes its text out
+        // of the tab order and tells assistive technology.
+        function shut(level) {
+            level._hpTimer = 0;
+            if (!level.classList.contains('is-open')) level.open = false;
+        }
+        function close(level) {
+            if (!level.classList.contains('is-open')) return;
+            level.classList.remove('is-open');
+            window.clearTimeout(level._hpTimer);
+            var ms = duration(panelOf(level));
+            if (ms) level._hpTimer = window.setTimeout(function () { shut(level); }, ms + 40);
+            else shut(level);
+        }
+        function open(level) {
+            window.clearTimeout(level._hpTimer);
+            level._hpTimer = 0;
+            levels.forEach(function (other) {
+                if (other !== level) close(other);
+            });
+            if (!level.open) {
+                level.open = true;
+                // The panel has to exist at height 0 before it can grow.
+                void panelOf(level).offsetHeight;
+            }
+            level.classList.add('is-open');
+        }
+
+        // A level that opens at the edge of the screen would hide part of
+        // its text. Once it is open, the page moves just far enough to show
+        // the level whole; it stays put when the level is in view.
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function reveal(level) {
+            if (!level.classList.contains('is-open') || !level.scrollIntoView) return;
+            var box = level.getBoundingClientRect();
+            var view = window.innerHeight || document.documentElement.clientHeight;
+            if (box.top >= 0 && box.bottom <= view) return;
+            try {
+                level.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+            } catch (err) {
+                level.scrollIntoView(false);
+            }
+        }
+
+        levels.forEach(function (level) {
+            var summary = level.querySelector('summary');
+            if (!summary) return;
+            summary.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (level.classList.contains('is-open')) {
+                    close(level);
+                    return;
+                }
+                open(level);
+                window.setTimeout(function () { reveal(level); }, duration(panelOf(level)) + 60);
+            });
+            // The browser opened or closed the level itself: find in page,
+            // or a link that points into it.
+            level.addEventListener('toggle', function () {
+                if (level.open && !level.classList.contains('is-open')) open(level);
+                else if (!level.open && level.classList.contains('is-open')) level.classList.remove('is-open');
+            });
+        });
+
+        // A screen without a pointer that hovers gives no sign that the
+        // levels open. There the tip starts open, unless the markup already
+        // opens a level.
+        var touchOnly = window.matchMedia && window.matchMedia('(hover: none)').matches;
+        if (touchOnly && !root.querySelector('.hp-level.is-open')) {
+            levels[0].open = true;
+            levels[0].classList.add('is-open');
+        }
+
+        // The sheen crosses the pyramid once, the first time most of it
+        // stands in view (styles: .hp.is-lit).
+        var stage = root.querySelector('.hp-stage');
+        if (stage && 'IntersectionObserver' in window) {
+            var seen = new IntersectionObserver(function (entries) {
+                if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+                seen.disconnect();
+                root.classList.add('is-lit');
+            }, { threshold: 0.45 });
+            seen.observe(stage);
+        }
+
+        // The room the tallest text needs. The stage reserves it, so the
+        // band keeps its height whichever level is open. A closed level
+        // has no layout: it is opened for the measurement and closed again
+        // before the next paint.
+        var mm = window.matchMedia ? window.matchMedia(WIDE) : { matches: true };
+        function reserve() {
+            if (!mm.matches) {
+                root.style.removeProperty('--hp-reserve');
+                return;
+            }
+            var max = 0;
+            levels.forEach(function (level) {
+                var text = level.querySelector('.hp-desc');
+                if (!text) return;
+                var wasOpen = level.open;
+                if (!wasOpen) level.open = true;
+                // The height of the box, paddings included. Not the scroll
+                // height of the panel: that counts the few pixels the closed
+                // text is moved down.
+                max = Math.max(max, text.offsetHeight);
+                if (!wasOpen) level.open = false;
+            });
+            // An even number: the pyramid stands in the middle of the
+            // reserve, and half of an odd one would put it between pixels.
+            if (max) root.style.setProperty('--hp-reserve', 2 * Math.ceil(max / 2) + 'px');
+        }
+        var queued = false;
+        function queue() {
+            if (queued) return;
+            queued = true;
+            window.requestAnimationFrame(function () {
+                queued = false;
+                reserve();
+            });
+        }
+        reserve();
+        window.addEventListener('resize', queue);
+        if (mm.addEventListener) mm.addEventListener('change', queue);
+        else if (mm.addListener) mm.addListener(queue);
+        // The lines can break differently once the web fonts are in.
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+    }
+
+    function init() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-hp]'), setup);
+    }
+
+    // Runs right after the markup. The second pass covers a section that
+    // stands after this script.
+    init();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
