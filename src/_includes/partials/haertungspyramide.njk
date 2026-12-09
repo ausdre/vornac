@@ -1,4 +1,4 @@
-{# Härtungspyramide: the six levels of hardening as an interactive diagram.
+{# Härtungspyramide: the six levels of hardening as a pyramid that opens.
 
    A dark full-width band of the homepage, between "how we work" and the
    sovereignty section (two white sections). Its styles are a partial of
@@ -8,49 +8,53 @@
      ...
      {% include "partials/haertungspyramide.njk" %}
 
-   The band has a headline and the diagram, nothing else: no intro line and
-   no closing line (decision André, 2026-12-09). Its look is taken from the
-   homepage itself, see the styles partial.
+   The band has a headline and the pyramid, nothing else: no intro line and
+   no closing line (decision André, 2026-12-09). The pyramid stands centred
+   and as large as the column and the screen allow; the text of a level
+   appears when the level is pressed, and the levels above and below it
+   move apart to make room (decision André, 2026-12-09). The look is taken
+   from the homepage itself, see the styles partial.
 
-   Structure:
-     .hp-headline  the headline, set like the headlines of the dark stats
-                   bands.
-     .hp-figure    the pyramid. Six shapes cut with clip-path, aria-hidden,
-                   pointer only. Nothing in it is content.
-     .hp-list      the content: a definition list, one entry per level, top to
-                   bottom. Each term carries its level number for screen
-                   readers and for the Markdown twin ("Stufe 6: Kontinuität"),
-                   because a list that reads top to bottom cannot show the
-                   order by itself.
-   Headline, figure and list carry .v-reveal: they come in with the reveal
-   of the page, like every other section. There is no entrance of its own.
+   Structure: one <details> per level, top to bottom, like the accordion of
+   the FAQ page.
+     summary.hp-tier  the shape of the level with its name. The name stands
+                      twice: once for screen readers and the Markdown twin,
+                      with the level number ("Stufe 6: Kontinuität"), and
+                      once as the visible label (aria-hidden), which may
+                      carry soft hyphens.
+     .hp-panel        the text of the level. It opens under the shape.
+   Headline and stage carry .v-reveal: they come in with the reveal of the
+   page, like every other section.
 
-   Layouts (see haertungspyramide-styles.njk):
-     from 1180px  pyramid on the left, one text row per level on the same
-                  grid rows, stepping out along the flank
-     below        pyramid on top, pinned while the list scrolls beneath it
-
-   Behaviour (script below, no dependencies):
-     - A level becomes active on hover, on click or tap (it stays until the
-       next press) and, in the stacked layout, when its entry reaches the
-       reading line. The active level turns white, its text brightens and
-       an amber line marks it. Nothing else changes.
-     - In the stacked layout a tap on a level scrolls to its entry.
-     - Without JavaScript the diagram is complete and static.
+   Behaviour:
+     - Without JavaScript the levels open and close as native <details>;
+       the name attribute lets the browser keep one level open at a time.
+     - The script below (no dependencies) takes that over to animate it:
+       a level opens, the one that was open closes, and from 769px the
+       upper part of the pyramid moves up and the lower part down by the
+       same amount. The band keeps its height: the room for the tallest
+       text is reserved (--hp-reserve), so nothing outside the band moves.
+       Below 769px the pyramid stays where it is and only the part under
+       the open level moves down. A level that opens at the edge of the
+       screen is scrolled into view.
+     - All levels are closed on load. On a screen without a pointer that
+       hovers (phones, tablets) the script opens the tip, because nothing
+       else shows there that the levels open. `open` on a <details> in the
+       markup would start with that level open everywhere.
 
    Copy: `locale` (de | en) picks the strings. Level names and descriptions
    are set copy, not placeholder text: change them only on request and in
    both languages together. <strong> marks the term a level leads with; it
    is printed in amber.
    Square brackets in a description keep a term on one line ("[Least
-   Privilege]", "[E-Mail-Security]"): the rows are short, and a compound that
-   breaks at its hyphen or a two-word term split over two lines reads badly.
-   The brackets are not printed.
-   `label` is optional and only used inside the shape: the name as HTML, with
-   &shy; where a long single word may break when the pyramid is small
-   ("Angreifer&shy;perspektive"). Without it the name is used as it is.
+   Privilege]", "[E-Mail-Security]"): a compound that breaks at its hyphen
+   or a two-word term split over two lines reads badly. The brackets are
+   not printed.
+   `label` is optional and only used for the visible label: the name as
+   HTML, with &shy; where a long single word may break when the pyramid is
+   small. Without it the name is used as it is.
    The descriptions take part in the glossary cross-linking like any prose;
-   the level names, in the figure and in the list, do not (data-no-crosslink).
+   the level names do not (data-no-crosslink).
 #}
 {% set HP = {
   de: {
@@ -98,23 +102,15 @@
     <div class="hp-inner">
         <h2 class="hp-headline v-reveal" id="{{ L.id }}-title">{{ L.title }}</h2>
 
-        <div class="hp-stage">
-            <div class="hp-figure v-reveal" aria-hidden="true" data-no-crosslink>
-                <div class="hp-tiers">
-                    {%- for t in L.tiers %}
-                    <span class="hp-tier hp-tier--{{ t.n }}" data-hp-tier="{{ t.n }}"><span class="hp-tier-label">{{ (t.label or t.name | escape) | safe }}</span></span>
-                    {%- endfor %}
-                </div>
-            </div>
-
-            <dl class="hp-list v-reveal" data-reveal-delay="1">
+        <div class="hp-stage v-reveal" data-reveal-delay="1">
+            <div class="hp-pyramid">
                 {%- for t in L.tiers %}
-                <div class="hp-item hp-item--{{ t.n }}" data-hp-item="{{ t.n }}">
-                    <dt class="hp-name" data-no-crosslink><span class="hp-sr">{{ L.level }} {{ t.n }}: </span>{{ t.name }}</dt>
-                    <dd class="hp-desc">{{ t.desc | replace(r/\[([^\]]+)\]/g, "<span class=\"hp-nb\">$1</span>") | safe }}</dd>
-                </div>
+                <details class="hp-level hp-level--{{ t.n }}" name="{{ L.id }}">
+                    <summary class="hp-tier" data-no-crosslink><span class="hp-sr">{{ L.level }} {{ t.n }}: {{ t.name }}</span><span class="hp-tier-box" aria-hidden="true"><span class="hp-tier-label">{{ (t.label or t.name | escape) | safe }}</span></span></summary>
+                    <div class="hp-panel"><div class="hp-panel-inner"><p class="hp-desc">{{ t.desc | replace(r/\[([^\]]+)\]/g, "<span class=\"hp-nb\">$1</span>") | safe }}</p></div></div>
+                </details>
                 {%- endfor %}
-            </dl>
+            </div>
         </div>
     </div>
 </section>
@@ -123,152 +119,149 @@
 (function () {
     'use strict';
 
-    var WIDE = '(min-width: 1180px)';   // same breakpoint as haertungspyramide-styles.njk
+    var WIDE = '(min-width: 769px)';   // same breakpoint as haertungspyramide-styles.njk
 
     function setup(root) {
         if (root.hasAttribute('data-hp-ready')) return;
+        var levels = Array.prototype.slice.call(root.querySelectorAll('.hp-level'));
+        if (!levels.length || !('open' in levels[0])) return;
         root.setAttribute('data-hp-ready', '');
 
-        var stage = root.querySelector('.hp-stage');
-        var figure = root.querySelector('.hp-figure');
-        var tiers = Array.prototype.slice.call(root.querySelectorAll('[data-hp-tier]'));
-        var items = Array.prototype.slice.call(root.querySelectorAll('[data-hp-item]'));
-        if (!stage || !figure || !tiers.length || tiers.length !== items.length) return;
+        // From here on the script keeps one level open at a time, so the
+        // closing one can run its transition. With the name attribute the
+        // browser would shut it at once.
+        levels.forEach(function (level) {
+            level.removeAttribute('name');
+            if (level.open) level.classList.add('is-open');
+        });
 
-        var mm = window.matchMedia ? window.matchMedia.bind(window) : null;
-        var wide = mm ? mm(WIDE) : { matches: true };
-
-        var hovered = 0;   // level under a mouse, or holding keyboard focus
-        var pinned = 0;    // level held by a click or tap
-        var spied = 0;     // level at the reading line (stacked layout)
-        var shown = -1;
-
-        function levelOf(el) {
-            return Number(el.getAttribute('data-hp-tier') || el.getAttribute('data-hp-item')) || 0;
+        function panelOf(level) {
+            return level.querySelector('.hp-panel');
         }
 
-        function render() {
-            var active = wide.matches ? (hovered || pinned) : spied;
-            if (active === shown) return;
-            shown = active;
-            tiers.concat(items).forEach(function (el) {
-                el.classList.toggle('is-active', active > 0 && levelOf(el) === active);
+        // Length of the panel's transition in ms. 0 with reduced motion and
+        // in a browser that cannot animate grid rows.
+        function duration(el) {
+            var value = window.getComputedStyle(el).transitionDuration || '';
+            var first = parseFloat(value.split(',')[0]) || 0;
+            return /ms/.test(value.split(',')[0]) ? first : first * 1000;
+        }
+
+        // Closing takes two steps: the class goes at once and the panel
+        // shuts, then the element itself closes, which takes its text out
+        // of the tab order and tells assistive technology.
+        function shut(level) {
+            level._hpTimer = 0;
+            if (!level.classList.contains('is-open')) level.open = false;
+        }
+        function close(level) {
+            if (!level.classList.contains('is-open')) return;
+            level.classList.remove('is-open');
+            window.clearTimeout(level._hpTimer);
+            var ms = duration(panelOf(level));
+            if (ms) level._hpTimer = window.setTimeout(function () { shut(level); }, ms + 40);
+            else shut(level);
+        }
+        function open(level) {
+            window.clearTimeout(level._hpTimer);
+            level._hpTimer = 0;
+            levels.forEach(function (other) {
+                if (other !== level) close(other);
             });
+            if (!level.open) {
+                level.open = true;
+                // The panel has to exist at height 0 before it can grow.
+                void panelOf(level).offsetHeight;
+            }
+            level.classList.add('is-open');
         }
 
-        // Mouse: a level stays active until the pointer reaches another one
-        // or leaves the diagram, so crossing the gaps between shapes and the
-        // space between shape and text does not flicker.
-        function enter(e) {
-            if (e.pointerType === 'touch') return;
-            hovered = levelOf(e.currentTarget);
-            render();
+        // A level that opens at the edge of the screen would hide part of
+        // its text. Once it is open, the page moves just far enough to show
+        // the level whole; it stays put when the level is in view.
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function reveal(level) {
+            if (!level.classList.contains('is-open') || !level.scrollIntoView) return;
+            var box = level.getBoundingClientRect();
+            var view = window.innerHeight || document.documentElement.clientHeight;
+            if (box.top >= 0 && box.bottom <= view) return;
+            try {
+                level.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+            } catch (err) {
+                level.scrollIntoView(false);
+            }
         }
-        tiers.concat(items).forEach(function (el) {
-            el.addEventListener('pointerenter', enter);
-        });
-        stage.addEventListener('pointerleave', function () {
-            hovered = 0;
-            render();
+
+        levels.forEach(function (level) {
+            var summary = level.querySelector('summary');
+            if (!summary) return;
+            summary.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (level.classList.contains('is-open')) {
+                    close(level);
+                    return;
+                }
+                open(level);
+                window.setTimeout(function () { reveal(level); }, duration(panelOf(level)) + 60);
+            });
+            // The browser opened or closed the level itself: find in page,
+            // or a link that points into it.
+            level.addEventListener('toggle', function () {
+                if (level.open && !level.classList.contains('is-open')) open(level);
+                else if (!level.open && level.classList.contains('is-open')) level.classList.remove('is-open');
+            });
         });
 
-        // Keyboard: an entry that holds focus (a glossary link inside it) is
-        // the active one.
-        items.forEach(function (el) {
-            el.addEventListener('focusin', function () { hovered = levelOf(el); render(); });
-            el.addEventListener('focusout', function () { hovered = 0; render(); });
-        });
+        // A screen without a pointer that hovers gives no sign that the
+        // levels open. There the tip starts open, unless the markup already
+        // opens a level.
+        var touchOnly = window.matchMedia && window.matchMedia('(hover: none)').matches;
+        if (touchOnly && !root.querySelector('.hp-level.is-open')) {
+            levels[0].open = true;
+            levels[0].classList.add('is-open');
+        }
 
-        // Click or tap. Side by side: hold the level, release it with a
-        // second click, a press anywhere else or Escape. Stacked: go to the
-        // entry.
-        function readingOffset() {
-            if (window.getComputedStyle(figure).position !== 'sticky') return 24;
-            return figure.getBoundingClientRect().height + 12;
-        }
-        function goTo(level) {
-            var target = items.filter(function (el) { return levelOf(el) === level; })[0];
-            if (!target) return;
-            var y = target.getBoundingClientRect().top + window.pageYOffset - readingOffset();
-            window.scrollTo(0, Math.max(0, Math.round(y)));
-        }
-        stage.addEventListener('click', function (e) {
-            var el = e.target.closest ? e.target.closest('[data-hp-tier], [data-hp-item]') : null;
-            if (!el || !stage.contains(el)) return;
-            if (e.target.closest('a')) return;
-            var level = levelOf(el);
-            if (!wide.matches) {
-                if (el.hasAttribute('data-hp-tier')) goTo(level);
+        // The room the tallest text needs. The stage reserves it, so the
+        // band keeps its height whichever level is open. A closed level
+        // has no layout: it is opened for the measurement and closed again
+        // before the next paint.
+        var mm = window.matchMedia ? window.matchMedia(WIDE) : { matches: true };
+        function reserve() {
+            if (!mm.matches) {
+                root.style.removeProperty('--hp-reserve');
                 return;
             }
-            var sel = window.getSelection ? String(window.getSelection()) : '';
-            if (sel) return;
-            pinned = pinned === level ? 0 : level;
-            render();
-        });
-        // pointerdown, not click: Safari on iOS sends no click to the document
-        // for a tap on plain text.
-        document.addEventListener('pointerdown', function (e) {
-            if (!pinned) return;
-            var t = e.target;
-            if (t && t.closest && stage.contains(t) && t.closest('[data-hp-tier], [data-hp-item]')) return;
-            pinned = 0;
-            render();
-        });
-        document.addEventListener('keydown', function (e) {
-            if (e.key !== 'Escape' || !pinned) return;
-            pinned = 0;
-            render();
-        });
-
-        // Stacked layout: the entry at the reading line is the active one.
-        // The line lies just under the pinned pyramid, so it is the topmost
-        // entry that can still be read. Checked on scroll, at most once per
-        // frame, and only while the section is on screen.
-        var ticking = false;
-        var watching = false;
-        function spy() {
-            ticking = false;
-            if (wide.matches) return;
-            var box = figure.getBoundingClientRect();
-            var next = 0;
-            // Only while the pyramid is pinned. Before that it stands as it
-            // is, without a marked level.
-            if (box.top < 1 && window.getComputedStyle(figure).position === 'sticky') {
-                var top = Math.max(0, box.bottom);
-                var line = top + Math.min(64, (window.innerHeight - top) * 0.2);
-                for (var i = 0; i < items.length; i++) {
-                    var r = items[i].getBoundingClientRect();
-                    if (r.top <= line && r.bottom > line) { next = levelOf(items[i]); break; }
-                }
-            }
-            if (next !== spied) { spied = next; render(); }
+            var max = 0;
+            levels.forEach(function (level) {
+                var text = level.querySelector('.hp-desc');
+                if (!text) return;
+                var wasOpen = level.open;
+                if (!wasOpen) level.open = true;
+                // The height of the box, paddings included. Not the scroll
+                // height of the panel: that counts the few pixels the closed
+                // text is moved down.
+                max = Math.max(max, text.offsetHeight);
+                if (!wasOpen) level.open = false;
+            });
+            // An even number: the pyramid stands in the middle of the
+            // reserve, and half of an odd one would put it between pixels.
+            if (max) root.style.setProperty('--hp-reserve', 2 * Math.ceil(max / 2) + 'px');
         }
-        function onScroll() {
-            if (ticking || !watching || wide.matches) return;
-            ticking = true;
-            window.requestAnimationFrame(spy);
+        var queued = false;
+        function queue() {
+            if (queued) return;
+            queued = true;
+            window.requestAnimationFrame(function () {
+                queued = false;
+                reserve();
+            });
         }
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(function (entries) {
-                watching = entries[0].isIntersecting;
-                if (watching) onScroll();
-            }).observe(root);
-        } else {
-            watching = true;
-        }
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-
-        function relayout() {
-            hovered = 0;
-            pinned = 0;
-            spied = 0;
-            render();
-            onScroll();
-        }
-        if (wide.addEventListener) wide.addEventListener('change', relayout);
-        else if (wide.addListener) wide.addListener(relayout);
+        reserve();
+        window.addEventListener('resize', queue);
+        if (mm.addEventListener) mm.addEventListener('change', queue);
+        else if (mm.addListener) mm.addListener(queue);
+        // The lines can break differently once the web fonts are in.
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
     }
 
     function init() {
