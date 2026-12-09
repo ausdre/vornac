@@ -1,0 +1,566 @@
+/* ============================================ */
+/* Vendor Assessment page (Lieferantenprüfung)  */
+/* ============================================ */
+/* Global tokens (--v-*) and the hero-demo pill */
+/* live in src/input.css. Same type scale as    */
+/* ctem.css. What is specific to this page:     */
+/*   - the chain under the hero: VORNAC tests   */
+/*     the supplier, the evidence travels on to */
+/*     the regulated organization (amber)       */
+/*   - the split: one half per reader group,    */
+/*     organizations on white, suppliers on ink */
+/* ============================================ */
+
+.va-anchor { scroll-margin-top: 96px; }
+
+/* Skeleton markers. Both go when the last open decision is closed. */
+.va-draft-banner {
+    background: var(--v-ink);
+    color: #fff;
+    font-family: var(--v-sans);
+    font-size: 14px;
+    text-align: center;
+    margin: 0;
+    padding: 10px 16px;
+}
+.va-open {
+    background: var(--v-amber-soft);
+    color: var(--v-ink);
+    font-family: var(--v-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+    margin: 0 0 10px;
+    padding: 12px 16px;
+}
+.va-open strong { font-weight: 700; }
+
+/* ============================================ */
+/* Hero (white, centered)                       */
+/* ============================================ */
+
+.va-hero {
+    background: var(--v-bg);
+    font-family: var(--v-sans);
+    position: relative;
+    z-index: 1;
+}
+.va-hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 100px 40px 72px;
+    text-align: center;
+}
+.va-hero-headline {
+    font-family: var(--v-display);
+    font-size: clamp(40px, 8.4vw, 132px);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-weight: 900;
+    color: var(--v-ink);
+    margin: 0 auto 36px;
+    text-transform: uppercase;
+    hyphens: manual;
+}
+.va-hero-subline {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--v-ink-2);
+    max-width: 760px;
+    margin: 0 auto 40px;
+    font-weight: 500;
+}
+.va-hero-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 36px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.va-btn-ghost {
+    color: var(--v-ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 6px 0;
+    border-bottom: 2px solid var(--v-ink);
+    transition: opacity 0.15s;
+    letter-spacing: -0.005em;
+}
+.va-btn-ghost:hover { opacity: 0.65; }
+
+/* ============================================ */
+/* Chain: three parties on one line             */
+/* Five equal columns: node, label, node,       */
+/* label, node. The line runs from the centre   */
+/* of column 1 to the centre of column 5: ink   */
+/* for the test, amber for the evidence.        */
+/* ============================================ */
+
+.va-chain {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 40px 110px;
+    font-family: var(--v-sans);
+}
+.va-chain-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+}
+.va-chain-row::before,
+.va-chain-row::after {
+    content: '';
+    position: absolute;
+    top: 43px;
+    height: 2px;
+    width: 40%;
+}
+.va-chain-row::before { left: 10%; background: var(--v-ink); }
+.va-chain-row::after  { left: 50%; background: var(--v-amber); height: 3px; top: 42.5px; }
+
+.va-node {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding-top: 34px;
+}
+.va-node-dot {
+    position: relative;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--v-ink);
+    background: #fff;
+}
+.va-node--vornac .va-node-dot { background: var(--v-ink); }
+.va-node--org .va-node-dot { background: var(--v-amber); }
+/* Arrowheads sit on the receiving node, pointing at its dot. */
+.va-node--sup .va-node-dot::before,
+.va-node--org .va-node-dot::before {
+    content: '';
+    position: absolute;
+    right: calc(100% + 4px);
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 11px solid var(--v-ink);
+}
+.va-node--org .va-node-dot::before { border-left-color: var(--v-amber); }
+.va-node-name {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--v-ink);
+    line-height: 1.3;
+}
+.va-node-note {
+    display: block;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--v-ink-2);
+    max-width: 210px;
+    margin: 6px auto 0;
+}
+.va-link {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--v-ink);
+    line-height: 20px;
+    padding-top: 6px;
+}
+
+@media (max-width: 768px) {
+    .va-hero-inner { padding: 60px 24px 48px; }
+    .va-hero-headline { margin-bottom: 26px; letter-spacing: -0.035em; }
+    .va-hero-subline { font-size: 16px; margin-bottom: 30px; }
+    .va-hero-actions { gap: 22px; }
+
+    /* Vertical chain: dots in a left rail, text beside them. */
+    .va-chain { padding: 0 24px 72px; }
+    .va-chain-row { grid-template-columns: 1fr; }
+    .va-chain-row::before,
+    .va-chain-row::after { display: none; }
+    .va-node {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        gap: 16px;
+        padding: 0 0 10px;
+    }
+    .va-node-note { max-width: none; margin: 4px 0 0; }
+    .va-node--sup .va-node-dot::before,
+    .va-node--org .va-node-dot::before { display: none; }
+    /* Rail below the dot, down to the next node. */
+    .va-node--vornac::after,
+    .va-node--sup::after {
+        content: '';
+        position: absolute;
+        left: 9px;
+        top: 24px;
+        bottom: 0;
+        width: 2px;
+        background: var(--v-ink);
+    }
+    .va-node--sup::after { background: var(--v-amber); width: 3px; left: 8.5px; }
+    .va-link {
+        position: relative;
+        text-align: left;
+        padding: 12px 0 22px 36px;
+    }
+    .va-link::before {
+        content: '';
+        position: absolute;
+        left: 9px;
+        top: 0;
+        bottom: 10px;
+        width: 2px;
+        background: var(--v-ink);
+    }
+    .va-link::after {
+        content: '';
+        position: absolute;
+        left: 3px;
+        bottom: 0;
+        border-left: 7px solid transparent;
+        border-right: 7px solid transparent;
+        border-top: 11px solid var(--v-ink);
+    }
+    .va-link--proof::before { background: var(--v-amber); width: 3px; left: 8.5px; }
+    .va-link--proof::after { border-top-color: var(--v-amber); }
+}
+
+/* ============================================ */
+/* Split: one half per reader group             */
+/* Organizations on white, suppliers on ink.    */
+/* Heads centered, lists left-aligned.          */
+/* ============================================ */
+
+.va-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Four shared rows (headline, intro, list, rest) so both halves line up. */
+    grid-template-rows: repeat(4, auto);
+    font-family: var(--v-sans);
+    position: relative;
+    z-index: 1;
+}
+.va-side {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    padding: 104px 48px 112px;
+    background: var(--v-bg);
+}
+.va-side--sup { background: var(--v-bg-dark); }
+.va-side > * {
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+}
+.va-side-headline {
+    font-family: var(--v-display);
+    font-size: clamp(32px, 3.5vw, 50px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 900;
+    color: var(--v-ink);
+    margin: 0 0 20px;
+    text-align: center;
+}
+.va-side-sub {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--v-ink-2);
+    font-weight: 500;
+    margin: 0 0 44px;
+    text-align: center;
+    text-wrap: balance;
+}
+.va-side-list {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+    align-content: start;
+}
+.va-side-list li {
+    position: relative;
+    padding-left: 28px;
+    font-size: 16.5px;
+    line-height: 1.5;
+    color: var(--v-ink);
+}
+.va-side-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 10px;
+    height: 10px;
+    background: var(--v-amber);
+}
+.va-side-actions { text-align: center; margin-top: 44px; }
+.va-side--sup .va-side-headline { color: #fff; }
+.va-side--sup .va-side-sub { color: rgba(255, 255, 255, 0.68); }
+.va-side--sup .va-side-list li { color: rgba(255, 255, 255, 0.9); }
+
+@media (max-width: 900px) {
+    .va-split { display: block; }
+    .va-side { display: block; padding: 64px 24px 72px; }
+    .va-side > * { margin-left: auto; margin-right: auto; }
+    .va-side-headline { font-size: clamp(28px, 7.4vw, 40px); }
+}
+
+/* ============================================ */
+/* Shared sections (white)                      */
+/* ============================================ */
+
+.va-section {
+    background: var(--v-bg);
+    font-family: var(--v-sans);
+    position: relative;
+    z-index: 1;
+}
+.va-section-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 110px 40px 0;
+}
+.va-section--last .va-section-inner { padding-bottom: 120px; }
+.va-headline {
+    font-family: var(--v-display);
+    font-size: clamp(34px, 4.4vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 900;
+    color: var(--v-ink);
+    margin: 0 auto 24px;
+    max-width: 940px;
+    text-align: center;
+}
+.va-sub {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--v-ink-2);
+    max-width: 720px;
+    margin: 0 auto;
+    font-weight: 500;
+    text-align: center;
+}
+.va-body { margin-top: 56px; }
+.va-body--narrow { max-width: 820px; margin-left: auto; margin-right: auto; }
+
+/* Scope: two candidate scopes side by side */
+.va-scope {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 64px;
+    margin-bottom: 40px;
+}
+.va-scope h3 {
+    font-family: var(--v-display);
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 900;
+    color: var(--v-ink);
+    margin: 0 0 12px;
+}
+.va-scope p {
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--v-ink-2);
+    margin: 0;
+}
+
+/* Steps: a real sequence, so it is numbered */
+.va-steps {
+    list-style: none;
+    counter-reset: va-step;
+    margin: 0 0 40px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 52px 56px;
+}
+.va-steps li {
+    counter-increment: va-step;
+    font-size: 16.5px;
+    line-height: 1.5;
+    color: var(--v-ink-2);
+}
+.va-steps li::before {
+    content: counter(va-step);
+    display: block;
+    font-family: var(--v-display);
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 900;
+    color: var(--v-ink);
+    margin-bottom: 14px;
+}
+
+/* Tables */
+.va-table-wrap { overflow-x: auto; margin: 0 0 30px; }
+.va-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.va-table caption {
+    caption-side: bottom;
+    text-align: left;
+    font-size: 14px;
+    color: var(--v-ink-2);
+    padding-top: 12px;
+}
+.va-table th,
+.va-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 14px 18px 14px 0;
+    border-bottom: 1px solid var(--v-line);
+    color: var(--v-ink-2);
+}
+.va-table thead th {
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--v-rule);
+}
+.va-table th[scope="row"] { color: var(--v-ink); font-weight: 600; }
+
+/* Distinction: what each kind of evidence says */
+.va-compare { margin: 0 0 40px; }
+.va-compare-row {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px 48px;
+    align-items: baseline;
+    padding: 20px 0;
+}
+.va-compare dt {
+    font-family: var(--v-display);
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 900;
+    color: var(--v-ink);
+}
+.va-compare dd {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--v-ink-2);
+}
+.va-compare-row--own dd { color: var(--v-ink); font-weight: 600; }
+
+/* FAQ */
+.va-faq details { border-top: 1px solid var(--v-line); }
+.va-faq details:last-child { border-bottom: 1px solid var(--v-line); }
+.va-faq summary {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--v-ink);
+    padding: 18px 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.va-faq summary::-webkit-details-marker { display: none; }
+.va-faq summary::after {
+    content: '';
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--v-ink);
+    border-bottom: 2px solid var(--v-ink);
+    transform: rotate(45deg);
+    transition: transform 0.18s ease;
+    margin-top: -4px;
+}
+.va-faq details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.va-faq-body { padding: 0 0 18px; }
+.va-faq-body p:not(.va-open) { margin: 0 0 10px; font-size: 16px; line-height: 1.55; color: var(--v-ink-2); }
+
+@media (max-width: 768px) {
+    .va-section-inner { padding: 72px 24px 0; }
+    .va-section--last .va-section-inner { padding-bottom: 80px; }
+    .va-headline { font-size: clamp(25px, 7vw, 34px); }
+    .va-sub { font-size: 15px; }
+    .va-body { margin-top: 40px; }
+    .va-scope { grid-template-columns: 1fr; }
+    .va-steps { grid-template-columns: 1fr; gap: 36px; }
+    .va-steps li::before { font-size: 52px; margin-bottom: 8px; }
+    .va-compare-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
+    .va-table { min-width: 560px; }
+}
+
+/* ============================================ */
+/* Closing CTA (dark)                           */
+/* ============================================ */
+
+.va-cta {
+    background: var(--v-bg-dark);
+    font-family: var(--v-sans);
+    position: relative;
+    z-index: 1;
+}
+.va-cta-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 100px 40px;
+    text-align: center;
+}
+.va-cta-headline {
+    font-family: var(--v-display);
+    font-size: clamp(40px, 5.2vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 900;
+    color: #fff;
+    margin: 0 auto 28px;
+}
+.va-cta-sub {
+    font-size: 18px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.68);
+    max-width: 640px;
+    margin: 0 auto 44px;
+    font-weight: 500;
+}
+@media (max-width: 768px) {
+    .va-cta-inner { padding: 60px 24px; }
+    .va-cta-sub { font-size: 16px; margin-bottom: 36px; }
+}
+
+/* Glossary cross-links on this page's dark surfaces: the global a.x-term is
+   #000 (input.css) and would vanish. Same treatment as ctem.css. */
+.va-side--sup a.x-term,
+.va-cta a.x-term {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 163, 23, 0.45);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+.va-side--sup a.x-term:hover,
+.va-side--sup a.x-term:focus-visible,
+.va-cta a.x-term:hover,
+.va-cta a.x-term:focus-visible {
+    color: var(--v-amber);
+    text-decoration-color: var(--v-amber);
+}

@@ -1,0 +1,261 @@
+---
+title: "Vendor Assessment: penetration tests for suppliers and service providers · VORNAC"
+description: "Vendor assessment by VORNAC: a penetration test against the systems of a supplier or service provider. For regulated organizations that have to assess their suppliers, and for suppliers who want to show evidence to their customers."
+i18nKey: vendor-assessment
+ogType: website
+faq:
+  - q: "Can VORNAC test a supplier's systems without the supplier's consent?"
+    a: "No. Every test requires the supplier's written authorization."
+    draft: "Wording of the authorization and who obtains it."
+  - q: "Who receives the report?"
+    draft: "Depends on the decision on report access (section \"Who sees what\")."
+  - q: "Does the vendor assessment replace the supplier's questionnaire or certificate?"
+    draft: "Depends on the positioning: complements or replaces."
+  - q: "How often is a supplier assessed?"
+    draft: "Once, yearly or continuously; depends on scope and model."
+  - q: "Who pays?"
+    draft: "Organization, supplier or both variants. No price on the page (decision of 2026-09-09)."
+---
+{# Vendor Assessment: page skeleton, as of 2026-12-09. English version of
+   src/de/vendor-assessment.njk; change both together. What is fixed, what is
+   open and what has to be reversed before publication is documented there
+   and in CLAUDE.md, "Vendor Assessment".
+
+   Every `va-open` block (macro `open`) is an open decision, not content.
+   All other copy is a draft and a translation of the German draft. #}
+{% extends "layouts/base.njk" %}
+
+{% block extraHead %}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/vendor-assessment.css">
+{% set schemaType = "WebPage" %}
+{% include "partials/page-schema.njk" %}
+{% endblock %}
+
+{% block content %}
+{% macro open(text) %}<p class="va-open"><strong>Open:</strong> {{ text }}</p>{% endmacro %}
+<p class="va-draft-banner" data-no-wordmark>Skeleton for review. Not published, not indexed.</p>
+
+<section class="va-hero" data-no-crosslink>
+    <div class="va-hero-inner">
+        <h1 class="va-hero-headline">Vendor Assessment</h1>
+
+        <p class="va-hero-subline">
+            A VORNAC vendor assessment tests the systems of a supplier or service provider with a penetration test instead of asking about their security in a questionnaire. The test is commissioned either by the organization that has to evidence the security of its supply chain, or by the supplier who wants to show evidence to customers. In both cases the supplier authorizes the test in writing beforehand.
+        </p>
+
+        <div class="va-hero-actions">
+            <a href="#organizations" class="va-btn-ghost">For regulated organizations</a>
+            <a href="#suppliers" class="va-btn-ghost">For suppliers</a>
+        </div>
+    </div>
+
+    <figure class="va-chain" aria-label="VORNAC tests the supplier's system. The evidence goes to the regulated organization.">
+        <div class="va-chain-row">
+            <div class="va-node va-node--vornac">
+                <span class="va-node-dot" aria-hidden="true"></span>
+                <span><span class="va-node-name">VORNAC</span><span class="va-node-note">attacks the system</span></span>
+            </div>
+            <div class="va-link va-link--test">Penetration test</div>
+            <div class="va-node va-node--sup">
+                <span class="va-node-dot" aria-hidden="true"></span>
+                <span><span class="va-node-name">Supplier</span><span class="va-node-note">authorizes the test and fixes the findings</span></span>
+            </div>
+            <div class="va-link va-link--proof">Evidence</div>
+            <div class="va-node va-node--org">
+                <span class="va-node-dot" aria-hidden="true"></span>
+                <span><span class="va-node-name">Regulated organization</span><span class="va-node-note">evidences the security of its supply chain</span></span>
+            </div>
+        </div>
+    </figure>
+</section>
+
+<div class="va-split">
+    <section class="va-side va-side--org va-anchor" id="organizations">
+            <h2 class="va-side-headline">For regulated organizations</h2>
+            <p class="va-side-sub">Organizations under NIS2, DORA or TISAX have to evidence the security of their suppliers. The vendor assessment provides evidence per supplier that comes from an attack, not from a self-assessment.</p>
+
+            <ul class="va-side-list">
+                <li>The organization names the suppliers to be assessed.</li>
+                <li>VORNAC tests each supplier with the supplier's written authorization.</li>
+                <li>Each supplier yields one piece of evidence for the organization's own documentation and audit.</li>
+            </ul>
+
+            <div class="va-side-rest">
+            {{ open("Contracting party and payer: does the organization commission and pay for all named suppliers, or does each supplier sign its own contract?") }}
+            {{ open("Who obtains the supplier's authorization: the organization through its supply contract, or VORNAC directly?") }}
+
+            <div class="va-side-actions">
+                {% set btnLabel = "Have suppliers assessed" %}
+                {% set btnSource = "vendor-assessment-organisation" %}
+                {% include "partials/hero-demo-button.njk" %}
+            </div>
+        </div>
+    </section>
+
+    <section class="va-side va-side--sup va-anchor" id="suppliers">
+            <h2 class="va-side-headline">For suppliers</h2>
+            <p class="va-side-sub">A supplier whose customers keep asking about its security is tested once and shows the same evidence to every customer.</p>
+
+            <ul class="va-side-list">
+                <li>The supplier names the system its customers use.</li>
+                <li>VORNAC tests it and delivers the technical report with every finding.</li>
+                <li>After remediation and retest the supplier receives evidence it can pass on.</li>
+            </ul>
+
+            <div class="va-side-rest">
+            {{ open("Form of the evidence: full report, summary for third parties, or a confirmation by VORNAC with date, scope and result.") }}
+            {{ open("Validity: how long is the evidence valid, and how does a customer check that it is genuine and current?") }}
+
+            <div class="va-side-actions">
+                {% set btnLabel = "Request evidence" %}
+                {% set btnSource = "vendor-assessment-lieferant" %}
+                {% include "partials/hero-demo-button.njk" %}
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="va-section va-anchor" id="scope">
+    <div class="va-section-inner">
+        <h2 class="va-headline">What is tested</h2>
+        <p class="va-sub">Two scopes are possible. Which one applies is open.</p>
+
+        <div class="va-body">
+            <div class="va-scope">
+                <div>
+                    <h3>The supplied system</h3>
+                    <p>The application or interface through which the supplier delivers its service. One target system per supplier.</p>
+                </div>
+                <div>
+                    <h3>The supplier's attack surface</h3>
+                    <p>Everything of the supplier that is reachable from the internet, including systems unrelated to the delivery.</p>
+                </div>
+            </div>
+            {{ open("Scope per supplier: the supplied system, the entire external attack surface, or both as tiers.") }}
+            {{ open("Cadence: once before signing, yearly or continuously.") }}
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-anchor" id="process">
+    <div class="va-section-inner">
+        <h2 class="va-headline">The process in six steps</h2>
+
+        <div class="va-body">
+            <ol class="va-steps">
+                <li>The organization names the suppliers, or the supplier comes forward itself.</li>
+                <li>The supplier authorizes the test in writing and names the target system.</li>
+                <li>VORNAC tests the target system.</li>
+                <li>The supplier receives the technical report and fixes the findings.</li>
+                <li>A retest confirms the remediation.</li>
+                <li>The evidence goes to the organization or to the supplier's customers.</li>
+            </ol>
+            {{ open("Deadlines per step, and whether the evidence is issued before remediation.") }}
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-anchor" id="reports">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Who sees what</h2>
+        <p class="va-sub">The findings belong to the supplier first. What the organization receives of them is open.</p>
+
+        <div class="va-body">
+            <div class="va-table-wrap">
+                <table class="va-table">
+                    <caption>Draft: documents of the vendor assessment and their recipients.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Document</th>
+                            <th scope="col">Supplier</th>
+                            <th scope="col">Organization</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Technical report with findings and proof</th><td>yes</td><td>open</td></tr>
+                        <tr><th scope="row">Evidence with date, scope and result</th><td>yes</td><td>yes</td></tr>
+                        <tr><th scope="row">Remediation status and retest</th><td>yes</td><td>open</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            {{ open("Report access: does the organization see its supplier's individual findings or only the result? Whether suppliers agree depends on this.") }}
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-anchor" id="frameworks">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Where the frameworks require it</h2>
+
+        <div class="va-body">
+            <div class="va-table-wrap">
+                <table class="va-table">
+                    <caption>Draft: requirements for the security of suppliers. Check every reference against the source before publication.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Framework</th>
+                            <th scope="col">Reference</th>
+                            <th scope="col">Requirement (short form)</th>
+                            <th scope="col">Contribution of the vendor assessment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">NIS2</th><td>Section 30(2) sentence 2 no. 4 BSIG</td><td>Supply chain security, including security-related aspects of the relationships with direct suppliers or service providers</td><td>open</td></tr>
+                        <tr><th scope="row">DORA</th><td>Art. 28(4), Art. 30(2) and (3) DORA</td><td>Risk assessment before signing; contractual provisions, with access and audit rights for critical or important functions</td><td>open</td></tr>
+                        <tr><th scope="row">ISO/IEC 27001:2022</th><td>Annex A 5.19 to 5.22</td><td>Information security in supplier relationships, in supplier agreements and in the ICT supply chain; monitoring of supplier services</td><td>open</td></tr>
+                        <tr><th scope="row">TISAX</th><td>VDA ISA, reference open</td><td>open</td><td>open</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            {{ open("Which frameworks the page names and what the vendor assessment evidences per reference.") }}
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-anchor" id="distinction">
+    <div class="va-section-inner">
+        <h2 class="va-headline">What each kind of evidence says</h2>
+
+        <div class="va-body va-body--narrow">
+            <dl class="va-compare">
+                <div class="va-compare-row"><dt>Questionnaire</dt><dd>Documents what the supplier says about itself.</dd></div>
+                <div class="va-compare-row"><dt>Certificate</dt><dd>Confirms a management system, not the state of an individual system.</dd></div>
+                <div class="va-compare-row"><dt>Security rating</dt><dd>Rates what is visible from outside, without attacking.</dd></div>
+                <div class="va-compare-row va-compare-row--own"><dt>Vendor assessment</dt><dd>Shows whether an attack on the tested system succeeds.</dd></div>
+            </dl>
+            {{ open("Does the vendor assessment complement questionnaire and certificate, or is it meant to replace them? Are rating services named?") }}
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-section--last va-anchor" id="faq">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Frequently asked questions</h2>
+
+        <div class="va-body va-body--narrow">
+            <div class="va-faq">
+                {% for item in faq %}
+                <details open>
+                    <summary>{{ item.q }}</summary>
+                    <div class="va-faq-body">
+                        {% if item.a %}<p>{{ item.a }}</p>{% endif %}
+                        {% if item.draft %}{{ open(item.draft) }}{% endif %}
+                    </div>
+                </details>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="va-cta">
+    <div class="va-cta-inner">
+        <h2 class="va-cta-headline">An attack says more than a questionnaire.</h2>
+        <p class="va-cta-sub">Which suppliers are suited for an assessment and what the evidence looks like is settled in a first call of 30 minutes.</p>
+        {% set btnLabel = "Book a first call" %}
+        {% set btnSource = "vendor-assessment-cta" %}
+        {% include "partials/hero-demo-button.njk" %}
+    </div>
+</section>
+{% endblock %}

@@ -40,9 +40,9 @@ const STATIC_PAGES = [
   { key: "legal",                              en: `${EN}/legal`,                              de: "/legal" },
   // Vulnerability reporting: the Policy URLs in well-known/security.txt point here.
   { key: "security",                           en: `${EN}/security`,                           de: "/security" },
-  // Vendor Assessment (German only): technical assessment of suppliers and service providers.
-  // noindex while the page is a skeleton (meta noindex in the template, no sitemap entry, no Markdown twin).
-  { key: "vendor-assessment",                  en: null,                                       de: "/vendor-assessment", noindex: true },
+  // Vendor Assessment (on the German page: Lieferantenprüfung): penetration test of suppliers and service providers.
+  // noindex while the page is a skeleton (meta noindex in both templates, no sitemap entry, no Markdown twin).
+  { key: "vendor-assessment",                  en: `${EN}/vendor-assessment`,                  de: "/vendor-assessment", noindex: true },
   // Wissen (German first; `en: null` until the English version exists).
   { key: "wissen",                             en: null,                                       de: "/wissen" },
   { key: "wissen-nis2-wirksamkeitspruefung",   en: null,                                       de: "/wissen/nis2-wirksamkeitspruefung" },
