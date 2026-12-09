@@ -8,15 +8,22 @@
      ...
      {% include "partials/haertungspyramide.njk" %}
 
+   The band has a headline and the diagram, nothing else: no intro line and
+   no closing line (decision André, 2026-12-09). Its look is taken from the
+   homepage itself, see the styles partial.
+
    Structure:
-     .hp-header  headline and intro. They carry .v-reveal and come in with the
-                 reveal of the page, like every other section head.
-     .hp-figure  the pyramid. Six shapes cut with clip-path, aria-hidden,
-                 pointer only. Nothing in it is content.
-     .hp-list    the content: a definition list, one entry per level, top to
-                 bottom. Each term carries its level number for screen readers
-                 and for the Markdown twin ("Stufe 6: Kontinuität"), because a list
-                 that reads top to bottom cannot show the order by itself.
+     .hp-headline  the headline, set like the headlines of the dark stats
+                   bands.
+     .hp-figure    the pyramid. Six shapes cut with clip-path, aria-hidden,
+                   pointer only. Nothing in it is content.
+     .hp-list      the content: a definition list, one entry per level, top to
+                   bottom. Each term carries its level number for screen
+                   readers and for the Markdown twin ("Stufe 6: Kontinuität"),
+                   because a list that reads top to bottom cannot show the
+                   order by itself.
+   Headline, figure and list carry .v-reveal: they come in with the reveal
+   of the page, like every other section. There is no entrance of its own.
 
    Layouts (see haertungspyramide-styles.njk):
      from 1180px  pyramid on the left, one text row per level on the same
@@ -24,17 +31,12 @@
      below        pyramid on top, pinned while the list scrolls beneath it
 
    Behaviour (script below, no dependencies):
-     - One entrance when the diagram scrolls into view: the pyramid stands
-       unlit, then the light rises from the base to the tip and the rows
-       follow it. A pointer or the keyboard on the unlit pyramid starts it
-       at once.
      - A level becomes active on hover, on click or tap (it stays until the
        next press) and, in the stacked layout, when its entry reaches the
-       reading line. Everything above the active level steps back, everything
-       below it stays: each level rests on the ones beneath it.
+       reading line. The active level turns white, its text brightens and
+       an amber line marks it. Nothing else changes.
      - In the stacked layout a tap on a level scrolls to its entry.
-     - Without JavaScript and with reduced motion the diagram is complete and
-       static.
+     - Without JavaScript the diagram is complete and static.
 
    Copy: `locale` (de | en) picks the strings. Level names and descriptions
    are set copy, not placeholder text: change them only on request and in
@@ -54,9 +56,7 @@
   de: {
     id: "haertungspyramide",
     title: "Die Härtungspyramide",
-    sub: "Härtungsmaßnahmen nach Maslow: Jede Stufe setzt die darunter voraus.",
     level: "Stufe",
-    foot: "Wer oben ansetzt, bevor unten steht, misst nur die Lücken im Fundament.",
     tiers: [
       { n: 6, name: "Kontinuität",
         desc: "<strong>Kontinuierliche Validierung</strong>, kein Projektgeschäft mehr." },
@@ -75,9 +75,7 @@
   en: {
     id: "hardening-pyramid",
     title: "The Hardening Pyramid",
-    sub: "Hardening measures after Maslow: every level requires the one beneath it.",
     level: "Level",
-    foot: "Start at the top before the base is in place, and you only measure the gaps in the foundation.",
     tiers: [
       { n: 6, name: "Continuity",
         desc: "<strong>Continuous validation</strong>, no more one-off projects." },
@@ -98,13 +96,10 @@
 
 <section class="hp" id="{{ L.id }}" aria-labelledby="{{ L.id }}-title" data-hp>
     <div class="hp-inner">
-        <header class="hp-header v-reveal">
-            <h2 class="hp-headline" id="{{ L.id }}-title">{{ L.title }}</h2>
-            <p class="hp-sub">{{ L.sub }}</p>
-        </header>
+        <h2 class="hp-headline v-reveal" id="{{ L.id }}-title">{{ L.title }}</h2>
 
         <div class="hp-stage">
-            <div class="hp-figure" aria-hidden="true" data-no-crosslink>
+            <div class="hp-figure v-reveal" aria-hidden="true" data-no-crosslink>
                 <div class="hp-tiers">
                     {%- for t in L.tiers %}
                     <span class="hp-tier hp-tier--{{ t.n }}" data-hp-tier="{{ t.n }}"><span class="hp-tier-label">{{ (t.label or t.name | escape) | safe }}</span></span>
@@ -112,7 +107,7 @@
                 </div>
             </div>
 
-            <dl class="hp-list">
+            <dl class="hp-list v-reveal" data-reveal-delay="1">
                 {%- for t in L.tiers %}
                 <div class="hp-item hp-item--{{ t.n }}" data-hp-item="{{ t.n }}">
                     <dt class="hp-name" data-no-crosslink><span class="hp-sr">{{ L.level }} {{ t.n }}: </span>{{ t.name }}</dt>
@@ -121,8 +116,6 @@
                 {%- endfor %}
             </dl>
         </div>
-
-        <p class="hp-foot">{{ L.foot }}</p>
     </div>
 </section>
 
@@ -131,8 +124,6 @@
     'use strict';
 
     var WIDE = '(min-width: 1180px)';   // same breakpoint as haertungspyramide-styles.njk
-    var BUILD_MS = 1900;                // entrance: ten units of 0.12s, then the foot line
-    var DWELL_MS = 1400;                // longest wait in front of a partly visible, unlit pyramid
 
     function setup(root) {
         if (root.hasAttribute('data-hp-ready')) return;
@@ -143,11 +134,9 @@
         var tiers = Array.prototype.slice.call(root.querySelectorAll('[data-hp-tier]'));
         var items = Array.prototype.slice.call(root.querySelectorAll('[data-hp-item]'));
         if (!stage || !figure || !tiers.length || tiers.length !== items.length) return;
-        root.classList.add('is-live');
 
         var mm = window.matchMedia ? window.matchMedia.bind(window) : null;
         var wide = mm ? mm(WIDE) : { matches: true };
-        var reduce = mm ? mm('(prefers-reduced-motion: reduce)').matches : false;
 
         var hovered = 0;   // level under a mouse, or holding keyboard focus
         var pinned = 0;    // level held by a click or tap
@@ -158,59 +147,13 @@
             return Number(el.getAttribute('data-hp-tier') || el.getAttribute('data-hp-item')) || 0;
         }
 
-        // The entrance (set up below). Until then a no-op.
-        var build = function () {};
-
         function render() {
             var active = wide.matches ? (hovered || pinned) : spied;
             if (active === shown) return;
             shown = active;
-            // Whoever reaches for the unlit pyramid does not wait for it.
-            if (active > 0) build();
-            root.classList.toggle('has-active', active > 0);
             tiers.concat(items).forEach(function (el) {
-                var n = levelOf(el);
-                el.classList.toggle('is-active', active > 0 && n === active);
-                el.classList.toggle('is-above', active > 0 && n > active);
+                el.classList.toggle('is-active', active > 0 && levelOf(el) === active);
             });
-        }
-
-        // Entrance: the pyramid stands unlit, then the light rises from the
-        // base to the tip, once, the first time the diagram is on screen.
-        // The classes come off again afterwards so the resting state is
-        // plain CSS.
-        if (!reduce && 'IntersectionObserver' in window) {
-            root.classList.add('is-armed');
-            var dwell = 0;
-            var seen = new IntersectionObserver(function (entries) {
-                var entry = entries[entries.length - 1];
-                var view = entry.rootBounds ? entry.rootBounds.height : window.innerHeight;
-                // Most of the pyramid is on screen, or it fills most of a low
-                // viewport: the light starts at the base, so this is the view
-                // to wait for.
-                if (entry.intersectionRatio >= 0.7 || entry.intersectionRect.height >= view * 0.6) {
-                    build();
-                    return;
-                }
-                // Less than that, but somebody stopped here: they are not
-                // kept waiting in front of an unlit diagram.
-                if (entry.intersectionRatio >= 0.3) {
-                    if (!dwell) dwell = window.setTimeout(function () { build(); }, DWELL_MS);
-                } else if (dwell) {
-                    window.clearTimeout(dwell);
-                    dwell = 0;
-                }
-            }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
-            build = function () {
-                build = function () {};
-                window.clearTimeout(dwell);
-                seen.disconnect();
-                root.classList.add('is-in');
-                window.setTimeout(function () {
-                    root.classList.remove('is-armed', 'is-in');
-                }, BUILD_MS);
-            };
-            seen.observe(figure);
         }
 
         // Mouse: a level stays active until the pointer reaches another one
@@ -278,19 +221,26 @@
             render();
         });
 
-        // Stacked layout: the entry at the reading line, a third of the way
-        // down the space left under the pinned pyramid, sets the level.
+        // Stacked layout: the entry at the reading line is the active one.
+        // The line lies just under the pinned pyramid, so it is the topmost
+        // entry that can still be read. Checked on scroll, at most once per
+        // frame, and only while the section is on screen.
         var ticking = false;
         var watching = false;
         function spy() {
             ticking = false;
             if (wide.matches) return;
-            var top = Math.max(0, figure.getBoundingClientRect().bottom);
-            var line = top + (window.innerHeight - top) * 0.33;
+            var box = figure.getBoundingClientRect();
             var next = 0;
-            for (var i = 0; i < items.length; i++) {
-                var r = items[i].getBoundingClientRect();
-                if (r.top <= line && r.bottom > line) { next = levelOf(items[i]); break; }
+            // Only while the pyramid is pinned. Before that it stands as it
+            // is, without a marked level.
+            if (box.top < 1 && window.getComputedStyle(figure).position === 'sticky') {
+                var top = Math.max(0, box.bottom);
+                var line = top + Math.min(64, (window.innerHeight - top) * 0.2);
+                for (var i = 0; i < items.length; i++) {
+                    var r = items[i].getBoundingClientRect();
+                    if (r.top <= line && r.bottom > line) { next = levelOf(items[i]); break; }
+                }
             }
             if (next !== spied) { spied = next; render(); }
         }
@@ -325,8 +275,8 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-hp]'), setup);
     }
 
-    // Runs right after the markup, before the first paint, so the entrance
-    // never flashes the finished diagram.
+    // Runs right after the markup. The second pass covers a section that
+    // stands after this script.
     init();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 })();
