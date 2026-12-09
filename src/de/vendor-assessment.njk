@@ -1,0 +1,160 @@
+---
+title: "Vendor Assessment: technische Prüfung von Lieferanten und Dienstleistern · VORNAC"
+description: "Vendor Assessment von VORNAC: Penetrationstest gegen die Systeme eines Lieferanten oder Dienstleisters, beauftragt vom Abnehmer oder vom Lieferanten selbst, als Nachweis zur Sicherheit der Lieferkette nach NIS2, DORA, ISO/IEC 27001 und TISAX."
+i18nKey: vendor-assessment
+ogType: website
+faq:
+  - q: "Darf VORNAC die Systeme eines Lieferanten ohne dessen Zustimmung testen?"
+    a: "Nein. Jeder Test setzt die schriftliche Testerlaubnis des Lieferanten voraus."
+    draft: "Wortlaut der Erlaubnis und wer sie einholt, steht unter Ablauf."
+  - q: "Wer erhält den Bericht?"
+    draft: "Hängt an der Entscheidung zur Berichtshoheit (Abschnitt Wer was sieht)."
+  - q: "Ersetzt das Assessment den Fragebogen oder das Zertifikat des Lieferanten?"
+    draft: "Hängt an der Abgrenzung: ergänzt oder ersetzt."
+  - q: "Wie oft wird ein Lieferant geprüft?"
+    draft: "Einmalig, jährlich oder fortlaufend; hängt am Scope und am Modell."
+  - q: "Wer trägt die Kosten?"
+    draft: "Auftraggeber, Lieferant oder beide Varianten. Ein Preis steht nicht auf der Seite (Entscheidung vom 9.9.2026)."
+---
+{# Vendor Assessment: Gerüst der Seite, Stand 2026-12-09.
+
+   Auftrag André 2026-12-09: eigene Unterseite, zwei Lesergruppen (Abnehmer,
+   die ihre Lieferanten prüfen lassen, und Lieferanten, die ihren Kunden einen
+   Nachweis vorlegen), Link im Footer. Das Angebot wurde mehrfach angefragt
+   und ist noch nicht ausgearbeitet; die Seite ist deshalb ein Gerüst.
+
+   Was fest ist und was nicht:
+   - Abschnitte und Reihenfolge sind ein Vorschlag der Umsetzung.
+   - Jeder Block mit der Klasse `va-open` ist eine offene Entscheidung, kein
+     Inhalt. Vor der Veröffentlichung muss jeder dieser Blöcke weg sein.
+   - Texte ohne `va-open` sind Entwurf und von André nicht freigegeben.
+   - Fundstellen der Tabelle vor der Veröffentlichung gegen die Quelle prüfen.
+
+   Solange das Gerüst steht: meta noindex hier, `noindex: true` in der
+   Registry (keine Sitemap, kein Markdown-Zwilling), kein Eintrag in der
+   `llms.txt`, kein Service- und kein FAQPage-JSON-LD. Zur Veröffentlichung
+   alle vier Stellen zurücknehmen (siehe CLAUDE.md, "Vendor Assessment"). #}
+{% extends "layouts/base.njk" %}
+
+{% block extraHead %}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/wissen.css">
+<style>
+    /* Marker für offene Entscheidungen im Gerüst. Fällt mit dem letzten
+       va-open-Block weg. */
+    .va-open { background: var(--v-amber-soft); color: var(--v-ink); padding: .75rem 1rem; font-size: .95rem; }
+    .va-draft-banner { background: var(--v-ink); color: #fff; padding: .6rem 1rem; font-size: .9rem; text-align: center; }
+</style>
+{% set schemaType = "WebPage" %}
+{% include "partials/page-schema.njk" %}
+{% endblock %}
+
+{% block content %}
+{% macro offen(text) %}<p class="va-open"><strong>Offen:</strong> {{ text }}</p>{% endmacro %}
+<p class="va-draft-banner" data-no-wordmark>Gerüst zur Abstimmung. Nicht veröffentlicht, nicht indexiert.</p>
+<article data-no-crosslink>
+<section class="ws-hero">
+    <div class="ws-hero-inner">
+        <h1 class="ws-hero-headline">Vendor Assessment: technische Prüfung von Lieferanten und Dienstleistern</h1>
+    </div>
+</section>
+
+<section class="ws-body">
+    <div class="ws-body-inner">
+        <p class="ws-lead">Ein Vendor Assessment (Lieferantenprüfung) von VORNAC prüft die Systeme eines Lieferanten oder Dienstleisters mit einem Penetrationstest, statt seine Sicherheit per Fragebogen abzufragen. Den Test beauftragt entweder das Unternehmen, das die Sicherheit seiner Lieferkette nachweisen muss, oder der Lieferant selbst, der seinen Kunden einen Nachweis vorlegen will. In beiden Fällen stimmt der Lieferant dem Test vorher schriftlich zu.</p>
+        {{ offen("Name und Adresse der Seite: „Vendor Assessment“ unter /vendor-assessment oder ein deutscher Begriff wie „Lieferantenprüfung“.") }}
+
+        <h2 id="wege">Zwei Wege zum Assessment</h2>
+
+        <h3 id="auftraggeber">Für Abnehmer: Lieferanten prüfen lassen</h3>
+        <p>Wer unter NIS2, DORA oder TISAX fällt, muss die Sicherheit seiner Lieferanten belegen. Der Abnehmer benennt die Lieferanten, VORNAC testet sie mit deren Zustimmung, und der Abnehmer erhält je Lieferant einen Nachweis für seine eigene Dokumentation.</p>
+        {{ offen("Vertragspartner und Zahler: Beauftragt und zahlt der Abnehmer für alle benannten Lieferanten, oder schließt jeder Lieferant einen eigenen Vertrag?") }}
+        {{ offen("Wer holt die Testerlaubnis beim Lieferanten ein: der Abnehmer über seinen Liefervertrag oder VORNAC direkt?") }}
+
+        <h3 id="lieferant">Für Lieferanten: ein Nachweis für alle Kunden</h3>
+        <p>Ein Lieferant, den mehrere Kunden nach seiner Sicherheit fragen, lässt sich einmal testen und legt denselben Nachweis jedem Kunden vor.</p>
+        {{ offen("Form des Nachweises: vollständiger Bericht, Kurzfassung für Dritte oder eine Bestätigung von VORNAC mit Datum, Scope und Ergebnis.") }}
+        {{ offen("Gültigkeit: Wie lange gilt ein Nachweis, und wie prüft ein Kunde, ob er echt und aktuell ist?") }}
+
+        <h2 id="scope">Was geprüft wird</h2>
+        {{ offen("Scope je Lieferant: nur das gelieferte System oder die Schnittstelle zum Abnehmer (ein Zielsystem), die gesamte externe Angriffsfläche des Lieferanten, oder beides als Stufen.") }}
+        {{ offen("Takt: einmalig vor Vertragsschluss, jährlich oder fortlaufend.") }}
+
+        <h2 id="ablauf">Ablauf</h2>
+        <ol>
+            <li>Der Abnehmer benennt die Lieferanten, oder der Lieferant meldet sich selbst.</li>
+            <li>Der Lieferant erteilt die schriftliche Testerlaubnis und benennt das Zielsystem.</li>
+            <li>VORNAC testet das Zielsystem.</li>
+            <li>Der Lieferant erhält den technischen Bericht und behebt die Befunde.</li>
+            <li>Ein Re-Test bestätigt die Behebung.</li>
+            <li>Der Nachweis geht an den Abnehmer oder an die Kunden des Lieferanten.</li>
+        </ol>
+        {{ offen("Fristen je Schritt und ob der Nachweis schon vor der Behebung herausgeht.") }}
+
+        <h2 id="berichte">Wer was sieht</h2>
+        <div class="ws-table-wrap">
+            <table class="ws-table">
+                <caption>Entwurf: Dokumente des Assessments und ihre Empfänger.</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Dokument</th>
+                        <th scope="col">Lieferant</th>
+                        <th scope="col">Abnehmer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Technischer Bericht mit Befunden und Nachweisen</th><td>ja</td><td>offen</td></tr>
+                    <tr><th scope="row">Nachweis mit Datum, Scope und Ergebnis</th><td>ja</td><td>ja</td></tr>
+                    <tr><th scope="row">Stand der Behebung und Re-Test</th><td>ja</td><td>offen</td></tr>
+                </tbody>
+            </table>
+        </div>
+        {{ offen("Berichtshoheit: Sieht der Abnehmer die einzelnen Befunde seines Lieferanten oder nur das Ergebnis? Davon hängt ab, ob Lieferanten zustimmen.") }}
+
+        <h2 id="regelwerke">Einordnung in die Regelwerke</h2>
+        <div class="ws-table-wrap">
+            <table class="ws-table">
+                <caption>Entwurf: Anforderungen an die Sicherheit von Lieferanten. Fundstellen vor der Veröffentlichung gegen die Quelle prüfen.</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Regelwerk</th>
+                        <th scope="col">Fundstelle</th>
+                        <th scope="col">Anforderung (Kurzform)</th>
+                        <th scope="col">Beitrag des Assessments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">NIS2</th><td>§ 30 Abs. 2 Satz 2 Nr. 4 BSIG</td><td>Sicherheit der Lieferkette einschließlich sicherheitsbezogener Aspekte der Beziehungen zu unmittelbaren Anbietern oder Diensteanbietern</td><td>offen</td></tr>
+                    <tr><th scope="row">DORA</th><td>Art. 28 Abs. 4, Art. 30 Abs. 2 und 3 DORA</td><td>Risikoprüfung vor Vertragsschluss; Vertragsbestimmungen, bei kritischen oder wichtigen Funktionen mit Zugangs- und Prüfrechten</td><td>offen</td></tr>
+                    <tr><th scope="row">ISO/IEC 27001:2022</th><td>Anhang A 5.19 bis 5.22</td><td>Informationssicherheit in Lieferantenbeziehungen, in Lieferantenvereinbarungen und in der IKT-Lieferkette; Überwachung der Lieferantenleistungen</td><td>offen</td></tr>
+                    <tr><th scope="row">TISAX</th><td>VDA ISA, Fundstelle offen</td><td>offen</td><td>offen</td></tr>
+                </tbody>
+            </table>
+        </div>
+        {{ offen("Welche Regelwerke die Seite nennt und was das Assessment je Fundstelle belegt.") }}
+
+        <h2 id="abgrenzung">Abgrenzung zu Fragebogen, Zertifikat und Security-Rating</h2>
+        <p>Ein Fragebogen dokumentiert, was der Lieferant über sich sagt. Ein Zertifikat bestätigt ein Managementsystem. Ein Security-Rating bewertet von außen sichtbare Merkmale, ohne anzugreifen. Das Assessment belegt, ob ein Angriff auf das geprüfte System Erfolg hat.</p>
+        {{ offen("Ergänzt das Assessment Fragebogen und Zertifikat oder soll es sie ersetzen? Werden Rating-Dienste namentlich genannt?") }}
+
+        <h2 id="faq">Häufige Fragen</h2>
+        <div class="ws-faq">
+            {% for item in faq %}
+            <details open>
+                <summary>{{ item.q }}</summary>
+                <div class="ws-faq-body">
+                    {% if item.a %}<p>{{ item.a }}</p>{% endif %}
+                    {% if item.draft %}{{ offen(item.draft) }}{% endif %}
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+</article>
+
+<aside class="ws-cta">
+    <p>Welche Lieferanten sich für ein Assessment eignen und wie der Nachweis aussieht, klärt ein Erstgespräch: 30 Minuten.</p>
+    <a href="{{ site.contact.bookDemo }}">Erstgespräch vereinbaren</a>
+</aside>
+{% endblock %}

@@ -107,6 +107,13 @@
 - Ein neuer Eintrag ändert kein Template, `pageDates.json` bleibt also stehen. Jeder neue Eintrag trägt deshalb `added` (Tag der Aufnahme); `press.updated` ist der späteste Tag aller Einträge, und `src/_data/dates.js` nimmt ihn als Änderungsdatum der Presseseite, wenn er nach dem Template-Datum liegt (wie `research.updated` beim Research-Index).
 - Erster Fall: die Folge von "Wirtschaft mit Weisbach" vom 2026-12-03 mit Arthur Raess, Auftrag André 2026-12-04 mit dem Spotify-Link (verlinkt ohne den Parameter `si`). Kachel, Schema und Datumsregel sind Voreinstellung der Umsetzung.
 
+## Vendor Assessment: Gerüst (seit 2026-12-09)
+
+- `/vendor-assessment` (`src/de/vendor-assessment.njk`, Registry-Schlüssel `vendor-assessment`, nur Deutsch) ist ein Gerüst zur Abstimmung, kein fertiger Inhalt. Auftrag André 2026-12-09: eigene Unterseite für zwei Lesergruppen (Abnehmer, die ihre Lieferanten prüfen lassen, und Lieferanten, die ihren Kunden einen Nachweis vorlegen), Link im Footer. Das Angebot wurde mehrfach angefragt und ist noch nicht ausgearbeitet.
+- Abschnitte, Reihenfolge, Adresse und alle Texte sind Voreinstellung der Umsetzung. Blöcke mit der Klasse `va-open` sind offene Entscheidungen; vor der Veröffentlichung muss jeder davon ersetzt sein, ebenso das Banner `va-draft-banner`. Die Fundstellen der Regelwerke-Tabelle sind vor der Veröffentlichung gegen die Quelle zu prüfen.
+- Solange das Gerüst steht, ist die Seite auf `noindex` gestellt: meta `noindex` im Template, `noindex: true` in der Registry (keine Sitemap, kein Markdown-Zwilling), kein Eintrag in `llms.txt`, kein Service- und kein `FAQPage`-JSON-LD. Zur Veröffentlichung alle Stellen zurücknehmen, den Service unter `#service` deklarieren wie auf `/ctem` und die Seite in die Tabelle des Skills `vornac-content-access` eintragen.
+- Footer: Link "Vendor Assessment" in der Spalte "Navigation" nach CTEM (`t.nav.vendorAssessment`; der Platz in der Spalte ist Voreinstellung der Umsetzung). Kein Eintrag im Hauptmenü (Entscheidung André 2026-12-09).
+
 ## Werkzeuge
 
 - `.mcp.json` bringt `peec-ai` (https://api.peec.ai/mcp) und `vercel` (https://mcp.vercel.com) mit. Beim ersten Start `/mcp` und beide per OAuth freigeben.
