@@ -1,0 +1,325 @@
+---
+title: "Lieferantenprüfung (Vendor Assessment): Penetrationstest für Lieferanten und Dienstleister · VORNAC"
+description: "Lieferantenprüfung von VORNAC: Bewertung und Penetrationstest der Systeme eines Lieferanten oder Dienstleisters. Für regulierte Organisationen, die ihre Lieferanten prüfen lassen müssen, und für Lieferanten, die ihren Kunden einen Nachweis vorlegen wollen."
+i18nKey: vendor-assessment
+ogType: website
+author: andre
+faq:
+  - q: "Darf VORNAC die Systeme eines Lieferanten ohne dessen Zustimmung testen?"
+    a: "Nein. Jeder Test setzt die schriftliche Testerlaubnis des Lieferanten voraus. VORNAC holt sie direkt beim Lieferanten ein. Die Bewertung der ersten Stufe ist kein Test: Sie wertet aus, was von außen sichtbar ist, und braucht keine Zustimmung."
+  - q: "Wer erhält den Bericht?"
+    a: "Den technischen Bericht mit den einzelnen Befunden erhält nur der Lieferant. Die Organisation erhält die Bestätigung von VORNAC mit Datum, Scope und Ergebnis."
+  - q: "Ersetzt die Lieferantenprüfung den Fragebogen oder das Zertifikat des Lieferanten?"
+    a: "Sie ersetzt den Fragebogen. Das Zertifikat bleibt daneben bestehen, weil es etwas anderes bestätigt: ein Managementsystem, nicht den Zustand eines einzelnen Systems."
+  - q: "Wie oft wird ein Lieferant geprüft?"
+    a: "Einmalig, jährlich oder fortlaufend. Die Bestätigung gilt, bis ein neuer Test sie ersetzt."
+  - q: "Wie lässt sich die Echtheit einer Bestätigung prüfen?"
+    a: "Die Bestätigung ist ein signiertes PDF. Die Signatur lässt sich im Dokument prüfen."
+---
+{# Lieferantenprüfung (Vendor Assessment), veröffentlichungsreif seit 2026-12-09.
+
+   Vorgaben André 2026-12-09: eigenes Seitendesign, deutsche und englische
+   Fassung, auf der Seite heißt das Angebot "Lieferantenprüfung", in der
+   Navigation "Vendor Assessment". Zwei Bereiche: einer für regulierte
+   Organisationen, die ihre Lieferanten prüfen lassen müssen, einer für
+   Lieferanten, die einen Nachweis wollen.
+
+   Die inhaltlichen Entscheidungen aus dem Interview vom 2026-12-09 und der
+   Prüfstand der Fundstellen stehen in CLAUDE.md, "Vendor Assessment". Kurz:
+   kein Wort zu Vertragspartner, Zahler und Kosten; die Testerlaubnis holt
+   VORNAC ein; die Organisation sieht nur die Bestätigung; drei Stufen; die
+   Lieferantenprüfung ersetzt den Fragebogen. Diese Aussagen nicht ohne
+   Rücksprache ändern. Den Wortlaut der Spalte "Beitrag" hat André
+   freigegeben; der übrige Wortlaut ist Voreinstellung der Umsetzung.
+
+   Sichtbarer FAQ-Text und FAQPage-JSON-LD kommen beide aus `faq` im Front
+   Matter und sind damit wortgleich. Die Regelwerke-Tabelle trägt die Zeile
+   "Stand"; bei jeder Änderung das Datum mitziehen.
+
+   Die englische Fassung liegt in src/vendor-assessment.njk. Beide gemeinsam
+   ändern. Styles: /vendor-assessment.css. #}
+{% extends "layouts/base.njk" %}
+
+{% block extraHead %}
+<link rel="stylesheet" href="/vendor-assessment.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include "partials/webpage-node.njk" %},
+    {
+      "@type": "Service",
+      "@id": "{{ canonicalPath | absoluteUrl(site.domain) }}#service",
+      "dateModified": "{{ updated }}",
+      "name": "VORNAC Lieferantenprüfung",
+      "alternateName": "Vendor Assessment",
+      "serviceType": "Lieferantenprüfung (Vendor Assessment)",
+      "inLanguage": "de",
+      "description": "Bewertung und Penetrationstest der Systeme von Lieferanten und Dienstleistern in drei Stufen: Bewertung der von außen sichtbaren Angriffsfläche, Test des gelieferten Systems, Test der gesamten externen Angriffsfläche. Die regulierte Organisation erhält je Lieferant eine Bestätigung mit Datum, Scope und Ergebnis als signiertes PDF; der technische Bericht bleibt beim Lieferanten. Für Nachweise zur Sicherheit der Lieferkette nach NIS2, DORA, ISO/IEC 27001 und TISAX. Entwickelt und betrieben in Deutschland.",
+      "provider": { "@id": "https://www.vornac.com/#organization" },
+      "areaServed": [
+        { "@type": "Country", "name": "Germany" },
+        { "@type": "Country", "name": "Austria" },
+        { "@type": "Country", "name": "Switzerland" },
+        { "@type": "Place", "name": "European Union" }
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Regulierte Organisationen mit Nachweispflichten für ihre Lieferkette; Lieferanten und Dienstleister, die ihren Kunden einen Sicherheitsnachweis vorlegen"
+      },
+      "url": "{{ canonicalPath | absoluteUrl(site.domain) }}",
+      "category": "Cybersecurity"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "{{ pageUrls.index | absoluteUrl(site.domain) }}" },
+        { "@type": "ListItem", "position": 2, "name": "Lieferantenprüfung", "item": "{{ canonicalPath | absoluteUrl(site.domain) }}" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canonicalPath | absoluteUrl(site.domain) }}#faq",
+      "inLanguage": "de",
+      "mainEntity": [
+        {%- for item in faq %}
+        { "@type": "Question", "name": {{ item.q | jsonString | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonString | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="va-hero" data-no-crosslink>
+    <div class="va-hero-inner">
+        <h1 class="va-hero-headline">Lieferantenprüfung</h1>
+
+        <p class="va-hero-subline">
+            Eine Lieferantenprüfung (Vendor Assessment) von VORNAC testet die Systeme eines Lieferanten oder Dienstleisters mit einem Penetrationstest und ersetzt damit den Fragebogen zur Selbstauskunft. Den Anstoß gibt entweder die Organisation mit Nachweispflicht für ihre Lieferkette oder der Lieferant selbst, der seinen Kunden einen Nachweis vorlegen will. Die schriftliche Testerlaubnis holt VORNAC direkt beim Lieferanten ein.
+        </p>
+
+        <div class="va-hero-actions">
+            <a href="#organisationen" class="va-btn-ghost">Für regulierte Organisationen</a>
+            <a href="#lieferanten" class="va-btn-ghost">Für Lieferanten</a>
+        </div>
+    </div>
+
+    <figure class="va-chain" aria-label="VORNAC testet das System des Lieferanten. Der Nachweis geht an die regulierte Organisation.">
+        <div class="va-chain-row">
+            <div class="va-node va-node--vornac">
+                <span class="va-node-dot" aria-hidden="true"></span>
+                <span><span class="va-node-name">VORNAC</span><span class="va-node-note">greift das System an</span></span>
+            </div>
+            <div class="va-link va-link--test">Penetrationstest</div>
+            <div class="va-node va-node--sup">
+                <span class="va-node-dot" aria-hidden="true"></span>
+                <span><span class="va-node-name">Lieferant</span><span class="va-node-note">erlaubt den Test und behebt die Befunde</span></span>
+            </div>
+            <div class="va-link va-link--proof">Nachweis</div>
+            <div class="va-node va-node--org">
+                <span class="va-node-dot" aria-hidden="true"></span>
+                <span><span class="va-node-name">Regulierte Organisation</span><span class="va-node-note">belegt die Sicherheit ihrer Lieferkette</span></span>
+            </div>
+        </div>
+    </figure>
+</section>
+
+<div class="va-split">
+    <section class="va-side va-side--org va-anchor" id="organisationen">
+        <h2 class="va-side-headline">Für regulierte Organisationen</h2>
+        <p class="va-side-sub">NIS2, DORA und TISAX verlangen von einer Organisation, die Sicherheit ihrer Lieferanten zu steuern und zu belegen. Die Lieferantenprüfung liefert dafür je Lieferant einen Nachweis aus einem Angriff, nicht aus einer Selbstauskunft.</p>
+
+        <ul class="va-side-list">
+            <li>Die Organisation benennt ihre Lieferanten. Das Portal zeigt für jeden die Bewertung seiner von außen sichtbaren Angriffsfläche und deren Verlauf.</li>
+            <li>VORNAC holt die Testerlaubnis direkt beim Lieferanten ein und testet.</li>
+            <li>Je Lieferant erhält die Organisation eine Bestätigung mit Datum, Scope und Ergebnis. Die einzelnen Befunde bleiben beim Lieferanten.</li>
+        </ul>
+
+        <div class="va-side-rest">
+            <div class="va-side-actions">
+                {% set btnLabel = "Lieferanten prüfen lassen" %}
+                {% set btnSource = "vendor-assessment-organisation" %}
+                {% include "partials/hero-demo-button.njk" %}
+            </div>
+        </div>
+    </section>
+
+    <section class="va-side va-side--sup va-anchor" id="lieferanten">
+        <h2 class="va-side-headline">Für Lieferanten</h2>
+        <p class="va-side-sub">Ein Lieferant, den mehrere Kunden nach seiner Sicherheit fragen, lässt sich einmal testen und legt denselben Nachweis jedem Kunden vor.</p>
+
+        <ul class="va-side-list">
+            <li>Der Lieferant benennt das System, das seine Kunden nutzen.</li>
+            <li>VORNAC testet es. Den technischen Bericht mit jedem Befund erhält nur der Lieferant.</li>
+            <li>Zur Weitergabe gibt es eine Bestätigung von VORNAC als signiertes PDF: direkt nach dem Test mit dem Stand zum Testdatum, nach dem Re-Test in aktualisierter Fassung.</li>
+        </ul>
+
+        <div class="va-side-rest">
+            <div class="va-side-actions">
+                {% set btnLabel = "Nachweis anfragen" %}
+                {% set btnSource = "vendor-assessment-lieferant" %}
+                {% include "partials/hero-demo-button.njk" %}
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="va-section va-anchor" id="stufen">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Drei Stufen</h2>
+        <p class="va-sub">Jede Stufe geht tiefer als die davor. Die beiden Tests laufen einmalig, jährlich oder fortlaufend.</p>
+
+        <div class="va-body">
+            <ol class="va-steps va-steps--tiers">
+                <li>
+                    <h3>Bewertung</h3>
+                    <p>Bewertung der von außen sichtbaren Angriffsfläche des Lieferanten, ohne Angriff und ohne dass der Lieferant zustimmen muss: ein Punktwert von 0 bis 100 und daraus eine Klasse von A bis E, A ist die beste. Die Organisation sieht beides für alle ihre Lieferanten im Portal, mit Verlauf. Der Lieferant sieht seine eigene Bewertung.</p>
+                </li>
+                <li>
+                    <h3>Test des gelieferten Systems</h3>
+                    <p>Penetrationstest der Anwendung oder Schnittstelle, über die der Lieferant seine Leistung erbringt. Ein Zielsystem je Lieferant.</p>
+                </li>
+                <li>
+                    <h3>Test der gesamten Angriffsfläche</h3>
+                    <p>Penetrationstest von allem, was vom Lieferanten aus dem Internet erreichbar ist, auch von Systemen, die mit der Lieferung nichts zu tun haben.</p>
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-anchor" id="ablauf">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Ablauf eines Tests in sechs Schritten</h2>
+        <p class="va-sub">Fristen für die einzelnen Schritte empfiehlt VORNAC individuell.</p>
+
+        <div class="va-body">
+            <ol class="va-steps">
+                <li>Die Organisation benennt ihre Lieferanten, oder der Lieferant meldet sich selbst.</li>
+                <li>VORNAC holt die schriftliche Testerlaubnis beim Lieferanten ein. Der Lieferant benennt das Zielsystem.</li>
+                <li>VORNAC testet das Zielsystem.</li>
+                <li>Der Lieferant erhält den technischen Bericht. VORNAC stellt die Bestätigung mit dem Stand zum Testdatum aus.</li>
+                <li>Der Lieferant behebt die Befunde. Ein Re-Test bestätigt die Behebung.</li>
+                <li>VORNAC stellt die aktualisierte Bestätigung aus. Sie gilt, bis ein neuer Test sie ersetzt.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-anchor" id="nachweis">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Der Nachweis</h2>
+
+        <div class="va-body va-body--narrow">
+            <dl class="va-compare">
+                <div class="va-compare-row"><dt>Form</dt><dd>Eine Bestätigung von VORNAC mit Datum, Scope und Ergebnis. Das Ergebnis lautet: offene kritische Befunde, ja oder nein. Einzelne Befunde stehen nicht darin.</dd></div>
+                <div class="va-compare-row"><dt>Zeitpunkt</dt><dd>Direkt nach dem Test mit dem Stand zum Testdatum, nach dem Re-Test in aktualisierter Fassung.</dd></div>
+                <div class="va-compare-row"><dt>Gültigkeit</dt><dd>Bis ein neuer Test die Bestätigung ersetzt.</dd></div>
+                <div class="va-compare-row"><dt>Echtheit</dt><dd>Signiertes PDF. Die Signatur lässt sich im Dokument prüfen.</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-anchor" id="einsicht">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Wer was sieht</h2>
+        <p class="va-sub">Die Befunde bleiben beim Lieferanten. Die Organisation erhält die Bestätigung.</p>
+
+        <div class="va-body">
+            <div class="va-table-wrap">
+                <table class="va-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Dokument</th>
+                            <th scope="col">Lieferant</th>
+                            <th scope="col">Organisation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Technischer Bericht mit Befunden und Nachweisen</th><td>ja</td><td>nein</td></tr>
+                        <tr><th scope="row">Bestätigung mit Datum, Scope und Ergebnis</th><td>ja</td><td>ja</td></tr>
+                        <tr><th scope="row">Aktualisierte Bestätigung nach dem Re-Test</th><td>ja</td><td>ja</td></tr>
+                        <tr><th scope="row">Bewertung der sichtbaren Angriffsfläche</th><td>ja, die eigene</td><td>ja</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-anchor" id="regelwerke">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Einordnung in die Regelwerke</h2>
+
+        <div class="va-body">
+            <div class="va-table-wrap">
+                <table class="va-table">
+                    <caption>Anforderungen an die Sicherheit von Lieferanten und der Beitrag der Lieferantenprüfung. Stand: 9. Dezember 2026.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Regelwerk</th>
+                            <th scope="col">Fundstelle</th>
+                            <th scope="col">Anforderung (Kurzform)</th>
+                            <th scope="col">Beitrag der Lieferantenprüfung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">NIS2</th><td>§ 30 Abs. 2 Satz 2 Nr. 4 BSIG</td><td>Sicherheit der Lieferkette einschließlich sicherheitsbezogener Aspekte der Beziehungen zu unmittelbaren Anbietern oder Diensteanbietern</td><td>Bestätigung je Lieferant als Beleg in der Dokumentation der Maßnahme</td></tr>
+                        <tr><th scope="row">DORA</th><td>Art. 28 Abs. 4, Art. 30 Abs. 2 und 3 DORA</td><td>Risikoprüfung vor Vertragsschluss; Vertragsbestimmungen, bei kritischen oder wichtigen Funktionen mit Zugangs- und Prüfrechten</td><td>Technischer Beleg für die Risikoprüfung vor Vertragsschluss und für die laufende Überwachung</td></tr>
+                        <tr><th scope="row">ISO/IEC 27001:2022</th><td>Anhang A 5.19 bis 5.22</td><td>Informationssicherheit in Lieferantenbeziehungen, in Lieferantenvereinbarungen und in der IKT-Lieferkette; Überwachung der Lieferantenleistungen</td><td>Beleg für die Überwachung der Lieferantenleistungen nach A 5.22</td></tr>
+                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, Kontrollfrage 6.1.1</td><td>Informationssicherheit bei Auftragnehmern und Kooperationspartnern; bei hohem Schutzbedarf wird dokumentiert sowie regelmäßig und bei Änderungen überprüft, wie weit der Lieferant die geforderten Nachweise erbringt</td><td>Nachweis je Auftragnehmer, der sich dokumentieren und mit jedem Test erneuern lässt</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-anchor" id="abgrenzung">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Was welcher Nachweis aussagt</h2>
+
+        <div class="va-body va-body--narrow">
+            <dl class="va-compare">
+                <div class="va-compare-row"><dt>Fragebogen</dt><dd>Dokumentiert, was der Lieferant über sich sagt. Die Lieferantenprüfung ersetzt ihn.</dd></div>
+                <div class="va-compare-row"><dt>Zertifikat</dt><dd>Bestätigt ein Managementsystem, nicht den Zustand eines einzelnen Systems. Es bleibt neben der Lieferantenprüfung bestehen.</dd></div>
+                <div class="va-compare-row"><dt>Security-Rating</dt><dd>Bewertet von außen sichtbare Merkmale, ohne anzugreifen. In der Lieferantenprüfung ist es die erste Stufe.</dd></div>
+                <div class="va-compare-row va-compare-row--own"><dt>Lieferantenprüfung</dt><dd>Belegt, ob ein Angriff auf das geprüfte System Erfolg hat.</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<section class="va-section va-section--last va-anchor" id="faq">
+    <div class="va-section-inner">
+        <h2 class="va-headline">Häufige Fragen</h2>
+
+        <div class="va-body va-body--narrow">
+            <div class="va-faq">
+                {% for item in faq %}
+                <details>
+                    <summary>{{ item.q }}</summary>
+                    <div class="va-faq-body">
+                        <p>{{ item.a }}</p>
+                    </div>
+                </details>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="va-cta">
+    <div class="va-cta-inner">
+        <h2 class="va-cta-headline">Ein Angriff sagt mehr als ein Fragebogen.</h2>
+        <p class="va-cta-sub">Welche Lieferanten sich für eine Prüfung eignen und wie der Nachweis aussieht, klärt ein Erstgespräch von 30 Minuten.</p>
+        {% set btnLabel = "Erstgespräch vereinbaren" %}
+        {% set btnSource = "vendor-assessment-cta" %}
+        {% include "partials/hero-demo-button.njk" %}
+    </div>
+</section>
+{% endblock %}

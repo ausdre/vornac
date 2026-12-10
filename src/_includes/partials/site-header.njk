@@ -37,7 +37,7 @@
    own aria-current on the matching dropdown link. #}
 {% macro dropTrigger(linkKey, label) %}
   {% set isExact = (i18nKey == linkKey) %}
-  {% set isChild = (linkKey == 'research' and i18nKey and 'research' in i18nKey and not isExact) or (linkKey == 'industries' and i18nKey and 'industries' in i18nKey and not isExact) or (linkKey == 'about' and i18nKey == 'press') %}
+  {% set isChild = (linkKey == 'research' and i18nKey and 'research' in i18nKey and not isExact) or (linkKey == 'industries' and i18nKey and 'industries' in i18nKey and not isExact) or (linkKey == 'about' and i18nKey == 'press') or (linkKey == 'pentesting' and i18nKey in ['ot-pentesting', 'ctem', 'vendor-assessment']) %}
   {% set isActive = isExact or isChild %}
   <a href="{{ pageUrls[linkKey] }}" class="v-dv-link v-dv-drop-trigger{% if isActive %} is-active{% endif %}"{% if isExact %} aria-current="page"{% endif %}>
     {{ label }}
@@ -68,9 +68,29 @@
 
     <nav class="v-dv-nav" aria-label="Primary">
         {{ navLink('index', t.nav.home) }}
-        {{ navLink('pentesting', t.nav.pentesting) }}
-        {{ navLink('ot-pentesting', t.nav.otPentesting) }}
-        {{ navLink('ctem', t.nav.ctem) }}
+
+        {# ─── Pentesting dropdown: the four offers (decision André 2026-12-09).
+           The trigger links to /pentesting; the list repeats it as first entry. ─── #}
+        <div class="v-dv-drop" id="nav-pentesting">
+            {{ dropTrigger('pentesting', t.nav.pentesting) }}
+            <div class="v-dv-drop-panel">
+                <div class="v-dv-drop-inner">
+                    <span class="v-dv-drop-heading">{{ t.navHeadings.pentesting }}</span>
+                    <ul class="v-dv-drop-list">
+                        {% for item in t.pentestingNav %}
+                          {% if pageUrls[item.key] %}
+                          {% set itemActive = (i18nKey == item.key) %}
+                          <li>
+                              <a href="{{ pageUrls[item.key] }}" class="v-dv-drop-link{% if itemActive %} is-active{% endif %}"{% if itemActive %} aria-current="page"{% endif %}>
+                                  <span class="v-dv-drop-link-label">{{ item.label }}</span>
+                              </a>
+                          </li>
+                          {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
 
         {# ─── Industries dropdown ─── #}
         <div class="v-dv-drop" id="nav-industries">
@@ -250,15 +270,28 @@
         <nav class="v-dv-menu-nav" aria-label="Mobile">
             <div class="v-dv-mgroup v-dv-mgroup--solo">
                 {{ mobileLink('index', t.nav.home) }}
-                {{ mobileLink('pentesting', t.nav.pentesting) }}
-                {{ mobileLink('ot-pentesting', t.nav.otPentesting) }}
-                {{ mobileLink('ctem', t.nav.ctem) }}
                 {{ mobileLink('customers', t.nav.customers) }}
+            </div>
+
+            {# The head of a group carries the label of the same entry in the
+               desktop menu and in the footer (t.nav.*), never a column heading
+               (t.navHeadings.*): the three navigations name a thing the same
+               way (decision André, 2026-12-10). #}
+            <div class="v-dv-mgroup v-dv-mgroup--pentest">
+                <button type="button" class="v-dv-mhead v-dv-mhead--toggle" data-mobile-collapse aria-controls="mnav-pentest" aria-expanded="false">
+                    <span>{{ t.nav.pentesting }}</span>
+                    <svg class="v-dv-mhead-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <ul class="v-dv-msubs" id="mnav-pentest" hidden>
+                    {% for item in t.pentestingNav %}
+                      {% if pageUrls[item.key] %}{{ mobileSub(pageUrls[item.key], item.label, "", i18nKey == item.key) }}{% endif %}
+                    {% endfor %}
+                </ul>
             </div>
 
             <div class="v-dv-mgroup v-dv-mgroup--ind">
                 <button type="button" class="v-dv-mhead v-dv-mhead--toggle" data-mobile-collapse aria-controls="mnav-ind" aria-expanded="false">
-                    <span>{{ t.navHeadings.industries }}</span>
+                    <span>{{ t.nav.industries }}</span>
                     <svg class="v-dv-mhead-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <ul class="v-dv-msubs" id="mnav-ind" hidden>
@@ -274,7 +307,7 @@
 
             <div class="v-dv-mgroup v-dv-mgroup--research">
                 <button type="button" class="v-dv-mhead v-dv-mhead--toggle" data-mobile-collapse aria-controls="mnav-res" aria-expanded="false">
-                    <span>{{ t.navHeadings.research }}</span>
+                    <span>{{ t.nav.research }}</span>
                     <svg class="v-dv-mhead-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <ul class="v-dv-msubs" id="mnav-res" hidden>
@@ -287,6 +320,8 @@
                       {{ mobileSub(dHref, d.title[locale], "", i18nKey == ("research-" + d.id)) }}
                     {% endfor %}
                     {% if pageUrls.wissen %}{{ mobileSub(pageUrls.wissen, t.nav.wissen, t.navHeadings.glossary, i18nKey == 'wissen') }}{% endif %}
+                    {# Vergleiche stands in the desktop dropdown and in the footer, so it stands here too. #}
+                    {% if pageUrls.vergleich %}{{ mobileSub(pageUrls.vergleich, t.nav.vergleich, t.navHeadings.glossary, i18nKey == 'vergleich' or (i18nKey and i18nKey.startsWith('vergleich-'))) }}{% endif %}
                     {{ mobileSub(pageUrls.glossary, t.nav.glossary, t.navHeadings.glossary, i18nKey == 'glossary') }}
                     {{ mobileSub(pageUrls.faq, t.nav.faq, t.navHeadings.glossary, i18nKey == 'faq') }}
                 </ul>
@@ -294,7 +329,7 @@
 
             <div class="v-dv-mgroup v-dv-mgroup--about">
                 <button type="button" class="v-dv-mhead--toggle" data-mobile-collapse aria-controls="mnav-about" aria-expanded="false">
-                    <span>{{ t.navHeadings.about }}</span>
+                    <span>{{ t.nav.about }}</span>
                     <svg class="v-dv-mhead-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <ul class="v-dv-msubs" id="mnav-about" hidden>

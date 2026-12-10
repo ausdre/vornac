@@ -27,6 +27,7 @@ German is the default language and lives at the root (`/pentesting`). English pa
 | What the service does, how a test runs, what a report contains | `/pentesting` |
 | Continuous view of the external attack surface (CTEM) | `/ctem`, `/wissen/ctem-in-der-praxis` |
 | OT and industrial environments | `/ot-pentesting` |
+| Assessing suppliers and service providers, evidence a supplier can show its customers (vendor assessment) | `/vendor-assessment` |
 | Internal attack simulation (assumed breach) | `/wissen/assumed-breach-simulation` |
 | Data location, hosting, test triggers, report formats, onboarding | `/faq` |
 | Automated pentest versus scanner, BAS and manual pentest | `/wissen/automatisierte-penetrationstests` |
