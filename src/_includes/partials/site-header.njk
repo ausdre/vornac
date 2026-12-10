@@ -23,6 +23,22 @@
 </svg>
 {% endmacro %}
 
+{# The V mark. Its left stroke fades out along a diagonal cut: that cut is the
+   gradient below, and a V without it is not the logo. Every V this header
+   draws takes its outline (vMarkD) and its cut (vMarkCut) from here, so the
+   logo in the bar and the one in the phone menu cannot drift apart again.
+   The stops use currentColor, and a gradient takes that colour from the place
+   where the gradient itself stands, not from the shape it fills. Each use
+   therefore gets a gradient of its own, under its own id, inside its own SVG.
+   Outline and stops are those of /logo-vornac-white.svg and
+   /logo-vornac-black.svg. #}
+{% set vMarkD = "M0 0h50.1l67 126L187.09 0h49L114.06 207.74z" %}
+{% macro vMarkCut(id) %}
+<linearGradient id="{{ id }}" x1="339.35" x2="339.35" y1="894.62" y2="1102.62" gradientTransform="matrix(.48429 -.87489 1.06616 .90262 -1217.88 -510.577)" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="currentColor"/><stop offset=".26" stop-color="currentColor"/><stop offset=".52" stop-color="currentColor"/><stop offset=".7" stop-color="currentColor" stop-opacity=".04"/><stop offset=".88" stop-color="currentColor" stop-opacity="0"/><stop offset=".88" stop-color="currentColor"/><stop offset="1" stop-color="currentColor"/>
+</linearGradient>
+{% endmacro %}
+
 {# Desktop nav link — current page is dimmed, like the dataveyes nav. #}
 {% macro navLink(linkKey, label) %}
   {% set isActive = (i18nKey == linkKey) %}
@@ -205,11 +221,7 @@
    (run in from the right, hold as VORNAC, then vanish to the V monogram). #}
 <a href="{{ pageUrls.index }}" class="v-dv-logo" aria-label="{{ t.a11y.siteHome }}">
     <svg class="nav-logo-svg" viewBox="0 0 1448 208" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true" focusable="false">
-        <defs>
-            <linearGradient id="vLogoGrad" x1="339.35" x2="339.35" y1="894.62" y2="1102.62" gradientTransform="matrix(.48429 -.87489 1.06616 .90262 -1217.88 -510.577)" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="currentColor"/><stop offset=".26" stop-color="currentColor"/><stop offset=".52" stop-color="currentColor"/><stop offset=".7" stop-color="currentColor" stop-opacity=".04"/><stop offset=".88" stop-color="currentColor" stop-opacity="0"/><stop offset=".88" stop-color="currentColor"/><stop offset="1" stop-color="currentColor"/>
-            </linearGradient>
-        </defs>
+        <defs>{{ vMarkCut('vLogoGrad') }}</defs>
         {# Hover glint — no hue: a moving transparency slice, the mark's own
            gradient-cut motif in motion. Implemented as a luminance mask; the
            band dims the mark by up to 30%, so the page ground shows through —
@@ -227,7 +239,7 @@
             <rect x="-20" y="-20" width="280" height="250" fill="#fff"/>
             <rect class="v-logo-glint" x="0" y="-80" width="56" height="368" fill="url(#vGlintBand)"/>
         </mask>
-        <path class="v-logo-mark" mask="url(#vGlintMask)" fill="url(#vLogoGrad)" fill-rule="evenodd" d="M0 0h50.1l67 126L187.09 0h49L114.06 207.74z" clip-rule="evenodd"/>
+        <path class="v-logo-mark" mask="url(#vGlintMask)" fill="url(#vLogoGrad)" fill-rule="evenodd" d="{{ vMarkD }}" clip-rule="evenodd"/>
         <g class="v-logo-word" fill="currentColor" fill-rule="evenodd">
             <path class="v-logo-letter" style="--i:0" d="M297.22 43.48L422.22 43.48L422.11 164.82L297.22 164.82ZM296.22 0.03L251.23 43.48L251.4 164.82L296.22 207.74L421.22 207.74L465.91 164.82L466.09 43.48L421.22 0.03Z"/>
             <path class="v-logo-letter" style="--i:1" d="M509.21 0.03L670.06 0L711.06 42L711.06 100L682.06 127L673.06 134L665.06 134L720.93 207.74L669.2 207.74L574.2 92.03L664.2 92.03L664.2 44.03L554.21 43.03L554.21 207.74L509.21 207.74Z"/>
@@ -254,9 +266,13 @@
 <div id="mobile-menu" class="v-dv-menu hidden" role="dialog" aria-modal="true" aria-label="{{ t.a11y.menuLabel or 'Menu' }}">
     <div class="v-dv-menu-shell">
         <header class="v-dv-menu-head">
+            {# The V mark with its cut, the same drawing as the logo in the
+               bar. From 2026-06-02 to 2026-12-10 a plain one-colour V stood
+               here, which is not the logo (André, 2026-12-10). #}
             <a href="{{ pageUrls.index }}" class="v-dv-menu-logo" aria-label="{{ t.a11y.siteHome }}">
-                <svg viewBox="0 0 240 208" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <path fill="currentColor" d="M0 0h50.1l67 126L187.09 0h49L114.06 207.74z"/>
+                <svg viewBox="0 0 236.09 207.74" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true" focusable="false">
+                    <defs>{{ vMarkCut('vMenuLogoGrad') }}</defs>
+                    <path fill="url(#vMenuLogoGrad)" fill-rule="evenodd" clip-rule="evenodd" d="{{ vMarkD }}"/>
                 </svg>
             </a>
             <button type="button" class="v-dv-menu-close" data-nav-toggle aria-label="{{ t.a11y.closeMenu or 'Close menu' }}">
@@ -1001,24 +1017,63 @@
         var sticky = document.getElementById('sticky-nav');
         var stickyBtn = sticky ? sticky.querySelector('.v-dv-burger') : null;
         var topBurger = document.querySelector('.v-dv-burger--top');
+        var bar = document.getElementById('announcement-bar');
         if (!logo || !spacer) return;
 
         var STICK_TOP = 14;
+        var BURGER_TOP = 18; // the phone burger's `top` in the stylesheet above
         var REVEAL = 1.5; // viewport heights before the sticky burger appears
 
-        function luminance(rgb) {
-            var m = rgb.match(/\d+(\.\d+)?/g);
-            if (!m) return 1;
-            var r = m[0] / 255, g = m[1] / 255, b = m[2] / 255;
-            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        // A computed colour as [r, g, b, a] with r, g, b from 0 to 255: "rgb(14, 17,
+        // 22)", "rgba(28, 25, 23, 0.043)" or, for colours a browser keeps in the
+        // newer notation, "color(srgb 0.05 0.07 0.09 / 0.5)".
+        function parseColor(str) {
+            if (!str) return null;
+            var isColorFn = /^color\(/.test(str);
+            var inner = str.slice(str.indexOf('(') + 1);
+            if (isColorFn) inner = inner.replace(/^\s*[a-z0-9-]+\s+/i, '');
+            var m = inner.match(/-?\d*\.?\d+(?:e-?\d+)?/gi);
+            if (!m || m.length < 3) return null;
+            var k = isColorFn ? 255 : 1;
+            return [m[0] * k, m[1] * k, m[2] * k, m.length > 3 ? +m[3] : 1];
+        }
+
+        function luminance(r, g, b) {
+            return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
         }
 
         // Nav chrome is taken out of hit-testing while sampling so we read the
         // section *behind* it, not the (transparent) logo/bar over the body.
         var chrome = [logo, sticky, topBurger, document.getElementById('site-header')].filter(Boolean);
 
-        // Effective background luminance at a viewport point (walks up to the
-        // first non-transparent background). Returns 1 (light) as a fallback.
+        // Layers that lie over the whole page, header included: the open phone
+        // menu and the cookie dialog. They are not the ground the logo stands
+        // on, so the sampling looks through them as well. Before 2026-12-10
+        // the dialog's dark backdrop turned the logo white on a first visit,
+        // and it stayed white on the white bar after the dialog had closed,
+        // until the first scroll. The dialog is rendered after this script,
+        // hence the lookup at sampling time.
+        var overlays = [document.getElementById('mobile-menu'), document.getElementById('mobile-backdrop')].filter(Boolean);
+        var consent = null;
+        function seeThrough() {
+            if (!consent) consent = document.getElementById('consent-banner');
+            return consent ? chrome.concat(overlays, consent) : chrome.concat(overlays);
+        }
+
+        // Luminance of the ground painted at a viewport point: the backgrounds
+        // from the element at that point up to the first opaque one, laid over
+        // one another with their alpha. Returns 1 (light) as a fallback.
+        // Call it inside sampling(), which takes chrome and overlays out of
+        // hit-testing.
+        //
+        // The alpha matters: until 2026-12-10 the first background that was not
+        // fully transparent counted as if it were solid. A card tinted with 4%
+        // ink on a white section read as black, a table row tinted with 2%
+        // white on a dark section read as white, and the logo took the colour
+        // of its ground and vanished (e.g. over the comparison on /pentesting).
+        //
+        // A background that is painted through a mask (the VORNAC wordmark in
+        // running text, .v-wm) is a shape, not a ground, and is skipped.
         //
         // Special case: inside .method (the dark methodology section), there's
         // a live anime.js loop that toggles border/background colours on the
@@ -1026,30 +1081,34 @@
         // and logo colour flicker. So if any ancestor is .method, we jump
         // straight to that section's own background and ignore the children.
         function bgLumAt(x, y) {
-            var prev = chrome.map(function (el) { return el.style.pointerEvents; });
-            chrome.forEach(function (el) { el.style.pointerEvents = 'none'; });
             var el = document.elementFromPoint(x, y);
-            chrome.forEach(function (e, i) { e.style.pointerEvents = prev[i]; });
 
-            // Short-circuit: if the hit point is inside the methodology
-            // section, use its stable section background, not the animated
-            // children inside it.
             var methodEl = el && el.closest ? el.closest('.method') : null;
             if (methodEl) {
-                var bgM = getComputedStyle(methodEl).backgroundColor;
-                if (bgM && bgM !== 'transparent' && !/rgba\([^)]*,\s*0\)/.test(bgM)) {
-                    return luminance(bgM);
-                }
+                var bgM = parseColor(getComputedStyle(methodEl).backgroundColor);
+                if (bgM && bgM[3] > 0) return luminance(bgM[0], bgM[1], bgM[2]);
             }
 
-            while (el) {
-                var bg = getComputedStyle(el).backgroundColor;
-                if (bg && bg !== 'transparent' && !/rgba\([^)]*,\s*0\)/.test(bg)) {
-                    return luminance(bg);
-                }
-                el = el.parentElement;
+            var r = 0, g = 0, b = 0, cover = 0;
+            for (; el && cover < 0.995; el = el.parentElement) {
+                var cs = getComputedStyle(el);
+                var c = parseColor(cs.backgroundColor);
+                if (!c || c[3] <= 0) continue;
+                var mask = cs.maskImage || cs.webkitMaskImage;
+                if (mask && mask !== 'none') continue;
+                var w = (1 - cover) * c[3];
+                r += w * c[0]; g += w * c[1]; b += w * c[2];
+                cover += w;
             }
-            return 1;
+            // Whatever is still uncovered shows the canvas, which is white.
+            var rest = 255 * (1 - cover);
+            return luminance(r + rest, g + rest, b + rest);
+        }
+
+        function median(points) {
+            var lums = points.map(function (p) { return bgLumAt(Math.round(p[0]), Math.round(p[1])); });
+            lums.sort(function (a, b) { return a - b; });
+            return lums[Math.floor(lums.length / 2)];
         }
 
         // Multi-point sample around an element's box, return the median
@@ -1058,16 +1117,37 @@
         // the burger sits exactly on a section seam.
         function bgLumAround(rect) {
             var pad = 4;
-            var pts = [
+            return median([
                 [rect.left + pad,            rect.top + pad],
                 [rect.right - pad,           rect.top + pad],
                 [rect.left + pad,            rect.bottom - pad],
                 [rect.right - pad,           rect.bottom - pad],
                 [rect.left + rect.width / 2, rect.top + rect.height / 2]
-            ];
-            var lums = pts.map(function (p) { return bgLumAt(Math.round(p[0]), Math.round(p[1])); });
-            lums.sort(function (a, b) { return a - b; });
-            return lums[2]; // median of 5
+            ]);
+        }
+
+        // The ground under the logo is read where the logo is drawn: at five
+        // points on the two strokes of the V. The logo's own box is as wide as
+        // the whole wordmark, but at rest only the V stands in it (since
+        // 2026-11-19). Until 2026-12-10 the box was sampled, so whatever lay
+        // under the invisible letters, up to 200px to the right of the V,
+        // decided its colour.
+        var mark = logo.querySelector('.v-logo-mark');
+        var MARK_POINTS = [[0.17, 0.14], [0.83, 0.14], [0.36, 0.53], [0.66, 0.5], [0.49, 0.88]];
+        function bgLumUnderMark() {
+            var m = mark ? mark.getBoundingClientRect() : null;
+            if (!m || !m.width) return bgLumAround(logo.getBoundingClientRect());
+            return median(MARK_POINTS.map(function (p) { return [m.left + p[0] * m.width, m.top + p[1] * m.height]; }));
+        }
+
+        // Runs fn with chrome and overlays taken out of hit-testing.
+        function sampling(fn) {
+            var layers = seeThrough();
+            var prev = layers.map(function (el) { return el.style.pointerEvents; });
+            layers.forEach(function (el) { el.style.pointerEvents = 'none'; });
+            try { fn(); } finally {
+                layers.forEach(function (el, i) { el.style.pointerEvents = prev[i]; });
+            }
         }
 
         function inkFor(lum) { return lum < 0.5 ? '#ffffff' : '#0E1116'; }
@@ -1078,30 +1158,46 @@
             logo.style.left = Math.round(r.left) + 'px';
             logo.style.top = top + 'px';
 
-            // Adaptive colour for the logo — sample around its box, take median.
-            var logoRect = logo.getBoundingClientRect();
-            logo.style.color = inkFor(bgLumAround(logoRect));
-
             var isMobile = window.matchMedia('(max-width: 1023px)').matches;
+            var navOpen = document.body.classList.contains('nav-open');
+
+            // Phone: the pinned burger keeps clear of the announcement bar. The
+            // bar lies above the header and paints over everything fixed inside
+            // it, so until 2026-12-10 the burger stood under the bar at the top
+            // of a page: no menu button until the first scroll. It now starts
+            // below the bar, level with the logo, and moves up with the page
+            // until it reaches its pinned place, the way the logo does. A
+            // closed bar has no box, its bottom reads 0.
+            if (topBurger) {
+                var barBottom = isMobile && bar ? Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) : 0;
+                topBurger.style.top = isMobile ? (BURGER_TOP + barBottom) + 'px' : '';
+            }
 
             // Sticky burger: desktop-only. On mobile (≤1023px) it's hidden
             // via CSS; skip all updates so we don't sample a hidden element.
+            var show = false;
             if (sticky && !isMobile) {
-                var show = window.scrollY > window.innerHeight * REVEAL;
+                show = window.scrollY > window.innerHeight * REVEAL;
                 sticky.classList.toggle('is-visible', show);
                 sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
                 if (stickyBtn) stickyBtn.tabIndex = show ? 0 : -1;
-                if (show && stickyBtn && !document.body.classList.contains('nav-open')) {
-                    sticky.style.color = inkFor(bgLumAround(stickyBtn.getBoundingClientRect()));
-                }
             }
 
-            // Mobile: .v-dv-burger--top is pinned (position: fixed) and is
-            // the only burger. Re-colour it on scroll like the desktop sticky
-            // burger so it stays legible over both light and dark sections.
-            if (isMobile && topBurger && !document.body.classList.contains('nav-open')) {
-                topBurger.style.color = inkFor(bgLumAround(topBurger.getBoundingClientRect()));
-            }
+            sampling(function () {
+                // Adaptive colour for the logo: the ground under the V itself.
+                logo.style.color = inkFor(bgLumUnderMark());
+
+                if (show && stickyBtn && !navOpen) {
+                    sticky.style.color = inkFor(bgLumAround(stickyBtn.getBoundingClientRect()));
+                }
+
+                // Mobile: .v-dv-burger--top is pinned (position: fixed) and is
+                // the only burger. Re-colour it on scroll like the desktop sticky
+                // burger so it stays legible over both light and dark sections.
+                if (isMobile && topBurger && !navOpen) {
+                    topBurger.style.color = inkFor(bgLumAround(topBurger.getBoundingClientRect()));
+                }
+            });
         }
 
         var ticking = false;
@@ -1114,6 +1210,27 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
         window.addEventListener('load', update);
+
+        // The header's surroundings also change without a scroll or a resize,
+        // and the logo is fixed, so it has to be told (both since 2026-12-10):
+        // 1. The announcement bar above the header closes and everything below
+        //    moves up. Without a fresh update() the logo kept its old place,
+        //    one bar's height too low, until the first scroll. The phone
+        //    burger takes its place from the bar as well (see update).
+        // 2. The cookie dialog and the phone menu lock the page's scrolling
+        //    while they are open (a class on <html> or <body>). Where
+        //    scrollbars take up room, the centred bar moves sideways with it.
+        // update() runs right inside the observer callbacks, before the next
+        // paint, so the logo never stands in the old place for a frame.
+        if (bar && 'ResizeObserver' in window) {
+            new ResizeObserver(function () { update(); }).observe(bar);
+        }
+        if ('MutationObserver' in window) {
+            var locks = new MutationObserver(function () { update(); });
+            locks.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+            locks.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        }
+
         update();
     })();
 </script>
