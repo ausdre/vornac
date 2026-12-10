@@ -168,8 +168,7 @@ faq:
 
 <section class="abs-case abs-anchor" id="case">
     <div class="abs-case-inner">
-        <p class="abs-eyebrow">Südwestfalen-IT forensic report</p>
-        <h2 class="abs-headline">Eleven days from the first VPN sign-in to administrator rights in the domain.</h2>
+        <h2 class="abs-headline">Südwestfalen-IT: eleven days from the first VPN sign-in to administrator rights.</h2>
 
         <div class="abs-case-body">
             <p>That is what the forensic report on the attack on Südwestfalen-IT, a municipal IT service provider in Germany, records. On 18 October 2023 the attackers signed in over the VPN for the first time; there was no multi-factor authentication. By 29 October they held administrator rights in the Windows domain through which the provider served its customers. The report names an administrator password, stored in decryptable form in a Group Policy since 2014, as the most likely way there. In the end, 961 systems carried the ransom note of the Akira group.</p>
@@ -250,18 +249,13 @@ faq:
     </div>
 </section>
 
-<section class="abs-section abs-section--band abs-anchor" id="report">
-    <div class="abs-section-inner abs-report">
-        <div class="abs-report-text">
-            <h2 class="abs-headline abs-headline--left">The report</h2>
-            <p class="abs-report-lead">One attack route per run, every step with evidence.</p>
-            <p>Over VPN and with a connected Field Device, a pentester confirms every critical finding before it is reported.</p>
-            <p>ABS runs once or continuously on a schedule, with a re-test after every fix. For continuous operation the Field Device stays in the network.</p>
-        </div>
+<section class="abs-section abs-section--last abs-anchor" id="report">
+    <div class="abs-section-inner">
+        <h2 class="abs-headline">The report</h2>
+        <p class="abs-sub">One attack route per run, every step with evidence.</p>
 
-        <div class="abs-sheet-wrap"><div class="abs-sheet">
-            <p class="abs-sheet-title" aria-hidden="true">Attack route</p>
-            <dl class="abs-sheet-list">
+        <div class="abs-body abs-report">
+            <dl class="abs-report-list">
                 <div><dt>Start point</dt><dd>Where the run began and with which rights.</dd></div>
                 <div><dt>Steps</dt><dd>Every technique with reproducible evidence, mapped to MITRE ATT&amp;CK.</dd></div>
                 <div><dt>Reach</dt><dd>Rights, systems and data at the end of the route.</dd></div>
@@ -269,13 +263,18 @@ faq:
                 <div><dt>Actions</dt><dd>With owners, followed by a re-test.</dd></div>
                 <div><dt>Frameworks</dt><dd>Mapped to NIS2, DORA, ISO/IEC 27001 and TISAX.</dd></div>
             </dl>
-        </div></div>
+
+            <div class="abs-report-text">
+                <p>Over VPN and with a connected Field Device, a pentester confirms every critical finding before it is reported.</p>
+                <p>ABS runs once or continuously on a schedule, with a re-test after every fix. For continuous operation the Field Device stays in the network.</p>
+            </div>
+        </div>
     </div>
 </section>
 
 <section class="abs-tlpt abs-anchor" id="tlpt">
     <div class="abs-tlpt-inner">
-        <h2 class="abs-tlpt-headline">TLPT: VORNAC provides the red team</h2>
+        <h2 class="abs-headline abs-headline--dark">TLPT: VORNAC provides the red team</h2>
         <div class="abs-tlpt-body">
             <p>Threat-led penetration testing under Article 26 DORA is carried out by the financial entity that the TLPT authority requires to do so. VORNAC provides the red team and meets the requirements for external testers under Article 27 DORA and Article 7 of Delegated Regulation (EU) 2025/1190; the control team receives the evidence for this during selection.</p>
             <p>The TLPT is a project of its own, alongside ABS. The findings from ABS are preparation for TLPT: they show in advance how far an attacker gets inside the network.</p>
@@ -292,15 +291,15 @@ faq:
             <div class="abs-zones">
                 <div class="abs-zone abs-zone--out">
                     <p class="abs-zone-name" aria-hidden="true">Outside</p>
-                    <a class="abs-offer" href="{{ pageUrls.ctem }}"><span class="abs-offer-name">CTEM</span><span class="abs-offer-desc">The entire external attack surface, continuously.</span></a>
-                    <a class="abs-offer" href="{{ pageUrls['vendor-assessment'] }}"><span class="abs-offer-name">Vendor Assessment</span><span class="abs-offer-desc">The suppliers' systems.</span></a>
+                    <a class="abs-offer" href="{{ pageUrls.ctem }}"><span class="abs-offer-name"><span class="v-arrow-link">CTEM</span></span><span class="abs-offer-desc">The entire external attack surface, continuously.</span></a>
+                    <a class="abs-offer" href="{{ pageUrls['vendor-assessment'] }}"><span class="abs-offer-name"><span class="v-arrow-link">Vendor Assessment</span></span><span class="abs-offer-desc">The suppliers' systems.</span></a>
                 </div>
                 <div class="abs-perimeter" aria-hidden="true"><span>Perimeter</span></div>
                 <div class="abs-zone abs-zone--in">
                     <p class="abs-zone-name" aria-hidden="true">Inside</p>
-                    <div class="abs-offer abs-offer--here"><span class="abs-offer-name">ABS</span><span class="abs-offer-desc">The internal network, from a valid foothold.</span></div>
+                    <div class="abs-offer abs-offer--here"><span class="abs-offer-name"><span class="v-schild">ABS</span></span><span class="abs-offer-desc">The internal network, from a valid foothold.</span></div>
                 </div>
-                <a class="abs-offer abs-offer--wide" href="{{ pageUrls.pentesting }}"><span class="abs-offer-name">Pentesting</span><span class="abs-offer-desc">One target system in full, outside and inside.</span></a>
+                <a class="abs-offer abs-offer--wide" href="{{ pageUrls.pentesting }}"><span class="abs-offer-name"><span class="v-arrow-link">Pentesting</span></span><span class="abs-offer-desc">One target system in full, outside and inside.</span></a>
             </div>
             <p class="abs-note">How Assumed Breach Simulation differs from breach and attack simulation is set out in the <a class="v-link" href="{{ pageUrls.glossary }}#term-assumed-breach-simulation">glossary</a>.</p>
         </div>

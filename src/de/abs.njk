@@ -196,8 +196,7 @@ faq:
 
 <section class="abs-case abs-anchor" id="fall">
     <div class="abs-case-inner">
-        <p class="abs-eyebrow">Forensikbericht Südwestfalen-IT</p>
-        <h2 class="abs-headline">Elf Tage von der ersten VPN-Anmeldung bis zu Administratorrechten in der Domäne.</h2>
+        <h2 class="abs-headline">Südwestfalen-IT: elf Tage von der ersten VPN-Anmeldung bis zu Administratorrechten.</h2>
 
         <div class="abs-case-body">
             <p>So steht es im Forensikbericht zum Angriff auf die Südwestfalen-IT, einen kommunalen IT-Dienstleister. Am 18. Oktober 2023 meldeten sich die Angreifer zum ersten Mal über das VPN an; eine Multi-Faktor-Authentifizierung gab es dort nicht. Am 29. Oktober hatten sie Administratorrechte in der Windows-Domäne, über die der Dienstleister seine Kunden versorgte. Als wahrscheinlichsten Weg dorthin nennt der Bericht ein Administratorpasswort, das seit 2014 entschlüsselbar in einer Gruppenrichtlinie lag. Am Ende trugen 961 Systeme die Erpressernachricht der Gruppe Akira.</p>
@@ -278,18 +277,13 @@ faq:
     </div>
 </section>
 
-<section class="abs-section abs-section--band abs-anchor" id="bericht">
-    <div class="abs-section-inner abs-report">
-        <div class="abs-report-text">
-            <h2 class="abs-headline abs-headline--left">Der Bericht</h2>
-            <p class="abs-report-lead">Je Lauf ein Angriffspfad, jeder Schritt mit Nachweis.</p>
-            <p>Über VPN und beim Field Device mit Verbindung bestätigt ein Pentester jeden kritischen Befund, bevor er gemeldet wird.</p>
-            <p>ABS läuft einmalig oder fortlaufend nach Zeitplan, mit Re-Test nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das Field Device im Netz.</p>
-        </div>
+<section class="abs-section abs-section--last abs-anchor" id="bericht">
+    <div class="abs-section-inner">
+        <h2 class="abs-headline">Der Bericht</h2>
+        <p class="abs-sub">Je Lauf ein Angriffspfad, jeder Schritt mit Nachweis.</p>
 
-        <div class="abs-sheet-wrap"><div class="abs-sheet">
-            <p class="abs-sheet-title" aria-hidden="true">Angriffspfad</p>
-            <dl class="abs-sheet-list">
+        <div class="abs-body abs-report">
+            <dl class="abs-report-list">
                 <div><dt>Startpunkt</dt><dd>Wo der Lauf begann und mit welchen Rechten.</dd></div>
                 <div><dt>Schritte</dt><dd>Jede Technik mit reproduzierbarem Nachweis, zugeordnet zu MITRE ATT&amp;CK.</dd></div>
                 <div><dt>Reichweite</dt><dd>Rechte, Systeme und Daten am Ende des Pfads.</dd></div>
@@ -297,13 +291,18 @@ faq:
                 <div><dt>Maßnahmen</dt><dd>Mit Verantwortlichen, danach ein Re-Test.</dd></div>
                 <div><dt>Regelwerke</dt><dd>Zuordnung zu NIS2, DORA, ISO/IEC 27001 und TISAX.</dd></div>
             </dl>
-        </div></div>
+
+            <div class="abs-report-text">
+                <p>Über VPN und beim Field Device mit Verbindung bestätigt ein Pentester jeden kritischen Befund, bevor er gemeldet wird.</p>
+                <p>ABS läuft einmalig oder fortlaufend nach Zeitplan, mit Re-Test nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das Field Device im Netz.</p>
+            </div>
+        </div>
     </div>
 </section>
 
 <section class="abs-tlpt abs-anchor" id="tlpt">
     <div class="abs-tlpt-inner">
-        <h2 class="abs-tlpt-headline">TLPT: VORNAC stellt das Red Team</h2>
+        <h2 class="abs-headline abs-headline--dark">TLPT: VORNAC stellt das Red Team</h2>
         <div class="abs-tlpt-body">
             <p>Den bedrohungsorientierten Penetrationstest nach Art. 26 DORA führt das Finanzunternehmen durch, das die TLPT-Behörde dazu verpflichtet. VORNAC stellt darin das Red Team und erfüllt die Anforderungen an externe Tester nach Art. 27 DORA und Art. 7 der Delegierten Verordnung (EU) 2025/1190; die Nachweise dazu erhält das Kontrollteam bei der Auswahl.</p>
             <p>Der TLPT ist ein eigenes Projekt neben ABS. Die Befunde aus ABS sind Vorbereitung auf TLPT: Sie zeigen vorher, wie weit ein Angreifer im internen Netz kommt. Was DORA an Tests im Einzelnen verlangt, steht auf der Seite <a href="{{ pageUrls['wissen-dora-resilienztests'] }}">DORA-Resilienztests</a>.</p>
@@ -320,15 +319,15 @@ faq:
             <div class="abs-zones">
                 <div class="abs-zone abs-zone--out">
                     <p class="abs-zone-name" aria-hidden="true">Außen</p>
-                    <a class="abs-offer" href="{{ pageUrls.ctem }}"><span class="abs-offer-name">CTEM</span><span class="abs-offer-desc">Die gesamte externe Angriffsfläche, laufend.</span></a>
-                    <a class="abs-offer" href="{{ pageUrls['vendor-assessment'] }}"><span class="abs-offer-name">Lieferantenprüfung</span><span class="abs-offer-desc">Die Systeme der Lieferanten.</span></a>
+                    <a class="abs-offer" href="{{ pageUrls.ctem }}"><span class="abs-offer-name"><span class="v-arrow-link">CTEM</span></span><span class="abs-offer-desc">Die gesamte externe Angriffsfläche, laufend.</span></a>
+                    <a class="abs-offer" href="{{ pageUrls['vendor-assessment'] }}"><span class="abs-offer-name"><span class="v-arrow-link">Lieferantenprüfung</span></span><span class="abs-offer-desc">Die Systeme der Lieferanten.</span></a>
                 </div>
                 <div class="abs-perimeter" aria-hidden="true"><span>Perimeter</span></div>
                 <div class="abs-zone abs-zone--in">
                     <p class="abs-zone-name" aria-hidden="true">Innen</p>
-                    <div class="abs-offer abs-offer--here"><span class="abs-offer-name">ABS</span><span class="abs-offer-desc">Das interne Netz, ab einem gültigen Zugang.</span></div>
+                    <div class="abs-offer abs-offer--here"><span class="abs-offer-name"><span class="v-schild">ABS</span></span><span class="abs-offer-desc">Das interne Netz, ab einem gültigen Zugang.</span></div>
                 </div>
-                <a class="abs-offer abs-offer--wide" href="{{ pageUrls.pentesting }}"><span class="abs-offer-name">Pentesting</span><span class="abs-offer-desc">Ein Zielsystem vollständig, außen wie innen.</span></a>
+                <a class="abs-offer abs-offer--wide" href="{{ pageUrls.pentesting }}"><span class="abs-offer-name"><span class="v-arrow-link">Pentesting</span></span><span class="abs-offer-desc">Ein Zielsystem vollständig, außen wie innen.</span></a>
             </div>
             <p class="abs-note">Wie sich ABS von Breach and Attack Simulation und vom externen Penetrationstest unterscheidet, erklärt die Wissen-Seite <a class="v-link" href="{{ pageUrls['wissen-assumed-breach-simulation'] }}">Assumed Breach Simulation</a>.</p>
         </div>

@@ -2,16 +2,18 @@
 /* ABS page (Assumed Breach Simulation)         */
 /* ============================================ */
 /* Global tokens (--v-*), the hero-demo pill    */
-/* and the amber patterns (.v-link, .v-tag)     */
-/* live in src/input.css. Same type scale as    */
-/* ctem.css and vendor-assessment.css. What is  */
-/* specific to this page:                       */
+/* and the amber patterns (.v-link, .v-schild, */
+/* .v-arrow-link) live in src/input.css. Same   */
+/* type scale as ctem.css and                   */
+/* vendor-assessment.css. What is specific to   */
+/* this page:                                   */
 /*   - the hero is night: ink ground, the office */
 /*     plan drawn as a sectional model, the     */
 /*     start points beside it (dark accordion)  */
 /*   - the two ways in as a split, VPN on white, */
 /*     the Field Device on ink with the switch  */
-/*   - the report as a sheet with an amber rail */
+/*   - the fields of the report as the stops  */
+/*     of an amber route                        */
 /* The plan's own styles follow under "Plan".   */
 /* ============================================ */
 
@@ -499,16 +501,6 @@
     padding: 110px 40px 100px;
     text-align: center;
 }
-.abs-eyebrow {
-    display: inline-block;
-    margin: 0 0 22px;
-    padding: 4px 10px 5px;
-    background: var(--v-amber);
-    color: var(--v-ink);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-}
 .abs-case-body {
     max-width: 720px;
     margin: 36px auto 0;
@@ -523,9 +515,7 @@
 .abs-case-body p:last-child { color: var(--v-ink); font-weight: 600; }
 .abs-source {
     max-width: 720px;
-    margin: 28px auto 0;
-    padding-top: 18px;
-    border-top: 1px solid var(--v-line);
+    margin: 32px auto 0;
     text-align: left;
     font-size: 13.5px;
     line-height: 1.55;
@@ -551,7 +541,7 @@
     grid-template-rows: subgrid;
     grid-row: span 4;
     padding: 104px 48px 112px;
-    background: var(--v-bg-band);
+    background: var(--v-bg);
 }
 .abs-way--device { background: var(--v-bg-dark); }
 .abs-way > * {
@@ -608,12 +598,7 @@
 .abs-way--device .abs-way-sub { color: rgba(255, 255, 255, 0.68); }
 .abs-way--device .abs-way-list li { color: rgba(255, 255, 255, 0.9); }
 
-/* ---- The VPN figure, framed like the switch on the other half ---- */
-.abs-vpn-box {
-    padding: 22px 22px 18px;
-    border: 1px solid var(--v-line);
-    background: #fff;
-}
+/* ---- The VPN figure, set like the switch on the other half ---- */
 .abs-vpn-box-label {
     display: inline-flex;
     align-items: center;
@@ -646,12 +631,7 @@
 .abs-vf-door { fill: var(--v-ink); }
 
 /* ---- The switch: Connection to VORNAC ---- */
-.abs-link {
-    position: relative;
-    padding: 22px 22px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.03);
-}
+.abs-link { position: relative; }
 .abs-link-input {
     position: absolute;
     opacity: 0;
@@ -755,13 +735,11 @@
     position: relative;
     z-index: 1;
 }
-.abs-section--band { background: var(--v-bg-band); }
 .abs-section-inner {
     max-width: 1040px;
     margin: 0 auto;
     padding: 110px 40px 0;
 }
-.abs-section--band .abs-section-inner { padding-bottom: 110px; }
 .abs-section--last .abs-section-inner { padding-bottom: 120px; }
 .abs-headline {
     font-family: var(--v-display);
@@ -796,9 +774,7 @@
     gap: 12px 44px;
     align-items: baseline;
     padding: 20px 0;
-    border-top: 1px solid var(--v-line);
 }
-.abs-rules-row:last-child { border-bottom: 1px solid var(--v-line); }
 .abs-rules dt {
     font-family: var(--v-display);
     font-size: 28px;
@@ -815,13 +791,57 @@
 }
 .abs-rules-row--stop dd { color: var(--v-ink); font-weight: 600; }
 
-/* ---- The report: text beside a sheet ---- */
+/* ---- The report: its fields as the stops of a route, text beside it ---- */
 .abs-report {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 64px;
-    align-items: center;
-    padding-top: 110px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.abs-report-list { margin: 0; padding-left: 40px; }
+.abs-report-list > div { position: relative; padding-bottom: 28px; }
+.abs-report-list > div:last-child { padding-bottom: 0; }
+/* One stop per field; the first one, the start point, is filled */
+.abs-report-list > div::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: -40px;
+    top: 5px;
+    box-sizing: border-box;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 3px solid var(--v-amber);
+    background: #fff;
+}
+.abs-report-list > div:first-child::before { background: var(--v-amber); }
+/* The rail from one stop to the next */
+.abs-report-list > div:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 14px;
+    bottom: -10px;
+    width: 3px;
+    background: var(--v-amber);
+}
+.abs-report-list dt {
+    font-family: var(--v-display);
+    font-size: 24px;
+    line-height: 25px;
+    letter-spacing: -0.02em;
+    font-weight: 900;
+    color: var(--v-ink);
+}
+.abs-report-list dd {
+    margin: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--v-ink-2);
 }
 .abs-report-text p {
     margin: 0 0 16px;
@@ -829,67 +849,11 @@
     line-height: 1.6;
     color: var(--v-ink-2);
 }
-.abs-report-text .abs-report-lead {
+.abs-report-text p:first-child {
     font-size: 19px;
     line-height: 1.5;
     font-weight: 600;
     color: var(--v-ink);
-}
-.abs-sheet-wrap { filter: drop-shadow(0 1px 1px rgba(14, 17, 22, 0.06)) drop-shadow(0 22px 26px rgba(14, 17, 22, 0.13)); }
-.abs-sheet {
-    position: relative;
-    padding: 30px 32px 26px 64px;
-    background: #fff;
-    clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
-}
-/* The rail: the route of a run, one stop per field */
-.abs-sheet::before {
-    content: '';
-    position: absolute;
-    left: 31px;
-    top: 74px;
-    bottom: 44px;
-    width: 3px;
-    background: var(--v-amber);
-}
-.abs-sheet-title {
-    margin: 0 0 18px -32px;
-    font-family: var(--v-display);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--v-ink-3);
-}
-.abs-sheet-list { margin: 0; }
-.abs-sheet-list > div {
-    position: relative;
-    padding: 11px 0;
-    border-top: 1px solid var(--v-line-soft);
-}
-.abs-sheet-list > div::before {
-    content: '';
-    position: absolute;
-    left: -39px;
-    top: 15px;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: #fff;
-    border: 2.5px solid var(--v-amber);
-}
-.abs-sheet-list dt {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--v-ink);
-}
-.abs-sheet-list dd {
-    margin: 2px 0 0;
-    font-size: 15.5px;
-    line-height: 1.5;
-    color: var(--v-ink-2);
 }
 
 /* ============================================ */
@@ -905,21 +869,12 @@
 .abs-tlpt-inner {
     max-width: 1040px;
     margin: 0 auto;
-    padding: 96px 40px;
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 56px;
-    align-items: start;
+    padding: 110px 40px;
 }
-.abs-tlpt-headline {
-    font-family: var(--v-display);
-    font-size: clamp(32px, 3.6vw, 50px);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-    font-weight: 900;
-    color: #fff;
-    margin: 0;
-    text-wrap: balance;
+.abs-headline--dark { color: #fff; }
+.abs-tlpt-body {
+    max-width: 720px;
+    margin: 36px auto 0;
 }
 .abs-tlpt-body p {
     margin: 0 0 16px;
@@ -942,10 +897,11 @@
 
 .abs-zones {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
-    gap: 0 8px;
+    grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr);
 }
-.abs-zone { display: grid; gap: 14px; align-content: start; }
+.abs-zone { display: grid; gap: 30px; align-content: start; }
+/* Both sides face the perimeter */
+.abs-zone--out { text-align: right; }
 .abs-zone-name {
     margin: 0 0 4px;
     font-family: var(--v-display);
@@ -955,7 +911,6 @@
     text-transform: uppercase;
     color: var(--v-ink-3);
 }
-.abs-zone--in .abs-zone-name { text-align: left; }
 .abs-perimeter {
     position: relative;
     display: flex;
@@ -985,17 +940,8 @@
 }
 .abs-offer {
     display: block;
-    padding: 18px 20px 20px;
-    border: 1px solid var(--v-line);
-    background: #fff;
     color: inherit;
     text-decoration: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-a.abs-offer:hover,
-a.abs-offer:focus-visible {
-    border-color: var(--v-ink);
-    box-shadow: 0 12px 28px -18px rgba(14, 17, 22, 0.45);
 }
 .abs-offer-name {
     display: block;
@@ -1013,13 +959,18 @@ a.abs-offer:focus-visible {
     line-height: 1.5;
     color: var(--v-ink-2);
 }
-.abs-offer--here {
-    background: var(--v-bg-dark);
-    border-color: var(--v-bg-dark);
+/* Links take the arrow of .v-arrow-link; it moves when the whole offer is hovered */
+.abs-offer-name .v-arrow-link { gap: 12px; font-weight: inherit; color: inherit; }
+a.abs-offer:hover .v-arrow-link::after,
+a.abs-offer:focus-visible .v-arrow-link::after { transform: translateX(3px); }
+.abs-offer--here .abs-offer-desc { color: var(--v-ink); font-weight: 600; }
+/* Pentesting covers both sides, so it stands under the perimeter */
+.abs-offer--wide {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 56px;
+    text-align: center;
 }
-.abs-offer--here .abs-offer-name { color: var(--v-amber); }
-.abs-offer--here .abs-offer-desc { color: rgba(255, 255, 255, 0.78); }
-.abs-offer--wide { grid-column: 1 / -1; margin-top: 22px; }
 .abs-note {
     margin: 32px 0 0;
     font-size: 15.5px;
@@ -1032,24 +983,22 @@ a.abs-offer:focus-visible {
     .abs-case-inner { padding: 72px 24px 64px; }
     .abs-case-body p { font-size: 16px; }
     .abs-section-inner { padding: 72px 24px 0; }
-    .abs-section--band .abs-section-inner { padding-bottom: 72px; }
     .abs-section--last .abs-section-inner { padding-bottom: 80px; }
     .abs-headline { font-size: clamp(25px, 7vw, 34px); }
     .abs-sub { font-size: 15px; }
     .abs-body { margin-top: 40px; }
     .abs-rules-row { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
     .abs-rules dt { font-size: 24px; }
-    .abs-report { grid-template-columns: 1fr; gap: 36px; padding-top: 72px; }
-    .abs-sheet { padding: 24px 20px 20px 52px; }
-    .abs-sheet::before { left: 23px; }
-    .abs-sheet-title { margin-left: -20px; }
-    .abs-sheet-list > div::before { left: -35px; }
-    .abs-tlpt-inner { grid-template-columns: 1fr; gap: 24px; padding: 64px 24px; }
-    .abs-zones { grid-template-columns: 1fr; gap: 14px; }
+    .abs-report { grid-template-columns: 1fr; gap: 44px; }
+    .abs-report-list dt { font-size: 22px; }
+    .abs-tlpt-inner { padding: 72px 24px; }
+    .abs-tlpt-body { margin-top: 28px; }
+    .abs-zones { grid-template-columns: 1fr; gap: 24px; }
+    .abs-zone--out { text-align: left; }
     .abs-perimeter { min-height: 44px; }
     .abs-perimeter::before { top: 50%; bottom: auto; left: 0; right: 0; border-left: 0; border-top: 2px dashed var(--v-ink); }
     .abs-perimeter span { writing-mode: horizontal-tb; transform: none; padding: 0 10px; }
-    .abs-offer--wide { margin-top: 8px; }
+    .abs-offer--wide { justify-self: start; margin-top: 16px; text-align: left; }
 }
 
 /* ============================================ */
