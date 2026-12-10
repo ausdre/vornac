@@ -1,0 +1,76 @@
+{# ABS page: ties the start points to the plan in the hero.
+
+   Each start point is a <details name="abs-start" data-s="a..e">; the plan
+   (partials/abs-plan.njk) shows the route whose key sits in its
+   data-active attribute. Without JavaScript the browser opens and closes
+   the start points itself (the name attribute keeps one open) and the plan
+   keeps data-active="a", the route of the start point that is open in the
+   markup.
+
+   With JavaScript:
+     - opening a start point closes the others and draws its route; the
+       attribute is cleared and set again so the drawing starts over
+     - the first route draws when the plan comes into view
+   No dependencies. #}
+<script>
+(function () {
+    'use strict';
+
+    function setup(stage) {
+        if (stage.hasAttribute('data-abs-ready')) return;
+        var plan = stage.querySelector('[data-abs-plan]');
+        var starts = Array.prototype.slice.call(stage.querySelectorAll('.abs-start'));
+        if (!plan || !starts.length || !('open' in starts[0])) return;
+        stage.setAttribute('data-abs-ready', '');
+
+        function draw(key) {
+            if (!key) return;
+            plan.setAttribute('data-active', '');
+            void plan.getBoundingClientRect();
+            plan.setAttribute('data-active', key);
+        }
+
+        var visible = false;
+        var pending = null;
+
+        starts.forEach(function (start) {
+            start.addEventListener('toggle', function () {
+                if (!start.open) return;
+                starts.forEach(function (other) {
+                    if (other !== start && other.open) other.open = false;
+                });
+                var key = start.getAttribute('data-s');
+                if (!visible) { pending = key; return; }
+                if (plan.getAttribute('data-active') !== key) draw(key);
+            });
+        });
+
+        var first = stage.querySelector('.abs-start[open]');
+        pending = first ? first.getAttribute('data-s') : 'a';
+
+        if ('IntersectionObserver' in window) {
+            plan.setAttribute('data-active', '');
+            var io = new IntersectionObserver(function (entries) {
+                if (!entries[0].isIntersecting) return;
+                io.disconnect();
+                visible = true;
+                draw(pending);
+            }, { threshold: 0.25 });
+            io.observe(plan);
+        } else {
+            visible = true;
+            draw(pending);
+        }
+    }
+
+    function init() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-abs-stage]'), setup);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>

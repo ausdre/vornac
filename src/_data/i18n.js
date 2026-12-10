@@ -15,6 +15,7 @@ module.exports = {
       otPentesting: "OT Pentesting",
       ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
+      abs: "Assumed Breach",
       industries: "Industries",
       customers: "Customers",
       research: "Research",
@@ -53,12 +54,13 @@ module.exports = {
       glossary: "Reference",
       legal: "Legal"
     },
-    /** Entries of the Pentesting dropdown (desktop) and group (mobile): the four offers. */
+    /** Entries of the Pentesting dropdown (desktop) and group (mobile): the five offers. */
     pentestingNav: [
       { key: "pentesting",        label: "Pentesting" },
       { key: "ot-pentesting",     label: "OT Pentesting" },
       { key: "ctem",              label: "Exposure Management" },
-      { key: "vendor-assessment", label: "Vendor Assessment" }
+      { key: "vendor-assessment", label: "Vendor Assessment" },
+      { key: "abs",               label: "Assumed Breach" }
     ],
     navOverview: "All industries",
     navResearchHome: "Research index",
@@ -131,6 +133,7 @@ module.exports = {
       otPentesting: "OT Pentesting",
       ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
+      abs: "Assumed Breach",
       industries: "Industrien",
       customers: "Kunden",
       research: "Research",
@@ -165,7 +168,8 @@ module.exports = {
       { key: "pentesting",        label: "Pentesting" },
       { key: "ot-pentesting",     label: "OT Pentesting" },
       { key: "ctem",              label: "Exposure Management" },
-      { key: "vendor-assessment", label: "Vendor Assessment" }
+      { key: "vendor-assessment", label: "Vendor Assessment" },
+      { key: "abs",               label: "Assumed Breach" }
     ],
     navOverview: "Alle Industrien",
     navResearchHome: "Research-Übersicht",

@@ -7,6 +7,10 @@
     "created": "2026-05-27",
     "modified": "2026-11-12"
   },
+  "/abs": {
+    "created": "2026-12-10",
+    "modified": "2026-12-10"
+  },
   "/apply": {
     "created": "2026-05-27",
     "modified": "2026-11-19"
@@ -22,6 +26,10 @@
   "/de/about": {
     "created": "2026-05-27",
     "modified": "2026-11-12"
+  },
+  "/de/abs": {
+    "created": "2026-12-10",
+    "modified": "2026-12-10"
   },
   "/de/apply": {
     "created": "2026-05-27",
@@ -81,7 +89,7 @@
   },
   "/de/pentesting": {
     "created": "2026-05-27",
-    "modified": "2026-12-09"
+    "modified": "2026-12-10"
   },
   "/de/press": {
     "created": "2026-10-09",
@@ -145,7 +153,7 @@
   },
   "/de/wissen/assumed-breach-simulation": {
     "created": "2026-10-01",
-    "modified": "2026-11-27"
+    "modified": "2026-12-10"
   },
   "/de/wissen/automatisierte-penetrationstests": {
     "created": "2026-10-01",
@@ -217,7 +225,7 @@
   },
   "/pentesting": {
     "created": "2026-05-27",
-    "modified": "2026-12-09"
+    "modified": "2026-12-10"
   },
   "/press": {
     "created": "2026-10-09",
