@@ -13,7 +13,7 @@ module.exports = {
       home: "Home",
       pentesting: "Pentesting",
       otPentesting: "OT Pentesting",
-      ctem: "CTEM",
+      ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
       industries: "Industries",
       customers: "Customers",
@@ -39,7 +39,12 @@ module.exports = {
       imprint: "imprint",
       privacy: "privacy"
     },
-    /** Mega-menu section headings (small uppercase labels above each column). */
+    /** Mega-menu section headings (small uppercase labels above each column).
+        A heading names the column, not the menu entry: the entry itself, on
+        desktop, in the mobile menu and in the footer, always takes its label
+        from `nav` above, so the three navigations call a thing by one name
+        (decision André, 2026-12-10). Where a heading and an entry mean the
+        same thing, they use the same word. */
     navHeadings: {
       pentesting: "Services",
       research: "Research domains",
@@ -52,10 +57,10 @@ module.exports = {
     pentestingNav: [
       { key: "pentesting",        label: "Pentesting" },
       { key: "ot-pentesting",     label: "OT Pentesting" },
-      { key: "ctem",              label: "CTEM" },
+      { key: "ctem",              label: "Exposure Management" },
       { key: "vendor-assessment", label: "Vendor Assessment" }
     ],
-    navOverview: "All sectors",
+    navOverview: "All industries",
     navResearchHome: "Research index",
     /** Industries shown in the Industries dropdown. `fw` is the regulator/framework
         tag rendered as a small caption next to the link, mirroring /industries. */
@@ -124,7 +129,7 @@ module.exports = {
       home: "Home",
       pentesting: "Pentesting",
       otPentesting: "OT Pentesting",
-      ctem: "CTEM",
+      ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
       industries: "Industrien",
       customers: "Kunden",
@@ -151,7 +156,7 @@ module.exports = {
     navHeadings: {
       pentesting: "Leistungen",
       research: "Research-Domänen",
-      industries: "Branchen",
+      industries: "Industrien",
       about: "Über uns",
       glossary: "Referenz",
       legal: "Rechtliches"
@@ -159,10 +164,10 @@ module.exports = {
     pentestingNav: [
       { key: "pentesting",        label: "Pentesting" },
       { key: "ot-pentesting",     label: "OT Pentesting" },
-      { key: "ctem",              label: "CTEM" },
+      { key: "ctem",              label: "Exposure Management" },
       { key: "vendor-assessment", label: "Vendor Assessment" }
     ],
-    navOverview: "Alle Branchen",
+    navOverview: "Alle Industrien",
     navResearchHome: "Research-Übersicht",
     industriesNav: [
       { key: "industries-insurance",               label: "Versicherung",            fw: "DORA" },
