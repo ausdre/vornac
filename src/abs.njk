@@ -8,7 +8,9 @@ faq:
   - q: "What hardware is the Field Device?"
     a: "An Apple Mac Studio. VORNAC manages it through MDM, switches off the services it does not need and sets up its own firewall rules and its own administrator. The agent and the model that plans its attacks run locally on the device, with no external AI services."
   - q: "What leaves the customer's network?"
-    a: "With the Field Device and no connection, nothing: the customer takes the report off the device through a secure USB export. With a connection, the device opens a WireGuard tunnel to VORNAC, outbound from the device; nobody at VORNAC can reach the customer's network through it, and the customer can cut it at any time. On the VPN route, the results are stored in the VORNAC platform in German data centres."
+    a: "With the Field Device and no connection, nothing: the customer takes the report off the device through a secure USB export, without confirmation of the findings by VORNAC. With a connection, the device opens a WireGuard tunnel to VORNAC, outbound from the device; nobody at VORNAC can reach the customer's network through it, and the customer can cut it at any time. On the VPN route, the results are stored in the VORNAC platform in German data centres."
+  - q: "Who owns the Field Device and the data?"
+    a: "The Field Device remains the property of VORNAC. The data from the test belongs to the customer."
   - q: "What does VORNAC need from the customer?"
     a: "For the VPN route, VPN access for a test account; for the Field Device, a network port and power. Scenarios in Active Directory need a user account that the customer creates for the test. The open network port needs no credentials."
   - q: "Can the test disrupt operations?"
@@ -219,7 +221,7 @@ faq:
                 <label class="abs-link-label" for="abs-link-en"><span class="abs-link-track" aria-hidden="true"></span>Connection to VORNAC</label>
                 {% include "partials/abs-link-figure.njk" %}
                 <p class="abs-link-state abs-link-state--on"><strong>Connected:</strong> The Field Device opens a WireGuard tunnel to VORNAC, outbound from the device. Nobody at VORNAC can reach the customer's network through it, and the customer can cut it at any time.</p>
-                <p class="abs-link-state abs-link-state--off"><strong>Not connected:</strong> The Field Device works alone inside the network; nothing goes out. The customer takes the report off the device through a secure USB export.</p>
+                <p class="abs-link-state abs-link-state--off"><strong>Not connected:</strong> The Field Device works alone inside the network; nothing goes out. The customer takes the report off the device through a secure USB export. In this mode VORNAC confirms no findings, because no one at VORNAC can reach the device.</p>
             </div>
 
             <div class="abs-way-actions">
@@ -265,7 +267,7 @@ faq:
             </dl>
 
             <div class="abs-report-text">
-                <p>Over VPN and with a connected Field Device, a pentester confirms every critical finding before it is reported.</p>
+                <p>Over VPN and with a connected Field Device, a pentester confirms every critical finding before it is reported. Without a connection VORNAC cannot confirm anything: the report from the USB export holds the findings with the agent's evidence, without confirmation by a pentester.</p>
                 <p>ABS runs once or continuously on a schedule, with a re-test after every fix. For continuous operation the Field Device stays in the network.</p>
             </div>
         </div>

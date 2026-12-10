@@ -535,6 +535,22 @@
         outline-offset: 2px;
     }
 
+    {# A link to a page of the site (level 5 to /abs): the same treatment
+       with a solid underline, so it reads as more than a glossary term. #}
+    .hp a:not(.x-term) {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: var(--hp-amber);
+        text-underline-offset: 3px;
+        text-decoration-thickness: 2px;
+    }
+    .hp a:not(.x-term):hover,
+    .hp a:not(.x-term):focus-visible { color: var(--hp-amber); }
+    .hp a:not(.x-term):focus-visible {
+        outline: 2px solid var(--hp-amber);
+        outline-offset: 2px;
+    }
+
     {# From 769px the pyramid stands centred in a stage that is as high as
        the pyramid with its tallest text open. An open level therefore
        pushes the part above it up and the part below it down by the same
