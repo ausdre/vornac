@@ -1,6 +1,6 @@
 ---
 title: "Assumed Breach Simulation (ABS): attack simulation inside the network · VORNAC"
-description: "VORNAC ABS attacks the internal network from a valid foothold and proves every step to domain rights and data. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. Plus TLPT under Article 26 DORA with VORNAC as the red team."
+description: "VORNAC ABS attacks the internal network from a valid foothold and proves every step to domain rights and data. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. Plus TLPT under Article 26 DORA with VORNAC as the red team."
 i18nKey: abs
 ogType: website
 author: andre
@@ -10,7 +10,7 @@ faq:
   - q: "Can an ABS disrupt operations?"
     a: "The test uses no destructive techniques, no denial of service and no changes to production data, runs in agreed time windows and keeps to exclusion lists for systems that must not be touched. The guardrails sit on a layer the agent cannot reach. With the Field Device, pulling the network cable ends the test at once."
   - q: "Does the works council have to be involved?"
-    a: "If the simulation touches employees' accounts and workstations, it can count as a technical system that reveals behaviour or performance; in Germany the works council then has to be involved under Section 87(1) no. 6 BetrVG. The starting position uses a test account created for the purpose, not the account of a real person."
+    a: "If the simulation touches employees' accounts and workstations, it can count as a technical system that reveals behaviour or performance; in Germany the works council then has to be involved under Section 87(1) no. 6 BetrVG. The starting position uses a test account created for the purpose, not the account of a real person."
   - q: "Where are the results of an ABS kept?"
     a: "Over VPN in the VORNAC platform in German data centres, with the Field Device on the device inside the customer's network. In air-gapped environments nothing leaves that network: the customer takes the report off the device through a secure USB export, without confirmation of the findings by a pentester."
   - q: "Who owns the data from an ABS?"
@@ -38,7 +38,7 @@ faq:
       "alternateName": "Assumed Breach Simulation",
       "serviceType": "Assumed Breach Simulation (internal attack simulation)",
       "inLanguage": "en",
-      "description": "Internal attack simulation from a valid foothold: the agent finds the way to domain rights and data and proves every step with evidence. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. The agent gets in over a VPN access or with the Field Device on site. Plus TLPT under Article 26 DORA with VORNAC as the red team.",
+      "description": "Internal attack simulation from a valid foothold: the agent finds the way to domain rights and data and proves every step with evidence. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. The agent gets in over a VPN access or with the Field Device on site. Plus TLPT under Article 26 DORA with VORNAC as the red team.",
       "provider": { "@id": "https://www.vornac.com/#organization" },
       "areaServed": [
         { "@type": "Country", "name": "Germany" },
@@ -171,11 +171,11 @@ faq:
         <h2 class="abs-headline">Südwestfalen-IT: eleven days from the first VPN sign-in to administrator rights.</h2>
 
         <div class="abs-case-body">
-            <p>That is what the forensic report on the attack on Südwestfalen-IT, a municipal IT service provider in Germany, records. On 18 October 2023 the attackers signed in over the VPN for the first time; there was no multi-factor authentication. By 29 October they held administrator rights in the Windows domain through which the provider served its customers. The report names an administrator password, stored in decryptable form in a Group Policy since 2014, as the most likely way there. In the end, 961 systems carried the ransom note of the Akira group.</p>
-            <p>An Assumed Breach Simulation starts where the attackers stood on 18 October: with a valid foothold inside the network. A password in a Group Policy is exactly the kind of finding it looks for before an attacker uses it.</p>
+            <p>That is what the forensic report on the attack on Südwestfalen-IT, a municipal IT service provider in Germany, records. On 18 October 2023 the attackers signed in over the VPN for the first time; there was no multi-factor authentication. By 29 October they held administrator rights in the Windows domain through which the provider served its customers. The report names an administrator password, stored in decryptable form in a Group Policy since 2014, as the most likely way there. In the end, 961 systems carried the ransom note of the Akira group.</p>
+            <p>An Assumed Breach Simulation starts where the attackers stood on 18 October: with a valid foothold inside the network. A password in a Group Policy is exactly the kind of finding it looks for before an attacker uses it.</p>
         </div>
 
-        <p class="abs-source">Source: r-tec IT Security GmbH, <a class="v-link" href="https://www.sit.nrw/fileadmin/user_upload/SIT_Incident_Response_v1.1.pdf" rel="noopener">forensic report on the security incident at Südwestfalen-IT</a> (German), version 1.1 of 19 January 2024, pp. 5, 7, 23, 24 and 26, published by Südwestfalen-IT, retrieved 10 December 2026.</p>
+        <p class="abs-source">Source: r-tec IT Security GmbH, <a class="v-link" href="https://www.sit.nrw/fileadmin/user_upload/SIT_Incident_Response_v1.1.pdf" rel="noopener">forensic report on the security incident at Südwestfalen-IT</a> (German), version 1.1 of 19 January 2024, pp. 5, 7, 23, 24 and 26, published by Südwestfalen-IT, retrieved 10 December 2026.</p>
     </div>
 </section>
 
@@ -259,13 +259,13 @@ faq:
                 <div><dt>Steps</dt><dd>Every technique with reproducible evidence, mapped to MITRE ATT&amp;CK.</dd></div>
                 <div><dt>Reach</dt><dd>Rights, systems and data at the end of the route.</dd></div>
                 <div><dt>Gaps</dt><dd>In segmentation, permissions and detection.</dd></div>
-                <div><dt>Actions</dt><dd>With owners, followed by a re-test.</dd></div>
+                <div><dt>Actions</dt><dd>With owners, followed by a <span class="abs-nobr">re-test</span>.</dd></div>
                 <div><dt>Frameworks</dt><dd>Mapped to NIS2, DORA, ISO/IEC 27001 and TISAX.</dd></div>
             </dl>
 
             <div class="abs-report-text">
                 <p>Over VPN and with a connected Field Device, a pentester additionally confirms every critical finding. In air-gapped environments there is no manual confirmation: the report from the USB export holds the findings with the agent's evidence, without confirmation by a pentester.</p>
-                <p>ABS runs once or continuously on a schedule, with a re-test after every fix. For continuous operation the Field Device stays in the network.</p>
+                <p>ABS runs once or continuously on a schedule, with a <span class="abs-nobr">re-test</span> after every fix. For continuous operation the Field Device stays in the network.</p>
             </div>
         </div>
     </div>
@@ -275,7 +275,7 @@ faq:
     <div class="abs-tlpt-inner">
         <h2 class="abs-headline abs-headline--dark">TLPT: VORNAC provides the red team</h2>
         <div class="abs-tlpt-body">
-            <p>Threat-led penetration testing under Article 26 DORA is carried out by the financial entity that the TLPT authority requires to do so. VORNAC provides the red team and meets the requirements for external testers under Article 27 DORA and Article 7 of Delegated Regulation (EU) 2025/1190; the control team receives the evidence for this during selection.</p>
+            <p>Threat-led penetration testing under Article 26 DORA is carried out by the financial entity that the TLPT authority requires to do so. VORNAC provides the red team and meets the requirements for external testers under Article 27 DORA and Article 7 of Delegated Regulation (EU) 2025/1190; the control team receives the evidence for this during selection.</p>
             <p>The TLPT is a project of its own, alongside ABS. The findings from ABS are preparation for TLPT: they show in advance how far an attacker gets inside the network.</p>
         </div>
     </div>
@@ -309,9 +309,9 @@ faq:
         <h2 class="abs-headline">Where the frameworks require it</h2>
 
         <div class="abs-body">
-            <div class="abs-table-wrap">
+            <div class="abs-table-wrap" tabindex="0" role="region" aria-label="Where the frameworks require it">
                 <table class="abs-table">
-                    <caption>As of 10 December 2026.</caption>
+                    <caption>As of 10 December 2026.</caption>
                     <thead>
                         <tr>
                             <th scope="col">Framework</th>
@@ -321,10 +321,10 @@ faq:
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row">NIS2</th><td>Section 30(2) sentence 2 nos. 6, 9 and 10 BSIG</td><td>Policies and procedures to assess the effectiveness of risk management measures; access control; multi-factor authentication</td><td>Evidence of which measures hold against an attacker inside the network and which rights an account actually reaches</td></tr>
-                        <tr><th scope="row">DORA</th><td>Articles 24 and 25 DORA, Article 24(5)</td><td>Testing programme with penetration tests and scenario-based tests; validation of remediation</td><td>Penetration tests for the testing programme; re-test as validation under Article 24(5)</td></tr>
+                        <tr><th scope="row">NIS2</th><td>Section 30(2) sentence 2 nos. 6, 9 and 10 BSIG</td><td>Policies and procedures to assess the effectiveness of risk management measures; access control; multi-factor authentication</td><td>Evidence of which measures hold against an attacker inside the network and which rights an account actually reaches</td></tr>
+                        <tr><th scope="row">DORA</th><td>Articles 24 and 25 DORA, Article 24(5)</td><td>Testing programme with penetration tests and scenario-based tests; validation of remediation</td><td>Penetration tests for the testing programme; <span class="abs-nobr">re-test</span> as validation under Article 24(5)</td></tr>
                         <tr><th scope="row">ISO/IEC 27001:2022</th><td>Annex A 8.8, 8.2 and 5.15</td><td>Management of technical vulnerabilities; privileged access rights; access control</td><td>Evidence per run that rights and access control hold against an internal attacker</td></tr>
-                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, control question 5.2.6</td><td>Technical checks of IT systems and services; identified vulnerabilities are remediated within a defined period</td><td>Documented technical check per run with finding, remediation and re-test</td></tr>
+                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, control question 5.2.6</td><td>Technical checks of IT systems and services; identified vulnerabilities are remediated within a defined period</td><td>Documented technical check per run with finding, remediation and <span class="abs-nobr">re-test</span></td></tr>
                     </tbody>
                 </table>
             </div>

@@ -1,6 +1,6 @@
 ---
 title: "Assumed Breach Simulation (ABS): Angriffssimulation im internen Netz · VORNAC"
-description: "VORNAC ABS greift das interne Netz von einem gültigen Zugang aus an und belegt jeden Schritt bis zu Domänenrechten und Daten. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team."
+description: "VORNAC ABS greift das interne Netz von einem gültigen Zugang aus an und belegt jeden Schritt bis zu Domänenrechten und Daten. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team."
 i18nKey: abs
 ogType: website
 author: andre
@@ -10,7 +10,7 @@ faq:
   - q: "Kann eine ABS den Betrieb stören?"
     a: "Der Test arbeitet ohne destruktive Verfahren, ohne Denial of Service und ohne Veränderung von Produktivdaten, in vereinbarten Zeitfenstern und mit Ausschlusslisten für Systeme, die nicht angefasst werden. Die Leitplanken sitzen auf einer Ebene, an die der Agent nicht herankommt. Beim Field Device beendet ein gezogenes Netzwerkkabel den Test sofort."
   - q: "Muss der Betriebsrat beteiligt werden?"
-    a: "Berührt die Simulation Konten und Arbeitsplätze von Mitarbeitern, kann sie als technische Einrichtung gelten, die Verhalten oder Leistung erkennen lässt; dann ist der Betriebsrat nach § 87 Abs. 1 Nr. 6 BetrVG zu beteiligen. Die Startposition besetzt ein eigens angelegtes Testkonto, nicht das Konto einer realen Person."
+    a: "Berührt die Simulation Konten und Arbeitsplätze von Mitarbeitern, kann sie als technische Einrichtung gelten, die Verhalten oder Leistung erkennen lässt; dann ist der Betriebsrat nach § 87 Abs. 1 Nr. 6 BetrVG zu beteiligen. Die Startposition besetzt ein eigens angelegtes Testkonto, nicht das Konto einer realen Person."
   - q: "Wo liegen die Ergebnisse einer ABS?"
     a: "Über VPN in der VORNAC-Plattform in deutschen Rechenzentren, mit dem Field Device auf dem Gerät im Netz des Kunden. In Air-gapped-Umgebungen verlässt nichts dieses Netz: Den Bericht holt der Kunde per sicherem USB-Export vom Gerät, ohne Bestätigung der Befunde durch einen Pentester."
   - q: "Wem gehören die Daten aus einer ABS?"
@@ -18,7 +18,8 @@ faq:
   - q: "Gibt es einen Testlauf vor Vertragsschluss?"
     a: "Ja, auch für ABS. Der Testlauf läuft über VPN aus der Cloud gegen das Netz des Interessenten, nicht mit dem Field Device."
 ---
-{# Assumed Breach Simulation (ABS), Angebotsseite, Entwurf vom 2026-12-10.
+{# Assumed Breach Simulation (ABS), Angebotsseite seit 2026-12-10,
+   veröffentlichungsreif seit 2026-12-11 (Auftrag André).
 
    Vorgaben André 2026-12-10: Zwei Wege ins Netz, VPN-Zugang aus der Cloud
    und Betrieb vor Ort mit dem Field Device. Startpunkte: freie
@@ -71,7 +72,7 @@ faq:
       "alternateName": "Assumed Breach Simulation",
       "serviceType": "Assumed Breach Simulation (interne Angriffssimulation)",
       "inLanguage": "de",
-      "description": "Interne Angriffssimulation von einem gültigen Zugang aus: Der Agent sucht den Weg zu Domänenrechten und Daten und belegt jeden Schritt mit einem Nachweis. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Ins Netz kommt der Agent über einen VPN-Zugang oder mit dem Field Device vor Ort. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team.",
+      "description": "Interne Angriffssimulation von einem gültigen Zugang aus: Der Agent sucht den Weg zu Domänenrechten und Daten und belegt jeden Schritt mit einem Nachweis. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Ins Netz kommt der Agent über einen VPN-Zugang oder mit dem Field Device vor Ort. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team.",
       "provider": { "@id": "https://www.vornac.com/#organization" },
       "areaServed": [
         { "@type": "Country", "name": "Germany" },
@@ -204,11 +205,11 @@ faq:
         <h2 class="abs-headline">Südwestfalen-IT: elf Tage von der ersten VPN-Anmeldung bis zu Administratorrechten.</h2>
 
         <div class="abs-case-body">
-            <p>So steht es im Forensikbericht zum Angriff auf die Südwestfalen-IT, einen kommunalen IT-Dienstleister. Am 18. Oktober 2023 meldeten sich die Angreifer zum ersten Mal über das VPN an; eine Multi-Faktor-Authentifizierung gab es dort nicht. Am 29. Oktober hatten sie Administratorrechte in der Windows-Domäne, über die der Dienstleister seine Kunden versorgte. Als wahrscheinlichsten Weg dorthin nennt der Bericht ein Administratorpasswort, das seit 2014 entschlüsselbar in einer Gruppenrichtlinie lag. Am Ende trugen 961 Systeme die Erpressernachricht der Gruppe Akira.</p>
-            <p>Eine Assumed Breach Simulation setzt dort an, wo die Angreifer am 18. Oktober standen: mit einem gültigen Zugang im Netz. Ein Passwort in einer Gruppenrichtlinie ist genau die Art Befund, nach der sie sucht, bevor ein Angreifer ihn nutzt.</p>
+            <p>So steht es im Forensikbericht zum Angriff auf die Südwestfalen-IT, einen kommunalen IT-Dienstleister. Am 18. Oktober 2023 meldeten sich die Angreifer zum ersten Mal über das VPN an; eine Multi-Faktor-Authentifizierung gab es dort nicht. Am 29. Oktober hatten sie Administratorrechte in der Windows-Domäne, über die der Dienstleister seine Kunden versorgte. Als wahrscheinlichsten Weg dorthin nennt der Bericht ein Administratorpasswort, das seit 2014 entschlüsselbar in einer Gruppenrichtlinie lag. Am Ende trugen 961 Systeme die Erpressernachricht der Gruppe Akira.</p>
+            <p>Eine Assumed Breach Simulation setzt dort an, wo die Angreifer am 18. Oktober standen: mit einem gültigen Zugang im Netz. Ein Passwort in einer Gruppenrichtlinie ist genau die Art Befund, nach der sie sucht, bevor ein Angreifer ihn nutzt.</p>
         </div>
 
-        <p class="abs-source">Quelle: r-tec IT Security GmbH, <a class="v-link" href="https://www.sit.nrw/fileadmin/user_upload/SIT_Incident_Response_v1.1.pdf" rel="noopener">Forensikbericht zum Sicherheitsvorfall bei der Südwestfalen-IT</a>, Version 1.1 vom 19. Januar 2024, S. 5, 7, 23, 24 und 26, veröffentlicht von der Südwestfalen-IT, abgerufen am 10. Dezember 2026.</p>
+        <p class="abs-source">Quelle: r-tec IT Security GmbH, <a class="v-link" href="https://www.sit.nrw/fileadmin/user_upload/SIT_Incident_Response_v1.1.pdf" rel="noopener">Forensikbericht zum Sicherheitsvorfall bei der Südwestfalen-IT</a>, Version 1.1 vom 19. Januar 2024, S. 5, 7, 23, 24 und 26, veröffentlicht von der Südwestfalen-IT, abgerufen am 10. Dezember 2026.</p>
     </div>
 </section>
 
@@ -292,13 +293,13 @@ faq:
                 <div><dt>Schritte</dt><dd>Jede Technik mit reproduzierbarem Nachweis, zugeordnet zu MITRE ATT&amp;CK.</dd></div>
                 <div><dt>Reichweite</dt><dd>Rechte, Systeme und Daten am Ende des Pfads.</dd></div>
                 <div><dt>Lücken</dt><dd>In Segmentierung, Rechtevergabe und Erkennung.</dd></div>
-                <div><dt>Maßnahmen</dt><dd>Mit Verantwortlichen, danach ein Re-Test.</dd></div>
+                <div><dt>Maßnahmen</dt><dd>Mit Verantwortlichen, danach ein <span class="abs-nobr">Re-Test</span>.</dd></div>
                 <div><dt>Regelwerke</dt><dd>Zuordnung zu NIS2, DORA, ISO/IEC 27001 und TISAX.</dd></div>
             </dl>
 
             <div class="abs-report-text">
                 <p>Über VPN und beim Field Device mit Verbindung bestätigt zusätzlich ein Pentester jeden kritischen Befund. In Air-gapped-Umgebungen entfällt die manuelle Bestätigung: Der Bericht vom USB-Export enthält die Befunde mit den Nachweisen des Agenten, ohne Bestätigung durch einen Pentester.</p>
-                <p>ABS läuft einmalig oder fortlaufend nach Zeitplan, mit Re-Test nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das Field Device im Netz.</p>
+                <p>ABS läuft einmalig oder fortlaufend nach Zeitplan, mit <span class="abs-nobr">Re-Test</span> nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das Field Device im Netz.</p>
             </div>
         </div>
     </div>
@@ -308,7 +309,7 @@ faq:
     <div class="abs-tlpt-inner">
         <h2 class="abs-headline abs-headline--dark">TLPT: VORNAC stellt das Red Team</h2>
         <div class="abs-tlpt-body">
-            <p>Den bedrohungsorientierten Penetrationstest nach Art. 26 DORA führt das Finanzunternehmen durch, das die TLPT-Behörde dazu verpflichtet. VORNAC stellt darin das Red Team und erfüllt die Anforderungen an externe Tester nach Art. 27 DORA und Art. 7 der Delegierten Verordnung (EU) 2025/1190; die Nachweise dazu erhält das Kontrollteam bei der Auswahl.</p>
+            <p>Den bedrohungsorientierten Penetrationstest nach Art. 26 DORA führt das Finanzunternehmen durch, das die TLPT-Behörde dazu verpflichtet. VORNAC stellt darin das Red Team und erfüllt die Anforderungen an externe Tester nach Art. 27 DORA und Art. 7 der Delegierten Verordnung (EU) 2025/1190; die Nachweise dazu erhält das Kontrollteam bei der Auswahl.</p>
             <p>Der TLPT ist ein eigenes Projekt neben ABS. Die Befunde aus ABS sind Vorbereitung auf TLPT: Sie zeigen vorher, wie weit ein Angreifer im internen Netz kommt. Was DORA an Tests im Einzelnen verlangt, steht auf der Seite <a href="{{ pageUrls['wissen-dora-resilienztests'] }}">DORA-Resilienztests</a>.</p>
         </div>
     </div>
@@ -342,9 +343,9 @@ faq:
         <h2 class="abs-headline">Einordnung in die Regelwerke</h2>
 
         <div class="abs-body">
-            <div class="abs-table-wrap">
+            <div class="abs-table-wrap" tabindex="0" role="region" aria-label="Einordnung in die Regelwerke">
                 <table class="abs-table">
-                    <caption>Stand: 10. Dezember 2026.</caption>
+                    <caption>Stand: 10. Dezember 2026.</caption>
                     <thead>
                         <tr>
                             <th scope="col">Regelwerk</th>
@@ -354,10 +355,10 @@ faq:
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row">NIS2</th><td>§ 30 Abs. 2 Satz 2 Nr. 6, 9 und 10 BSIG</td><td>Konzepte und Verfahren zur Bewertung der Wirksamkeit der Risikomanagementmaßnahmen; Zugriffskontrolle; Multi-Faktor-Authentifizierung</td><td>Nachweis, welche Maßnahmen einem Angreifer im internen Netz standhalten und welche Rechte ein Konto tatsächlich erreicht</td></tr>
-                        <tr><th scope="row">DORA</th><td>Art. 24 und 25 DORA, Art. 24 Abs. 5</td><td>Testprogramm mit Penetrationstests und szenariobasierten Tests; Validierung der Behebung</td><td>Penetrationstests für das Testprogramm; Re-Test als Validierung nach Art. 24 Abs. 5</td></tr>
+                        <tr><th scope="row">NIS2</th><td>§ 30 Abs. 2 Satz 2 Nr. 6, 9 und 10 BSIG</td><td>Konzepte und Verfahren zur Bewertung der Wirksamkeit der Risikomanagementmaßnahmen; Zugriffskontrolle; Multi-Faktor-Authentifizierung</td><td>Nachweis, welche Maßnahmen einem Angreifer im internen Netz standhalten und welche Rechte ein Konto tatsächlich erreicht</td></tr>
+                        <tr><th scope="row">DORA</th><td>Art. 24 und 25 DORA, Art. 24 Abs. 5</td><td>Testprogramm mit Penetrationstests und szenariobasierten Tests; Validierung der Behebung</td><td>Penetrationstests für das Testprogramm; <span class="abs-nobr">Re-Test</span> als Validierung nach Art. 24 Abs. 5</td></tr>
                         <tr><th scope="row">ISO/IEC 27001:2022</th><td>Anhang A 8.8, 8.2 und 5.15</td><td>Umgang mit technischen Schwachstellen; privilegierte Zugriffsrechte; Zugriffssteuerung</td><td>Beleg je Lauf, dass Rechte und Zugriffssteuerung einem internen Angreifer standhalten</td></tr>
-                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, Kontrollfrage 5.2.6</td><td>Technische Überprüfung von IT-Systemen und Diensten; erkannte Schwachstellen werden in einer festgelegten Frist behoben</td><td>Dokumentierte technische Prüfung je Lauf mit Befund, Behebung und Re-Test</td></tr>
+                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, Kontrollfrage 5.2.6</td><td>Technische Überprüfung von IT-Systemen und Diensten; erkannte Schwachstellen werden in einer festgelegten Frist behoben</td><td>Dokumentierte technische Prüfung je Lauf mit Befund, Behebung und <span class="abs-nobr">Re-Test</span></td></tr>
                     </tbody>
                 </table>
             </div>
