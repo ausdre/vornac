@@ -608,11 +608,13 @@
 }
 .abs-vpn-figure { display: block; width: 100%; height: auto; margin: 14px 0 0; }
 .abs-vf-shadow { fill: rgba(14, 17, 22, 0.12); }
-.abs-vf-t { fill: #444b59; }
-.abs-vf-l { fill: #20252e; }
-.abs-vf-r { fill: #181c23; }
-.abs-vf-e { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
-.abs-vf-led { fill: rgba(255, 255, 255, 0.55); }
+/* The VORNAC platform: two server slabs with the V of the logo on top
+   (drawn by scripts/abs-figures.py, used in both figures) */
+.abs-rk-t { fill: #444b59; }
+.abs-rk-l { fill: #20252e; }
+.abs-rk-r { fill: #181c23; }
+.abs-rk-e { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
+.abs-rk-led { fill: rgba(255, 255, 255, 0.55); }
 .abs-vf-ht { fill: #ffffff; }
 .abs-vf-hl { fill: #e4e6ea; }
 .abs-vf-hr { fill: #cfd3d9; }
@@ -667,10 +669,26 @@
 .abs-lf-shadow { fill: rgba(0, 0, 0, 0.55); }
 .abs-lf-lan { fill: none; stroke: rgba(255, 255, 255, 0.4); stroke-width: 2.2; stroke-linecap: round; }
 .abs-lf-port { fill: #0e1116; stroke: rgba(255, 255, 255, 0.4); stroke-width: 1; }
-.abs-lf-t { fill: #e6e8ec; }
-.abs-lf-l { fill: #b6bbc4; }
-.abs-lf-r { fill: #8f959f; }
-.abs-lf-e { fill: none; stroke: rgba(255, 255, 255, 0.9); stroke-width: 1; }
+/* The Field Device: a rounded body of brushed metal, lit from the upper
+   left, with the V of the logo on its lid (scripts/abs-figures.py) */
+.abs-fd-side { fill: url(#absFdSide); }
+.abs-fd-depth { fill: url(#absFdDepth); }
+.abs-fd-top { fill: url(#absFdTop); }
+.abs-fd-rim { fill: none; stroke: rgba(255, 255, 255, 0.95); stroke-width: 1; stroke-linejoin: round; }
+.abs-fd-base { fill: none; stroke: rgba(0, 0, 0, 0.5); stroke-width: 1; }
+.abs-fd-port { fill: #14171d; }
+.abs-fd-seam { fill: none; stroke: rgba(14, 17, 22, 0.16); stroke-width: 0.8; }
+.abs-fd-plug-t { fill: #5b626e; }
+.abs-fd-plug-s { fill: #3a404a; }
+.abs-fd-plug-e { fill: #2b3038; }
+.abs-fd-slot { fill: #23272f; }
+/* On the dark half the platform is a shade lighter and edged */
+.abs-link-figure .abs-rk-t { fill: #4a5261; }
+.abs-link-figure .abs-rk-l { fill: #2a303a; }
+.abs-link-figure .abs-rk-r { fill: #20252d; }
+.abs-link-figure .abs-rk-t,
+.abs-link-figure .abs-rk-l,
+.abs-link-figure .abs-rk-r { stroke: rgba(255, 255, 255, 0.14); stroke-width: 0.8; stroke-linejoin: round; }
 .abs-lf-tunnel,
 .abs-lf-tunnel-glow {
     fill: none;
@@ -685,9 +703,11 @@
 .abs-lf-lock rect { fill: var(--v-amber); }
 .abs-lf-lock,
 .abs-lf-remote { transition: opacity 0.45s ease; }
-.abs-lf-usb { opacity: 0; transform: translateX(-12px); transition: opacity 0.45s ease, transform 0.45s ease; }
-.abs-lf-usb rect:first-child { fill: #d6d9df; }
-.abs-lf-usb rect:last-child { fill: #8f959f; }
+/* The stick slides out of the slot along the right face of the device */
+.abs-lf-usb { opacity: 0; transform: translate(-10px, -5.67px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.abs-usb-top { fill: #eef0f3; }
+.abs-usb-side { fill: #bcc2ca; }
+.abs-usb-end { fill: #959ca6; }
 
 .abs-link-input:not(:checked) ~ .abs-link-figure .abs-lf-tunnel { opacity: 0.12; animation-play-state: paused; }
 .abs-link-input:not(:checked) ~ .abs-link-figure .abs-lf-tunnel-glow,
