@@ -71,13 +71,13 @@ front[2.7].extra = face_sign(9.0, 9 + TO, "office")
 
 # inner walls
 corridor_walls = {}
-for a, b in [(0, 3.0), (3.8, 4.6), (5.4, 12.4), (13.2, 14)]:          # y = 3.5
+for a, b in [(0, 3.0), (3.8, 5.6), (6.4, 12.4), (13.2, 14)]:          # y = 3.5
     corridor_walls[a] = box(a, b, 3.5 - TI / 2, 3.5 + TI / 2, 0, H, "wall")
 corridor_walls[0].extra = face_sign(1.5, 3.5 + TI / 2, "server")
-corridor_walls[5.4].extra = face_sign(6.95, 3.5 + TI / 2, "meeting") + face_sign(10.5, 3.5 + TI / 2, "accounting")
+corridor_walls[6.4].extra = face_sign(7.45, 3.5 + TI / 2, "meeting") + face_sign(10.6, 3.5 + TI / 2, "accounting")
 for a, b in [(0, 1.0), (2.9, 6.3), (7.3, 10.6), (11.6, 14)]:          # y = 5
     box(a, b, 5 - TI / 2, 5 + TI / 2, 0, H, "wall")
-box(4 - TI / 2, 4 + TI / 2, 0, 3.5 - TI / 2, 0, H, "wall")            # x = 4, server | meeting
+box(5.2 - TI / 2, 5.2 + TI / 2, 0, 3.5 - TI / 2, 0, H, "wall")        # x = 5.2, server | meeting
 box(8.5 - TI / 2, 8.5 + TI / 2, 0, 3.5 - TI / 2, 0, H, "wall")        # x = 8.5, meeting | accounting
 box(4 - TI / 2, 4 + TI / 2, 5 + TI / 2, 9, 0, H, "wall")              # x = 4, reception | office
 
@@ -102,23 +102,35 @@ def dots_on_front(b, zs, n=3):
     return "".join(out)
 
 
-# server room: six racks, two rows
-RACK = 0.62
+# server room: ten racks, seven along the back wall and three along the
+# left wall, so every label has free space beside its rack. No route stops
+# at two neighbours in a row, so on a phone, where only the systems of the
+# open start point keep their names, two names never stack.
+RACK = 0.56
+BACK_ROW = ["dc01", "dc02", "ca", "app", "sap", "backup", "backups"]
+LEFT_ROW = ["file", "share", "jump"]
 racks = {}
-for key, x0, y0 in [("dc", 0.55, 0.45), ("ca", 1.55, 0.45), ("backup", 2.55, 0.45),
-                    ("file", 0.55, 2.05), ("app", 1.55, 2.05), ("jump", 2.55, 2.05)]:
-    b = box(x0, x0 + RACK, y0, y0 + RACK, 0, 1.1, "rack")
+for i, key in enumerate(BACK_ROW):
+    x0 = 0.3 + 0.7 * i
+    b = box(x0, x0 + RACK, 0.3, 0.3 + RACK, 0, 1.1, "rack")
     b.extra = dots_on_front(b, [0.92, 0.78, 0.64])
     racks[key] = b
-# VPN gateway on the left wall of the server room
-gw = box(0.0, 0.32, 1.45, 1.95, 0.28, 0.6, "gate")
+for i, key in enumerate(LEFT_ROW):
+    y0 = 1.05 + 0.75 * i
+    b = box(0.3, 0.3 + RACK, y0, y0 + RACK, 0, 1.1, "rack")
+    b.extra = dots_on_front(b, [0.92, 0.78, 0.64])
+    racks[key] = b
 
 # meeting room: table, chairs, the Field Device and its cable
-box(5.0, 7.8, 1.0, 2.5, 0, 0.4, "table")
-for x0, y0 in [(5.35, 0.45), (6.35, 0.45), (5.35, 2.68), (6.35, 2.68), (7.25, 2.68)]:
+box(5.6, 8.05, 1.0, 2.5, 0, 0.4, "table")
+for x0, y0 in [(5.95, 0.45), (6.95, 0.45), (5.95, 2.68), (6.95, 2.68)]:
     box(x0, x0 + 0.42, y0, y0 + 0.42, 0, 0.26, "chair")
-dev = box(7.0, 7.5, 1.15, 1.65, 0.4, 0.74, "device")
-lx, ly = proj(7.38, 1.65, 0.58)
+dev = box(7.3, 7.8, 1.15, 1.65, 0.4, 0.74, "device")
+vpnbox = box(6.4, 6.95, 1.2, 1.62, 0.4, 0.6, "gate")
+vpnbox.extra = "".join(
+    '<circle class="abs-rack-led%s" cx="%.1f" cy="%.1f" r="1.1"/>' % ((" is-blink" if i == 1 else "",) + proj(6.55 + i * 0.12, 1.62, 0.5))
+    for i in range(3))
+lx, ly = proj(7.68, 1.65, 0.58)
 dev.extra = (f'<ellipse class="abs-led-halo" cx="{lx:.1f}" cy="{ly:.1f}" rx="9" ry="9" filter="url(#absSoft)"/>'
              f'<ellipse class="abs-led" cx="{lx:.1f}" cy="{ly:.1f}" rx="2.2" ry="2.6"/>')
 
@@ -242,8 +254,8 @@ def rect_floor(x0, x1, y0, y1, z=0.0):
 
 ROOMS = {
     # key: (x0, x1, y0, y1)
-    "server":     (0, 4 - TI / 2, 0, 3.5 - TI / 2),
-    "meeting":    (4 + TI / 2, 8.5 - TI / 2, 0, 3.5 - TI / 2),
+    "server":     (0, 5.2 - TI / 2, 0, 3.5 - TI / 2),
+    "meeting":    (5.2 + TI / 2, 8.5 - TI / 2, 0, 3.5 - TI / 2),
     "accounting": (8.5 + TI / 2, 14, 0, 3.5 - TI / 2),
     "corridor":   (0, 14, 3.5 + TI / 2, 5 - TI / 2),
     "reception":  (0, 4 - TI / 2, 5 + TI / 2, 9),
@@ -260,31 +272,22 @@ ws = monitors[(6.8, 5.6)]
 wsc = monitors[(10.8, 7.4)]
 NODES = {
     "dev": top_of(dev),
+    "vpn": top_of(vpnbox),
     "ws": top_of(ws),
     "wsc": top_of(wsc),
-    "gw": top_of(gw),
-    "vpn": (-2.7, (gw.y0 + gw.y1) / 2, PZ),
 }
 for k, b in racks.items():
     NODES[k] = top_of(b)
 
-# label placement per node: (dx, dy, anchor)
-LABEL_AT = {
-    "dev": (16, 4, "start"), "ws": (14, 2, "start"), "wsc": (14, 2, "start"),
-    "dc": (-14, 2, "end"), "ca": (-4, -50, "middle"), "backup": (14, 2, "start"),
-    "file": (-14, 2, "end"), "app": (-10, 26, "end"), "jump": (14, 6, "start"),
-    "gw": (0, 0, "middle"), "vpn": (0, 26, "middle"),
-}
-
 SCENARIOS = {
     # key: (nodes in order, routing between consecutive nodes, step nodes)
-    "a": (["dev", "ws", "file", "dc"], ["yx", "xy", "yx"], ["ws", "file", "dc"]),
-    "b": (["vpn", "gw", "app", "backup", "dc"], ["xy", "xy", "xy", "xy"], ["app", "backup", "dc"]),
-    "c": (["wsc", "ca", "dc", "file"], ["xy", "xy", "yx"], ["ca", "dc", "file"]),
-    "d": (["vpn", "gw", "jump", "backup"], ["xy", "xy", "yx"], ["jump", "backup"]),
+    "a": (["dev", "ws", "file", "dc01"], ["yx", "xy", "yx"], ["ws", "file", "dc01"]),
+    "b": (["vpn", "app", "backup", "dc01"], ["yx", "xy", "xy"], ["app", "backup", "dc01"]),
+    "c": (["wsc", "ca", "dc01", "file"], ["xy", "xy", "yx"], ["ca", "dc01", "file"]),
+    "d": (["vpn", "jump", "backup"], ["yx", "xy"], ["jump", "backup"]),
 }
-ROOM_OF = {"dev": "meeting", "ws": "office", "wsc": "office", "gw": "server", "dc": "server",
-           "ca": "server", "backup": "server", "file": "server", "app": "server", "jump": "server"}
+ROOM_OF = {"dev": "meeting", "vpn": "meeting", "ws": "office", "wsc": "office"}
+ROOM_OF.update({k: "server" for k in BACK_ROW + LEFT_ROW})
 
 
 def route_points(seq, how):
@@ -354,9 +357,86 @@ def room_attrs(room):
     return classes, style
 
 
+# ------------------------------------------------------- VORNAC platform
+# Outside the building, behind the meeting room: two server slabs with the
+# V of the logo on top, as in the figures of the ways section
+# (scripts/abs-figures.py). The connection runs from it to the VPN access.
+CL = 1.2                              # side of the platform; slabs as in the figures
+CLOUD = (8.1 - CL / 2, 8.1 + CL / 2, -3.1 - CL / 2, -3.1 + CL / 2)        # x0, x1, y0, y1
+CZ = [(0.0, 0.5), (0.62, 1.12)]
+cloud_slabs = [Box(CLOUD[0], CLOUD[1], CLOUD[2], CLOUD[3], z0, z1, "cloud") for z0, z1 in CZ]
+for sl in cloud_slabs:
+    sl.extra = "".join('<circle class="abs-rack-led" cx="%.1f" cy="%.1f" r="1.2"/>' % proj(CLOUD[0] + 0.19 + i * 0.15, CLOUD[3], (sl.z0 + sl.z1) / 2)
+                       for i in range(2))
+
+V_PATH = "M0 0h50.1l67 126L187.09 0h49L114.06 207.74z"
+V_CUT = ('x1="339.35" x2="339.35" y1="894.62" y2="1102.62" '
+         'gradientTransform="matrix(.48429 -.87489 1.06616 .90262 -1217.88 -510.577)" gradientUnits="userSpaceOnUse"')
+
+
+V_PTS = [(0, 0), (50.1, 0), (117.1, 126), (187.09, 0), (236.09, 0), (114.06, 207.74)]
+KV = 0.5 / C      # a mark lying on the top face along its diagonals: squashed by 0.5 / cos 30
+
+
+def v_fit(hw, hh, margin=0.8):
+    """Largest V on a top face (half width hw, half height hh of the
+    rhombus), with every corner of the V inside `margin` of the face. The
+    V may sit a little low: its arms are widest at the top, and the face
+    is widest across the middle. Returns (width, vertical offset)."""
+    best = (0.0, 0.0)
+    for i in range(-40, 41):
+        d = hh * i / 100.0
+        lo, hi = 0.0, 4 * hw
+        for _ in range(40):
+            w = (lo + hi) / 2
+            s = w / 236.09
+            ok = all(abs((u - 118.05) * s) / hw + abs((v - 103.87) * s * KV + d) / hh <= margin for u, v in V_PTS)
+            lo, hi = (w, hi) if ok else (lo, w)
+        if lo > best[0] + 1e-6:
+            best = (lo, d)
+    return best
+
+
+def v_on_top(cx, cy, width):
+    """The V of the logo with its cut, lying on a top face (white file)."""
+    s = width / 236.09
+    stops = "".join('<stop offset="%s" stop-color="#fff"%s/>' % (o, a) for o, a in
+                    (("0", ""), (".26", ""), (".52", ""), (".7", ' stop-opacity=".04"'), (".88", ' stop-opacity="0"'), (".88", ""), ("1", "")))
+    return ('<g class="abs-cloud-v" transform="translate(%.1f,%.1f) scale(%.5f,%.5f) translate(-118.05,-103.87)">'
+            '<linearGradient id="absPlanV" %s>%s</linearGradient><path fill="url(#absPlanV)" d="%s"/></g>'
+            % (cx, cy, s, s * KV, V_CUT, stops, V_PATH))
+
+
+ccx, ccy = proj((CLOUD[0] + CLOUD[1]) / 2, (CLOUD[2] + CLOUD[3]) / 2, CZ[-1][1])
+v_w, v_d = v_fit(CL * C * S, CL * 0.5 * S)
+cloud_svg = ('<g class="abs-cloud">'
+             + "".join(box_svg(sl) for sl in cloud_slabs)
+             + v_on_top(ccx, ccy + v_d, v_w)
+             + "</g>")
+gx, gy = proj((CLOUD[0] + CLOUD[1]) / 2, (CLOUD[2] + CLOUD[3]) / 2, 0)
+cloud_shadow = '<ellipse class="abs-cloud-shadow" cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" filter="url(#absSoft)"/>' % (
+    gx, gy + 4, (CLOUD[1] - CLOUD[0]) * C * S * 1.1, (CLOUD[1] - CLOUD[0]) * 0.5 * S * 0.9)
+
+# the connection: it starts behind the platform (drawn over it) and comes
+# out on its left, runs low below the labels of the server room and lands
+# on the VPN access from the upper right, apart from the first leg of the
+# routes that start there
+l0 = proj((CLOUD[0] + CLOUD[1]) / 2, (CLOUD[2] + CLOUD[3]) / 2, 0.6)
+l3 = proj(*NODES["vpn"])
+l1 = (l0[0] - 42, l0[1] - 34)
+l2 = (l3[0] + 52, l3[1] - 36)
+link_d = "M%.1f,%.1f C%.1f,%.1f %.1f,%.1f %.1f,%.1f" % (l0 + l1 + l2 + l3)
+lm = tuple(0.125 * a + 0.375 * b + 0.375 * c + 0.125 * d for a, b, c, d in zip(l0, l1, l2, l3))
+link_svg = ('<g class="abs-link-plan">'
+            '<path class="abs-link-glow" d="%s" filter="url(#absSoft)"/>'
+            '<path class="abs-link-line" d="%s"/>'
+            '<g class="abs-link-lock" transform="translate(%.1f,%.1f)"><path d="M-5,0 V-4 A5,5 0 0 1 5,-4 V0"/>'
+            '<rect x="-7.5" y="0" width="15" height="11" rx="2"/></g></g>') % (link_d, link_d, lm[0], lm[1] - 5.5)
+
 # ------------------------------------------------------------- assemble
 parts = []
-corner_pts = [p for b in boxes for p in b.corners()] + [proj(*NODES["vpn"])]
+corner_pts = [p for b in boxes for p in b.corners()]
+corner_pts += [p for sl in cloud_slabs for p in sl.corners()] + [(lm[0], lm[1] - 16)]
 for r in routes.values():
     for seg in r["d"][1:].split(" L"):
         x, y = seg.split(",")
@@ -412,27 +492,27 @@ def start_ring(key, b, r=0.62):
     return ('<ellipse class="abs-startring" data-s="%s" cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f"/>'
             % (" ".join(starts), cx, cy, r * C * S * 1.15, r * 0.5 * S * 1.15))
 
-# cable from the socket to the Field Device
-sx0, sy0 = proj(7.25, 0.0, 0.18)
-sx1, sy1 = proj(7.25, 1.15, 0.5)
-cx_, cy_ = proj(7.25, 0.6, 0.02)
-cable = '<path class="abs-cable" d="M%.1f,%.1f Q%.1f,%.1f %.1f,%.1f"/>' % (sx0, sy0, cx_, cy_, sx1, sy1)
-socket = poly([proj(7.12, 0.0, 0.1), proj(7.38, 0.0, 0.1), proj(7.38, 0.0, 0.26), proj(7.12, 0.0, 0.26)], "abs-socket")
+# cables from the wall sockets to the Field Device and to the VPN access
+def socket_cable(x, y_dev, z_dev):
+    sx0, sy0 = proj(x, 0.0, 0.18)
+    sx1, sy1 = proj(x, y_dev, z_dev)
+    cx_, cy_ = proj(x, y_dev / 2, 0.02)
+    return (poly([proj(x - 0.13, 0.0, 0.1), proj(x + 0.13, 0.0, 0.1), proj(x + 0.13, 0.0, 0.26), proj(x - 0.13, 0.0, 0.26)], "abs-socket")
+            + '<path class="abs-cable" d="M%.1f,%.1f Q%.1f,%.1f %.1f,%.1f"/>' % (sx0, sy0, cx_, cy_, sx1, sy1))
 
 # boxes in depth order; the cable goes in right before the device
 for b in depth_sort(boxes):
     if b is dev:
-        parts.append(socket + cable + start_ring("dev", dev))
+        parts.append(socket_cable(7.55, 1.15, 0.5) + start_ring("dev", dev))
+    if b is vpnbox:
+        parts.append(socket_cable(6.68, 1.2, 0.48) + start_ring("vpn", vpnbox))
     if b is wsc:
         parts.append(start_ring("wsc", wsc, 0.46))
     parts.append(box_svg(b))
 
 
-# the VPN access outside the building
-vx, vy = proj(*NODES["vpn"])
-cls, st = on_attrs("vpn")
-parts.append('<g class="abs-vpn %s is-start-e" style="%s"><circle class="abs-vpn-ring" cx="%.1f" cy="%.1f" r="13"/><circle class="abs-vpn-core" cx="%.1f" cy="%.1f" r="5"/></g>' % (
-    " ".join(cls), ";".join(st), vx, vy, vx, vy))
+# the VORNAC platform outside and its connection to the VPN access
+parts.append(cloud_shadow + link_svg + cloud_svg)
 
 # routes: glow, line, travelling pulse
 parts.append('<g class="abs-routes">')
@@ -444,7 +524,7 @@ parts.append("</g>")
 
 # node marks where the route touches a device (lit in order)
 parts.append('<g class="abs-hits">')
-for key in ("dev", "ws", "wsc", "gw", "dc", "ca", "backup", "file", "app", "jump"):
+for key in NODES:
     cls, st = on_attrs(key)
     if not cls:
         continue
@@ -456,11 +536,14 @@ parts.append("</g>")
 # labels with their step numbers: one group per node, one number per scenario
 TAG_AT = {
     # node: (dx, dy of the number from the node top, side of the text)
-    "dev": (15, 0, "r"), "ws": (13, 0, "r"), "wsc": (13, 0, "r"),
-    "dc": (-13, 0, "l"), "file": (-13, 0, "l"), "ca": (0, -34, "r"),
-    "backup": (13, 0, "r"), "app": (9, 25, "r"), "jump": (13, 4, "r"),
-    "vpn": (-8, 0, "l"),
+    "dev": (13, 0, "r"), "vpn": (-13, 0, "l"), "ws": (12, 0, "r"), "wsc": (12, 0, "r"),
 }
+# Back row: up and to the right, above the top of the next rack and clear
+# of the routes that run along the tops (b). Left row: up and to the left,
+# above the route that runs along the row (a) and clear of the riser of the
+# rack in front (d).
+TAG_AT.update({k: (10, -10, "r") for k in BACK_ROW})
+TAG_AT.update({k: (-13, -10, "l") for k in LEFT_ROW})
 parts.append('<g class="abs-tags">')
 for key, (dx, dy, side) in TAG_AT.items():
     cls, st = on_attrs(key)
@@ -470,19 +553,23 @@ for key, (dx, dy, side) in TAG_AT.items():
         cls.append("is-start-e")
     if key in ("dev", "vpn"):
         cls.append("is-way")
+    if key in racks:
+        cls.append("is-sys")
     x, y, z = NODES[key]
     nx, ny = proj(x, y, z)
     bx, by = nx + dx, ny + dy
     inner = []
+    # the number sits one unit below the middle of its name, so it clears
+    # the name of the rack behind (racks are 10.5 units apart on screen)
     for s, r in routes.items():
         if key in r["steps"]:
             n = r["steps"].index(key) + 1
-            inner.append('<g class="abs-num" data-s="%s"><circle cx="%.1f" cy="%.1f" r="8.5"/><text x="%.1f" y="%.1f" text-anchor="middle">%d</text></g>' % (s, bx, by, bx, by + 0.6, n))
-    if starts and key != "vpn":
-        inner.append('<circle class="abs-num-start" data-s="%s" cx="%.1f" cy="%.1f" r="5.5"/>' % (" ".join(starts), bx, by))
-    tx = bx + 13 if side == "r" else bx - 13
+            inner.append('<g class="abs-num" data-s="%s"><circle cx="%.1f" cy="%.1f" r="7"/><text x="%.1f" y="%.1f" text-anchor="middle">%d</text></g>' % (s, bx, by + 1, bx, by + 1.5, n))
+    if starts:
+        inner.append('<circle class="abs-num-start" data-s="%s" cx="%.1f" cy="%.1f" r="4.6"/>' % (" ".join(starts), bx, by + 1))
+    tx = bx + 10.5 if side == "r" else bx - 10.5
     anchor = "start" if side == "r" else "end"
-    inner.append('<text class="abs-tag-text" x="%.1f" y="%.1f" text-anchor="%s">{{ P.n_%s }}</text>' % (tx, by + 0.6, anchor, key))
+    inner.append('<text class="abs-tag-text is-%s" x="%.1f" y="%.1f" text-anchor="%s">{{ P.n_%s }}</text>' % (side, tx, by + 0.6, anchor, key))
     parts.append('<g class="abs-tag %s" style="%s">%s</g>' % (" ".join(cls), ";".join(st), "".join(inner)))
 parts.append("</g>")
 
@@ -505,7 +592,11 @@ HEADER = r"""{# ABS plan: an office drawn as a sectional model, seen from above 
    Used by the hero of /abs and /en/abs. The page sets data-active on the
    figure (a, b, c, d or e, the start point that is open); /abs.css draws
    the route of that start point, lights the devices it reaches in order
-   (--ta .. --td carry the times) and shows their labels and step numbers.
+   (--ta .. --td carry the times) and shows their step numbers. Every
+   system keeps its name in view, dimmed; the route lights its own. The
+   VPN access stands in the meeting room next to the Field Device, and the
+   VORNAC platform (with the V of the logo) reaches it from outside over a
+   connection, as in the figures of the ways section (André 2026-12-11).
    e (own scenario) has no route: the start points glow instead.
    Without JavaScript the figure keeps data-active="a".
 
@@ -517,16 +608,18 @@ HEADER = r"""{# ABS plan: an office drawn as a sectional model, seen from above 
     server: "Serverraum", meeting: "Besprechung", accounting: "Buchhaltung",
     corridor: "Flur", reception: "Empfang", office: "Großraumbüro",
     n_dev: "Field Device", n_ws: "Arbeitsplatz", n_wsc: "Arbeitsplatz",
-    n_dc: "Domain Controller", n_ca: "Zertifikatsdienst", n_backup: "Backup-Server",
-    n_file: "Dateiserver", n_app: "App-Server", n_jump: "Verwaltungsserver", n_vpn: "VPN-Zugang"
+    n_dc01: "DC01", n_dc02: "DC02", n_ca: "Zertifikatsdienst", n_sap: "SAP", n_app: "App-Server",
+    n_backup: "Backup-Server", n_backups: "Backups", n_file: "Dateiserver", n_share: "Filesharing",
+    n_jump: "Verwaltungsserver", n_vpn: "VPN-Zugang"
   },
   en: {
     figure: "Attack routes through a drawn office: from the start point across the systems reached to the target.",
     server: "Server room", meeting: "Meeting room", accounting: "Accounting",
     corridor: "Corridor", reception: "Reception", office: "Open office",
     n_dev: "Field Device", n_ws: "Workstation", n_wsc: "Workstation",
-    n_dc: "Domain controller", n_ca: "Certificate services", n_backup: "Backup server",
-    n_file: "File server", n_app: "App server", n_jump: "Management server", n_vpn: "VPN access"
+    n_dc01: "DC01", n_dc02: "DC02", n_ca: "Certificate services", n_sap: "SAP", n_app: "App server",
+    n_backup: "Backup server", n_backups: "Backups", n_file: "File server", n_share: "File sharing",
+    n_jump: "Management server", n_vpn: "VPN access"
   }
 } %}
 {% set P = PLAN[locale] or PLAN.en %}

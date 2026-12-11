@@ -144,7 +144,7 @@ faq:
                     <ol class="abs-start-steps">
                         <li>Ein Arbeitsplatz fragt im Netz nach einem Namen, den kein Server kennt. Der Agent antwortet und erhält dafür den Passwort-Hash des angemeldeten Kontos. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>LLMNR-Spoofing</span></li>
                         <li>Den Hash reicht er an den Dateiserver weiter, der keine Signierung verlangt. Dort hat das Konto Administratorrechte. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>NTLM-Relay</span></li>
-                        <li>Im Speicher des Dateiservers liegt die Anmeldung eines Domänenadministrators. Mit ihr meldet sich der Agent am Domain Controller an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Credential Dumping</span></li>
+                        <li>Im Speicher des Dateiservers liegt die Anmeldung eines Domänenadministrators. Mit ihr meldet sich der Agent am Domain Controller DC01 an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Credential Dumping</span></li>
                     </ol>
                     <p class="abs-start-result">Ergebnis: Domänenadministrator, ohne ein einziges Passwort zu kennen.</p>
                 </div>
@@ -157,7 +157,7 @@ faq:
                     <ol class="abs-start-steps">
                         <li>Mit dem Konto fordert er ein Kerberos-Ticket für das Dienstkonto des App-Servers an und errät dessen Passwort offline. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Kerberoasting</span></li>
                         <li>Dasselbe Dienstkonto ist Administrator auf dem Backup-Server.</li>
-                        <li>In den Sicherungen liegt die Datenbank des Domain Controllers mit den Passwort-Hashes aller Konten. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>NTDS.dit</span></li>
+                        <li>In den Sicherungen liegt die Datenbank des Domain Controllers DC01 mit den Passwort-Hashes aller Konten. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>NTDS.dit</span></li>
                     </ol>
                     <p class="abs-start-result">Ergebnis: alle Konten der Domäne, über den Umweg der Datensicherung.</p>
                 </div>
@@ -169,7 +169,7 @@ faq:
                     <p class="abs-start-intro">Ein Rechner im Großraumbüro, auf dem ein Angreifer schon läuft, etwa nach einem geöffneten Anhang.</p>
                     <ol class="abs-start-steps">
                         <li>Vom Rechner aus fragt der Agent beim Zertifikatsdienst ein Zertifikat an. Die Vorlage erlaubt, den Namen selbst einzutragen, also den eines Administrators. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>AD CS, ESC1</span></li>
-                        <li>Mit dem Zertifikat meldet er sich am Domain Controller als dieser Administrator an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>PKINIT</span></li>
+                        <li>Mit dem Zertifikat meldet er sich am Domain Controller DC01 als dieser Administrator an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>PKINIT</span></li>
                         <li>Als Administrator liest er jede Freigabe des Dateiservers, auch die der Personalabteilung.</li>
                     </ol>
                     <p class="abs-start-result">Ergebnis: Zugriff auf alle Dateien, ohne ein Passwort zu knacken.</p>

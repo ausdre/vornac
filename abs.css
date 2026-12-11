@@ -290,6 +290,11 @@
 .m-rack .f-t { fill: #444b59; }
 .m-rack .f-l { fill: #20252e; }
 .m-rack .f-r { fill: #191d24; }
+.m-cloud .f-t { fill: #4a5261; }
+.m-cloud .f-l { fill: #2a303a; }
+.m-cloud .f-r { fill: #20252d; }
+.m-cloud .f-e { stroke: rgba(255, 255, 255, 0.35); }
+.abs-cloud-shadow { fill: rgba(0, 0, 0, 0.6); }
 .m-gate .f-t { fill: #4c5363; }
 .m-gate .f-l { fill: #272c36; }
 .m-gate .f-r { fill: #1e222a; }
@@ -344,9 +349,17 @@
     50%      { opacity: 1; }
 }
 
-/* VPN access outside the building */
-.abs-vpn-ring { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; transition: stroke 0.4s ease; }
-.abs-vpn-core { fill: rgba(255, 255, 255, 0.32); transition: fill 0.4s ease; }
+/* The connection from the VORNAC platform outside to the VPN access in the
+   meeting room: quiet until a start point over VPN is open */
+.abs-link-plan { opacity: 0.3; transition: opacity 0.4s ease; }
+.abs-link-line,
+.abs-link-glow { fill: none; stroke: var(--v-amber); stroke-linecap: round; }
+.abs-link-line { stroke-width: 2.2; stroke-dasharray: 7 7; animation: abs-flow 1.1s linear infinite; animation-play-state: paused; }
+.abs-link-glow { stroke-width: 7; opacity: 0.35; }
+.abs-link-lock path { fill: none; stroke: var(--v-amber); stroke-width: 2; }
+.abs-link-lock rect { fill: var(--v-amber); }
+.abs-plan:is([data-active="b"], [data-active="d"], [data-active="e"]) .abs-link-plan { opacity: 1; }
+.abs-plan:is([data-active="b"], [data-active="d"], [data-active="e"]) .abs-link-line { animation-play-state: running; }
 
 /* ---- Route of the active start point ---- */
 .abs-route,
@@ -392,22 +405,24 @@
 .abs-hit { fill: #0e1116; stroke: var(--v-amber); stroke-width: 2; opacity: 0; transition: opacity 0.35s ease; }
 .abs-glow { opacity: 0; transition: opacity 0.7s ease; }
 .abs-tag { opacity: 0; transition: opacity 0.35s ease; }
-.abs-tag.is-way { opacity: 0.45; }
+/* Every system keeps its name in view, dimmed; the route lights its own */
+.abs-tag.is-way { opacity: 0.6; }
+.abs-tag.is-sys { opacity: 0.5; }
 .abs-tag-text {
     font-family: var(--v-sans);
-    font-size: 13.5px;
+    font-size: 10px;
     font-weight: 600;
     dominant-baseline: central;
     fill: rgba(255, 255, 255, 0.92);
     paint-order: stroke;
     stroke: #0e1116;
-    stroke-width: 4px;
+    stroke-width: 3.2px;
     stroke-linejoin: round;
 }
 .abs-num,
 .abs-num-start { display: none; }
 .abs-num circle { fill: var(--v-amber); }
-.abs-num text { font-family: var(--v-display); font-size: 12.5px; font-weight: 800; fill: #0e1116; dominant-baseline: central; }
+.abs-num text { font-family: var(--v-display); font-size: 10.5px; font-weight: 800; fill: #0e1116; dominant-baseline: central; }
 .abs-num-start { fill: #0e1116; stroke: var(--v-amber); stroke-width: 2.2; }
 .abs-startring { fill: none; stroke: var(--v-amber); stroke-width: 1.6; opacity: 0; transition: opacity 0.4s ease; }
 /* Room names on the walls and on the reception floor */
@@ -441,17 +456,13 @@
 .abs-plan[data-active="d"] [data-s~="d"].abs-num-start,
 .abs-plan[data-active="e"] [data-s~="e"].abs-num-start { display: inline; }
 .abs-plan[data-active="a"] .abs-startring[data-s~="a"],
+.abs-plan[data-active="b"] .abs-startring[data-s~="b"],
 .abs-plan[data-active="c"] .abs-startring[data-s~="c"],
+.abs-plan[data-active="d"] .abs-startring[data-s~="d"],
 .abs-plan[data-active="e"] .abs-startring[data-s~="e"] {
     opacity: 1;
     animation: abs-ring 2.6s ease-in-out infinite;
 }
-.abs-plan[data-active="b"] .abs-vpn.on-b .abs-vpn-ring,
-.abs-plan[data-active="d"] .abs-vpn.on-d .abs-vpn-ring,
-.abs-plan[data-active="e"] .abs-vpn .abs-vpn-ring { stroke: var(--v-amber); }
-.abs-plan[data-active="b"] .abs-vpn.on-b .abs-vpn-core,
-.abs-plan[data-active="d"] .abs-vpn.on-d .abs-vpn-core,
-.abs-plan[data-active="e"] .abs-vpn .abs-vpn-core { fill: var(--v-amber); }
 @keyframes abs-ring {
     0%, 100% { opacity: 0.35; }
     50%      { opacity: 1; }
@@ -460,10 +471,15 @@
 @media (max-width: 640px) {
     /* The drawing goes nearly edge to edge. */
     .abs-plan { margin: 0 -18px; }
-    .abs-tag-text { font-size: 21px; stroke-width: 6px; }
-    .abs-num circle { r: 13px; }
-    .abs-num text { font-size: 18px; }
-    .abs-num-start { r: 8px; stroke-width: 3px; }
+    .abs-tag-text { font-size: 18px; stroke-width: 5.5px; }
+    .abs-tag-text.is-r { transform: translateX(6px); }
+    .abs-tag-text.is-l { transform: translateX(-6px); }
+    /* Ten names do not fit side by side at a size a phone can read: here
+       only the systems of the open start point keep theirs. */
+    .abs-tag.is-sys { opacity: 0; }
+    .abs-num circle { r: 12px; }
+    .abs-num text { font-size: 16px; }
+    .abs-num-start { r: 7px; stroke-width: 3px; }
     .abs-sign { font-size: 11px; }
     .abs-room { font-size: 15px; }
 }
@@ -473,7 +489,7 @@
     .abs-plan .abs-route,
     .abs-plan .abs-route-glow { animation: none !important; stroke-dashoffset: 0; }
     .abs-plan .abs-route-pulse { display: none; }
-    .abs-plan :is(.abs-hit, .abs-tag, .abs-glow, .abs-startring) { transition: none !important; animation: none !important; }
+    .abs-plan :is(.abs-hit, .abs-tag, .abs-glow, .abs-startring, .abs-link-plan, .abs-link-line) { transition: none !important; animation: none !important; }
 }
 
 /* ============================================ */
