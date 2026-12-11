@@ -18,6 +18,11 @@
 /* ============================================ */
 
 .abs-anchor { scroll-margin-top: 96px; }
+
+/* Running text on this page ends without a lone word on its last line
+   ("Re-" / "Test."); rules that set text-wrap themselves win */
+:is(.abs-hero, .abs-case, .abs-ways, .abs-section, .abs-tlpt, .abs-cta) :is(p, li, dd) { text-wrap: pretty; }
+
 .abs-sr {
     position: absolute;
     width: 1px;
@@ -419,11 +424,9 @@
     stroke-width: 3.2px;
     stroke-linejoin: round;
 }
-.abs-num,
-.abs-num-start { display: none; }
+.abs-num { display: none; }
 .abs-num circle { fill: var(--v-amber); }
 .abs-num text { font-family: var(--v-display); font-size: 10.5px; font-weight: 800; fill: #0e1116; dominant-baseline: central; }
-.abs-num-start { fill: #0e1116; stroke: var(--v-amber); stroke-width: 2.2; }
 .abs-startring { fill: none; stroke: var(--v-amber); stroke-width: 1.6; opacity: 0; transition: opacity 0.4s ease; }
 /* Room names on the walls and on the reception floor */
 .abs-sign,
@@ -449,12 +452,7 @@
 .abs-plan[data-active="a"] [data-s="a"].abs-num,
 .abs-plan[data-active="b"] [data-s="b"].abs-num,
 .abs-plan[data-active="c"] [data-s="c"].abs-num,
-.abs-plan[data-active="d"] [data-s="d"].abs-num,
-.abs-plan[data-active="a"] [data-s~="a"].abs-num-start,
-.abs-plan[data-active="b"] [data-s~="b"].abs-num-start,
-.abs-plan[data-active="c"] [data-s~="c"].abs-num-start,
-.abs-plan[data-active="d"] [data-s~="d"].abs-num-start,
-.abs-plan[data-active="e"] [data-s~="e"].abs-num-start { display: inline; }
+.abs-plan[data-active="d"] [data-s="d"].abs-num { display: inline; }
 .abs-plan[data-active="a"] .abs-startring[data-s~="a"],
 .abs-plan[data-active="b"] .abs-startring[data-s~="b"],
 .abs-plan[data-active="c"] .abs-startring[data-s~="c"],
@@ -472,14 +470,13 @@
     /* The drawing goes nearly edge to edge. */
     .abs-plan { margin: 0 -18px; }
     .abs-tag-text { font-size: 18px; stroke-width: 5.5px; }
-    .abs-tag-text.is-r { transform: translateX(6px); }
-    .abs-tag-text.is-l { transform: translateX(-6px); }
+    .has-num .abs-tag-text.is-r { transform: translateX(6px); }
+    .has-num .abs-tag-text.is-l { transform: translateX(-6px); }
     /* Ten names do not fit side by side at a size a phone can read: here
        only the systems of the open start point keep theirs. */
     .abs-tag.is-sys { opacity: 0; }
     .abs-num circle { r: 12px; }
     .abs-num text { font-size: 16px; }
-    .abs-num-start { r: 7px; stroke-width: 3px; }
     .abs-sign { font-size: 11px; }
     .abs-room { font-size: 15px; }
 }
@@ -599,8 +596,11 @@
     height: 10px;
     background: var(--v-amber);
 }
-.abs-way-actions { text-align: center; margin-top: 36px; }
-.abs-way-rest > .abs-way-actions:first-child { margin-top: 4px; }
+/* The last row holds figure and button; the button sits at its foot, so
+   the buttons of both halves stand on one line whatever the switch shows */
+.abs-way-rest { display: flex; flex-direction: column; }
+.abs-way-actions { text-align: center; margin-top: auto; padding-top: 36px; }
+.abs-way-rest > .abs-way-actions:first-child { padding-top: 4px; }
 .abs-way--device .abs-way-headline { color: #fff; }
 .abs-way--device .abs-way-sub { color: rgba(255, 255, 255, 0.68); }
 .abs-way--device .abs-way-list li { color: rgba(255, 255, 255, 0.9); }
@@ -786,6 +786,7 @@
     margin: 0 auto;
     font-weight: 500;
     text-align: center;
+    text-wrap: balance;
 }
 .abs-body { margin-top: 56px; }
 .abs-body--narrow { max-width: 820px; margin-left: auto; margin-right: auto; }
@@ -1001,7 +1002,9 @@ a.abs-offer:focus-visible .v-arrow-link::after { transform: translateX(3px); }
     line-height: 1.6;
     color: var(--v-ink-2);
     text-align: center;
+    text-wrap: balance;
 }
+.abs-note .v-link { white-space: nowrap; }
 
 @media (max-width: 768px) {
     .abs-case-inner { padding: 72px 24px 64px; }
@@ -1119,6 +1122,7 @@ a.abs-offer:focus-visible .v-arrow-link::after { transform: translateX(3px); }
     text-wrap: balance;
 }
 .abs-cta-sub {
+    text-wrap: balance;
     font-size: 18px;
     line-height: 1.55;
     color: rgba(255, 255, 255, 0.68);
