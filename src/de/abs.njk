@@ -138,14 +138,15 @@ faq:
             <h2 class="abs-starts-headline">Wo der Angriff beginnt</h2>
             <p class="abs-starts-sub">Vier Startpunkte mit je einem Beispielpfad, dazu ein eigener.</p>
 
-            <details class="abs-start" name="abs-start" data-s="a" open>
+            <details class="abs-start" name="abs-start" data-s="a">
                 <summary>Freie Netzwerkdose</summary>
                 <div class="abs-start-panel">
                     <p class="abs-start-intro">Das Field Device steckt in einer freien Netzwerkdose im Besprechungsraum, ohne Zugangsdaten.</p>
                     <ol class="abs-start-steps">
                         <li>Ein Arbeitsplatz fragt im Netz nach einem Namen, den kein Server kennt. Der Agent antwortet und erhält dafür den Passwort-Hash des angemeldeten Kontos. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>LLMNR-Spoofing</span></li>
                         <li>Den Hash reicht er an den Dateiserver weiter, der keine Signierung verlangt. Dort hat das Konto Administratorrechte. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>NTLM-Relay</span></li>
-                        <li>Im Speicher des Dateiservers liegt die Anmeldung eines Domänenadministrators. Mit ihr meldet sich der Agent am Domain Controller DC01 an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Credential Dumping</span></li>
+                        <li>Im Speicher des Dateiservers liegt die Anmeldung eines Serveradministrators. Mit ihr meldet sich der Agent am Verwaltungsserver an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Credential Dumping</span></li>
+                        <li>Dort ist ein Domänenadministrator angemeldet. Mit dessen Kerberos-Ticket erreicht der Agent den Domain Controller DC01. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Pass-the-Ticket</span></li>
                     </ol>
                     <p class="abs-start-result">Ergebnis: Domänenadministrator, ohne ein einziges Passwort zu kennen.</p>
                 </div>
@@ -158,20 +159,20 @@ faq:
                     <ol class="abs-start-steps">
                         <li>Mit dem Konto fordert er ein Kerberos-Ticket für das Dienstkonto des App-Servers an und errät dessen Passwort offline. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Kerberoasting</span></li>
                         <li>Dasselbe Dienstkonto ist Administrator auf dem Backup-Server.</li>
-                        <li>In den Sicherungen liegt die Datenbank des Domain Controllers DC01 mit den Passwort-Hashes aller Konten. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>NTDS.dit</span></li>
+                        <li>Von dort erreicht er den Speicher der Backups. Darin liegt die Datenbank der Domain Controller mit den Passwort-Hashes aller Konten. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>NTDS.dit</span></li>
                     </ol>
                     <p class="abs-start-result">Ergebnis: alle Konten der Domäne, über den Umweg der Datensicherung.</p>
                 </div>
             </details>
 
-            <details class="abs-start" name="abs-start" data-s="c">
+            <details class="abs-start" name="abs-start" data-s="c" open>
                 <summary>Übernommener Arbeitsplatz</summary>
                 <div class="abs-start-panel">
-                    <p class="abs-start-intro">Ein Rechner im Großraumbüro, auf dem ein Angreifer schon läuft, etwa nach einem geöffneten Anhang.</p>
+                    <p class="abs-start-intro">Ein Rechner in der Buchhaltung, auf dem ein Angreifer schon läuft, etwa nach einem geöffneten Anhang.</p>
                     <ol class="abs-start-steps">
                         <li>Vom Rechner aus fragt der Agent beim Zertifikatsdienst ein Zertifikat an. Die Vorlage erlaubt, den Namen selbst einzutragen, also den eines Administrators. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>AD CS, ESC1</span></li>
-                        <li>Mit dem Zertifikat meldet er sich am Domain Controller DC01 als dieser Administrator an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>PKINIT</span></li>
-                        <li>Als Administrator liest er jede Freigabe des Dateiservers, auch die der Personalabteilung.</li>
+                        <li>Mit dem Zertifikat meldet er sich am Domain Controller DC02 als dieser Administrator an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>PKINIT</span></li>
+                        <li>Als Administrator liest er jede Freigabe im Filesharing, auch die der Personalabteilung.</li>
                     </ol>
                     <p class="abs-start-result">Ergebnis: Zugriff auf alle Dateien, ohne ein Passwort zu knacken.</p>
                 </div>
@@ -183,9 +184,11 @@ faq:
                     <p class="abs-start-intro">Der VPN-Zugang eines IT-Dienstleisters, der die Server aus der Ferne betreut.</p>
                     <ol class="abs-start-steps">
                         <li>Mit dem Konto des Dienstleisters meldet sich der Agent am Verwaltungsserver an und liest dort den Hash des lokalen Administrators aus. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Credential Dumping</span></li>
-                        <li>Auf allen Servern gilt dasselbe lokale Administratorpasswort. Der Hash öffnet auch den Backup-Server. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Pass-the-Hash</span></li>
+                        <li>Auf allen Servern gilt dasselbe lokale Administratorpasswort. Der Hash öffnet den Dateiserver. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Pass-the-Hash</span></li>
+                        <li>Mit demselben Hash meldet er sich am SAP-Server an.</li>
+                        <li>Auch der Speicher der Backups nimmt den Hash an.</li>
                     </ol>
-                    <p class="abs-start-result">Ergebnis: Schreibrechte auf alle Sicherungen, die ein Erpresser zuerst löschen würde. Im Test wird nichts gelöscht.</p>
+                    <p class="abs-start-result">Ergebnis: Administrator auf Dateiserver und SAP-Server, dazu Schreibrechte auf alle Sicherungen, die ein Erpresser zuerst löschen würde. Im Test wird nichts gelöscht.</p>
                 </div>
             </details>
 

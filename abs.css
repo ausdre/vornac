@@ -332,7 +332,8 @@
 
 .abs-floor { fill: #161a22; }
 .abs-floor--corridor { fill: #12161c; }
-.abs-floor--server { fill: #141a24; }
+.abs-floor--server,
+.abs-floor--backup { fill: #141a24; }
 .abs-tiles { fill: none; stroke: rgba(255, 255, 255, 0.05); stroke-width: 1; }
 .abs-mat { fill: #1e232c; }
 .abs-shadow-shape { fill: rgba(0, 0, 0, 0.62); }
@@ -357,7 +358,7 @@
 }
 
 /* The connection from the VORNAC platform outside to the VPN access in the
-   meeting room: quiet until a start point over VPN is open */
+   corner of the server room: quiet until a start point over VPN is open */
 .abs-link-plan { opacity: 0.3; transition: opacity 0.4s ease; }
 .abs-link-line,
 .abs-link-glow { fill: none; stroke: var(--v-amber); stroke-linecap: round; }
@@ -478,7 +479,9 @@
     .abs-tag.is-sys { opacity: 0; }
     .abs-num circle { r: 12px; }
     .abs-num text { font-size: 16px; }
-    .abs-sign { font-size: 11px; }
+    .abs-sign { font-size: 10px; }
+    /* The name of the VPN access sits lower, clear of the platform above it. */
+    .abs-tag.is-gate .abs-tag-text { transform: translateY(16px); }
     .abs-room { font-size: 15px; }
 }
 

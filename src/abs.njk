@@ -104,14 +104,15 @@ faq:
             <h2 class="abs-starts-headline">Where the attack starts</h2>
             <p class="abs-starts-sub">Four start points, each with an example route, plus a custom one.</p>
 
-            <details class="abs-start" name="abs-start" data-s="a" open>
+            <details class="abs-start" name="abs-start" data-s="a">
                 <summary>Open network port</summary>
                 <div class="abs-start-panel">
                     <p class="abs-start-intro">The Field Device is plugged into an open network port in the meeting room, without credentials.</p>
                     <ol class="abs-start-steps">
                         <li>A workstation asks the network for a name that no server knows. The agent answers and receives the password hash of the account that is signed in. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>LLMNR spoofing</span></li>
                         <li>It relays the hash to the file server, which does not require signing. The account has administrator rights there. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>NTLM relay</span></li>
-                        <li>The file server's memory holds the sign-in of a domain administrator. With it, the agent signs in to domain controller DC01. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>Credential dumping</span></li>
+                        <li>The file server's memory holds the sign-in of a server administrator. With it, the agent signs in to the management server. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>Credential dumping</span></li>
+                        <li>A domain administrator is signed in there. With that administrator's Kerberos ticket, the agent reaches domain controller DC01. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>Pass-the-ticket</span></li>
                     </ol>
                     <p class="abs-start-result">Result: domain administrator without knowing a single password.</p>
                 </div>
@@ -124,20 +125,20 @@ faq:
                     <ol class="abs-start-steps">
                         <li>With the account it requests a Kerberos ticket for the app server's service account and guesses its password offline. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>Kerberoasting</span></li>
                         <li>The same service account is an administrator on the backup server.</li>
-                        <li>The backups hold the database of domain controller DC01 with the password hashes of every account. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>NTDS.dit</span></li>
+                        <li>From there it reaches the backup storage. It holds the domain controllers' database with the password hashes of every account. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>NTDS.dit</span></li>
                     </ol>
                     <p class="abs-start-result">Result: every account in the domain, by way of the backups.</p>
                 </div>
             </details>
 
-            <details class="abs-start" name="abs-start" data-s="c">
+            <details class="abs-start" name="abs-start" data-s="c" open>
                 <summary>Compromised workstation</summary>
                 <div class="abs-start-panel">
-                    <p class="abs-start-intro">A computer in the open office on which an attacker is already running, after an opened attachment for instance.</p>
+                    <p class="abs-start-intro">A computer in accounting on which an attacker is already running, after an opened attachment for instance.</p>
                     <ol class="abs-start-steps">
-                        <li>From the computer, the agent requests a certificate from the certificate service. The template lets the requester enter the name, so it enters an administrator's. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>AD CS, ESC1</span></li>
-                        <li>With the certificate it signs in to domain controller DC01 as that administrator. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>PKINIT</span></li>
-                        <li>As administrator it reads every share on the file server, HR's included.</li>
+                        <li>From the computer, the agent requests a certificate from the CA server. The template lets the requester enter the name, so it enters an administrator's. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>AD CS, ESC1</span></li>
+                        <li>With the certificate it signs in to domain controller DC02 as that administrator. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>PKINIT</span></li>
+                        <li>As administrator it reads every share on the file sharing server, HR's included.</li>
                     </ol>
                     <p class="abs-start-result">Result: access to every file without cracking a password.</p>
                 </div>
@@ -149,9 +150,11 @@ faq:
                     <p class="abs-start-intro">The VPN access of an IT service provider that looks after the servers remotely.</p>
                     <ol class="abs-start-steps">
                         <li>With the provider's account, the agent signs in to the management server and reads the local administrator's hash there. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>Credential dumping</span></li>
-                        <li>Every server uses the same local administrator password. The hash opens the backup server too. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>Pass-the-hash</span></li>
+                        <li>Every server uses the same local administrator password. The hash opens the file server. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>Pass-the-hash</span></li>
+                        <li>With the same hash it signs in to the SAP server.</li>
+                        <li>The backup storage accepts the hash as well.</li>
                     </ol>
-                    <p class="abs-start-result">Result: write access to every backup, the first thing an extortionist would delete. Nothing is deleted in the test.</p>
+                    <p class="abs-start-result">Result: administrator on the file server and the SAP server, plus write access to every backup, the first thing an extortionist would delete. Nothing is deleted in the test.</p>
                 </div>
             </details>
 

@@ -4,8 +4,8 @@
    (partials/abs-plan.njk) shows the route whose key sits in its
    data-active attribute. Without JavaScript the browser opens and closes
    the start points itself (the name attribute keeps one open) and the plan
-   keeps data-active="a", the route of the start point that is open in the
-   markup.
+   keeps data-active="c", the route of the start point that is open in the
+   markup (the taken-over workstation, André 2026-12-11).
 
    With JavaScript:
      - opening a start point closes the others and draws its route; the
@@ -46,7 +46,7 @@
         });
 
         var first = stage.querySelector('.abs-start[open]');
-        pending = first ? first.getAttribute('data-s') : 'a';
+        pending = first ? first.getAttribute('data-s') : 'c';
 
         if ('IntersectionObserver' in window) {
             plan.setAttribute('data-active', '');
