@@ -513,22 +513,20 @@ HEADER = r"""{# ABS plan: an office drawn as a sectional model, seen from above 
    and the steps themselves are text in the start points next to it. #}
 {% set PLAN = {
   de: {
-    figure: "Beispielpfade in einem gezeichneten Büro: vom Startpunkt über die erreichten Systeme bis zum Ziel. Die Zeichnung zeigt Techniken, keine Befunde eines Kunden.",
+    figure: "Angriffspfade in einem gezeichneten Büro: vom Startpunkt über die erreichten Systeme bis zum Ziel.",
     server: "Serverraum", meeting: "Besprechung", accounting: "Buchhaltung",
     corridor: "Flur", reception: "Empfang", office: "Großraumbüro",
     n_dev: "Field Device", n_ws: "Arbeitsplatz", n_wsc: "Arbeitsplatz",
     n_dc: "Domain Controller", n_ca: "Zertifikatsdienst", n_backup: "Backup-Server",
-    n_file: "Dateiserver", n_app: "App-Server", n_jump: "Verwaltungsserver", n_vpn: "VPN-Zugang",
-    caption: "Beispielpfade. Die Zeichnung zeigt Techniken, keine Befunde eines Kunden."
+    n_file: "Dateiserver", n_app: "App-Server", n_jump: "Verwaltungsserver", n_vpn: "VPN-Zugang"
   },
   en: {
-    figure: "Example routes through a drawn office: from the start point across the systems reached to the target. The drawing shows techniques, not findings from a customer.",
+    figure: "Attack routes through a drawn office: from the start point across the systems reached to the target.",
     server: "Server room", meeting: "Meeting room", accounting: "Accounting",
     corridor: "Corridor", reception: "Reception", office: "Open office",
     n_dev: "Field Device", n_ws: "Workstation", n_wsc: "Workstation",
     n_dc: "Domain controller", n_ca: "Certificate services", n_backup: "Backup server",
-    n_file: "File server", n_app: "App server", n_jump: "Management server", n_vpn: "VPN access",
-    caption: "Example routes. The drawing shows techniques, not findings from a customer."
+    n_file: "File server", n_app: "App server", n_jump: "Management server", n_vpn: "VPN access"
   }
 } %}
 {% set P = PLAN[locale] or PLAN.en %}
@@ -536,7 +534,6 @@ HEADER = r"""{# ABS plan: an office drawn as a sectional model, seen from above 
   """
 
 FOOTER = """
-  <figcaption class="abs-plan-cap" aria-hidden="true">{{ P.caption }}</figcaption>
 </figure>
 """
 

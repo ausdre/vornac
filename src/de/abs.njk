@@ -1,24 +1,22 @@
 ---
-title: "Assumed Breach Simulation (ABS): interner Penetrationstest über VPN oder vor Ort · VORNAC"
-description: "VORNAC ABS greift das interne Netz von einem gültigen Zugang aus an und belegt jeden Schritt bis zu Domänenrechten und Daten. Über einen VPN-Zugang aus der Cloud oder mit dem Field Device vor Ort, auf Wunsch ohne Verbindung nach außen. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team."
+title: "Assumed Breach Simulation (ABS): Angriffssimulation im internen Netz · VORNAC"
+description: "VORNAC ABS greift das interne Netz von einem gültigen Zugang aus an und belegt jeden Schritt bis zu Domänenrechten und Daten. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team."
 i18nKey: abs
 ogType: website
 author: andre
 faq:
-  - q: "Welche Hardware steckt im Field Device?"
-    a: "Ein Apple Mac Studio. VORNAC verwaltet ihn per MDM, schaltet nicht benötigte Dienste ab und richtet eigene Firewall-Regeln und einen eigenen Administrator ein. Der Agent und das Modell, das seine Angriffe plant, laufen lokal auf dem Gerät, ohne externe KI-Dienste."
-  - q: "Was verlässt das Netz des Kunden?"
-    a: "Beim Field Device ohne Verbindung nichts: Den Bericht holt der Kunde per sicherem USB-Export vom Gerät, ohne Bestätigung der Befunde durch VORNAC. Mit Verbindung baut das Gerät einen WireGuard-Tunnel zu VORNAC auf, ausgehend vom Gerät; über ihn gelangt niemand bei VORNAC in das Netz des Kunden, und der Kunde kann ihn jederzeit trennen. Beim Weg über VPN liegen die Ergebnisse in der VORNAC-Plattform in deutschen Rechenzentren."
-  - q: "Wem gehören das Field Device und die Daten?"
-    a: "Das Field Device bleibt Eigentum von VORNAC. Die Daten aus dem Test gehören dem Kunden."
-  - q: "Was braucht VORNAC vom Kunden?"
-    a: "Für den Weg über VPN einen VPN-Zugang für ein Testkonto, für das Field Device einen Netzwerkanschluss und Strom. Szenarien im Active Directory setzen ein Benutzerkonto voraus, das der Kunde dafür anlegt. Die freie Netzwerkdose braucht keine Zugangsdaten."
-  - q: "Kann der Test den Betrieb stören?"
+  - q: "Was braucht VORNAC für eine ABS vom Kunden?"
+    a: "Für Szenarien im Active Directory ein Benutzerkonto, das der Kunde dafür anlegt; die freie Netzwerkdose braucht keine Zugangsdaten. Dazu den Weg ins Netz: einen VPN-Zugang für ein Testkonto oder, für das Field Device, einen Netzwerkanschluss und Strom."
+  - q: "Kann eine ABS den Betrieb stören?"
     a: "Der Test arbeitet ohne destruktive Verfahren, ohne Denial of Service und ohne Veränderung von Produktivdaten, in vereinbarten Zeitfenstern und mit Ausschlusslisten für Systeme, die nicht angefasst werden. Die Leitplanken sitzen auf einer Ebene, an die der Agent nicht herankommt. Beim Field Device beendet ein gezogenes Netzwerkkabel den Test sofort."
   - q: "Muss der Betriebsrat beteiligt werden?"
     a: "Berührt die Simulation Konten und Arbeitsplätze von Mitarbeitern, kann sie als technische Einrichtung gelten, die Verhalten oder Leistung erkennen lässt; dann ist der Betriebsrat nach § 87 Abs. 1 Nr. 6 BetrVG zu beteiligen. Die Startposition besetzt ein eigens angelegtes Testkonto, nicht das Konto einer realen Person."
+  - q: "Wo liegen die Ergebnisse einer ABS?"
+    a: "Über VPN in der VORNAC-Plattform in deutschen Rechenzentren, mit dem Field Device auf dem Gerät im Netz des Kunden. In Air-gapped-Umgebungen verlässt nichts dieses Netz: Den Bericht holt der Kunde per sicherem USB-Export vom Gerät, ohne Bestätigung der Befunde durch einen Pentester."
+  - q: "Wem gehören die Daten aus einer ABS?"
+    a: "Dem Kunden. Setzt VORNAC das Field Device ein, bleibt das Gerät Eigentum von VORNAC."
   - q: "Gibt es einen Testlauf vor Vertragsschluss?"
-    a: "Ja. Der Testlauf läuft über VPN aus der Cloud gegen das Netz des Interessenten, nicht mit dem Field Device."
+    a: "Ja, auch für ABS. Der Testlauf läuft über VPN aus der Cloud gegen das Netz des Interessenten, nicht mit dem Field Device."
 ---
 {# Assumed Breach Simulation (ABS), Angebotsseite, Entwurf vom 2026-12-10.
 
@@ -28,15 +26,20 @@ faq:
    Dienstleisters und ein eigenes Szenario des Kunden (Szenarien im Active
    Directory setzen ein Benutzerkonto voraus). Ohne Verbindung holt der
    Kunde den Bericht per sicherem USB-Export vom Gerät. Im Text heißt das
-   Gerät "Field Device", als Bild eine Zeichnung, den Hersteller nennt nur
-   die FAQ. Der Testlauf vor Vertragsschluss gilt auch für ABS, aber nur
+   Gerät "Field Device", als Bild eine Zeichnung; den Hersteller nennt die
+   Seite nicht. Der Testlauf vor Vertragsschluss gilt auch für ABS, aber nur
    über VPN aus der Cloud. Die Seite sagt, dass VORNAC TLPT durchführt:
    Wortlaut nach der TLPT-Regel in CLAUDE.md ("Finanzsektor"), also stellt
    VORNAC das Red Team und erfüllt Art. 27; das Finanzunternehmen führt
    den TLPT durch. Kein Preis auf der Seite.
 
-   Die Beispielpfade der Startpunkte sind Techniken, keine Befunde eines
-   Kunden; die Zeichnung sagt das in ihrer Bildunterschrift. Die Grafik
+   Vorgaben André 2026-12-11: FAQ und allgemeine Formulierungen (Titel,
+   Beschreibung, Hero, Abschluss) handeln von ABS; VPN und Field Device
+   sind darin nur ein Unterpunkt. Kein WireGuard, keine Bildunterschrift
+   unter der Zeichnung, kein V anstelle des Logos. Den Satz zur Bestätigung
+   im Abschnitt "Der Bericht" hat André vorgegeben.
+
+   Die Grafik
    ist ein Partial (partials/abs-plan.njk) und wird von einem Skript
    erzeugt, siehe Kopf des Partials. Die Reihenfolge der Schritte in einem
    Startpunkt entspricht den Nummern in der Zeichnung.
@@ -68,7 +71,7 @@ faq:
       "alternateName": "Assumed Breach Simulation",
       "serviceType": "Assumed Breach Simulation (interne Angriffssimulation)",
       "inLanguage": "de",
-      "description": "Interne Angriffssimulation von einem gültigen Zugang aus: Der Agent sucht den Weg zu Domänenrechten und Daten und belegt jeden Schritt mit einem Nachweis. Der Zugang führt über einen VPN-Zugang aus der VORNAC-Plattform in deutschen Rechenzentren oder über das Field Device im Netz des Kunden, auf Wunsch ohne Verbindung nach außen. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team.",
+      "description": "Interne Angriffssimulation von einem gültigen Zugang aus: Der Agent sucht den Weg zu Domänenrechten und Daten und belegt jeden Schritt mit einem Nachweis. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Ins Netz kommt der Agent über einen VPN-Zugang oder mit dem Field Device vor Ort. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team.",
       "provider": { "@id": "https://www.vornac.com/#organization" },
       "areaServed": [
         { "@type": "Country", "name": "Germany" },
@@ -114,14 +117,14 @@ faq:
         </h1>
 
         <p class="abs-hero-subline">
-            <strong>Assumed Breach Simulation.</strong> Der Angriff beginnt dort, wo ein Angreifer nach dem ersten Erfolg steht: im internen Netz, mit einem gültigen Zugang. VORNAC belegt Schritt für Schritt, wie weit er von dort kommt. Hinein geht es über einen VPN-Zugang oder mit dem Field Device vor Ort.
+            <strong>Assumed Breach Simulation.</strong> Der Angriff beginnt dort, wo ein Angreifer nach dem ersten Erfolg steht: im internen Netz, mit einem gültigen Zugang. VORNAC belegt Schritt für Schritt, wie weit er von dort kommt.
         </p>
 
         <div class="abs-hero-actions">
             {% set btnLabel = "Testlauf anfragen" %}
             {% set btnSource = "abs-hero" %}
             {% include "partials/hero-demo-button.njk" %}
-            <a href="#wege" class="abs-btn-ghost">Zwei Wege ins Netz</a>
+            <a href="#bericht" class="abs-btn-ghost">Was der Bericht zeigt</a>
         </div>
     </div>
 
@@ -248,8 +251,8 @@ faq:
                 <input class="abs-link-input" type="checkbox" id="abs-link-de" role="switch" checked>
                 <label class="abs-link-label" for="abs-link-de"><span class="abs-link-track" aria-hidden="true"></span>Verbindung zu VORNAC</label>
                 {% include "partials/abs-link-figure.njk" %}
-                <p class="abs-link-state abs-link-state--on"><strong>Mit Verbindung:</strong> Das Field Device baut einen WireGuard-Tunnel zu VORNAC auf, ausgehend vom Gerät. Über ihn gelangt niemand bei VORNAC in das Netz des Kunden, und der Kunde kann ihn jederzeit trennen.</p>
-                <p class="abs-link-state abs-link-state--off"><strong>Ohne Verbindung:</strong> Das Field Device arbeitet allein im Netz, nichts geht nach außen. Den Bericht holt der Kunde per sicherem USB-Export vom Gerät. Befunde bestätigt VORNAC in diesem Betrieb nicht, weil niemand bei VORNAC das Gerät erreicht.</p>
+                <p class="abs-link-state abs-link-state--on"><strong>Mit Verbindung:</strong> Das Field Device ist mit VORNAC verbunden, und zusätzlich bestätigt ein Pentester jeden kritischen Befund.</p>
+                <p class="abs-link-state abs-link-state--off"><strong>Ohne Verbindung:</strong> Das Field Device arbeitet allein im Netz, nichts geht nach außen. Den Bericht holt der Kunde per sicherem USB-Export vom Gerät. Die manuelle Bestätigung durch einen Pentester entfällt.</p>
             </div>
 
             <div class="abs-way-actions">
@@ -264,7 +267,6 @@ faq:
 <section class="abs-section abs-anchor" id="leitplanken">
     <div class="abs-section-inner">
         <h2 class="abs-headline">Leitplanken im laufenden Netz</h2>
-        <p class="abs-sub">Der Agent arbeitet mit echten Techniken in einem Netz, in dem gearbeitet wird. Dafür gelten feste Grenzen.</p>
 
         <div class="abs-body abs-body--narrow">
             <dl class="abs-rules">
@@ -295,7 +297,7 @@ faq:
             </dl>
 
             <div class="abs-report-text">
-                <p>Über VPN und beim Field Device mit Verbindung bestätigt ein Pentester jeden kritischen Befund, bevor er gemeldet wird. Ohne Verbindung kann VORNAC nichts bestätigen: Der Bericht vom USB-Export enthält die Befunde mit den Nachweisen des Agenten, ohne Bestätigung durch einen Pentester.</p>
+                <p>Über VPN und beim Field Device mit Verbindung bestätigt zusätzlich ein Pentester jeden kritischen Befund. In Air-gapped-Umgebungen entfällt die manuelle Bestätigung: Der Bericht vom USB-Export enthält die Befunde mit den Nachweisen des Agenten, ohne Bestätigung durch einen Pentester.</p>
                 <p>ABS läuft einmalig oder fortlaufend nach Zeitplan, mit Re-Test nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das Field Device im Netz.</p>
             </div>
         </div>
@@ -315,7 +317,6 @@ faq:
 <section class="abs-section abs-anchor" id="einordnung">
     <div class="abs-section-inner">
         <h2 class="abs-headline">Außen und innen</h2>
-        <p class="abs-sub">CTEM endet am Perimeter. ABS beginnt dahinter.</p>
 
         <div class="abs-body">
             <div class="abs-zones">
@@ -343,7 +344,7 @@ faq:
         <div class="abs-body">
             <div class="abs-table-wrap">
                 <table class="abs-table">
-                    <caption>Anforderungen an die Prüfung der internen Angriffsfläche und der Beitrag von ABS. Stand: 10. Dezember 2026.</caption>
+                    <caption>Stand: 10. Dezember 2026.</caption>
                     <thead>
                         <tr>
                             <th scope="col">Regelwerk</th>
@@ -386,7 +387,7 @@ faq:
 <section class="abs-cta">
     <div class="abs-cta-inner">
         <h2 class="abs-cta-headline">Wie weit kommt jemand, der schon drin ist?</h2>
-        <p class="abs-cta-sub">Für das eigene Netz zeigt das ein Testlauf über VPN vor Vertragsschluss. Den Rahmen klärt ein Erstgespräch von 30 Minuten.</p>
+        <p class="abs-cta-sub">Für das eigene Netz zeigt das ein Testlauf vor Vertragsschluss. Den Rahmen klärt ein Erstgespräch von 30 Minuten.</p>
         {% set btnLabel = "Testlauf anfragen" %}
         {% set btnSource = "abs-cta" %}
         {% include "partials/hero-demo-button.njk" %}

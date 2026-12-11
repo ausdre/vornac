@@ -1,0 +1,20 @@
+{# The VORNAC logo inside the ABS figures (abs-link-figure.njk,
+   abs-vpn-figure.njk). Where a drawing stands for VORNAC it shows the logo,
+   never a V alone (André 2026-12-11).
+
+   Paths and the cut of the V are those of logo-vornac-white.svg and
+   logo-vornac-black.svg. The gradient that cuts the V needs its own id and
+   an explicit colour: currentColor in a gradient takes the colour of the
+   gradient, not that of the filled shape (same reason as vMarkCut in
+   site-header.njk). The white file fades the cut to 4 %, the black file
+   to 20 %; pass that as mid.
+
+   x, y: top left in the units of the figure; w: width. The height follows
+   from the logo's own proportion (208 : 1448), so it is never distorted. #}
+{% macro absWordmark(id, color, x, y, w, cls, mid) %}
+<g class="{{ cls }}" transform="translate({{ x }},{{ y }}) scale({{ w / 1448 }})">
+  <linearGradient id="{{ id }}" x1="339.35" x2="339.35" y1="894.62" y2="1102.62" gradientTransform="matrix(.48429 -.87489 1.06616 .90262 -1217.88 -510.577)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{{ color }}"/><stop offset=".26" stop-color="{{ color }}"/><stop offset=".52" stop-color="{{ color }}"/><stop offset=".7" stop-color="{{ color }}" stop-opacity="{{ mid }}"/><stop offset=".88" stop-color="{{ color }}" stop-opacity="0"/><stop offset=".88" stop-color="{{ color }}"/><stop offset="1" stop-color="{{ color }}"/></linearGradient>
+  <path fill="url(#{{ id }})" fill-rule="evenodd" d="M0 0h50.1l67 126L187.09 0h49L114.06 207.74z"/>
+  <path fill="{{ color }}" fill-rule="evenodd" d="M297.22 43.48h125l-.11 121.34H297.22zm-1-43.45-44.99 43.45.17 121.34 44.82 42.92h125l44.69-42.92.18-121.34L421.22.03zm212.99 0L670.06 0l41 42v58l-29 27-9 7h-8l55.87 73.74H669.2l-95-115.71h90v-48l-109.99-1v164.71h-45zM754.05 0l149.99 122.03L904 0h41.1l-.06 208.03-147.99-122v121.71h-43zm340.8 0 127.34 207.74h-166.16l23-42.74h69l-52-89-77.26 131.74h-50.73zm178.17 0H1448l-40.99 43-135.99.48V162l4 2.82h130.99l41.99 42.92h-175.98l-44.53-42.92-.6-121.34z"/>
+</g>
+{% endmacro %}

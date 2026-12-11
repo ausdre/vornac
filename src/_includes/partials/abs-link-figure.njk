@@ -3,13 +3,15 @@
 
    Drawn in the plan's language (abs-plan.njk): the device as a light solid
    with its amber LED, the cable into the customer's network on the left,
-   the WireGuard tunnel as an amber dashed line that flows out to the V mark
-   on the right, a lock on the tunnel. The switch is a checkbox placed
-   before this figure; /abs.css reads its state with sibling selectors:
-     on   the tunnel flows, the lock shows, the V mark is lit
-     off  the tunnel fades, a USB stick slides out of the device (the
+   the connection as an amber dashed line with a lock that runs out to the
+   VORNAC logo on the right (abs-wordmark.njk; never a V alone, André
+   2026-12-11). The switch is a checkbox placed before this figure; /abs.css
+   reads its state with sibling selectors:
+     on   the connection flows, the lock shows, the logo is lit
+     off  the connection fades, a USB stick slides out of the device (the
           secure export of the report), the LED keeps breathing
    No script. aria-hidden: the two state texts after the figure say it. #}
+{% from "partials/abs-wordmark.njk" import absWordmark %}
 <svg class="abs-link-figure" viewBox="0 0 360 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <defs><filter id="absLfSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.8"/></filter></defs>
   <ellipse class="abs-lf-shadow" cx="94" cy="118" rx="44" ry="8"/>
@@ -27,14 +29,11 @@
     <rect x="128" y="96" width="20" height="9" rx="2"/>
     <rect x="148" y="98" width="6" height="5" rx="0.8"/>
   </g>
-  <path class="abs-lf-tunnel-glow" d="M106,60 C160,10 232,8 288,44" filter="url(#absLfSoft)"/>
-  <path class="abs-lf-tunnel" d="M106,60 C160,10 232,8 288,44"/>
-  <g class="abs-lf-lock" transform="translate(196,14)">
+  <path class="abs-lf-tunnel-glow" d="M106,60 C160,10 228,10 276,40" filter="url(#absLfSoft)"/>
+  <path class="abs-lf-tunnel" d="M106,60 C160,10 228,10 276,40"/>
+  <g class="abs-lf-lock" transform="translate(193,14.5)">
     <path d="M-5,0 V-4 A5,5 0 0 1 5,-4 V0"/>
     <rect x="-7.5" y="0" width="15" height="11" rx="2"/>
   </g>
-  <g class="abs-lf-remote">
-    <rect x="288" y="26" width="52" height="52" rx="10"/>
-    <path transform="translate(301,40) scale(0.108)" d="M 0 0 L 49.75 0 L 120 127.085 L 190.19 0 L 240 0 L 120 209.968 C 120 209.968 0.41 0.216 0 0 Z"/>
-  </g>
+  {{ absWordmark("absLfLogoCut", "#fff", 282, 35, 72, "abs-lf-remote", ".04") }}
 </svg>

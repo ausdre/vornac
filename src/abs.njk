@@ -1,24 +1,22 @@
 ---
-title: "Assumed Breach Simulation (ABS): internal penetration testing over VPN or on site · VORNAC"
-description: "VORNAC ABS attacks the internal network from a valid foothold and proves every step to domain rights and data. Over a VPN access from the cloud or with the Field Device on site, with no outbound connection if required. Plus TLPT under Article 26 DORA with VORNAC as the red team."
+title: "Assumed Breach Simulation (ABS): attack simulation inside the network · VORNAC"
+description: "VORNAC ABS attacks the internal network from a valid foothold and proves every step to domain rights and data. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. Plus TLPT under Article 26 DORA with VORNAC as the red team."
 i18nKey: abs
 ogType: website
 author: andre
 faq:
-  - q: "What hardware is the Field Device?"
-    a: "An Apple Mac Studio. VORNAC manages it through MDM, switches off the services it does not need and sets up its own firewall rules and its own administrator. The agent and the model that plans its attacks run locally on the device, with no external AI services."
-  - q: "What leaves the customer's network?"
-    a: "With the Field Device and no connection, nothing: the customer takes the report off the device through a secure USB export, without confirmation of the findings by VORNAC. With a connection, the device opens a WireGuard tunnel to VORNAC, outbound from the device; nobody at VORNAC can reach the customer's network through it, and the customer can cut it at any time. On the VPN route, the results are stored in the VORNAC platform in German data centres."
-  - q: "Who owns the Field Device and the data?"
-    a: "The Field Device remains the property of VORNAC. The data from the test belongs to the customer."
-  - q: "What does VORNAC need from the customer?"
-    a: "For the VPN route, VPN access for a test account; for the Field Device, a network port and power. Scenarios in Active Directory need a user account that the customer creates for the test. The open network port needs no credentials."
-  - q: "Can the test disrupt operations?"
+  - q: "What does VORNAC need from the customer for an ABS?"
+    a: "For scenarios in Active Directory, a user account that the customer creates for the test; the open network port needs no credentials. Plus the way in: VPN access for a test account or, for the Field Device, a network port and power."
+  - q: "Can an ABS disrupt operations?"
     a: "The test uses no destructive techniques, no denial of service and no changes to production data, runs in agreed time windows and keeps to exclusion lists for systems that must not be touched. The guardrails sit on a layer the agent cannot reach. With the Field Device, pulling the network cable ends the test at once."
   - q: "Does the works council have to be involved?"
     a: "If the simulation touches employees' accounts and workstations, it can count as a technical system that reveals behaviour or performance; in Germany the works council then has to be involved under Section 87(1) no. 6 BetrVG. The starting position uses a test account created for the purpose, not the account of a real person."
+  - q: "Where are the results of an ABS kept?"
+    a: "Over VPN in the VORNAC platform in German data centres, with the Field Device on the device inside the customer's network. In air-gapped environments nothing leaves that network: the customer takes the report off the device through a secure USB export, without confirmation of the findings by a pentester."
+  - q: "Who owns the data from an ABS?"
+    a: "The customer. If VORNAC uses the Field Device, the device remains the property of VORNAC."
   - q: "Is there a trial run before the contract?"
-    a: "Yes. The trial run works over VPN from the cloud against the prospect's network, not with the Field Device."
+    a: "Yes, for ABS too. The trial run works over VPN from the cloud against the prospect's network, not with the Field Device."
 ---
 {# Assumed Breach Simulation (ABS), English version of src/de/abs.njk.
    Decisions, sources and the state of the citations are noted at the top of
@@ -40,7 +38,7 @@ faq:
       "alternateName": "Assumed Breach Simulation",
       "serviceType": "Assumed Breach Simulation (internal attack simulation)",
       "inLanguage": "en",
-      "description": "Internal attack simulation from a valid foothold: the agent finds the way to domain rights and data and proves every step with evidence. The way in is a VPN access from the VORNAC platform in German data centres or the Field Device inside the customer's network, with no outbound connection if required. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. Plus TLPT under Article 26 DORA with VORNAC as the red team.",
+      "description": "Internal attack simulation from a valid foothold: the agent finds the way to domain rights and data and proves every step with evidence. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. The agent gets in over a VPN access or with the Field Device on site. Plus TLPT under Article 26 DORA with VORNAC as the red team.",
       "provider": { "@id": "https://www.vornac.com/#organization" },
       "areaServed": [
         { "@type": "Country", "name": "Germany" },
@@ -86,14 +84,14 @@ faq:
         </h1>
 
         <p class="abs-hero-subline">
-            <strong>Assumed Breach Simulation.</strong> The attack starts where an attacker stands after the first success: inside the network, with a valid foothold. VORNAC proves step by step how far they get from there. The way in is a VPN access or the Field Device on site.
+            <strong>Assumed Breach Simulation.</strong> The attack starts where an attacker stands after the first success: inside the network, with a valid foothold. VORNAC proves step by step how far they get from there.
         </p>
 
         <div class="abs-hero-actions">
             {% set btnLabel = "Request a trial run" %}
             {% set btnSource = "abs-hero" %}
             {% include "partials/hero-demo-button.njk" %}
-            <a href="#ways-in" class="abs-btn-ghost">Two ways in</a>
+            <a href="#report" class="abs-btn-ghost">What the report shows</a>
         </div>
     </div>
 
@@ -220,8 +218,8 @@ faq:
                 <input class="abs-link-input" type="checkbox" id="abs-link-en" role="switch" checked>
                 <label class="abs-link-label" for="abs-link-en"><span class="abs-link-track" aria-hidden="true"></span>Connection to VORNAC</label>
                 {% include "partials/abs-link-figure.njk" %}
-                <p class="abs-link-state abs-link-state--on"><strong>Connected:</strong> The Field Device opens a WireGuard tunnel to VORNAC, outbound from the device. Nobody at VORNAC can reach the customer's network through it, and the customer can cut it at any time.</p>
-                <p class="abs-link-state abs-link-state--off"><strong>Not connected:</strong> The Field Device works alone inside the network; nothing goes out. The customer takes the report off the device through a secure USB export. In this mode VORNAC confirms no findings, because no one at VORNAC can reach the device.</p>
+                <p class="abs-link-state abs-link-state--on"><strong>Connected:</strong> The Field Device is connected to VORNAC, and a pentester additionally confirms every critical finding.</p>
+                <p class="abs-link-state abs-link-state--off"><strong>Not connected:</strong> The Field Device works alone inside the network; nothing goes out. The customer takes the report off the device through a secure USB export. There is no manual confirmation by a pentester.</p>
             </div>
 
             <div class="abs-way-actions">
@@ -236,7 +234,6 @@ faq:
 <section class="abs-section abs-anchor" id="guardrails">
     <div class="abs-section-inner">
         <h2 class="abs-headline">Guardrails in a live network</h2>
-        <p class="abs-sub">The agent uses real techniques in a network where people are working. Fixed limits apply.</p>
 
         <div class="abs-body abs-body--narrow">
             <dl class="abs-rules">
@@ -267,7 +264,7 @@ faq:
             </dl>
 
             <div class="abs-report-text">
-                <p>Over VPN and with a connected Field Device, a pentester confirms every critical finding before it is reported. Without a connection VORNAC cannot confirm anything: the report from the USB export holds the findings with the agent's evidence, without confirmation by a pentester.</p>
+                <p>Over VPN and with a connected Field Device, a pentester additionally confirms every critical finding. In air-gapped environments there is no manual confirmation: the report from the USB export holds the findings with the agent's evidence, without confirmation by a pentester.</p>
                 <p>ABS runs once or continuously on a schedule, with a re-test after every fix. For continuous operation the Field Device stays in the network.</p>
             </div>
         </div>
@@ -287,7 +284,6 @@ faq:
 <section class="abs-section abs-anchor" id="positioning">
     <div class="abs-section-inner">
         <h2 class="abs-headline">Outside and inside</h2>
-        <p class="abs-sub">CTEM ends at the perimeter. ABS starts behind it.</p>
 
         <div class="abs-body">
             <div class="abs-zones">
@@ -315,7 +311,7 @@ faq:
         <div class="abs-body">
             <div class="abs-table-wrap">
                 <table class="abs-table">
-                    <caption>Requirements for testing the internal attack surface and the contribution of ABS. As of 10 December 2026.</caption>
+                    <caption>As of 10 December 2026.</caption>
                     <thead>
                         <tr>
                             <th scope="col">Framework</th>
@@ -358,7 +354,7 @@ faq:
 <section class="abs-cta">
     <div class="abs-cta-inner">
         <h2 class="abs-cta-headline">How far does someone get who is already inside?</h2>
-        <p class="abs-cta-sub">A trial run over VPN, before any contract, answers that for a real network. A first call of 30 minutes sets the scope.</p>
+        <p class="abs-cta-sub">A trial run before any contract answers that for a real network. A first call of 30 minutes sets the scope.</p>
         {% set btnLabel = "Request a trial run" %}
         {% set btnSource = "abs-cta" %}
         {% include "partials/hero-demo-button.njk" %}

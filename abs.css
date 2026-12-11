@@ -266,7 +266,6 @@
     .abs-hero-actions { gap: 18px; }
     .abs-stage { padding: 20px 24px 72px; }
     .abs-start-panel { padding-left: 0; }
-    .abs-plan-cap { font-size: 12px; }
 }
 /* ============================================ */
 /* Plan: the office as a sectional model        */
@@ -278,13 +277,6 @@
 
 .abs-plan { margin: 0; position: relative; }
 .abs-plan-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.abs-plan-cap {
-    margin: 6px 0 0;
-    font-size: 13px;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.42);
-    text-align: center;
-}
 
 .abs-plan .f-e { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 1; stroke-linejoin: round; }
 .m-base .f-t { fill: #12161d; }
@@ -468,7 +460,6 @@
 @media (max-width: 640px) {
     /* The drawing goes nearly edge to edge. */
     .abs-plan { margin: 0 -18px; }
-    .abs-plan-cap { padding: 0 24px; }
     .abs-tag-text { font-size: 21px; stroke-width: 6px; }
     .abs-num circle { r: 13px; }
     .abs-num text { font-size: 18px; }
@@ -622,7 +613,6 @@
 .abs-vf-r { fill: #181c23; }
 .abs-vf-e { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
 .abs-vf-led { fill: rgba(255, 255, 255, 0.55); }
-.abs-vf-v { fill: #fff; }
 .abs-vf-ht { fill: #ffffff; }
 .abs-vf-hl { fill: #e4e6ea; }
 .abs-vf-hr { fill: #cfd3d9; }
@@ -695,8 +685,6 @@
 .abs-lf-lock rect { fill: var(--v-amber); }
 .abs-lf-lock,
 .abs-lf-remote { transition: opacity 0.45s ease; }
-.abs-lf-remote rect { fill: #161a22; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; }
-.abs-lf-remote path { fill: #fff; }
 .abs-lf-usb { opacity: 0; transform: translateX(-12px); transition: opacity 0.45s ease, transform 0.45s ease; }
 .abs-lf-usb rect:first-child { fill: #d6d9df; }
 .abs-lf-usb rect:last-child { fill: #8f959f; }

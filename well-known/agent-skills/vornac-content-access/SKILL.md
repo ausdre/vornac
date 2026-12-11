@@ -28,7 +28,7 @@ German is the default language and lives at the root (`/pentesting`). English pa
 | Continuous view of the external attack surface (CTEM) | `/ctem`, `/wissen/ctem-in-der-praxis` |
 | OT and industrial environments | `/ot-pentesting` |
 | Assessing suppliers and service providers, evidence a supplier can show its customers (vendor assessment) | `/vendor-assessment` |
-| Internal attack simulation (assumed breach): over VPN or with the Field Device on site, start points, guardrails, report, TLPT red team | `/abs`, `/wissen/assumed-breach-simulation` |
+| Internal attack simulation (assumed breach): start points, guardrails, report, TLPT red team; way in over VPN or with the Field Device on site | `/abs`, `/wissen/assumed-breach-simulation` |
 | Data location, hosting, test triggers, report formats, onboarding | `/faq` |
 | Automated pentest versus scanner, BAS and manual pentest | `/wissen/automatisierte-penetrationstests` |
 | NIS2 and KRITIS | `/industries-critical-infrastructure`, `/wissen/nis2-wirksamkeitspruefung`, `/wissen/nis2-anbieter` |
