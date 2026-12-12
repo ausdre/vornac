@@ -1,0 +1,402 @@
+---
+title: "Assumed Breach Simulation (ABS): Angriffssimulation im internen Netz · VORNAC"
+description: "VORNAC ABS greift das interne Netz von einem gültigen Zugang aus an und belegt jeden Schritt bis zu Domänenrechten und Daten. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team."
+i18nKey: abs
+ogType: website
+author: andre
+faq:
+  - q: "Was braucht VORNAC für eine ABS vom Kunden?"
+    a: "Für Szenarien im Active Directory ein Benutzerkonto, das der Kunde dafür anlegt; die freie Netzwerkdose braucht keine Zugangsdaten. Dazu den Weg ins Netz: einen VPN-Zugang für ein Testkonto oder, für das Field Device, einen Netzwerkanschluss und Strom."
+  - q: "Kann eine ABS den Betrieb stören?"
+    a: "Der Test arbeitet ohne destruktive Verfahren, ohne Denial of Service und ohne Veränderung von Produktivdaten, in vereinbarten Zeitfenstern und mit Ausschlusslisten für Systeme, die nicht angefasst werden. Die Leitplanken sitzen auf einer Ebene, an die der Agent nicht herankommt. Beim Field Device beendet ein gezogenes Netzwerkkabel den Test sofort."
+  - q: "Muss der Betriebsrat beteiligt werden?"
+    a: "Berührt die Simulation Konten und Arbeitsplätze von Mitarbeitern, kann sie als technische Einrichtung gelten, die Verhalten oder Leistung erkennen lässt; dann ist der Betriebsrat nach § 87 Abs. 1 Nr. 6 BetrVG zu beteiligen. Die Startposition besetzt ein eigens angelegtes Testkonto, nicht das Konto einer realen Person."
+  - q: "Wo liegen die Ergebnisse einer ABS?"
+    a: "Über VPN in der VORNAC-Plattform in deutschen Rechenzentren, mit dem Field Device auf dem Gerät im Netz des Kunden. In Air-gapped-Umgebungen verlässt nichts dieses Netz: Den Bericht holt der Kunde per sicherem USB-Export vom Gerät, ohne Bestätigung der Befunde durch einen Pentester."
+  - q: "Wem gehören die Daten aus einer ABS?"
+    a: "Dem Kunden. Setzt VORNAC das Field Device ein, bleibt das Gerät Eigentum von VORNAC."
+  - q: "Gibt es einen Testlauf vor Vertragsschluss?"
+    a: "Ja, auch für ABS. Der Testlauf läuft über VPN aus der Cloud gegen das Netz des Interessenten, nicht mit dem Field Device."
+---
+{# Assumed Breach Simulation (ABS), Angebotsseite seit 2026-12-10,
+   veröffentlichungsreif seit 2026-12-11 (Auftrag André).
+
+   Vorgaben André 2026-12-10: Zwei Wege ins Netz, VPN-Zugang aus der Cloud
+   und Betrieb vor Ort mit dem Field Device. Startpunkte: freie
+   Netzwerkdose, Benutzerkonto, übernommener Arbeitsplatz, Zugang eines
+   Dienstleisters und ein eigenes Szenario des Kunden (Szenarien im Active
+   Directory setzen ein Benutzerkonto voraus). Ohne Verbindung holt der
+   Kunde den Bericht per sicherem USB-Export vom Gerät. Im Text heißt das
+   Gerät "Field Device", als Bild eine Zeichnung; den Hersteller nennt die
+   Seite nicht. Der Testlauf vor Vertragsschluss gilt auch für ABS, aber nur
+   über VPN aus der Cloud. Die Seite sagt, dass VORNAC TLPT durchführt:
+   Wortlaut nach der TLPT-Regel in CLAUDE.md ("Finanzsektor"), also stellt
+   VORNAC das Red Team und erfüllt Art. 27; das Finanzunternehmen führt
+   den TLPT durch. Kein Preis auf der Seite.
+
+   Vorgaben André 2026-12-11: FAQ und allgemeine Formulierungen (Titel,
+   Beschreibung, Hero, Abschluss) handeln von ABS; VPN und Field Device
+   sind darin nur ein Unterpunkt. Kein WireGuard, keine Bildunterschrift
+   unter der Zeichnung, kein V anstelle des Logos. Den Satz zur Bestätigung
+   im Abschnitt "Der Bericht" hat André vorgegeben.
+
+   Die Grafik
+   ist ein Partial (partials/abs-plan.njk) und wird von einem Skript
+   erzeugt, siehe Kopf des Partials. Die Reihenfolge der Schritte in einem
+   Startpunkt entspricht den Nummern in der Zeichnung.
+
+   Der Anker (Südwestfalen-IT) zitiert den veröffentlichten Forensikbericht
+   der r-tec IT Security GmbH, Version 1.1 vom 19.01.2024, mit Seiten.
+   Fundstellen der Regelwerke-Tabelle: § 30 Abs. 2 Satz 2 BSIG wie auf der
+   Seite Vendor Assessment geprüft (zehn Nummern); DORA-Wortlaut nach der
+   Regel in CLAUDE.md; ISO/IEC 27001 wie auf der Wissen-Seite ABS; TISAX
+   5.2.6 trägt in ISA2027 dieselbe Nummer (DQS, Kontrollanalyse ISA 2027,
+   abgerufen am 2026-12-10). Bei jeder Änderung die Zeile "Stand" mitziehen.
+
+   Die englische Fassung liegt in src/abs.njk. Beide gemeinsam ändern.
+   Styles: /abs.css. #}
+{% extends "layouts/base.njk" %}
+
+{% block extraHead %}
+<link rel="stylesheet" href="/abs.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include "partials/webpage-node.njk" %},
+    {
+      "@type": "Service",
+      "@id": "{{ canonicalPath | absoluteUrl(site.domain) }}#service",
+      "dateModified": "{{ updated }}",
+      "name": "VORNAC ABS",
+      "alternateName": "Assumed Breach Simulation",
+      "serviceType": "Assumed Breach Simulation (interne Angriffssimulation)",
+      "inLanguage": "de",
+      "description": "Interne Angriffssimulation von einem gültigen Zugang aus: Der Agent sucht den Weg zu Domänenrechten und Daten und belegt jeden Schritt mit einem Nachweis. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Ins Netz kommt der Agent über einen VPN-Zugang oder mit dem Field Device vor Ort. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team.",
+      "provider": { "@id": "https://www.vornac.com/#organization" },
+      "areaServed": [
+        { "@type": "Country", "name": "Germany" },
+        { "@type": "Country", "name": "Austria" },
+        { "@type": "Country", "name": "Switzerland" },
+        { "@type": "Place", "name": "European Union" }
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Unternehmen und Einrichtungen, die die Sicherheit ihres internen Netzes nach NIS2, DORA, ISO/IEC 27001 oder TISAX nachweisen"
+      },
+      "url": "{{ canonicalPath | absoluteUrl(site.domain) }}",
+      "category": "Cybersecurity"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "{{ pageUrls.index | absoluteUrl(site.domain) }}" },
+        { "@type": "ListItem", "position": 2, "name": "Assumed Breach Simulation", "item": "{{ canonicalPath | absoluteUrl(site.domain) }}" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canonicalPath | absoluteUrl(site.domain) }}#faq",
+      "inLanguage": "de",
+      "mainEntity": [
+        {%- for item in faq %}
+        { "@type": "Question", "name": {{ item.q | jsonString | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonString | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="abs-hero" aria-labelledby="abs-title">
+    <div class="abs-hero-inner" data-no-crosslink>
+        <h1 class="abs-hero-headline" id="abs-title">
+            <span>VORNAC</span>
+            <span>ABS</span>
+        </h1>
+
+        <p class="abs-hero-subline">
+            <strong>Assumed Breach Simulation.</strong> Der Angriff beginnt dort, wo ein Angreifer nach dem ersten Erfolg steht: im internen Netz, mit einem gültigen Zugang. VORNAC belegt Schritt für Schritt, wie weit er von dort kommt.
+        </p>
+
+        <div class="abs-hero-actions">
+            {% set btnLabel = "Testlauf anfragen" %}
+            {% set btnSource = "abs-hero" %}
+            {% include "partials/hero-demo-button.njk" %}
+            <a href="#bericht" class="abs-btn-ghost">Was der Bericht zeigt</a>
+        </div>
+    </div>
+
+    <div class="abs-stage" data-abs-stage>
+        <div class="abs-stage-plan">
+            {% include "partials/abs-plan.njk" %}
+        </div>
+
+        <div class="abs-starts" id="startpunkte">
+            <h2 class="abs-starts-headline">Wo der Angriff beginnt</h2>
+            <p class="abs-starts-sub">Vier Startpunkte mit je einem Beispielpfad, dazu ein eigener.</p>
+
+            <details class="abs-start" name="abs-start" data-s="a">
+                <summary>Freie Netzwerkdose</summary>
+                <div class="abs-start-panel">
+                    <p class="abs-start-intro">Das Field Device steckt in einer freien Netzwerkdose im Besprechungsraum, ohne Zugangsdaten.</p>
+                    <ol class="abs-start-steps">
+                        <li>Ein Arbeitsplatz fragt im Netz nach einem Namen, den kein Server kennt. Der Agent antwortet und erhält dafür den Passwort-Hash des angemeldeten Kontos. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>LLMNR-Spoofing</span></li>
+                        <li>Den Hash reicht er an den Dateiserver weiter, der keine Signierung verlangt. Dort hat das Konto Administratorrechte. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>NTLM-Relay</span></li>
+                        <li>Im Speicher des Dateiservers liegt die Anmeldung eines Serveradministrators. Mit ihr meldet sich der Agent am Verwaltungsserver an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Credential Dumping</span></li>
+                        <li>Dort ist ein Domänenadministrator angemeldet. Mit dessen Kerberos-Ticket erreicht der Agent den Domain Controller DC01. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Pass-the-Ticket</span></li>
+                    </ol>
+                    <p class="abs-start-result">Ergebnis: Domänenadministrator, ohne ein einziges Passwort zu kennen.</p>
+                </div>
+            </details>
+
+            <details class="abs-start" name="abs-start" data-s="b">
+                <summary>Benutzerkonto</summary>
+                <div class="abs-start-panel">
+                    <p class="abs-start-intro">Die Zugangsdaten eines normalen Kontos, etwa aus einem Phishing. Der Agent meldet sich damit über den VPN-Zugang an.</p>
+                    <ol class="abs-start-steps">
+                        <li>Mit dem Konto fordert er ein Kerberos-Ticket für das Dienstkonto des App-Servers an und errät dessen Passwort offline. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Kerberoasting</span></li>
+                        <li>Dasselbe Dienstkonto ist Administrator auf dem Backup-Server.</li>
+                        <li>Von dort erreicht er den Speicher der Backups. Darin liegt die Datenbank der Domain Controller mit den Passwort-Hashes aller Konten. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>NTDS.dit</span></li>
+                    </ol>
+                    <p class="abs-start-result">Ergebnis: alle Konten der Domäne, über den Umweg der Datensicherung.</p>
+                </div>
+            </details>
+
+            <details class="abs-start" name="abs-start" data-s="c" open>
+                <summary>Übernommener Arbeitsplatz</summary>
+                <div class="abs-start-panel">
+                    <p class="abs-start-intro">Ein Rechner in der Buchhaltung, auf dem ein Angreifer schon läuft, etwa nach einem geöffneten Anhang.</p>
+                    <ol class="abs-start-steps">
+                        <li>Vom Rechner aus fragt der Agent beim Zertifikatsdienst ein Zertifikat an. Die Vorlage erlaubt, den Namen selbst einzutragen, also den eines Administrators. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>AD CS, ESC1</span></li>
+                        <li>Mit dem Zertifikat meldet er sich am Domain Controller DC02 als dieser Administrator an. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>PKINIT</span></li>
+                        <li>Als Administrator liest er jede Freigabe im Filesharing, auch die der Personalabteilung.</li>
+                    </ol>
+                    <p class="abs-start-result">Ergebnis: Zugriff auf alle Dateien, ohne ein Passwort zu knacken.</p>
+                </div>
+            </details>
+
+            <details class="abs-start" name="abs-start" data-s="d">
+                <summary>Zugang eines Dienstleisters</summary>
+                <div class="abs-start-panel">
+                    <p class="abs-start-intro">Der VPN-Zugang eines IT-Dienstleisters, der die Server aus der Ferne betreut.</p>
+                    <ol class="abs-start-steps">
+                        <li>Mit dem Konto des Dienstleisters meldet sich der Agent am Verwaltungsserver an und liest dort den Hash des lokalen Administrators aus. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Credential Dumping</span></li>
+                        <li>Auf allen Servern gilt dasselbe lokale Administratorpasswort. Der Hash öffnet den Dateiserver. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>Pass-the-Hash</span></li>
+                        <li>Mit demselben Hash meldet er sich am SAP-Server an.</li>
+                        <li>Auch der Speicher der Backups nimmt den Hash an.</li>
+                    </ol>
+                    <p class="abs-start-result">Ergebnis: Administrator auf Dateiserver und SAP-Server, dazu Schreibrechte auf alle Sicherungen, die ein Erpresser zuerst löschen würde. Im Test wird nichts gelöscht.</p>
+                </div>
+            </details>
+
+            <details class="abs-start" name="abs-start" data-s="e">
+                <summary>Eigenes Szenario</summary>
+                <div class="abs-start-panel">
+                    <p class="abs-start-intro">Der Kunde legt fest, was der Angreifer schon hat, etwa ein Dienstkonto oder einen Zugang in einem bestimmten Netzsegment. Für Szenarien im Active Directory legt er dafür ein Benutzerkonto an.</p>
+                    <p class="abs-start-result">Den Weg von dort sucht der Agent selbst.</p>
+                </div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="abs-case abs-anchor" id="fall">
+    <div class="abs-case-inner">
+        <h2 class="abs-headline">Südwestfalen-IT: elf Tage von der ersten VPN-Anmeldung bis zu Administratorrechten.</h2>
+
+        <div class="abs-case-body">
+            <p>So steht es im Forensikbericht zum Angriff auf die Südwestfalen-IT, einen kommunalen IT-Dienstleister. Am 18. Oktober 2023 meldeten sich die Angreifer zum ersten Mal über das VPN an; eine Multi-Faktor-Authentifizierung gab es dort nicht. Am 29. Oktober hatten sie Administratorrechte in der Windows-Domäne, über die der Dienstleister seine Kunden versorgte. Als wahrscheinlichsten Weg dorthin nennt der Bericht ein Administratorpasswort, das seit 2014 entschlüsselbar in einer Gruppenrichtlinie lag. Am Ende trugen 961 Systeme die Erpressernachricht der Gruppe Akira.</p>
+            <p>Eine Assumed Breach Simulation setzt dort an, wo die Angreifer am 18. Oktober standen: mit einem gültigen Zugang im Netz. Ein Passwort in einer Gruppenrichtlinie ist genau die Art Befund, nach der sie sucht, bevor ein Angreifer ihn nutzt.</p>
+        </div>
+
+        <p class="abs-source">Quelle: r-tec IT Security GmbH, <a class="v-link" href="https://www.sit.nrw/fileadmin/user_upload/SIT_Incident_Response_v1.1.pdf" rel="noopener">Forensikbericht zum Sicherheitsvorfall bei der Südwestfalen-IT</a>, Version 1.1 vom 19. Januar 2024, S. 5, 7, 23, 24 und 26, veröffentlicht von der Südwestfalen-IT, abgerufen am 10. Dezember 2026.</p>
+    </div>
+</section>
+
+<div class="abs-ways abs-anchor" id="wege">
+    <section class="abs-way abs-way--vpn" aria-labelledby="weg-vpn">
+        <h2 class="abs-way-headline" id="weg-vpn">Über VPN</h2>
+        <p class="abs-way-sub">Der Agent greift aus der VORNAC-Plattform in deutschen Rechenzentren über einen VPN-Zugang des Kunden an. Ein Gerät vor Ort braucht es dafür nicht.</p>
+
+        <ul class="abs-way-list">
+            <li>Der Kunde richtet einen VPN-Zugang für ein Testkonto ein.</li>
+            <li>Die Zugangsdaten liegen verschlüsselt in der Plattform und werden nach Vertragsende oder auf Wunsch gelöscht.</li>
+            <li>Auf diesem Weg läuft auch der Testlauf vor Vertragsschluss.</li>
+        </ul>
+
+        <div class="abs-way-rest">
+            <div class="abs-vpn-box">
+                <p class="abs-vpn-box-label" aria-hidden="true"><span class="abs-vpn-dot"></span>VPN-Zugang des Kunden</p>
+                {% include "partials/abs-vpn-figure.njk" %}
+            </div>
+
+            <div class="abs-way-actions">
+                {% set btnLabel = "Testlauf anfragen" %}
+                {% set btnSource = "abs-vpn" %}
+                {% include "partials/hero-demo-button.njk" %}
+            </div>
+        </div>
+    </section>
+
+    <section class="abs-way abs-way--device" aria-labelledby="weg-device">
+        <h2 class="abs-way-headline" id="weg-device">Mit dem Field Device</h2>
+        <p class="abs-way-sub">Ein Gerät von VORNAC steht im Netz des Kunden. Der Agent und das Modell, das seine Angriffe plant, laufen darauf, ohne externe KI-Dienste.</p>
+
+        <ul class="abs-way-list">
+            <li>VORNAC verwaltet das Gerät per MDM, schaltet nicht benötigte Dienste ab und richtet eigene Firewall-Regeln und einen eigenen Administrator ein.</li>
+            <li>Es braucht einen Netzwerkanschluss und Strom.</li>
+        </ul>
+
+        <div class="abs-way-rest">
+            <div class="abs-link">
+                <input class="abs-link-input" type="checkbox" id="abs-link-de" role="switch" checked>
+                <label class="abs-link-label" for="abs-link-de"><span class="abs-link-track" aria-hidden="true"></span>Verbindung zu VORNAC</label>
+                {% include "partials/abs-link-figure.njk" %}
+                <p class="abs-link-state abs-link-state--on"><strong>Mit Verbindung:</strong> Das Field Device ist mit VORNAC verbunden, und zusätzlich bestätigt ein Pentester jeden kritischen Befund.</p>
+                <p class="abs-link-state abs-link-state--off"><strong>Ohne Verbindung:</strong> Das Field Device arbeitet allein im Netz, nichts geht nach außen. Den Bericht holt der Kunde per sicherem USB-Export vom Gerät. Die manuelle Bestätigung durch einen Pentester entfällt.</p>
+            </div>
+
+            <div class="abs-way-actions">
+                {% set btnLabel = "Field Device anfragen" %}
+                {% set btnSource = "abs-field-device" %}
+                {% include "partials/hero-demo-button.njk" %}
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="abs-section abs-anchor" id="leitplanken">
+    <div class="abs-section-inner">
+        <h2 class="abs-headline">Leitplanken im laufenden Netz</h2>
+
+        <div class="abs-body abs-body--narrow">
+            <dl class="abs-rules">
+                <div class="abs-rules-row"><dt>Verfahren</dt><dd>Keine destruktiven Verfahren, kein Denial of Service, keine Veränderung von Produktivdaten.</dd></div>
+                <div class="abs-rules-row"><dt>Grenzen</dt><dd>Vereinbarte Zeitfenster und Ausschlusslisten für Systeme, die nicht angefasst werden, etwa Medizintechnik oder Steuerungen.</dd></div>
+                <div class="abs-rules-row"><dt>Kontrolle</dt><dd>Die Leitplanken sitzen auf einer Ebene, an die der Agent selbst nicht herankommt.</dd></div>
+                <div class="abs-rules-row"><dt>Spuren</dt><dd>Gespeichert wird nur, was als Nachweis in den Bericht gehört.</dd></div>
+                <div class="abs-rules-row"><dt>Zugangsdaten</dt><dd>Findet der Agent Zugangsdaten mit höheren Rechten, nutzt er sie weiter, wie es ein Angreifer täte. Nur so zeigt der Bericht, wie weit ein Angriff tatsächlich reicht.</dd></div>
+                <div class="abs-rules-row abs-rules-row--stop"><dt>Not-Aus</dt><dd>Beim Field Device genügt es, das Netzwerkkabel zu ziehen. Über VPN sperrt der Kunde den Zugang.</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<section class="abs-section abs-section--last abs-anchor" id="bericht">
+    <div class="abs-section-inner">
+        <h2 class="abs-headline">Der Bericht</h2>
+        <p class="abs-sub">Je Lauf ein Angriffspfad, jeder Schritt mit Nachweis.</p>
+
+        <div class="abs-body abs-report">
+            <dl class="abs-report-list">
+                <div><dt>Startpunkt</dt><dd>Wo der Lauf begann und mit welchen Rechten.</dd></div>
+                <div><dt>Schritte</dt><dd>Jede Technik mit reproduzierbarem Nachweis, zugeordnet zu MITRE ATT&amp;CK.</dd></div>
+                <div><dt>Reichweite</dt><dd>Rechte, Systeme und Daten am Ende des Pfads.</dd></div>
+                <div><dt>Lücken</dt><dd>In Segmentierung, Rechtevergabe und Erkennung.</dd></div>
+                <div><dt>Maßnahmen</dt><dd>Mit Verantwortlichen, danach ein <span class="abs-nobr">Re-Test</span>.</dd></div>
+                <div><dt>Regelwerke</dt><dd>Zuordnung zu NIS2, DORA, ISO/IEC 27001 und TISAX.</dd></div>
+            </dl>
+
+            <div class="abs-report-text">
+                <p>Über VPN und beim Field Device mit Verbindung bestätigt zusätzlich ein Pentester jeden kritischen Befund. In Air-gapped-Umgebungen entfällt die manuelle Bestätigung: Der Bericht vom USB-Export enthält die Befunde mit den Nachweisen des Agenten, ohne Bestätigung durch einen Pentester.</p>
+                <p>ABS läuft einmalig oder fortlaufend nach Zeitplan, mit <span class="abs-nobr">Re-Test</span> nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das Field Device im Netz.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="abs-tlpt abs-anchor" id="tlpt">
+    <div class="abs-tlpt-inner">
+        <h2 class="abs-headline abs-headline--dark">TLPT: VORNAC stellt das Red Team</h2>
+        <div class="abs-tlpt-body">
+            <p>Den bedrohungsorientierten Penetrationstest nach Art. 26 DORA führt das Finanzunternehmen durch, das die TLPT-Behörde dazu verpflichtet. VORNAC stellt darin das Red Team und erfüllt die Anforderungen an externe Tester nach Art. 27 DORA und Art. 7 der Delegierten Verordnung (EU) 2025/1190; die Nachweise dazu erhält das Kontrollteam bei der Auswahl.</p>
+            <p>Der TLPT ist ein eigenes Projekt neben ABS. Die Befunde aus ABS sind Vorbereitung auf TLPT: Sie zeigen vorher, wie weit ein Angreifer im internen Netz kommt. Was DORA an Tests im Einzelnen verlangt, steht auf der Seite <a href="{{ pageUrls['wissen-dora-resilienztests'] }}">DORA-Resilienztests</a>.</p>
+        </div>
+    </div>
+</section>
+
+<section class="abs-section abs-anchor" id="einordnung">
+    <div class="abs-section-inner">
+        <h2 class="abs-headline">Außen und innen</h2>
+
+        <div class="abs-body">
+            <div class="abs-zones">
+                <div class="abs-zone abs-zone--out">
+                    <p class="abs-zone-name" aria-hidden="true">Außen</p>
+                    <a class="abs-offer" href="{{ pageUrls.ctem }}"><span class="abs-offer-name"><span class="v-arrow-link">CTEM</span></span><span class="abs-offer-desc">Die gesamte externe Angriffsfläche, laufend.</span></a>
+                    <a class="abs-offer" href="{{ pageUrls['vendor-assessment'] }}"><span class="abs-offer-name"><span class="v-arrow-link">Lieferantenprüfung</span></span><span class="abs-offer-desc">Die Systeme der Lieferanten.</span></a>
+                </div>
+                <div class="abs-perimeter" aria-hidden="true"><span>Perimeter</span></div>
+                <div class="abs-zone abs-zone--in">
+                    <p class="abs-zone-name" aria-hidden="true">Innen</p>
+                    <div class="abs-offer abs-offer--here"><span class="abs-offer-name"><span class="v-schild">ABS</span></span><span class="abs-offer-desc">Das interne Netz, ab einem gültigen Zugang.</span></div>
+                </div>
+                <a class="abs-offer abs-offer--wide" href="{{ pageUrls.pentesting }}"><span class="abs-offer-name"><span class="v-arrow-link">Pentesting</span></span><span class="abs-offer-desc">Ein Zielsystem vollständig, außen wie innen.</span></a>
+            </div>
+            <p class="abs-note">Wie sich ABS von Breach and Attack Simulation und vom externen Penetrationstest unterscheidet, erklärt die Wissen-Seite <a class="v-link" href="{{ pageUrls['wissen-assumed-breach-simulation'] }}">Assumed Breach Simulation</a>.</p>
+        </div>
+    </div>
+</section>
+
+<section class="abs-section abs-anchor" id="regelwerke">
+    <div class="abs-section-inner">
+        <h2 class="abs-headline">Einordnung in die Regelwerke</h2>
+
+        <div class="abs-body">
+            <div class="abs-table-wrap" tabindex="0" role="region" aria-label="Einordnung in die Regelwerke">
+                <table class="abs-table">
+                    <caption>Stand: 10. Dezember 2026.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Regelwerk</th>
+                            <th scope="col">Fundstelle</th>
+                            <th scope="col">Anforderung (Kurzform)</th>
+                            <th scope="col">Beitrag von ABS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">NIS2</th><td>§ 30 Abs. 2 Satz 2 Nr. 6, 9 und 10 BSIG</td><td>Konzepte und Verfahren zur Bewertung der Wirksamkeit der Risikomanagementmaßnahmen; Zugriffskontrolle; Multi-Faktor-Authentifizierung</td><td>Nachweis, welche Maßnahmen einem Angreifer im internen Netz standhalten und welche Rechte ein Konto tatsächlich erreicht</td></tr>
+                        <tr><th scope="row">DORA</th><td>Art. 24 und 25 DORA, Art. 24 Abs. 5</td><td>Testprogramm mit Penetrationstests und szenariobasierten Tests; Validierung der Behebung</td><td>Penetrationstests für das Testprogramm; <span class="abs-nobr">Re-Test</span> als Validierung nach Art. 24 Abs. 5</td></tr>
+                        <tr><th scope="row">ISO/IEC 27001:2022</th><td>Anhang A 8.8, 8.2 und 5.15</td><td>Umgang mit technischen Schwachstellen; privilegierte Zugriffsrechte; Zugriffssteuerung</td><td>Beleg je Lauf, dass Rechte und Zugriffssteuerung einem internen Angreifer standhalten</td></tr>
+                        <tr><th scope="row">TISAX</th><td>VDA ISA2027, Kontrollfrage 5.2.6</td><td>Technische Überprüfung von IT-Systemen und Diensten; erkannte Schwachstellen werden in einer festgelegten Frist behoben</td><td>Dokumentierte technische Prüfung je Lauf mit Befund, Behebung und <span class="abs-nobr">Re-Test</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="abs-section abs-section--last abs-anchor" id="faq">
+    <div class="abs-section-inner">
+        <h2 class="abs-headline">Häufige Fragen</h2>
+
+        <div class="abs-body abs-body--narrow">
+            <div class="abs-faq">
+                {% for item in faq %}
+                <details>
+                    <summary>{{ item.q }}</summary>
+                    <div class="abs-faq-body">
+                        <p>{{ item.a }}</p>
+                    </div>
+                </details>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="abs-cta">
+    <div class="abs-cta-inner">
+        <h2 class="abs-cta-headline">Wie weit kommt jemand, der schon drin ist?</h2>
+        <p class="abs-cta-sub">Für das eigene Netz zeigt das ein Testlauf vor Vertragsschluss. Den Rahmen klärt ein Erstgespräch von 30 Minuten.</p>
+        {% set btnLabel = "Testlauf anfragen" %}
+        {% set btnSource = "abs-cta" %}
+        {% include "partials/hero-demo-button.njk" %}
+    </div>
+</section>
+
+{% include "partials/abs-script.njk" %}
+{% endblock %}

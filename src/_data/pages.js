@@ -42,6 +42,8 @@ const STATIC_PAGES = [
   { key: "security",                           en: `${EN}/security`,                           de: "/security" },
   // Vendor Assessment (on the German page: Lieferantenprüfung): rating and penetration test of suppliers and service providers.
   { key: "vendor-assessment",                  en: `${EN}/vendor-assessment`,                  de: "/vendor-assessment" },
+  // ABS (Assumed Breach Simulation): internal attack simulation over VPN or with the Field Device on site.
+  { key: "abs",                                en: `${EN}/abs`,                                de: "/abs" },
   // Wissen (German first; `en: null` until the English version exists).
   { key: "wissen",                             en: null,                                       de: "/wissen" },
   { key: "wissen-nis2-wirksamkeitspruefung",   en: null,                                       de: "/wissen/nis2-wirksamkeitspruefung" },
