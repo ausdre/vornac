@@ -1,0 +1,120 @@
+{# Scripts of the campaign pages /gewinnspiel-2026 and /en/gewinnspiel-2026
+   (src/de/gewinnspiel-2026.njk, src/gewinnspiel-2026.njk).
+
+   1. The campaign tag: every link from these pages to another page of the
+      site gets the UTM parameters from `aktion500.utm`, so that analytics
+      shows the campaign as the source of those page views. Links to other
+      hosts, to files, to anchors and between the two campaign pages stay as
+      they are. Without JavaScript the links work untagged.
+
+   2. The registration form: the Formspree submission and the two UTM fields.
+      Same rules as partials/apply-form-script.njk: all visible copy lives in
+      the templates (#ak-success, #ak-error), so the script stays
+      locale-neutral, and a send that failed never shows the confirmation.
+      Without JavaScript the form posts to Formspree natively and lands on
+      Formspree's own confirmation page.
+
+   The pages are static: they do not know the place number. The confirmation
+   in the templates therefore announces the number by e-mail instead of
+   naming one.
+#}
+<script>
+(function () {
+    var utm = {{ aktion500.utm | dump | safe }};
+    var siteOrigin = {{ site.domain | dump | safe }};
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (!raw || raw.charAt(0) === '#') continue;
+        var url;
+        try { url = new URL(raw, window.location.href); } catch (e) { continue; }
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') continue;
+        var sameOrigin = url.origin === window.location.origin;
+        if (!sameOrigin && url.origin !== siteOrigin) continue;
+        var path = url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+        // The two campaign pages link to each other (language switch).
+        if (/(^|\/)gewinnspiel-2026$/.test(path)) continue;
+        // Files (PDF, feed, images) are not page views.
+        if (/\.[a-z0-9]+$/i.test(path)) continue;
+        for (var key in utm) {
+            if (utm[key] && !url.searchParams.has(key)) url.searchParams.set(key, utm[key]);
+        }
+        a.setAttribute('href', sameOrigin ? url.pathname + url.search + url.hash : url.toString());
+    }
+})();
+</script>
+<script>
+(function () {
+    var form = document.getElementById('ak-form');
+    var formCard = document.getElementById('ak-form-card');
+    var errorBox = document.getElementById('ak-error');
+    var successBox = document.getElementById('ak-success');
+    if (!form || !errorBox || !successBox) return;
+
+    // Campaign attribution from the ad link. Only these two parameters are
+    // read; nothing the visitor typed ever goes into a URL.
+    try {
+        var params = new URLSearchParams(window.location.search);
+        ['utm_source', 'utm_campaign'].forEach(function (name) {
+            var field = form.querySelector('[name="' + name + '"]');
+            var value = params.get(name);
+            if (field && value) field.value = value.slice(0, 100);
+        });
+    } catch (e) {}
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var gotcha = form.querySelector('[name="_gotcha"]');
+        if (gotcha && gotcha.value) return;
+
+        errorBox.hidden = true;
+
+        var button = form.querySelector('[type="submit"]');
+        var buttonHtml = button ? button.innerHTML : '';
+        if (button) {
+            button.disabled = true;
+            var sending = button.getAttribute('data-sending');
+            if (sending) button.textContent = sending;
+        }
+
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+        }).then(function (response) {
+            return response.ok;
+        }).catch(function () {
+            return false;
+        }).then(function (ok) {
+            // Never report success we did not get: a failed send keeps the
+            // filled-in form on screen with the error and the e-mail fallback.
+            if (!ok) {
+                if (button) {
+                    button.disabled = false;
+                    button.innerHTML = buttonHtml;
+                }
+                errorBox.hidden = false;
+                errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            if (typeof gtag === 'function') {
+                // A lead, like the demo forms, but under its own form_location.
+                // The Ads conversion "Termin vereinbaren" does not fire here:
+                // a registration is not a booked meeting.
+                gtag('event', 'generate_lead', {
+                    send_to: 'G-DHK749WPQ7',
+                    form_location: form.querySelector('[name="source"]').value
+                });
+            }
+
+            form.reset();
+            if (formCard) formCard.hidden = true;
+            successBox.hidden = false;
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    });
+})();
+</script>
