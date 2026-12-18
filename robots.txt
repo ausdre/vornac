@@ -1,5 +1,5 @@
 # robots.txt für www.vornac.com
-# Stand: 2026-11-27. Wird per Passthrough-Copy (.eleventy.js) nach dist/ kopiert.
+# Stand: 2026-12-18. Wird per Passthrough-Copy (.eleventy.js) nach dist/ kopiert.
 #
 # Nutzungssignale (Entscheidung 2026-11-12): Suche, KI-Antworten und KI-Training
 # sind erlaubt. Content-Signal folgt contentsignals.org, Content-Usage dem
@@ -11,11 +11,19 @@
 # den Crawler-Dokumentationen der Betreiber und aus öffentlichen
 # Bot-Verzeichnissen, Abruf 2026-11-25. Wer hier nicht steht, fällt unter die
 # Gruppe "*" und ist ebenfalls zugelassen.
+#
+# Ausnahme (2026-12-18): Die Aktionsseite /500-pentests und /en/500-pentests soll
+# nirgends auffindbar sein. Die Gruppe "*" und jede KI-Gruppe sperren beide
+# Pfade. Googlebot, Bingbot und Applebot bleiben zugelassen, damit sie das
+# noindex der Seite lesen: Eine gesperrte URL kann ohne Inhalt im Index stehen,
+# eine gelesene mit noindex nicht. Eine neue Gruppe bekommt beide Zeilen mit.
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # KI-Crawler, KI-Suche, Abrufe im Nutzerauftrag und KI-Agenten: ausdrücklich zugelassen
 
@@ -24,603 +32,837 @@ User-agent: GPTBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: OAI-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ChatGPT-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: OAI-AdsBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ChatGPT Agent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Anthropic
 User-agent: ClaudeBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Claude-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Claude-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Claude-Code
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: anthropic-ai
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Claude-Web
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Perplexity
 User-agent: PerplexityBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Perplexity-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Google (Googlebot steht unten bei den Suchcrawlern)
 User-agent: Google-Extended
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: GoogleOther
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: GoogleOther-Image
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: GoogleOther-Video
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Google-CloudVertexBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: CloudVertexBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Google-Agent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: GoogleAgent-Mariner
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Gemini-Deep-Research
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Google-GeminiNotebook
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Google-NotebookLM
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Google-Gemini-CLI
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Microsoft (Copilot nutzt den Index von Bingbot, siehe Suchcrawler)
 User-agent: AzureAI-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Apple (Applebot steht unten bei den Suchcrawlern)
 User-agent: Applebot-Extended
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Meta
 User-agent: meta-externalagent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: meta-externalfetcher
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: meta-webindexer
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: FacebookBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Amazon
 User-agent: Amazonbot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Amzn-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Amzn-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: NovaAct
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: AmazonBuyForMe
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Mistral
 User-agent: MistralAI-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: MistralAI-Index
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: MistralAI-Training
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # xAI
 User-agent: GrokBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: xAI-Grok
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Grok-DeepSearch
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # DeepSeek
 User-agent: DeepSeekBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Cohere
 User-agent: cohere-ai
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: cohere-training-data-crawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # ByteDance
 User-agent: Bytespider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: TikTokSpider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Trae
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Weitere Modellanbieter
 User-agent: ChatGLM-Spider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: PanguBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: PetalBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: YandexAdditional
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: YandexAdditionalBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: SBIntuitionsBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: WRTNBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Kangaroo Bot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # KI-Suche und Antwortdienste
 User-agent: DuckAssistBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: YouBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: kagi-fetcher
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: PhindBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: LinerBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: iAskBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: iaskspider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Poggio-Citations
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Timpibot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Anomura
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: AddSearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: atlassian-bot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Channel3Bot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Cloudflare-AutoRAG
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ZanistaBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Aranet-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: QualifiedBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: KlaviyoAIBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: bigsur.ai
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: quillbot.com
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Such- und Daten-APIs für KI-Anwendungen
 User-agent: Bravebot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ExaBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ExaSearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ExaUser
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: TavilyBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: LinkupBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ShapBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Shap-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: FirecrawlAgent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Crawl4AI
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ApifyBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ApifyWebsiteContentCrawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Diffbot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Diffbot-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Brightbot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Spider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # KI-Agenten und Coding-Agenten
 User-agent: Manus-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: TwinAgent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Devin
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: opencode
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Trainingsdaten und Korpora
 User-agent: CCBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: AI2Bot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Ai2Bot-Dolma
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: AI2Bot-DeepResearchEval
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: omgili
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: omgilibot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Webzio-Extended
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ImagesiftBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: SemrushBot-OCOB
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: img2dataset
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: laion-huggingface-processor
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Cotoyogi
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: ICC-Crawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: LCC
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: Datenbank Crawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: netEstate Imprint Crawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: imageSpider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: KunatoCrawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: TerraCotta
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: VelenPublicWebCrawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 User-agent: MyCentralAIScraperBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
+Disallow: /500-pentests
+Disallow: /en/500-pentests
 
 # Suchcrawler
 User-agent: Googlebot

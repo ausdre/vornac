@@ -275,6 +275,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("press.css");
   eleventyConfig.addPassthroughCopy("vendor-assessment.css");
   eleventyConfig.addPassthroughCopy("abs.css");
+  eleventyConfig.addPassthroughCopy("500-pentests.css");
 
   // Hovercard JS for .x-term cross-links (loaded by the crosslink
   // transform when a page contains at least one cross-link).
@@ -298,6 +299,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addWatchTarget("./vendor-assessment.css");
   eleventyConfig.addWatchTarget("./abs.css");
   eleventyConfig.addWatchTarget("./press.css");
+  eleventyConfig.addWatchTarget("./500-pentests.css");
 
   // Compiled Tailwind output (built by `npm run build:css` -> dist/output.css)
   // also keep a root copy if someone is serving from project root in legacy mode.
