@@ -1,5 +1,5 @@
 /**
- * Campaign "500 kostenlose Pentests" (landing pages /500-pentests and /en/500-pentests).
+ * Campaign "500 kostenlose Pentests" (landing pages /gewinnspiel-2026 and /en/gewinnspiel-2026).
  *
  * The site is static, so nothing here counts by itself. The registrations
  * arrive by Formspree (same endpoint as the demo and application forms, told

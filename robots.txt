@@ -12,7 +12,7 @@
 # Bot-Verzeichnissen, Abruf 2026-11-25. Wer hier nicht steht, fällt unter die
 # Gruppe "*" und ist ebenfalls zugelassen.
 #
-# Ausnahme (2026-12-18): Die Aktionsseite /500-pentests und /en/500-pentests soll
+# Ausnahme (2026-12-18): Die Aktionsseite /gewinnspiel-2026 und /en/gewinnspiel-2026 soll
 # nirgends auffindbar sein. Die Gruppe "*" und jede KI-Gruppe sperren beide
 # Pfade. Googlebot, Bingbot und Applebot bleiben zugelassen, damit sie das
 # noindex der Seite lesen: Eine gesperrte URL kann ohne Inhalt im Index stehen,
@@ -22,8 +22,8 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # KI-Crawler, KI-Suche, Abrufe im Nutzerauftrag und KI-Agenten: ausdrücklich zugelassen
 
@@ -32,837 +32,837 @@ User-agent: GPTBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: OAI-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ChatGPT-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: OAI-AdsBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ChatGPT Agent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Anthropic
 User-agent: ClaudeBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Claude-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Claude-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Claude-Code
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: anthropic-ai
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Claude-Web
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Perplexity
 User-agent: PerplexityBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Perplexity-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Google (Googlebot steht unten bei den Suchcrawlern)
 User-agent: Google-Extended
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: GoogleOther
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: GoogleOther-Image
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: GoogleOther-Video
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Google-CloudVertexBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: CloudVertexBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Google-Agent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: GoogleAgent-Mariner
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Gemini-Deep-Research
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Google-GeminiNotebook
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Google-NotebookLM
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Google-Gemini-CLI
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Microsoft (Copilot nutzt den Index von Bingbot, siehe Suchcrawler)
 User-agent: AzureAI-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Apple (Applebot steht unten bei den Suchcrawlern)
 User-agent: Applebot-Extended
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Meta
 User-agent: meta-externalagent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: meta-externalfetcher
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: meta-webindexer
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: FacebookBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Amazon
 User-agent: Amazonbot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Amzn-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Amzn-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: NovaAct
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: AmazonBuyForMe
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Mistral
 User-agent: MistralAI-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: MistralAI-Index
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: MistralAI-Training
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # xAI
 User-agent: GrokBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: xAI-Grok
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Grok-DeepSearch
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # DeepSeek
 User-agent: DeepSeekBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Cohere
 User-agent: cohere-ai
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: cohere-training-data-crawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # ByteDance
 User-agent: Bytespider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: TikTokSpider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Trae
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Weitere Modellanbieter
 User-agent: ChatGLM-Spider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: PanguBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: PetalBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: YandexAdditional
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: YandexAdditionalBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: SBIntuitionsBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: WRTNBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Kangaroo Bot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # KI-Suche und Antwortdienste
 User-agent: DuckAssistBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: YouBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: kagi-fetcher
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: PhindBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: LinerBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: iAskBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: iaskspider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Poggio-Citations
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Timpibot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Anomura
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: AddSearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: atlassian-bot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Channel3Bot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Cloudflare-AutoRAG
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ZanistaBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Aranet-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: QualifiedBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: KlaviyoAIBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: bigsur.ai
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: quillbot.com
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Such- und Daten-APIs für KI-Anwendungen
 User-agent: Bravebot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ExaBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ExaSearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ExaUser
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: TavilyBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: LinkupBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ShapBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Shap-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: FirecrawlAgent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Crawl4AI
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ApifyBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ApifyWebsiteContentCrawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Diffbot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Diffbot-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Brightbot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Spider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # KI-Agenten und Coding-Agenten
 User-agent: Manus-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: TwinAgent
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Devin
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: opencode
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Trainingsdaten und Korpora
 User-agent: CCBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: AI2Bot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Ai2Bot-Dolma
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: AI2Bot-DeepResearchEval
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: omgili
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: omgilibot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Webzio-Extended
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ImagesiftBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: SemrushBot-OCOB
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: img2dataset
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: laion-huggingface-processor
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Cotoyogi
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: ICC-Crawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: LCC
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: Datenbank Crawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: netEstate Imprint Crawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: imageSpider
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: KunatoCrawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: TerraCotta
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: VelenPublicWebCrawler
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 User-agent: MyCentralAIScraperBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Content-Usage: train-ai=y, search=y
 Allow: /
-Disallow: /500-pentests
-Disallow: /en/500-pentests
+Disallow: /gewinnspiel-2026
+Disallow: /en/gewinnspiel-2026
 
 # Suchcrawler
 User-agent: Googlebot

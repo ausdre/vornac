@@ -61,7 +61,7 @@ const STATIC_PAGES = [
   { key: "vergleich-xbow-alternative",         en: null,                                       de: "/vergleich/xbow-alternative" },
   { key: "vergleich-fleuret-alternative",      en: null,                                       de: "/vergleich/fleuret-alternative" },
   // Campaign "500 kostenlose Pentests". noindex: reached from the campaign links, not from search.
-  { key: "500-pentests",                       en: `${EN}/500-pentests`,                       de: "/500-pentests", noindex: true }
+  { key: "gewinnspiel-2026",                       en: `${EN}/gewinnspiel-2026`,                       de: "/gewinnspiel-2026", noindex: true }
   // An entry may carry `noindex: true` (page with meta noindex): it stays out of the sitemap and gets no Markdown twin.
 ];
 

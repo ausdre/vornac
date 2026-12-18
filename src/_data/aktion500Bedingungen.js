@@ -1,6 +1,6 @@
 /**
  * Terms for the free pentest of the campaign "500 kostenlose Pentests"
- * (section "Teilnahmebedingungen" on /500-pentests and /en/500-pentests).
+ * (section "Teilnahmebedingungen" on /gewinnspiel-2026 and /en/gewinnspiel-2026).
  *
  * `de` is the text as VORNAC supplied it on 2026-12-18, word for word: do not
  * reword it, replace it as a whole when a new version arrives. The paragraph

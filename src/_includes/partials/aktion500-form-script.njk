@@ -1,5 +1,5 @@
-{# Scripts of the campaign pages /500-pentests and /en/500-pentests
-   (src/de/500-pentests.njk, src/500-pentests.njk).
+{# Scripts of the campaign pages /gewinnspiel-2026 and /en/gewinnspiel-2026
+   (src/de/gewinnspiel-2026.njk, src/gewinnspiel-2026.njk).
 
    1. The campaign tag: every link from these pages to another page of the
       site gets the UTM parameters from `aktion500.utm`, so that analytics
@@ -34,7 +34,7 @@
         if (!sameOrigin && url.origin !== siteOrigin) continue;
         var path = url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
         // The two campaign pages link to each other (language switch).
-        if (/(^|\/)500-pentests$/.test(path)) continue;
+        if (/(^|\/)gewinnspiel-2026$/.test(path)) continue;
         // Files (PDF, feed, images) are not page views.
         if (/\.[a-z0-9]+$/i.test(path)) continue;
         for (var key in utm) {
