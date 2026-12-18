@@ -81,8 +81,23 @@ function latestEntryDate(lists) {
 
 /* Sources checked 2026-10-09 (see docs/presse-recherche-2026-10-09.md); the
    podcast episode of 2026-12-03 against the show's feed and show notes on
-   2026-12-04 (section 7 there). */
+   2026-12-04 (section 7 there); the it-sicherheit.de interview of 2026-12-16
+   against the published page on 2026-12-18 (section 8 there). */
 const coverage = withDates([
+  {
+    date: "2026-12-16",
+    added: "2026-12-18",
+    outlet: "Marktplatz IT-Sicherheit",
+    title: "Autonomes Pentesting: KI-Agenten denken wie echte Hacker",
+    url: "https://it-sicherheit.de/artikel/pentesting-ki-agenten-denken-wie-echte-hacker/",
+    type: "interview",
+    author: "Dunja Koelwel",
+    summary: {
+      de: "Interview mit den Gründern André Feigenbutz und Arthur Raess über kontinuierliches, KI-gestütztes Pentesting: der jährliche Test als Momentaufnahme, ein Agent, der einzelne Befunde zu Angriffsketten verknüpft, Leitplanken wie fester Scope und ein jederzeit anhaltbarer Test sowie Betrieb mit eigenem Modell in deutschen Rechenzentren und Nachweise für NIS2, DORA und KRITIS.",
+      en: "Interview with founders André Feigenbutz and Arthur Raess on continuous, AI-driven pentesting: the annual test as a snapshot, an agent that chains individual findings into attack paths, guardrails such as a fixed scope and a test that can be stopped at any time, and operation with a proprietary model in German data centres with evidence for NIS2, DORA and KRITIS."
+    },
+    lang: "de"
+  },
   {
     date: "2026-12-03",
     added: "2026-12-04",

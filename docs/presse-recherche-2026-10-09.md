@@ -76,3 +76,9 @@ Northdata (HRB 757584, Eintragung 06.03.2026), online-handelsregister.de, handel
 | Datum | Medium | Titel | Host | Typ | Link | Hinweis |
 |---|---|---|---|---|---|---|
 | 03.12.2026 | Wirtschaft mit Weisbach | Europa bereitet sich auf Le Pen vor und AI skaliert Cyberangriffe: Guntram Wolff (Bruegel) und Arthur Raess (VORNAC) im Gespräch | Annette Weisbach | Podcast, 23 Minuten | https://open.spotify.com/episode/4ZuIOYRc8VvqzVHCGgONA7 | Auftrag André vom 04.12.2026 mit dem Spotify-Link, auf der Seite eingetragen. Titel, Datum und Dauer aus dem Feed der Sendung (https://feeds.captivate.fm/wirtschaft-mit-weisbach/), Inhalt aus den Shownotes (https://wirtschaft-mit-weisbach.captivate.fm/episode/europa-bereitet-sich-auf-le-pen-vor-und-ai-skaliert-cyberangriffe-guntram-wolff-bruegel-und-arthur-raess-vornac-im-gesprach): erst Guntram Wolff, dann Arthur Raess, vorgestellt als Mitgründer und Geschäftsführer der VORNAC GmbH aus Heidelberg. Verlinkt ist Spotify ohne den Parameter `si`. Das Cover der Sendung liegt nicht im Repo, die Kachel zeigt den Namen der Sendung in der Display-Schrift |
+
+## 8. Nachtrag vom 18.12.2026
+
+| Datum | Medium | Titel | Autor | Typ | Link | Hinweis |
+|---|---|---|---|---|---|---|
+| 16.12.2026 | Marktplatz IT-Sicherheit (it-sicherheit.de, Institut für Internet-Sicherheit if(is)) | Autonomes Pentesting: KI-Agenten denken wie echte Hacker | Dunja Koelwel | Interview | https://it-sicherheit.de/artikel/pentesting-ki-agenten-denken-wie-echte-hacker/ | Auftrag André vom 18.12.2026 mit dem Link, auf der Seite eingetragen. Interview mit André Feigenbutz und Arthur Raess. Titel, Datum (sichtbare Datumszeile "Veröffentlicht am: 16.Dezember.2026", kein maschinenlesbares Datum im Head) und Autorin von der Seite am 18.12.2026 abgerufen. Frei lesbar, keine Paywall, nicht als Anzeige gekennzeichnet. Das Logo des Mediums liegt nicht im Repo, die Kachel zeigt den Namen in der Display-Schrift |
