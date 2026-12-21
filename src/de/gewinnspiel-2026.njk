@@ -13,7 +13,7 @@ faq:
   - q: "Wann wird ein Platz wieder frei?"
     a: "Wenn die Freigabeerklärung nicht innerhalb von 7 Tagen nach Zugang unterschrieben ist."
   - q: "Wann findet der Pentest statt?"
-    a: "Zum gewünschten Termin des Unternehmens oder sobald danach Kapazität frei ist, spätestens Ende 2027. Die Pentests der Aktion starten nicht alle gleichzeitig. Nach dem Start liegt der Bericht im Durchschnitt noch am selben Tag vor."
+    a: "Zum gewünschten Termin des Unternehmens oder sobald danach Kapazität frei ist, spätestens März 2027. Die Pentests der Aktion starten nicht alle gleichzeitig. Nach dem Start liegt der Bericht im Durchschnitt noch am selben Tag vor."
   - q: "Warum braucht es eine Freigabeerklärung?"
     a: "Ein Pentest greift Systeme an. Das geschieht nur mit der schriftlichen Erlaubnis des Unternehmens und mit festgelegtem Scope. Die Freigabeerklärung nennt deshalb das Ziel des Tests. Unterschreiben muss eine zur Vertretung des Unternehmens berechtigte Person."
   - q: "Was geschieht mit den Angaben aus dem Formular?"
@@ -44,15 +44,23 @@ faq:
 
    Der Abschnitt "Das ist enthalten" kommt aus `aktion500.umfang` (Vorgabe vom
    2026-12-18: ein Ziel, der vollständige Bericht). Die Punkte "Tempo" und
-   "Einlösung" sind seit 2026-12-21 gestrichen (Vorgabe). "Bis Ende 2027"
-   steht noch in den Regeln der Aktion und in der FAQ: beide Stellen
+   "Einlösung" sind seit 2026-12-21 gestrichen (Vorgabe). Einlösbar ist der
+   Pentest "bis März 2027" (Vorgabe vom 2026-12-21, davor "bis Ende 2027"):
+   Das steht in den Regeln der Aktion und in der FAQ, beide Stellen
    gemeinsam ändern.
 
    Vorgaben vom 2026-12-21: Das Formular fragt die Rolle der Person ab, die
    es ausfüllt (Feld `role`). Schritt 3 nennt die Frist nicht mehr, Schritt 4
    sagt nur, dass der Pentest nach der Unterschrift in Absprache terminiert
-   wird. Die Frist von 7 Tagen steht weiter in den Regeln der Aktion, in der
-   FAQ, in der Bestätigung nach dem Absenden und im Hero der Warteliste.
+   wird. Aus den Regeln der Aktion sind die Punkte zur Reihenfolge der
+   Registrierung, zur Frist von 7 Tagen und zur Warteliste gestrichen; neu
+   sind "Die Aktion ist auf 500 Plätze begrenzt" und der Punkt, dass VORNAC
+   ausschließlich Schwachstellen meldet und keinen auditfähigen Bericht
+   liefert. Deshalb verspricht auch der Punkt "Ergebnis" in
+   `aktion500.umfang` keinen vollständigen Bericht mehr. Die Frist von
+   7 Tagen steht weiter in der FAQ, in der Bestätigung nach dem Absenden und
+   im Hero der Warteliste; die Reihenfolge der Registrierung im Hero, über
+   dem Formular und in Schritt 2; die Warteliste in der FAQ.
 
    Weihnachten (Vorgabe vom 2026-12-18): Solange `aktion500.weihnachten` an
    ist und Plätze frei sind, trägt der Hero die Zeile "Schöne Bescherung."
@@ -258,10 +266,9 @@ faq:
         <h3 class="ak-legal-headline">Regeln der Aktion</h3>
         <ul class="ak-terms">
             <li><strong>Nur für Unternehmen.</strong> Ein Platz je Unternehmen, unabhängig vom Land des Sitzes.</li>
-            <li><strong>Reihenfolge der Registrierung.</strong> Wer sich früher registriert, erhält den früheren Platz.</li>
-            <li><strong>{{ aktion500.fristTage }} Tage für die Unterschrift.</strong> Ist die Freigabeerklärung bis dahin nicht unterschrieben, wird der Platz wieder frei.</li>
-            <li><strong>Einlösbar bis Ende 2027.</strong> Das Unternehmen nennt den gewünschten Termin, VORNAC testet, sobald Kapazität frei ist.</li>
-            <li><strong>Freie Plätze gehen an die Warteliste.</strong> Nachgerückt wird in der Reihenfolge der Eintragung. Die Warteliste sagt keinen Pentest zu.</li>
+            <li><strong>Die Aktion ist auf {{ aktion500.total }} Plätze begrenzt.</strong></li>
+            <li><strong>Einlösbar bis März 2027.</strong> Das Unternehmen nennt den gewünschten Termin, VORNAC testet, sobald Kapazität frei ist.</li>
+            <li><strong>Kein auditfähiger Bericht.</strong> VORNAC meldet ausschließlich die gefundenen Schwachstellen.</li>
             <li><strong>Unterschrift mit Vertretungsmacht.</strong> Die Freigabeerklärung unterschreibt eine zur Vertretung des Unternehmens berechtigte Person.</li>
         </ul>
 

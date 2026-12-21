@@ -57,9 +57,15 @@ module.exports = {
   // "Das ist enthalten" only renders when this list has entries. The entries
   // "Tempo" (start when capacity is free, report the same day on average) and
   // "Einlösung" (date named by the company, until the end of 2027) were
-  // removed on 2026-12-21 (brief of that day). "Bis Ende 2027" still stands
-  // in the rules of the campaign and in the FAQ of both templates: change
-  // those two together.
+  // removed on 2026-12-21 (brief of that day). The last day for redeeming
+  // ("bis März 2027", brief of 2026-12-21, before that "bis Ende 2027")
+  // stands in the rules of the campaign and in the FAQ of both templates:
+  // change those two together.
+  // "Ergebnis": VORNAC reports vulnerabilities only and delivers no
+  // audit-ready report (brief of 2026-12-21). The entry therefore no longer
+  // promises "the full report as with every VORNAC pentest" or an executive
+  // summary, as the brief of 2026-12-18 had it. The same statement stands in
+  // the rules of the campaign in both templates.
   umfang: [
     {
       de: { titel: "Umfang", text: "Eine einzelne Anwendung, die öffentlich über das Internet erreichbar ist: eine Webanwendung, eine eigenständige API oder das Backend einer mobilen App." },
@@ -70,8 +76,8 @@ module.exports = {
       en: { titel: "Test", text: "Black-box test from the perspective of an external attacker, without access credentials and without source code." }
     },
     {
-      de: { titel: "Ergebnis", text: "Der vollständige Bericht wie bei jedem Pentest von VORNAC: alle Befunde mit Proof of Concept und ausführlicher Beschreibung der Schwachstelle, dazu eine Management-Zusammenfassung." },
-      en: { titel: "Result", text: "The full report, as with every VORNAC pentest: all findings with proof of concept and a detailed description of the vulnerability, plus an executive summary." }
+      de: { titel: "Ergebnis", text: "Alle Befunde mit Proof of Concept und ausführlicher Beschreibung der Schwachstelle. Kein auditfähiger Bericht." },
+      en: { titel: "Result", text: "All findings with proof of concept and a detailed description of the vulnerability. No audit-ready report." }
     }
   ]
 };
