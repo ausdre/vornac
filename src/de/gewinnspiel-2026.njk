@@ -5,17 +5,6 @@ i18nKey: "gewinnspiel-2026"
 ogType: website
 published: "2026-12-18"
 updated: "2026-12-21"
-faq:
-  - q: "Was kostet der Pentest?"
-    a: "Nichts. Die 500 Pentests dieser Aktion sind kostenlos."
-  - q: "Was passiert, wenn alle 500 Plätze vergeben sind?"
-    a: "Dann öffnet die Warteliste. Wird ein Platz frei, rückt das nächste Unternehmen der Warteliste nach. Ein Eintrag auf der Warteliste ist keine Zusage für einen Pentest."
-  - q: "Wann findet der Pentest statt?"
-    a: "Zum gewünschten Termin des Unternehmens oder sobald danach Kapazität frei ist, spätestens März 2027. Die Pentests der Aktion starten nicht alle gleichzeitig. Nach dem Start liegt der Bericht im Durchschnitt noch am selben Tag vor."
-  - q: "Warum braucht es eine Freigabeerklärung?"
-    a: "Ein Pentest greift Systeme an. Das geschieht nur mit der schriftlichen Erlaubnis des Unternehmens und mit festgelegtem Scope. Die Freigabeerklärung nennt deshalb das Ziel des Tests. Unterschreiben muss eine zur Vertretung des Unternehmens berechtigte Person."
-  - q: "Was geschieht mit den Angaben aus dem Formular?"
-    a: "VORNAC verwendet sie, um den Platz zu verwalten und die Freigabeerklärung vorzubereiten. Näheres steht in der Datenschutzerklärung."
 ---
 {# Aktion "500 kostenlose Pentests", Landingpage für die Kampagne bei heise,
    unter /gewinnspiel-2026 (Pfad vorgegeben am 2026-12-18; Stylesheet, Daten
@@ -44,8 +33,13 @@ faq:
    2026-12-18: ein Ziel, der vollständige Bericht). Die Punkte "Tempo" und
    "Einlösung" sind seit 2026-12-21 gestrichen (Vorgabe). Einlösbar ist der
    Pentest "bis März 2027" (Vorgabe vom 2026-12-21, davor "bis Ende 2027"):
-   Das steht in den Regeln der Aktion und in der FAQ, beide Stellen
-   gemeinsam ändern.
+   Das steht nur noch in den Regeln der Aktion.
+
+   FAQ: Die Seite hat seit 2026-12-21 keine FAQ mehr (Vorgabe: "alle FAQs
+   raus"), in beiden Sprachen: kein `faq` im Front Matter, kein Abschnitt,
+   keine Styles. Nicht wieder einführen. Damit entfallen auch die Aussagen
+   zur Warteliste, zu Kapazität und zum Bericht am selben Tag, die nur dort
+   standen.
 
    Vorgaben vom 2026-12-21: Das Formular fragt die Rolle der Person ab, die
    es ausfüllt (Feld `role`). Schritt 3 nennt die Frist nicht mehr, Schritt 4
@@ -57,10 +51,9 @@ faq:
    liefert. Deshalb verspricht auch der Punkt "Ergebnis" in
    `aktion500.umfang` keinen vollständigen Bericht mehr. Die Frist von
    7 Tagen steht seit 2026-12-21 nirgends mehr auf der Seite (Vorgabe): Die
-   FAQ dazu ist gestrichen, die Bestätigungen und der Hero der Warteliste
-   nennen sie nicht. Nicht wieder einführen. Unverändert sind die
-   Reihenfolge der Registrierung im Hero, über dem Formular und in
-   Schritt 2 und die Warteliste in der FAQ.
+   Bestätigungen und der Hero der Warteliste nennen sie nicht. Nicht wieder
+   einführen. Unverändert ist die Reihenfolge der Registrierung im Hero,
+   über dem Formular und in Schritt 2.
 
    Weihnachten (Vorgabe vom 2026-12-18): Solange `aktion500.weihnachten` an
    ist und Plätze frei sind, trägt der Hero die Zeile "Schöne Bescherung."
@@ -281,20 +274,6 @@ faq:
             {% for absatz in paragraf.absaetze %}
             <p>({{ loop.index }}) {{ absatz }}</p>
             {% endfor %}
-            {% endfor %}
-        </div>
-    </div>
-</section>
-
-<section class="ak-section ak-anchor" id="faq">
-    <div class="ak-section-inner ak-section-inner--narrow">
-        <h2 class="ak-section-headline">Häufige Fragen</h2>
-        <div class="ak-faq">
-            {% for item in faq %}
-            <details>
-                <summary>{{ item.q }}</summary>
-                <div class="ak-faq-body"><p>{{ item.a }}</p></div>
-            </details>
             {% endfor %}
         </div>
     </div>

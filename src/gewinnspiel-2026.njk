@@ -5,17 +5,6 @@ i18nKey: "gewinnspiel-2026"
 ogType: website
 published: "2026-12-18"
 updated: "2026-12-21"
-faq:
-  - q: "What does the pentest cost?"
-    a: "Nothing. The 500 pentests of this campaign are free."
-  - q: "What happens when all 500 free pentests are taken?"
-    a: "Then the waiting list opens. If a registration for a free pentest is lost, the next company on the waiting list moves up. An entry on the waiting list is not a commitment to a pentest."
-  - q: "When does the pentest take place?"
-    a: "On the date the company asks for, or as soon as capacity is free after it, by March 2027 at the latest. The pentests of the campaign do not all start at the same time. Once a pentest has started, the report is ready the same day on average."
-  - q: "Why is a test authorization needed?"
-    a: "A pentest attacks systems. That only happens with the company's written permission and a defined scope. The test authorization therefore names the target of the test. It must be signed by a person entitled to represent the company."
-  - q: "What happens to the details from the form?"
-    a: "VORNAC uses them to manage the registration and to prepare the test authorization. Details are in the privacy policy."
 ---
 {# Campaign "500 free pentests", English version of src/de/gewinnspiel-2026.njk.
    Change both together. The German file carries the notes on the two states
@@ -224,20 +213,6 @@ faq:
             {% for absatz in paragraf.absaetze %}
             <p>({{ loop.index }}) {{ absatz }}</p>
             {% endfor %}
-            {% endfor %}
-        </div>
-    </div>
-</section>
-
-<section class="ak-section ak-anchor" id="faq">
-    <div class="ak-section-inner ak-section-inner--narrow">
-        <h2 class="ak-section-headline">Frequently asked questions</h2>
-        <div class="ak-faq">
-            {% for item in faq %}
-            <details>
-                <summary>{{ item.q }}</summary>
-                <div class="ak-faq-body"><p>{{ item.a }}</p></div>
-            </details>
             {% endfor %}
         </div>
     </div>

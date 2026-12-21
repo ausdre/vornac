@@ -61,8 +61,8 @@ module.exports = {
   // "Einlösung" (date named by the company, until the end of 2027) were
   // removed on 2026-12-21 (brief of that day). The last day for redeeming
   // ("bis März 2027", brief of 2026-12-21, before that "bis Ende 2027")
-  // stands in the rules of the campaign and in the FAQ of both templates:
-  // change those two together.
+  // stands in the rules of the campaign of both templates only: the pages
+  // have had no FAQ since 2026-12-21 (brief of that day).
   // "Ergebnis": VORNAC reports vulnerabilities only and delivers no
   // audit-ready report (brief of 2026-12-21). The entry therefore no longer
   // promises "the full report as with every VORNAC pentest" or an executive
