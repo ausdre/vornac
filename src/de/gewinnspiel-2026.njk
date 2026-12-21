@@ -50,7 +50,10 @@ faq:
    Weihnachten (Vorgabe vom 2026-12-18): Solange `aktion500.weihnachten` an
    ist und Plätze frei sind, trägt der Hero die Zeile "Schöne Bescherung."
    Nach den Feiertagen den Schalter ausschalten, dann steht dort wieder
-   "500 Pentests. Kostenlos."
+   "500 Pentests. Kostenlos." Auf dem Schild "Bescherung." sitzt eine
+   schiefe Nikolausmütze (Vorgabe vom 2026-12-21, Zeichnung in
+   partials/aktion500-muetze.njk); sie gehört zu dieser Zeile und
+   verschwindet mit dem Schalter.
 
    Nicht auf der Seite: die Aussagen "Benchmark-Führer" und "bestes
    Pentest-KI-Modell". Sie brauchen eine Quelle, bevor sie erscheinen.
@@ -87,7 +90,7 @@ faq:
         <h1 class="ak-hero-headline">Alle 500 Plätze <span class="v-schild">vergeben.</span></h1>
         <p class="ak-hero-subline">Die 500 kostenlosen Pentests sind vergeben. Die Warteliste ist offen: Wird eine Freigabeerklärung nicht innerhalb von {{ aktion500.fristTage }} Tagen unterschrieben, wird der Platz frei und das nächste Unternehmen der Warteliste rückt nach. Ein Eintrag ist keine Zusage für einen Pentest.</p>
         {% elif aktion500.weihnachten %}
-        <h1 class="ak-hero-headline">Schöne <span class="v-schild">Bescherung.</span></h1>
+        <h1 class="ak-hero-headline">Schöne <span class="ak-muetze"><span class="v-schild">Bescherung.</span>{% include "partials/aktion500-muetze.njk" %}</span></h1>
         <p class="ak-hero-subline">Weihnachten steht vor der Tür. VORNAC verschenkt 500 Pentests an Unternehmen, damit die andere Sorte Bescherung ausbleibt. Die Plätze gehen in der Reihenfolge der Registrierung weg.</p>
         {% else %}
         <h1 class="ak-hero-headline">500 Pentests. <span class="v-schild">Kostenlos.</span></h1>

@@ -1,0 +1,15 @@
+{# Nikolausmütze für den Weihnachts-Hero der Aktion (Vorgabe vom 2026-12-21:
+   eine schiefe Mütze schräg auf "Bescherung"). Reine Dekoration, deshalb
+   aria-hidden. Sie steht neben dem Schild, nicht darin: `.v-schild` schneidet
+   mit clip-path alles ab, was über seine Fläche hinausragt. Gezeichnet ist sie
+   aufrecht, die Schräglage und der Platz auf der Ecke stehen in
+   500-pentests.css (`.ak-muetze-svg`). Farben ebenfalls dort. Die Mitte des
+   Pelzrands liegt bei 52/97; `transform-origin` und der Platz dort rechnen
+   damit. #}
+<svg class="ak-muetze-svg" viewBox="0 0 140 120" aria-hidden="true" focusable="false">
+    <path class="ak-muetze-rot" d="M16 92C16 58 34 20 62 14C90 8 116 34 126 72L114 76C108 56 98 44 86 44C92 58 94 76 94 92Z"/>
+    <path class="ak-muetze-schatten" d="M86 44C92 58 94 76 94 92L79 92C81 74 80 58 74 47C78 45 82 44 86 44Z"/>
+    <path class="ak-muetze-linie" d="M16 92C16 58 34 20 62 14C90 8 116 34 126 72L114 76C108 56 98 44 86 44C92 58 94 76 94 92"/>
+    <rect class="ak-muetze-pelz" x="6" y="84" width="92" height="26" rx="13"/>
+    <circle class="ak-muetze-pelz" cx="121" cy="84" r="13"/>
+</svg>
