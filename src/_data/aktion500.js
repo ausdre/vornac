@@ -1,22 +1,27 @@
 /**
  * Campaign "500 kostenlose Pentests" (landing pages /gewinnspiel-2026 and /en/gewinnspiel-2026).
  *
- * The site is static, so nothing here counts by itself. The registrations
- * arrive by Formspree (same endpoint as the demo and application forms, told
- * apart by `_subject` and `source`); places, the queue and the 7-day signing
- * deadline are kept outside the site. Whoever keeps that list updates
- * `VERGEBEN` below and deploys. From `VERGEBEN >= TOTAL` on the page builds in
- * waiting-list mode: other headline, other form copy, other `_subject`, and
- * the explicit note that the waiting list promises no pentest.
+ * The registrations arrive by Formspree (same endpoint as the demo and
+ * application forms, told apart by `_subject` and `source`).
  *
- * `vergeben` counts places that are reserved or signed. A place whose test
- * authorization (Freigabeerklärung) was not signed within `fristTage` is free again
- * and no longer counts.
+ * The count (brief of 2026-12-22): the pages show the free places, the number
+ * goes down with every submitted form and starts at 424 of 500. `VERGEBEN`
+ * below is that start value: the places taken before the counter started.
+ * The pages are built with it; in the browser, the script replaces it with
+ * the live count from /api/aktion500 (api/aktion500.js), which adds the
+ * registrations counted since. Do not raise `VERGEBEN` to follow the
+ * registrations: they would be counted twice.
+ *
+ * At 0 free places the campaign is over: the pages take no more
+ * registrations and say that all pentest tickets are given out (brief of
+ * 2026-12-22; this replaces the waiting list of 2026-12-18). The live count
+ * switches the open page over in the browser. `VERGEBEN >= TOTAL` builds the
+ * pages in that state without a form: set it once the campaign has ended.
  */
 const TOTAL = 500;
 
-// Reserved or signed places. Maintained by hand; 0 until the campaign starts.
-const VERGEBEN = 0;
+// Places taken before the live counter started: 424 of 500 are free at the start.
+const VERGEBEN = 76;
 
 // Days a company has to sign the test authorization before its place is released.
 // Since 2026-12-21 no template prints this figure: the deadline was taken off

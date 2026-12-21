@@ -18,13 +18,18 @@ updated: "2026-12-21"
 
    Zwei Zustände, beide aus src/_data/aktion500.js:
      - Plätze frei: Registrierung, Zähler der freien Plätze.
-     - Ausgebucht (`aktion500.ausgebucht`): Warteliste. Die Seite sagt dann an
-       drei Stellen, dass die Warteliste keinen Pentest zusagt (Hero, Hinweis
-       über dem Formular, Einwilligung). Das nicht abschwächen.
+     - Aktion vorbei (0 Plätze frei): kein Formular, die Seite sagt, dass
+       alle Pentest-Tickets verteilt sind (Vorgabe vom 2026-12-22; die
+       Warteliste vom 2026-12-18 gibt es nicht mehr). Der Zähler schaltet die
+       offene Seite im Browser um (`data-ak-open` weg, `data-ak-ended` da);
+       `aktion500.ausgebucht` baut sie gleich in diesem Zustand.
 
-   Die Seite ist statisch. Sie vergibt keine Platznummer und zählt nicht mit:
-   Das Formular geht an Formspree, die Liste der Plätze und die Warteliste
-   führt VORNAC außerhalb der Seite. Deshalb nennt die
+   Zähler (Vorgabe vom 2026-12-22): Start bei 424 von 500, jedes abgesendete
+   Formular zählt einen Platz herunter. Den Stand hält /api/aktion500
+   (api/aktion500.js), das Skript lädt ihn; ohne die Funktion bleibt die
+   gebaute Zahl stehen. Näheres in CLAUDE.md, Abschnitt zur Aktion.
+   Das Formular geht an Formspree. Die Seite vergibt keine Platznummer,
+   deshalb nennt die
    Bestätigung nach dem Absenden keine Platznummer, sondern kündigt sie per
    E-Mail an. Kein `_next`: Die Danke-Seite /thank-you feuert die Conversion
    "Termin vereinbaren" und gehört nur zu den Demo-Formularen.
@@ -100,30 +105,32 @@ updated: "2026-12-21"
     <div class="ak-hero-inner">
         {% if voll %}
         <h1 class="ak-hero-headline">Alle 500 Plätze <span class="v-schild">vergeben.</span></h1>
-        <p class="ak-hero-subline">Die 500 kostenlosen Pentests sind vergeben. Die Warteliste ist offen: Wird ein Platz frei, rückt das nächste Unternehmen der Warteliste nach. Ein Eintrag ist keine Zusage für einen Pentest.</p>
+        <p class="ak-hero-subline">Die Aktion ist vorbei: Alle {{ aktion500.total }} Pentest-Tickets sind verteilt.</p>
         {% elif aktion500.weihnachten %}
         <h1 class="ak-hero-headline">Schöne <span class="ak-muetze"><span class="v-schild">Bescherung.</span>{% include "partials/aktion500-muetze.njk" %}</span></h1>
         <p class="ak-hero-subline">Weihnachten steht vor der Tür. VORNAC verschenkt 500 Pentests an Unternehmen, damit die andere Sorte Bescherung ausbleibt. Die Plätze gehen in der Reihenfolge der Registrierung weg.</p>
         {% else %}
         <h1 class="ak-hero-headline">500 Pentests. <span class="v-schild">Kostenlos.</span></h1>
         <p class="ak-hero-subline">VORNAC vergibt 500 kostenlose Pentests an Unternehmen. Die Plätze gehen in der Reihenfolge der Registrierung weg. Der Pentest beginnt, sobald die Freigabeerklärung unterschrieben ist.</p>
-        {% endif %}
+                {% endif %}
 
         <div class="ak-count">
             <p class="ak-count-line">
-                <span class="ak-count-num">{{ aktion500.total if voll else aktion500.frei }}</span>
+                <span class="ak-count-num"{% if not voll %} data-ak-frei{% endif %}>{{ aktion500.total if voll else aktion500.frei }}</span>
                 <span class="ak-count-label">von {{ aktion500.total }} Plätzen {{ "vergeben" if voll else "frei" }}</span>
             </p>
-            <div class="ak-count-bar" role="img" aria-label="{{ aktion500.vergeben }} von {{ aktion500.total }} Plätzen sind vergeben.">
-                <span class="ak-count-bar-fill" style="width: {{ aktion500.prozent }}%"></span>
+            <div class="ak-count-bar" role="img" aria-label="{{ aktion500.vergeben }} von {{ aktion500.total }} Plätzen sind vergeben." data-ak-bar data-ak-label="{vergeben} von {total} Plätzen sind vergeben.">
+                <span class="ak-count-bar-fill" data-ak-fill style="width: {{ aktion500.prozent }}%"></span>
             </div>
         </div>
 
         <div class="ak-hero-actions">
-            <a href="#registrierung" class="ak-btn">
-                {{ "Auf die Warteliste" if voll else "Platz sichern" }}
+            {% if not voll %}
+            <a href="#registrierung" class="ak-btn" data-ak-open>
+                Platz sichern
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
+            {% endif %}
             <a href="#ablauf" class="ak-btn-ghost">So läuft es ab</a>
         </div>
     </div>
@@ -131,31 +138,29 @@ updated: "2026-12-21"
 
 <section class="ak-form-section ak-anchor" id="registrierung" data-no-crosslink>
     <div class="ak-form-inner">
-        <h2 class="ak-section-headline">{{ "Auf die Warteliste" if voll else "Platz sichern" }}</h2>
-        {% if voll %}
-        <p class="ak-notice"><strong>Kein Pentest zugesagt.</strong> Die Warteliste rückt nur nach, wenn ein Platz frei wird. VORNAC meldet sich in diesem Fall per E-Mail.</p>
-        {% else %}
-        <p class="ak-section-sub">Danke für die Teilnahme an unserem Gewinnspiel!</p>
-        {% endif %}
-
-        <div id="ak-success" class="ak-result" role="status" aria-live="polite" hidden>
-            {% if voll %}
-            <h3 class="ak-result-headline">Auf der Warteliste eingetragen.</h3>
-            <p>Die Bestätigung mit der Position auf der Warteliste kommt per E-Mail. Wird ein Platz frei, folgt die Freigabeerklärung. Bis dahin ist kein Pentest zugesagt.</p>
-            {% else %}
-            <h3 class="ak-result-headline">Registrierung eingegangen.</h3>
-            <p>Die Bestätigung mit der Platznummer und die Freigabeerklärung kommen per E-Mail.</p>
-            {% endif %}
+        <div data-ak-ended{% if not voll %} hidden{% endif %}>
+            <h2 class="ak-section-headline">Die Aktion ist vorbei.</h2>
+            <p class="ak-section-sub">Alle {{ aktion500.total }} Pentest-Tickets sind verteilt.</p>
+        </div>
+        {% if not voll %}
+        <div data-ak-open>
+            <h2 class="ak-section-headline">Platz sichern</h2>
+            <p class="ak-section-sub">Danke für die Teilnahme an unserem Gewinnspiel!</p>
         </div>
 
-        <div id="ak-form-card">
+        <div id="ak-success" class="ak-result" role="status" aria-live="polite" hidden>
+            <h3 class="ak-result-headline">Registrierung eingegangen.</h3>
+            <p>Die Bestätigung mit der Platznummer und die Freigabeerklärung kommen per E-Mail.</p>
+        </div>
+
+        <div id="ak-form-card" data-ak-open>
             <div id="ak-error" class="ak-error" role="alert" hidden>
                 <p><strong>Übermittlung fehlgeschlagen.</strong> Die Registrierung wurde nicht gesendet. Bitte erneut versuchen oder an <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> schreiben.</p>
             </div>
 
             <form id="ak-form" class="ak-form" action="{{ aktion500.endpoint }}" method="POST">
-                <input type="hidden" name="_subject" value="{{ '500 Pentests · Warteliste' if voll else '500 Pentests · Registrierung' }} (DE) · vornac.com">
-                <input type="hidden" name="source" value="{{ '500-pentests-warteliste' if voll else '500-pentests' }}">
+                <input type="hidden" name="_subject" value="500 Pentests · Registrierung (DE) · vornac.com">
+                <input type="hidden" name="source" value="500-pentests">
                 <input type="hidden" name="utm_source" value="">
                 <input type="hidden" name="utm_campaign" value="">
                 <input type="text" name="_gotcha" class="ak-gotcha" autocomplete="off" tabindex="-1" aria-hidden="true">
@@ -196,20 +201,17 @@ updated: "2026-12-21"
                 <div class="ak-consent">
                     <input type="checkbox" id="ak-privacy" name="privacy" required>
                     <label for="ak-privacy">
-                        {% if voll %}
-                        Ich habe die <a href="{{ pageUrls.legal }}">Datenschutzerklärung</a> und die <a href="#bedingungen">Teilnahmebedingungen</a> gelesen. Mir ist bekannt, dass die Warteliste keinen Anspruch auf einen Pentest begründet.
-                        {% else %}
                         Ich habe die <a href="{{ pageUrls.legal }}">Datenschutzerklärung</a> und die <a href="#bedingungen">Teilnahmebedingungen</a> gelesen und bin mit der Verarbeitung meiner Angaben einverstanden.
-                        {% endif %}
                     </label>
                 </div>
 
                 <button type="submit" class="ak-btn ak-btn--wide" data-sending="Wird gesendet…">
-                    {{ "Auf die Warteliste" if voll else "Platz sichern" }}
+                    Platz sichern
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
             </form>
         </div>
+        {% endif %}
     </div>
 </section>
 
@@ -284,15 +286,14 @@ updated: "2026-12-21"
 
 <section class="ak-final" data-no-crosslink>
     <div class="ak-final-inner">
-        {% if voll %}
-        <h2 class="ak-final-headline">Die Warteliste ist offen.</h2>
-        {% else %}
-        <h2 class="ak-final-headline">Noch <span class="ak-final-num">{{ aktion500.frei }}</span> von {{ aktion500.total }} Plätzen frei.</h2>
-        {% endif %}
-        <a href="#registrierung" class="ak-btn">
-            {{ "Auf die Warteliste" if voll else "Platz sichern" }}
+        <h2 class="ak-final-headline" data-ak-ended{% if not voll %} hidden{% endif %}>Die Aktion ist vorbei.</h2>
+        {% if not voll %}
+        <h2 class="ak-final-headline" data-ak-open>Noch <span class="ak-final-num" data-ak-frei>{{ aktion500.frei }}</span> von {{ aktion500.total }} Plätzen frei.</h2>
+        <a href="#registrierung" class="ak-btn" data-ak-open>
+            Platz sichern
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
+        {% endif %}
     </div>
 </section>
 </main>
