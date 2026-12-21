@@ -4,40 +4,24 @@
  * The registrations arrive by Formspree (same endpoint as the demo and
  * application forms, told apart by `_subject` and `source`).
  *
- * The count (brief of 2026-12-22): the pages show the free places, the number
- * goes down with every submitted form and starts at 424 of 500. `VERGEBEN`
- * below is that start value: the places taken before the counter started.
- * The pages are built with it; in the browser, the script replaces it with
- * the live count from /api/aktion500 (api/aktion500.js), which adds the
- * registrations counted since. Do not raise `VERGEBEN` to follow the
- * registrations: they would be counted twice.
+ * No count (brief of 2026-12-22): the pages show no number of free places
+ * and nothing counts the registrations. A live counter stood on the pages
+ * for a few hours that day (a Vercel function with a Redis store) and was
+ * taken down again; in its place the hero says "Beeil dich, um unter den
+ * ersten 500 zu sein." Formspree is the list of the registrations.
  *
- * At 0 free places the campaign is over: the pages take no more
- * registrations and say that all pentest tickets are given out (brief of
- * 2026-12-22; this replaces the waiting list of 2026-12-18). The live count
- * switches the open page over in the browser. `VERGEBEN >= TOTAL` builds the
- * pages in that state without a form: set it once the campaign has ended.
+ * `BEENDET` ends the campaign by hand: set it to true once all places are
+ * given out. The pages are then built without the form and say that the
+ * campaign is over because all pentest tickets are given out (wording of
+ * 2026-12-22; it replaces the waiting list of 2026-12-18).
  */
 const TOTAL = 500;
 
-// Places taken before the live counter started: 424 of 500 are free at the start.
-const VERGEBEN = 76;
-
-// Days a company has to sign the test authorization before its place is released.
-// Since 2026-12-21 no template prints this figure: the deadline was taken off
-// both pages (brief of that day). Whether it still applies is kept outside the site.
-const FRIST_TAGE = 7;
-
-const vergeben = Math.max(0, Math.min(TOTAL, VERGEBEN));
+const BEENDET = false;
 
 module.exports = {
   total: TOTAL,
-  vergeben,
-  frei: TOTAL - vergeben,
-  ausgebucht: vergeben >= TOTAL,
-  // Share of places taken, for the bar under the figure (0 to 100).
-  prozent: Math.round((vergeben / TOTAL) * 1000) / 10,
-  fristTage: FRIST_TAGE,
+  ausgebucht: BEENDET,
 
   // Formspree endpoint. Shared with the demo and application forms; a separate
   // form or an own backend only needs this URL changed.

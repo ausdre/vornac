@@ -8,7 +8,7 @@ updated: "2026-12-21"
 ---
 {# Campaign "500 free pentests", English version of src/de/gewinnspiel-2026.njk.
    Change both together. The German file carries the notes on the two states
-   (registrations open, campaign over), on the counter, on why the
+   (registrations open, campaign over), on why there is no counter, on why the
    confirmation names no number and on why the form sets no `_next`.
 
    The page must not be findable anywhere (decision of 2026-12-18): the
@@ -43,21 +43,15 @@ updated: "2026-12-21"
         {% else %}
         <h1 class="ak-hero-headline">500 pentests. <span class="v-schild">Free.</span></h1>
         <p class="ak-hero-subline">VORNAC gives 500 free pentests to companies. Registrations count in the order they are received. The pentest starts once the test authorization is signed.</p>
-                {% endif %}
+        {% endif %}
 
-        <div class="ak-count">
-            <p class="ak-count-line">
-                <span class="ak-count-num"{% if not voll %} data-ak-frei{% endif %}>{{ aktion500.total if voll else aktion500.frei }}</span>
-                <span class="ak-count-label">of {{ aktion500.total }} registrations {{ "taken" if voll else "open" }}</span>
-            </p>
-            <div class="ak-count-bar" role="img" aria-label="{{ aktion500.vergeben }} of {{ aktion500.total }} registrations are taken." data-ak-bar data-ak-label="{vergeben} of {total} registrations are taken.">
-                <span class="ak-count-bar-fill" data-ak-fill style="width: {{ aktion500.prozent }}%"></span>
-            </div>
-        </div>
+        {% if not voll %}
+        <p class="ak-hurry">Hurry to be among the first {{ aktion500.total }}.</p>
+        {% endif %}
 
         <div class="ak-hero-actions">
             {% if not voll %}
-            <a href="#registration" class="ak-btn" data-ak-open>
+            <a href="#registration" class="ak-btn">
                 Register
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
@@ -69,22 +63,19 @@ updated: "2026-12-21"
 
 <section class="ak-form-section ak-anchor" id="registration" data-no-crosslink>
     <div class="ak-form-inner">
-        <div data-ak-ended{% if not voll %} hidden{% endif %}>
-            <h2 class="ak-section-headline">The campaign is over.</h2>
-            <p class="ak-section-sub">All {{ aktion500.total }} pentest tickets have been given out.</p>
-        </div>
-        {% if not voll %}
-        <div data-ak-open>
-            <h2 class="ak-section-headline">Register</h2>
-            <p class="ak-section-sub">Thank you for taking part in our giveaway!</p>
-        </div>
+        {% if voll %}
+        <h2 class="ak-section-headline">The campaign is over.</h2>
+        <p class="ak-section-sub">All {{ aktion500.total }} pentest tickets have been given out.</p>
+        {% else %}
+        <h2 class="ak-section-headline">Register</h2>
+        <p class="ak-section-sub">Thank you for taking part in our giveaway!</p>
 
         <div id="ak-success" class="ak-result" role="status" aria-live="polite" hidden>
             <h3 class="ak-result-headline">Registration received.</h3>
             <p>The confirmation with the registration number and the test authorization follow by email.</p>
         </div>
 
-        <div id="ak-form-card" data-ak-open>
+        <div id="ak-form-card">
             <div id="ak-error" class="ak-error" role="alert" hidden>
                 <p><strong>Submission failed.</strong> The registration was not sent. Please try again or write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
             </div>
@@ -217,10 +208,11 @@ updated: "2026-12-21"
 
 <section class="ak-final" data-no-crosslink>
     <div class="ak-final-inner">
-        <h2 class="ak-final-headline" data-ak-ended{% if not voll %} hidden{% endif %}>The campaign is over.</h2>
-        {% if not voll %}
-        <h2 class="ak-final-headline" data-ak-open><span class="ak-final-num" data-ak-frei>{{ aktion500.frei }}</span> of {{ aktion500.total }} registrations still open.</h2>
-        <a href="#registration" class="ak-btn" data-ak-open>
+        {% if voll %}
+        <h2 class="ak-final-headline">The campaign is over.</h2>
+        {% else %}
+        <h2 class="ak-final-headline">Hurry to be among the first <span class="ak-final-num">{{ aktion500.total }}</span>.</h2>
+        <a href="#registration" class="ak-btn">
             Register
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>

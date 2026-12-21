@@ -7,30 +7,16 @@
       hosts, to files, to anchors and between the two campaign pages stay as
       they are. Without JavaScript the links work untagged.
 
-   2. The counter (brief of 2026-12-22): the number of free places goes down
-      with every submitted form, and at 0 the pages take no more
-      registrations and say that the campaign is over. The count comes from
-      /api/aktion500 (api/aktion500.js, a Vercel function with a Redis
-      store). The pages are built with the start value from
-      src/_data/aktion500.js; this script replaces it with the live count.
-      Where the function does not answer (local dev server, no store
-      connected), the built number stays and goes down by one in the page of
-      the visitor who just registered.
-      Hooks in the templates: `data-ak-frei` (the number), `data-ak-bar` and
-      `data-ak-fill` (the bar), `data-ak-open` (shown while places are free),
-      `data-ak-ended` (shown once they are gone).
-
-   3. The registration form: the Formspree submission and the two UTM fields.
+   2. The registration form: the Formspree submission and the two UTM fields.
       Same rules as partials/apply-form-script.njk: all visible copy lives in
       the templates (#ak-success, #ak-error), so the script stays
       locale-neutral, and a send that failed never shows the confirmation.
-      Right before sending, the script asks for the fresh count and does not
-      send when no place is left. Without JavaScript the form posts to
-      Formspree natively and lands on Formspree's own confirmation page; such
-      a registration is not counted.
+      Without JavaScript the form posts to Formspree natively and lands on
+      Formspree's own confirmation page.
 
-   The pages do not know the place number. The confirmation in the templates
-   therefore announces the number by e-mail instead of naming one.
+   The pages are static: they do not know the place number. The confirmation
+   in the templates therefore announces the number by e-mail instead of
+   naming one.
 #}
 <script>
 (function () {
@@ -56,69 +42,6 @@
         }
         a.setAttribute('href', sameOrigin ? url.pathname + url.search + url.hash : url.toString());
     }
-})();
-</script>
-<script>
-(function () {
-    var api = '/api/aktion500';
-    var total = {{ aktion500.total }};
-    var frei = {{ aktion500.frei }};
-    var numbers = document.querySelectorAll('[data-ak-frei]');
-    var bar = document.querySelector('[data-ak-bar]');
-    var fill = document.querySelector('[data-ak-fill]');
-
-    function toggle(selector, hidden) {
-        var nodes = document.querySelectorAll(selector);
-        for (var i = 0; i < nodes.length; i++) nodes[i].hidden = hidden;
-    }
-
-    function show(value) {
-        frei = Math.max(0, Math.min(total, Math.round(value)));
-        var vergeben = total - frei;
-        for (var i = 0; i < numbers.length; i++) numbers[i].textContent = frei;
-        if (fill) fill.style.width = (Math.round(vergeben / total * 1000) / 10) + '%';
-        if (bar) {
-            var label = bar.getAttribute('data-ak-label') || '';
-            bar.setAttribute('aria-label', label.replace('{vergeben}', vergeben).replace('{total}', total));
-        }
-        if (frei <= 0) {
-            // No place left: the form goes, the pages say that the campaign is over.
-            toggle('[data-ak-open]', true);
-            toggle('[data-ak-ended]', false);
-        }
-    }
-
-    function ask(url, options) {
-        return fetch(url, options).then(function (response) {
-            return response.ok ? response.json() : null;
-        }).then(function (data) {
-            return data && typeof data.frei === 'number' ? data : null;
-        }).catch(function () {
-            return null;
-        });
-    }
-
-    window.__ak500 = {
-        // Fresh count right before a submit. Resolves to false when no place is left.
-        check: function () {
-            return ask(api + '?t=' + Date.now(), { headers: { Accept: 'application/json' } }).then(function (data) {
-                if (data) show(data.frei);
-                return frei > 0;
-            });
-        },
-        // One registration was sent. Without the function the built number goes down by one.
-        count: function () {
-            return ask(api, { method: 'POST', headers: { Accept: 'application/json' } }).then(function (data) {
-                show(data ? data.frei : frei - 1);
-            });
-        }
-    };
-
-    // Built in the ended state: nothing counts down.
-    if (!numbers.length) return;
-    ask(api, { headers: { Accept: 'application/json' } }).then(function (data) {
-        if (data) show(data.frei);
-    });
 })();
 </script>
 <script>
@@ -156,55 +79,41 @@
             if (sending) button.textContent = sending;
         }
 
-        function restoreButton() {
-            if (!button) return;
-            button.disabled = false;
-            button.innerHTML = buttonHtml;
-        }
-
-        window.__ak500.check().then(function (open) {
-            // The last place went while the form was being filled in: nothing
-            // is sent, the page now says that the campaign is over.
-            if (!open) {
-                restoreButton();
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+        }).then(function (response) {
+            return response.ok;
+        }).catch(function () {
+            return false;
+        }).then(function (ok) {
+            // Never report success we did not get: a failed send keeps the
+            // filled-in form on screen with the error and the e-mail fallback.
+            if (!ok) {
+                if (button) {
+                    button.disabled = false;
+                    button.innerHTML = buttonHtml;
+                }
+                errorBox.hidden = false;
+                errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
 
-            fetch(form.action, {
-                method: 'POST',
-                body: new FormData(form),
-                headers: { Accept: 'application/json' }
-            }).then(function (response) {
-                return response.ok;
-            }).catch(function () {
-                return false;
-            }).then(function (ok) {
-                // Never report success we did not get: a failed send keeps the
-                // filled-in form on screen with the error and the e-mail fallback.
-                if (!ok) {
-                    restoreButton();
-                    errorBox.hidden = false;
-                    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    return;
-                }
+            if (typeof gtag === 'function') {
+                // A lead, like the demo forms, but under its own form_location.
+                // The Ads conversion "Termin vereinbaren" does not fire here:
+                // a registration is not a booked meeting.
+                gtag('event', 'generate_lead', {
+                    send_to: 'G-DHK749WPQ7',
+                    form_location: form.querySelector('[name="source"]').value
+                });
+            }
 
-                window.__ak500.count();
-
-                if (typeof gtag === 'function') {
-                    // A lead, like the demo forms, but under its own form_location.
-                    // The Ads conversion "Termin vereinbaren" does not fire here:
-                    // a registration is not a booked meeting.
-                    gtag('event', 'generate_lead', {
-                        send_to: 'G-DHK749WPQ7',
-                        form_location: form.querySelector('[name="source"]').value
-                    });
-                }
-
-                form.reset();
-                if (formCard) formCard.hidden = true;
-                successBox.hidden = false;
-                successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            });
+            form.reset();
+            if (formCard) formCard.hidden = true;
+            successBox.hidden = false;
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
     });
 })();

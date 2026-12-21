@@ -16,22 +16,20 @@ updated: "2026-12-21"
    in der robots.txt, kein Eintrag in der llms.txt, kein Link von einer
    anderen Seite. Die Stellen stehen in CLAUDE.md, Abschnitt zur Aktion.
 
-   Zwei Zustände, beide aus src/_data/aktion500.js:
-     - Plätze frei: Registrierung, Zähler der freien Plätze.
-     - Aktion vorbei (0 Plätze frei): kein Formular, die Seite sagt, dass
-       alle Pentest-Tickets verteilt sind (Vorgabe vom 2026-12-22; die
-       Warteliste vom 2026-12-18 gibt es nicht mehr). Der Zähler schaltet die
-       offene Seite im Browser um (`data-ak-open` weg, `data-ak-ended` da);
-       `aktion500.ausgebucht` baut sie gleich in diesem Zustand.
+   Zwei Zustände, geschaltet von Hand über `BEENDET` in src/_data/aktion500.js:
+     - Aktion läuft: Registrierung.
+     - Aktion vorbei: kein Formular, die Seite sagt, dass alle
+       Pentest-Tickets verteilt sind (Vorgabe vom 2026-12-22; die Warteliste
+       vom 2026-12-18 gibt es nicht mehr).
 
-   Zähler (Vorgabe vom 2026-12-22): Start bei 424 von 500, jedes abgesendete
-   Formular zählt einen Platz herunter. Den Stand hält /api/aktion500
-   (api/aktion500.js), das Skript lädt ihn; ohne die Funktion bleibt die
-   gebaute Zahl stehen. Näheres in CLAUDE.md, Abschnitt zur Aktion.
+   Kein Zähler (Vorgabe vom 2026-12-22): Die Seite zeigt keine Zahl freier
+   Plätze, nichts zählt die Registrierungen. An der Stelle steht "Beeil
+   dich, um unter den ersten 500 zu sein." (vorgegebener Wortlaut), im Hero
+   und als Überschrift des Schlussbands. Nicht wieder einführen.
+
    Das Formular geht an Formspree. Die Seite vergibt keine Platznummer,
-   deshalb nennt die
-   Bestätigung nach dem Absenden keine Platznummer, sondern kündigt sie per
-   E-Mail an. Kein `_next`: Die Danke-Seite /thank-you feuert die Conversion
+   deshalb nennt die Bestätigung nach dem Absenden keine, sondern kündigt
+   sie per E-Mail an. Kein `_next`: Die Danke-Seite /thank-you feuert die Conversion
    "Termin vereinbaren" und gehört nur zu den Demo-Formularen.
 
    Der Abschnitt "Das ist enthalten" kommt aus `aktion500.umfang` (Vorgabe vom
@@ -112,21 +110,15 @@ updated: "2026-12-21"
         {% else %}
         <h1 class="ak-hero-headline">500 Pentests. <span class="v-schild">Kostenlos.</span></h1>
         <p class="ak-hero-subline">VORNAC vergibt 500 kostenlose Pentests an Unternehmen. Die Plätze gehen in der Reihenfolge der Registrierung weg. Der Pentest beginnt, sobald die Freigabeerklärung unterschrieben ist.</p>
-                {% endif %}
+        {% endif %}
 
-        <div class="ak-count">
-            <p class="ak-count-line">
-                <span class="ak-count-num"{% if not voll %} data-ak-frei{% endif %}>{{ aktion500.total if voll else aktion500.frei }}</span>
-                <span class="ak-count-label">von {{ aktion500.total }} Plätzen {{ "vergeben" if voll else "frei" }}</span>
-            </p>
-            <div class="ak-count-bar" role="img" aria-label="{{ aktion500.vergeben }} von {{ aktion500.total }} Plätzen sind vergeben." data-ak-bar data-ak-label="{vergeben} von {total} Plätzen sind vergeben.">
-                <span class="ak-count-bar-fill" data-ak-fill style="width: {{ aktion500.prozent }}%"></span>
-            </div>
-        </div>
+        {% if not voll %}
+        <p class="ak-hurry">Beeil dich, um unter den ersten {{ aktion500.total }} zu sein.</p>
+        {% endif %}
 
         <div class="ak-hero-actions">
             {% if not voll %}
-            <a href="#registrierung" class="ak-btn" data-ak-open>
+            <a href="#registrierung" class="ak-btn">
                 Platz sichern
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
@@ -138,22 +130,19 @@ updated: "2026-12-21"
 
 <section class="ak-form-section ak-anchor" id="registrierung" data-no-crosslink>
     <div class="ak-form-inner">
-        <div data-ak-ended{% if not voll %} hidden{% endif %}>
-            <h2 class="ak-section-headline">Die Aktion ist vorbei.</h2>
-            <p class="ak-section-sub">Alle {{ aktion500.total }} Pentest-Tickets sind verteilt.</p>
-        </div>
-        {% if not voll %}
-        <div data-ak-open>
-            <h2 class="ak-section-headline">Platz sichern</h2>
-            <p class="ak-section-sub">Danke für die Teilnahme an unserem Gewinnspiel!</p>
-        </div>
+        {% if voll %}
+        <h2 class="ak-section-headline">Die Aktion ist vorbei.</h2>
+        <p class="ak-section-sub">Alle {{ aktion500.total }} Pentest-Tickets sind verteilt.</p>
+        {% else %}
+        <h2 class="ak-section-headline">Platz sichern</h2>
+        <p class="ak-section-sub">Danke für die Teilnahme an unserem Gewinnspiel!</p>
 
         <div id="ak-success" class="ak-result" role="status" aria-live="polite" hidden>
             <h3 class="ak-result-headline">Registrierung eingegangen.</h3>
             <p>Die Bestätigung mit der Platznummer und die Freigabeerklärung kommen per E-Mail.</p>
         </div>
 
-        <div id="ak-form-card" data-ak-open>
+        <div id="ak-form-card">
             <div id="ak-error" class="ak-error" role="alert" hidden>
                 <p><strong>Übermittlung fehlgeschlagen.</strong> Die Registrierung wurde nicht gesendet. Bitte erneut versuchen oder an <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> schreiben.</p>
             </div>
@@ -286,10 +275,11 @@ updated: "2026-12-21"
 
 <section class="ak-final" data-no-crosslink>
     <div class="ak-final-inner">
-        <h2 class="ak-final-headline" data-ak-ended{% if not voll %} hidden{% endif %}>Die Aktion ist vorbei.</h2>
-        {% if not voll %}
-        <h2 class="ak-final-headline" data-ak-open>Noch <span class="ak-final-num" data-ak-frei>{{ aktion500.frei }}</span> von {{ aktion500.total }} Plätzen frei.</h2>
-        <a href="#registrierung" class="ak-btn" data-ak-open>
+        {% if voll %}
+        <h2 class="ak-final-headline">Die Aktion ist vorbei.</h2>
+        {% else %}
+        <h2 class="ak-final-headline">Beeil dich, um unter den ersten <span class="ak-final-num">{{ aktion500.total }}</span> zu sein.</h2>
+        <a href="#registrierung" class="ak-btn">
             Platz sichern
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
