@@ -59,7 +59,9 @@ const STATIC_PAGES = [
   { key: "vergleich-cymulate-alternative",     en: null,                                       de: "/vergleich/cymulate-alternative" },
   { key: "vergleich-picus-alternative",        en: null,                                       de: "/vergleich/picus-alternative" },
   { key: "vergleich-xbow-alternative",         en: null,                                       de: "/vergleich/xbow-alternative" },
-  { key: "vergleich-fleuret-alternative",      en: null,                                       de: "/vergleich/fleuret-alternative" }
+  { key: "vergleich-fleuret-alternative",      en: null,                                       de: "/vergleich/fleuret-alternative" },
+  // Campaign "500 kostenlose Pentests". noindex: reached from the campaign links, not from search.
+  { key: "gewinnspiel-2026",                       en: `${EN}/gewinnspiel-2026`,                       de: "/gewinnspiel-2026", noindex: true }
   // An entry may carry `noindex: true` (page with meta noindex): it stays out of the sitemap and gets no Markdown twin.
 ];
 

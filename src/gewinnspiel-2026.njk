@@ -1,0 +1,239 @@
+---
+title: "500 free pentests for companies · VORNAC"
+description: "VORNAC GmbH, Heidelberg, gives 500 free pentests to companies. Registrations count in the order they are received. The pentest starts once the test authorization is signed."
+i18nKey: "gewinnspiel-2026"
+ogType: website
+published: "2026-12-18"
+updated: "2026-12-21"
+---
+{# Campaign "500 free pentests", English version of src/de/gewinnspiel-2026.njk.
+   Change both together. The German file carries the notes on the two states
+   (registrations open, waiting list), on why the confirmation names no number
+   and on why the form sets no `_next`.
+
+   The page must not be findable anywhere (decision of 2026-12-18): the
+   places that keep it out are listed in the German file and in CLAUDE.md.
+   Wording set on 2026-12-18 for this page only (the German page stays as it
+   is): the English says "registration", never "place", and a registration
+   "is lost", never "a place is released". The sentence on time with the
+   family in the Christmas hero is given wording.
+   The wording is a translation by the implementation, not reviewed. The
+   document the company signs is the "test authorization" ("Freigabeerklärung"
+   on the German page and in § 4 of the terms).
+   Styles: /500-pentests.css. Script: partials/aktion500-form-script.njk. #}
+{% extends "layouts/base.njk" %}
+
+{% set voll = aktion500.ausgebucht %}
+
+{% block extraHead %}
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
+<link rel="stylesheet" href="/500-pentests.css">
+{% endblock %}
+
+{% block content %}
+<main>
+<section class="ak-hero" data-no-crosslink>
+    <div class="ak-hero-inner">
+        {% if voll %}
+        <h1 class="ak-hero-headline">All 500 pentests <span class="v-schild">taken.</span></h1>
+        <p class="ak-hero-subline">The 500 free pentests are taken. The waiting list is open: if a registration for a free pentest is lost, the next company on the waiting list moves up. An entry is not a commitment to a pentest.</p>
+        {% elif aktion500.weihnachten %}
+        <h1 class="ak-hero-headline">A pentest under <span class="v-schild">the tree.</span>&nbsp;<span aria-hidden="true">🎄</span></h1>
+        <p class="ak-hero-subline">Christmas is coming. VORNAC is giving 500 pentests to companies, free of charge. What can be a better gift than your time spent with your family instead of fixing security issues? Registrations count in the order they are received.</p>
+        {% else %}
+        <h1 class="ak-hero-headline">500 pentests. <span class="v-schild">Free.</span></h1>
+        <p class="ak-hero-subline">VORNAC gives 500 free pentests to companies. Registrations count in the order they are received. The pentest starts once the test authorization is signed.</p>
+        {% endif %}
+
+        <div class="ak-count">
+            <p class="ak-count-line">
+                <span class="ak-count-num">{{ aktion500.total if voll else aktion500.frei }}</span>
+                <span class="ak-count-label">of {{ aktion500.total }} registrations {{ "taken" if voll else "open" }}</span>
+            </p>
+            <div class="ak-count-bar" role="img" aria-label="{{ aktion500.vergeben }} of {{ aktion500.total }} registrations are taken.">
+                <span class="ak-count-bar-fill" style="width: {{ aktion500.prozent }}%"></span>
+            </div>
+        </div>
+
+        <div class="ak-hero-actions">
+            <a href="#registration" class="ak-btn">
+                {{ "Join the waiting list" if voll else "Register" }}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#how-it-works" class="ak-btn-ghost">How it works</a>
+        </div>
+    </div>
+</section>
+
+<section class="ak-form-section ak-anchor" id="registration" data-no-crosslink>
+    <div class="ak-form-inner">
+        <h2 class="ak-section-headline">{{ "Join the waiting list" if voll else "Register" }}</h2>
+        {% if voll %}
+        <p class="ak-notice"><strong>No pentest promised.</strong> The waiting list only moves up when a registration for a free pentest is lost. In that case VORNAC gets in touch by email.</p>
+        {% else %}
+        <p class="ak-section-sub">Thank you for taking part in our giveaway!</p>
+        {% endif %}
+
+        <div id="ak-success" class="ak-result" role="status" aria-live="polite" hidden>
+            {% if voll %}
+            <h3 class="ak-result-headline">Added to the waiting list.</h3>
+            <p>The confirmation with the position on the waiting list follows by email. If a registration is lost and the company moves up, the test authorization follows. Until then no pentest is promised.</p>
+            {% else %}
+            <h3 class="ak-result-headline">Registration received.</h3>
+            <p>The confirmation with the registration number and the test authorization follow by email.</p>
+            {% endif %}
+        </div>
+
+        <div id="ak-form-card">
+            <div id="ak-error" class="ak-error" role="alert" hidden>
+                <p><strong>Submission failed.</strong> The registration was not sent. Please try again or write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+            </div>
+
+            <form id="ak-form" class="ak-form" action="{{ aktion500.endpoint }}" method="POST">
+                <input type="hidden" name="_subject" value="{{ '500 Pentests · Warteliste' if voll else '500 Pentests · Registrierung' }} (EN) · vornac.com">
+                <input type="hidden" name="source" value="{{ '500-pentests-warteliste' if voll else '500-pentests' }}">
+                <input type="hidden" name="utm_source" value="">
+                <input type="hidden" name="utm_campaign" value="">
+                <input type="text" name="_gotcha" class="ak-gotcha" autocomplete="off" tabindex="-1" aria-hidden="true">
+
+                <div class="ak-field">
+                    <label for="ak-company">Company</label>
+                    <input type="text" id="ak-company" name="company" autocomplete="organization" required>
+                </div>
+                <div class="ak-field">
+                    <label for="ak-register">Company registration number</label>
+                    <input type="text" id="ak-register" name="company_id" placeholder="e.g. HRB 123456" required>
+                </div>
+                <div class="ak-field-row">
+                    <div class="ak-field">
+                        <label for="ak-firstname">First name</label>
+                        <input type="text" id="ak-firstname" name="firstname" autocomplete="given-name" required>
+                    </div>
+                    <div class="ak-field">
+                        <label for="ak-lastname">Last name</label>
+                        <input type="text" id="ak-lastname" name="lastname" autocomplete="family-name" required>
+                    </div>
+                </div>
+                <div class="ak-field">
+                    <label for="ak-role">Role</label>
+                    <input type="text" id="ak-role" name="role" autocomplete="organization-title" placeholder="e.g. Head of IT" required>
+                </div>
+                <div class="ak-field-row">
+                    <div class="ak-field">
+                        <label for="ak-email">Work email</label>
+                        <input type="email" id="ak-email" name="email" autocomplete="email" placeholder="you@company.com" required>
+                    </div>
+                    <div class="ak-field">
+                        <label for="ak-phone">Phone</label>
+                        <input type="tel" id="ak-phone" name="phone" autocomplete="tel" required>
+                    </div>
+                </div>
+
+                <div class="ak-consent">
+                    <input type="checkbox" id="ak-privacy" name="privacy" required>
+                    <label for="ak-privacy">
+                        {% if voll %}
+                        I have read the <a href="{{ pageUrls.legal }}">privacy policy</a> and the <a href="#conditions">terms of participation</a>. I understand that the waiting list does not entitle me to a pentest.
+                        {% else %}
+                        I have read the <a href="{{ pageUrls.legal }}">privacy policy</a> and the <a href="#conditions">terms of participation</a> and agree to the processing of my details.
+                        {% endif %}
+                    </label>
+                </div>
+
+                <button type="submit" class="ak-btn ak-btn--wide" data-sending="Sending…">
+                    {{ "Join the waiting list" if voll else "Register" }}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="ak-section ak-anchor" id="how-it-works">
+    <div class="ak-section-inner">
+        <h2 class="ak-section-headline">Four steps to the pentest</h2>
+        <ol class="ak-steps">
+            <li class="ak-step">
+                <span class="ak-step-num" aria-hidden="true">1</span>
+                <h3 class="ak-step-title">Register</h3>
+                <p>Enter the company and a contact person.</p>
+            </li>
+            <li class="ak-step">
+                <span class="ak-step-num" aria-hidden="true">2</span>
+                <h3 class="ak-step-title">Get confirmed</h3>
+                <p>VORNAC confirms the registration by email. The order of registration counts.</p>
+            </li>
+            <li class="ak-step">
+                <span class="ak-step-num" aria-hidden="true">3</span>
+                <h3 class="ak-step-title">Sign the test authorization</h3>
+                <p>The test authorization arrives by email. The company enters the target of the test.</p>
+            </li>
+            <li class="ak-step">
+                <span class="ak-step-num" aria-hidden="true">4</span>
+                <h3 class="ak-step-title">Pentest</h3>
+                <p>After the signature, the pentest is scheduled by mutual agreement.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+{% if aktion500.umfang.length %}
+<section class="ak-section ak-anchor" id="scope">
+    <div class="ak-section-inner">
+        <h2 class="ak-section-headline">What is included</h2>
+        <dl class="ak-scope">
+            {% for item in aktion500.umfang %}
+            <div class="ak-scope-row">
+                <dt>{{ item.en.titel }}</dt>
+                <dd>{{ item.en.text }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
+    </div>
+</section>
+{% endif %}
+
+<section class="ak-section ak-anchor" id="conditions">
+    <div class="ak-section-inner ak-section-inner--narrow">
+        <h2 class="ak-section-headline">Terms of participation</h2>
+        <h3 class="ak-legal-headline">Rules of the campaign</h3>
+        <ul class="ak-terms">
+            <li><strong>Companies only.</strong> One registration per company, whatever country it is based in.</li>
+            <li><strong>The campaign is limited to {{ aktion500.total }} free pentests.</strong></li>
+            <li><strong>Redeemable until March 2027.</strong> The company names the date it would like, VORNAC tests as soon as capacity is free.</li>
+            <li><strong>No audit-ready report.</strong> VORNAC reports only the vulnerabilities it finds.</li>
+            <li><strong>Signature with power of representation.</strong> The test authorization is signed by a person entitled to represent the company.</li>
+        </ul>
+
+        <div class="ak-legal" data-no-crosslink>
+            <h3 class="ak-legal-headline">Conditions for the penetration test</h3>
+            <p class="ak-legal-note">The following conditions govern the penetration test itself, not the campaign. The rules of the campaign above apply in addition. Translation for convenience: the German text applies.</p>
+            {% for paragraf in aktion500Bedingungen.en %}
+            <h4 class="ak-legal-title">{{ paragraf.titel }}</h4>
+            {% for absatz in paragraf.absaetze %}
+            <p>({{ loop.index }}) {{ absatz }}</p>
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="ak-final" data-no-crosslink>
+    <div class="ak-final-inner">
+        {% if voll %}
+        <h2 class="ak-final-headline">The waiting list is open.</h2>
+        {% else %}
+        <h2 class="ak-final-headline"><span class="ak-final-num">{{ aktion500.frei }}</span> of {{ aktion500.total }} registrations still open.</h2>
+        {% endif %}
+        <a href="#registration" class="ak-btn">
+            {{ "Join the waiting list" if voll else "Register" }}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+    </div>
+</section>
+</main>
+{% endblock %}
+
+{% block extraBodyEnd %}
+{% include "partials/aktion500-form-script.njk" %}
+{% endblock %}
