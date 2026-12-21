@@ -4,7 +4,7 @@ description: "Die VORNAC GmbH, Heidelberg, vergibt 500 kostenlose Pentests an Un
 i18nKey: "gewinnspiel-2026"
 ogType: website
 published: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-21"
 faq:
   - q: "Was kostet der Pentest?"
     a: "Nichts. Die 500 Pentests dieser Aktion sind kostenlos."
@@ -43,9 +43,16 @@ faq:
    "Termin vereinbaren" und gehört nur zu den Demo-Formularen.
 
    Der Abschnitt "Das ist enthalten" kommt aus `aktion500.umfang` (Vorgabe vom
-   2026-12-18: ein Ziel, der vollständige Bericht, im Durchschnitt noch am
-   selben Tag, einlösbar bis Ende 2027). "Bis Ende 2027" steht auch in den
-   Bedingungen und in der FAQ: alle drei Stellen gemeinsam ändern.
+   2026-12-18: ein Ziel, der vollständige Bericht). Die Punkte "Tempo" und
+   "Einlösung" sind seit 2026-12-21 gestrichen (Vorgabe). "Bis Ende 2027"
+   steht noch in den Regeln der Aktion und in der FAQ: beide Stellen
+   gemeinsam ändern.
+
+   Vorgaben vom 2026-12-21: Das Formular fragt die Rolle der Person ab, die
+   es ausfüllt (Feld `role`). Schritt 3 nennt die Frist nicht mehr, Schritt 4
+   sagt nur, dass der Pentest nach der Unterschrift in Absprache terminiert
+   wird. Die Frist von 7 Tagen steht weiter in den Regeln der Aktion, in der
+   FAQ, in der Bestätigung nach dem Absenden und im Hero der Warteliste.
 
    Weihnachten (Vorgabe vom 2026-12-18): Solange `aktion500.weihnachten` an
    ist und Plätze frei sind, trägt der Hero die Zeile "Schöne Bescherung."
@@ -166,6 +173,10 @@ faq:
                         <input type="text" id="ak-lastname" name="lastname" autocomplete="family-name" required>
                     </div>
                 </div>
+                <div class="ak-field">
+                    <label for="ak-role">Rolle</label>
+                    <input type="text" id="ak-role" name="role" autocomplete="organization-title" placeholder="z. B. IT-Leitung" required>
+                </div>
                 <div class="ak-field-row">
                     <div class="ak-field">
                         <label for="ak-email">Geschäftliche E-Mail</label>
@@ -214,12 +225,12 @@ faq:
             <li class="ak-step">
                 <span class="ak-step-num" aria-hidden="true">3</span>
                 <h3 class="ak-step-title">Freigabeerklärung unterschreiben</h3>
-                <p>Die Freigabeerklärung kommt per <span class="ak-nowrap">E-Mail</span>. Das Unternehmen trägt das Ziel des Tests ein und unterschreibt innerhalb von {{ aktion500.fristTage }} Tagen, sonst wird der Platz wieder frei.</p>
+                <p>Die Freigabeerklärung kommt per <span class="ak-nowrap">E-Mail</span>. Das Unternehmen trägt das Ziel des Tests ein.</p>
             </li>
             <li class="ak-step">
                 <span class="ak-step-num" aria-hidden="true">4</span>
                 <h3 class="ak-step-title">Pentest</h3>
-                <p>Nach der Unterschrift nennt das Unternehmen den gewünschten Termin. VORNAC testet, sobald Kapazität frei ist, und liefert den Bericht.</p>
+                <p>Nach der Unterschrift wird der Pentest in Absprache terminiert.</p>
             </li>
         </ol>
     </div>
