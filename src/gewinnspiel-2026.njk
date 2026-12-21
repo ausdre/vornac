@@ -10,8 +10,6 @@ faq:
     a: "Nothing. The 500 pentests of this campaign are free."
   - q: "What happens when all 500 free pentests are taken?"
     a: "Then the waiting list opens. If a registration for a free pentest is lost, the next company on the waiting list moves up. An entry on the waiting list is not a commitment to a pentest."
-  - q: "When is a registration lost?"
-    a: "When the test authorization is not signed within 7 days of receipt."
   - q: "When does the pentest take place?"
     a: "On the date the company asks for, or as soon as capacity is free after it, by March 2027 at the latest. The pentests of the campaign do not all start at the same time. Once a pentest has started, the report is ready the same day on average."
   - q: "Why is a test authorization needed?"
@@ -49,7 +47,7 @@ faq:
     <div class="ak-hero-inner">
         {% if voll %}
         <h1 class="ak-hero-headline">All 500 pentests <span class="v-schild">taken.</span></h1>
-        <p class="ak-hero-subline">The 500 free pentests are taken. The waiting list is open: if a test authorization is not signed within {{ aktion500.fristTage }} days, that registration for a free pentest is lost and the next company on the waiting list moves up. An entry is not a commitment to a pentest.</p>
+        <p class="ak-hero-subline">The 500 free pentests are taken. The waiting list is open: if a registration for a free pentest is lost, the next company on the waiting list moves up. An entry is not a commitment to a pentest.</p>
         {% elif aktion500.weihnachten %}
         <h1 class="ak-hero-headline">A pentest under <span class="v-schild">the tree.</span>&nbsp;<span aria-hidden="true">🎄</span></h1>
         <p class="ak-hero-subline">Christmas is coming. VORNAC is giving 500 pentests to companies, free of charge. What can be a better gift than your time spent with your family instead of fixing security issues? Registrations count in the order they are received.</p>
@@ -90,10 +88,10 @@ faq:
         <div id="ak-success" class="ak-result" role="status" aria-live="polite" hidden>
             {% if voll %}
             <h3 class="ak-result-headline">Added to the waiting list.</h3>
-            <p>The confirmation with the position on the waiting list follows by email. If a registration is lost and the company moves up, the test authorization follows, and from its receipt {{ aktion500.fristTage }} days remain to sign it. Until then no pentest is promised.</p>
+            <p>The confirmation with the position on the waiting list follows by email. If a registration is lost and the company moves up, the test authorization follows. Until then no pentest is promised.</p>
             {% else %}
             <h3 class="ak-result-headline">Registration received.</h3>
-            <p>The confirmation with the registration number and the test authorization follow by email. From receipt of the test authorization, {{ aktion500.fristTage }} days remain to sign it. After that the registration for the free pentest is lost and goes to the next company.</p>
+            <p>The confirmation with the registration number and the test authorization follow by email.</p>
             {% endif %}
         </div>
 

@@ -10,8 +10,6 @@ faq:
     a: "Nichts. Die 500 Pentests dieser Aktion sind kostenlos."
   - q: "Was passiert, wenn alle 500 Plätze vergeben sind?"
     a: "Dann öffnet die Warteliste. Wird ein Platz frei, rückt das nächste Unternehmen der Warteliste nach. Ein Eintrag auf der Warteliste ist keine Zusage für einen Pentest."
-  - q: "Wann wird ein Platz wieder frei?"
-    a: "Wenn die Freigabeerklärung nicht innerhalb von 7 Tagen nach Zugang unterschrieben ist."
   - q: "Wann findet der Pentest statt?"
     a: "Zum gewünschten Termin des Unternehmens oder sobald danach Kapazität frei ist, spätestens März 2027. Die Pentests der Aktion starten nicht alle gleichzeitig. Nach dem Start liegt der Bericht im Durchschnitt noch am selben Tag vor."
   - q: "Warum braucht es eine Freigabeerklärung?"
@@ -36,8 +34,8 @@ faq:
        über dem Formular, Einwilligung). Das nicht abschwächen.
 
    Die Seite ist statisch. Sie vergibt keine Platznummer und zählt nicht mit:
-   Das Formular geht an Formspree, die Liste der Plätze, die Warteliste und die
-   Frist von 7 Tagen führt VORNAC außerhalb der Seite. Deshalb nennt die
+   Das Formular geht an Formspree, die Liste der Plätze und die Warteliste
+   führt VORNAC außerhalb der Seite. Deshalb nennt die
    Bestätigung nach dem Absenden keine Platznummer, sondern kündigt sie per
    E-Mail an. Kein `_next`: Die Danke-Seite /thank-you feuert die Conversion
    "Termin vereinbaren" und gehört nur zu den Demo-Formularen.
@@ -58,9 +56,11 @@ faq:
    ausschließlich Schwachstellen meldet und keinen auditfähigen Bericht
    liefert. Deshalb verspricht auch der Punkt "Ergebnis" in
    `aktion500.umfang` keinen vollständigen Bericht mehr. Die Frist von
-   7 Tagen steht weiter in der FAQ, in der Bestätigung nach dem Absenden und
-   im Hero der Warteliste; die Reihenfolge der Registrierung im Hero, über
-   dem Formular und in Schritt 2; die Warteliste in der FAQ.
+   7 Tagen steht seit 2026-12-21 nirgends mehr auf der Seite (Vorgabe): Die
+   FAQ dazu ist gestrichen, die Bestätigungen und der Hero der Warteliste
+   nennen sie nicht. Nicht wieder einführen. Unverändert sind die
+   Reihenfolge der Registrierung im Hero, über dem Formular und in
+   Schritt 2 und die Warteliste in der FAQ.
 
    Weihnachten (Vorgabe vom 2026-12-18): Solange `aktion500.weihnachten` an
    ist und Plätze frei sind, trägt der Hero die Zeile "Schöne Bescherung."
@@ -82,8 +82,9 @@ faq:
    Regeln der Aktion stehen als Punkte darüber.
 
    Wortlaut der Seite ist Voreinstellung der Umsetzung, die Bedingungen
-   (ein Platz je Unternehmen, Reihenfolge der Registrierung, 7 Tage Frist,
-   Nachrücken von der Warteliste) stammen aus dem Auftrag vom 2026-12-18.
+   (ein Platz je Unternehmen, Reihenfolge der Registrierung, Nachrücken von
+   der Warteliste) stammen aus dem Auftrag vom 2026-12-18; die Frist von
+   7 Tagen aus demselben Auftrag ist am 2026-12-21 von der Seite genommen.
    Was das Unternehmen unterschreibt, heißt auf der Seite "Freigabeerklärung"
    wie in § 4 der Bedingungen (Entscheidung vom 2026-12-18; das Wort davor
    ist verworfen), englisch "test authorization".
@@ -103,7 +104,7 @@ faq:
     <div class="ak-hero-inner">
         {% if voll %}
         <h1 class="ak-hero-headline">Alle 500 Plätze <span class="v-schild">vergeben.</span></h1>
-        <p class="ak-hero-subline">Die 500 kostenlosen Pentests sind vergeben. Die Warteliste ist offen: Wird eine Freigabeerklärung nicht innerhalb von {{ aktion500.fristTage }} Tagen unterschrieben, wird der Platz frei und das nächste Unternehmen der Warteliste rückt nach. Ein Eintrag ist keine Zusage für einen Pentest.</p>
+        <p class="ak-hero-subline">Die 500 kostenlosen Pentests sind vergeben. Die Warteliste ist offen: Wird ein Platz frei, rückt das nächste Unternehmen der Warteliste nach. Ein Eintrag ist keine Zusage für einen Pentest.</p>
         {% elif aktion500.weihnachten %}
         <h1 class="ak-hero-headline">Schöne <span class="ak-muetze"><span class="v-schild">Bescherung.</span>{% include "partials/aktion500-muetze.njk" %}</span></h1>
         <p class="ak-hero-subline">Weihnachten steht vor der Tür. VORNAC verschenkt 500 Pentests an Unternehmen, damit die andere Sorte Bescherung ausbleibt. Die Plätze gehen in der Reihenfolge der Registrierung weg.</p>
@@ -144,10 +145,10 @@ faq:
         <div id="ak-success" class="ak-result" role="status" aria-live="polite" hidden>
             {% if voll %}
             <h3 class="ak-result-headline">Auf der Warteliste eingetragen.</h3>
-            <p>Die Bestätigung mit der Position auf der Warteliste kommt per E-Mail. Wird ein Platz frei, folgt die Freigabeerklärung, und ab ihrem Zugang laufen {{ aktion500.fristTage }} Tage für die Unterschrift. Bis dahin ist kein Pentest zugesagt.</p>
+            <p>Die Bestätigung mit der Position auf der Warteliste kommt per E-Mail. Wird ein Platz frei, folgt die Freigabeerklärung. Bis dahin ist kein Pentest zugesagt.</p>
             {% else %}
             <h3 class="ak-result-headline">Registrierung eingegangen.</h3>
-            <p>Die Bestätigung mit der Platznummer und die Freigabeerklärung kommen per E-Mail. Ab Zugang der Freigabeerklärung laufen {{ aktion500.fristTage }} Tage für die Unterschrift. Danach geht der Platz an das nächste Unternehmen.</p>
+            <p>Die Bestätigung mit der Platznummer und die Freigabeerklärung kommen per E-Mail.</p>
             {% endif %}
         </div>
 

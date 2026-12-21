@@ -19,6 +19,8 @@ const TOTAL = 500;
 const VERGEBEN = 0;
 
 // Days a company has to sign the test authorization before its place is released.
+// Since 2026-12-21 no template prints this figure: the deadline was taken off
+// both pages (brief of that day). Whether it still applies is kept outside the site.
 const FRIST_TAGE = 7;
 
 const vergeben = Math.max(0, Math.min(TOTAL, VERGEBEN));
