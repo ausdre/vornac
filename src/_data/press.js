@@ -40,6 +40,7 @@ const types = {
   artikel:      { de: "Artikel",          en: "Article" },
   fachbeitrag:  { de: "Fachbeitrag",      en: "Trade-journal article" },
   interview:    { de: "Interview",        en: "Interview" },
+  gastbeitrag:  { de: "Gastbeitrag",      en: "Guest article" },
   erwaehnung:   { de: "Erwähnung",        en: "Mention" },
   auszeichnung: { de: "Auszeichnung",     en: "Award" },
   paper:        { de: "Forschungspapier", en: "Research paper" },
@@ -82,8 +83,26 @@ function latestEntryDate(lists) {
 /* Sources checked 2026-10-09 (see docs/presse-recherche-2026-10-09.md); the
    podcast episode of 2026-12-03 against the show's feed and show notes on
    2026-12-04 (section 7 there); the it-sicherheit.de interview of 2026-12-16
-   against the published page on 2026-12-18 (section 8 there). */
+   against the published page on 2026-12-18 (section 8 there); the
+   Security.Table opinion piece of 2026-12-22 could not be fetched (the site
+   refuses automated requests): title and teaser from the search listing on
+   2026-12-23, author and date from Arthur Raess (section 9 there). */
 const coverage = withDates([
+  {
+    date: "2026-12-22",
+    added: "2026-12-23",
+    outlet: "Security.Table",
+    title: "Digitale Souveränität: Europas Cyberabwehr darf nicht von den USA abhängen",
+    url: "https://table.media/security/standpunkt/digitale-souveraenitaet-europas-cyberabwehr-darf-nicht-von-den-usa-abhaengen",
+    type: "gastbeitrag",
+    author: "Arthur Raess",
+    summary: {
+      de: "Standpunkt von Arthur Raess: Bei der Cybersicherheit verlässt sich Europa weiter auf US-Anbieter. Gerade dort entscheidet sich, wie widerstandsfähig Europa im Ernstfall ist.",
+      en: "Opinion piece by Arthur Raess: in cybersecurity, Europe still relies on US providers. That is where it is decided how resilient Europe is in an emergency."
+    },
+    note: { de: "Table.Briefings, Rubrik Standpunkt", en: "Table.Briefings, opinion section" },
+    lang: "de"
+  },
   {
     date: "2026-12-16",
     added: "2026-12-18",

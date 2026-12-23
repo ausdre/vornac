@@ -82,3 +82,10 @@ Northdata (HRB 757584, Eintragung 06.03.2026), online-handelsregister.de, handel
 | Datum | Medium | Titel | Autor | Typ | Link | Hinweis |
 |---|---|---|---|---|---|---|
 | 16.12.2026 | Marktplatz IT-Sicherheit (it-sicherheit.de, Institut für Internet-Sicherheit if(is)) | Autonomes Pentesting: KI-Agenten denken wie echte Hacker | Dunja Koelwel | Interview | https://it-sicherheit.de/artikel/pentesting-ki-agenten-denken-wie-echte-hacker/ | Auftrag André vom 18.12.2026 mit dem Link, auf der Seite eingetragen. Interview mit André Feigenbutz und Arthur Raess. Titel, Datum (sichtbare Datumszeile "Veröffentlicht am: 16.Dezember.2026", kein maschinenlesbares Datum im Head) und Autorin von der Seite am 18.12.2026 abgerufen. Frei lesbar, keine Paywall, nicht als Anzeige gekennzeichnet. Das Logo des Mediums liegt nicht im Repo, die Kachel zeigt den Namen in der Display-Schrift |
+
+## 9. Nachtrag vom 23.12.2026
+
+| Datum | Medium | Titel | Autor | Typ | Link | Hinweis |
+|---|---|---|---|---|---|---|
+| 22.12.2026 | Security.Table (Table.Briefings), Rubrik Standpunkt | Digitale Souveränität: Europas Cyberabwehr darf nicht von den USA abhängen | Arthur Raess | Gastbeitrag | https://table.media/security/standpunkt/digitale-souveraenitaet-europas-cyberabwehr-darf-nicht-von-den-usa-abhaengen | Auftrag Arthur vom 23.12.2026 mit dem Link, auf der Seite eingetragen. Table.Media lehnt automatische Abrufe ab (HTTP 403), der Artikel ist deshalb nicht gegen die Seite geprüft. Titel und Teaser stammen aus den Suchtreffern vom 23.12.2026 (dort: Standpunkt des Geschäftsführers von VORNAC, Europa setze bei der Cybersicherheit weiter auf US-Anbieter, daran entscheide sich die Widerstandsfähigkeit im Ernstfall). Autor und Erscheinungstag sind Auskunft von Arthur vom 23.12.2026. Die Zusammenfassung auf der Seite sagt nur, was der Teaser sagt. Es gibt eine englische Fassung: https://table.media/en/security/opinion/digital-sovereignty-europes-cyber-defense-must-not-depend-on-the-us (nicht verlinkt, die Seite führt je Eintrag einen Link). |
+
