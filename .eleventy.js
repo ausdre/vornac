@@ -12,6 +12,7 @@
  */
 const { parse: parseHTML, HTMLElement, TextNode } = require("node-html-parser");
 const CROSSLINKS = require("./src/_data/crosslinks.js");
+const PAGES = require("./src/_data/pages.js");
 
 // HTML tags whose text content must never be auto-linked.
 const SKIP_TAGS = new Set([
@@ -275,7 +276,11 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("press.css");
   eleventyConfig.addPassthroughCopy("vendor-assessment.css");
   eleventyConfig.addPassthroughCopy("abs.css");
-  eleventyConfig.addPassthroughCopy("500-pentests.css");
+  // The campaign stylesheet is only shipped while the campaign pages are
+  // online (registry entry without `offline: true`).
+  if (!PAGES.some((p) => p.key === "gewinnspiel-2026" && p.offline)) {
+    eleventyConfig.addPassthroughCopy("500-pentests.css");
+  }
 
   // Hovercard JS for .x-term cross-links (loaded by the crosslink
   // transform when a page contains at least one cross-link).

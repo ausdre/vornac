@@ -86,7 +86,7 @@ module.exports = {
       if (!data.i18nKey) return null;
       const locale = data.page.filePathStem.startsWith("/de/") ? "de" : "en";
       const entry = data.pages.find((p) => p.key === data.i18nKey);
-      if (!entry || entry.noindex || !entry[locale]) return null;
+      if (!entry || entry.noindex || entry.offline || !entry[locale]) return null;
       return entry[locale] === "/" ? "/index.md" : `${entry[locale]}.md`;
     },
 
@@ -146,8 +146,16 @@ module.exports = {
      *
      * Pages can override by setting `permalink:` in their own front-matter
      * (404.html and sitemap.xml do).
+     *
+     * A registry entry with `offline: true` (src/_data/pages.js) gets no
+     * output file in either language: the template stays in the repo, the
+     * URL answers 404.
      */
     permalink: (data) => {
+      if (data.i18nKey) {
+        const entry = data.pages.find((p) => p.key === data.i18nKey);
+        if (entry && entry.offline) return false;
+      }
       // Honor explicit overrides (e.g. sitemap.xml, 404.html).
       if (data.permalink && data.permalink !== "__default__") {
         return data.permalink;

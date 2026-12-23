@@ -46,7 +46,7 @@ priorities:
     research date so the value still points at a real edit. -#}
 {%- for entry in pages -%}
   {#- noindex entries carry meta noindex; a sitemap must not list them. -#}
-  {%- if not entry.noindex -%}
+  {%- if not entry.noindex and not entry.offline -%}
   {%- set priority = priorities[entry.key] or "0.5" -%}
   {%- set entryDates = dates.byKey[entry.key] -%}
   {%- set lastmodDe = (entryDates.de.modified if entryDates and entryDates.de else research.updated) -%}

@@ -61,8 +61,12 @@ const STATIC_PAGES = [
   { key: "vergleich-xbow-alternative",         en: null,                                       de: "/vergleich/xbow-alternative" },
   { key: "vergleich-fleuret-alternative",      en: null,                                       de: "/vergleich/fleuret-alternative" },
   // Campaign "500 kostenlose Pentests". noindex: reached from the campaign links, not from search.
-  { key: "gewinnspiel-2026",                       en: `${EN}/gewinnspiel-2026`,                       de: "/gewinnspiel-2026", noindex: true }
+  // offline since 2026-12-23 (brief of that day: take the page offline, do not delete it):
+  // both URLs answer 404. Remove `offline: true` to put the pages back.
+  { key: "gewinnspiel-2026",                       en: `${EN}/gewinnspiel-2026`,                       de: "/gewinnspiel-2026", noindex: true, offline: true }
   // An entry may carry `noindex: true` (page with meta noindex): it stays out of the sitemap and gets no Markdown twin.
+  // An entry may carry `offline: true`: templates, styles and data stay in the repo, but the build
+  // writes no page for either language (src/src.11tydata.js, `permalink`), so the URLs answer 404.
 ];
 
 const RESEARCH_DOMAIN_PAGES = research.domains.map((d) => ({
