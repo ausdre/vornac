@@ -1,0 +1,376 @@
+{# Styles of the USP band on the homepage (partials/usp.njk), included in
+   the extraHead block of both homepages after index-styles.njk.
+
+   The band is night on ink, like the hero of /abs: one drawing in isometry
+   (partials/usp-scene.njk, written by scripts/usp-scene.py) and the five
+   USPs beside it. The headline is set like the other section headlines of
+   the homepage (.v-stats-headline), the numbers in VORNAC Display like the
+   other figures of the page.
+
+   How the drawing lights up: the figure carries data-active (1..5). Every
+   element that belongs to a USP carries on-<n>; the first rule below sets
+   --on to 1 on those of the active USP, and each element derives its
+   colour, opacity or stroke from --on. --d is the delay within a USP (the
+   lines reach the targets one after the other).
+
+   The band plays by itself until a visitor presses a title (script in
+   usp.njk sets is-auto on the list): the line under the open USP runs for
+   --usp-step, its end opens the next one. With reduced motion the script
+   never sets is-auto. #}
+<style>
+    .usp {
+        background:
+            radial-gradient(58% 44% at 34% 60%, rgba(255, 163, 23, 0.06), transparent 72%),
+            var(--v-bg-dark);
+        color: #fff;
+        font-family: var(--v-sans);
+        position: relative;
+        z-index: 1;
+    }
+    .usp-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 140px 40px 140px;
+    }
+    .usp-headline {
+        font-family: var(--v-display);
+        font-size: clamp(40px, 5.4vw, 78px);
+        line-height: 1.04;
+        letter-spacing: -0.018em;
+        font-weight: 500;
+        color: #fff;
+        margin: 0 auto 48px;
+        text-align: center;
+    }
+    .usp-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1.75fr) minmax(340px, 1fr);
+        gap: 56px;
+        align-items: center;
+    }
+
+    /* ---- The five USPs ---- */
+    .usp-list { text-align: left; min-height: var(--usp-reserve, 0); }
+    .usp-item { position: relative; }
+    /* The band is playing: a line under the open USP shows how long it
+       stays. Its end opens the next USP (animationend in usp.njk). */
+    .usp-list.is-auto .usp-item[open]::after {
+        content: '';
+        position: absolute;
+        left: 52px;
+        right: 28px;
+        bottom: 0;
+        height: 2px;
+        background: var(--v-amber);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        animation: usp-step var(--usp-step, 6s) linear forwards;
+    }
+    .usp-list.is-auto.is-away .usp-item[open]::after,
+    .usp-list.is-auto:focus-within .usp-item[open]::after { animation-play-state: paused; }
+    @media (hover: hover) {
+        .usp-list.is-auto:hover .usp-item[open]::after { animation-play-state: paused; }
+    }
+    @keyframes usp-step { to { transform: scaleX(1); } }
+    .usp-item summary {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 0 8px;
+        padding: 16px 0;
+        cursor: pointer;
+        list-style: none;
+    }
+    .usp-item summary::-webkit-details-marker { display: none; }
+    .usp-num {
+        font-family: 'VORNAC Display', var(--v-sans);
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.3);
+        transition: color 0.25s ease;
+    }
+    .usp-title {
+        font-family: var(--v-display);
+        font-size: clamp(26px, 2.3vw, 34px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.62);
+        transition: color 0.25s ease;
+    }
+    .usp-item summary::after {
+        content: '';
+        align-self: center;
+        width: 9px;
+        height: 9px;
+        border-right: 2px solid rgba(255, 255, 255, 0.5);
+        border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+        transform: rotate(45deg);
+        margin: -4px 4px 0 12px;
+        transition: transform 0.18s ease;
+    }
+    .usp-item[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+    .usp-item[open] .usp-num,
+    .usp-item summary:hover .usp-num { color: var(--v-amber); }
+    .usp-item[open] .usp-title,
+    .usp-item summary:hover .usp-title { color: #fff; }
+    .usp-item summary:focus-visible { outline: 2px solid var(--v-amber); outline-offset: 4px; }
+    .usp-panel { padding: 0 28px 14px 52px; }
+    .usp-panel p {
+        margin: 0;
+        font-size: 16.5px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.72);
+        max-width: 46ch;
+        text-wrap: pretty;
+    }
+    .usp-panel a {
+        color: #fff;
+        text-decoration: underline;
+        text-decoration-color: var(--v-amber);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+    }
+    .usp-panel a:hover,
+    .usp-panel a:focus-visible { color: var(--v-amber); }
+
+    @media (max-width: 1100px) {
+        .usp-inner { padding: 96px 32px 96px; }
+        .usp-stage { grid-template-columns: 1fr; gap: 24px; max-width: 760px; margin: 0 auto; }
+    }
+    @media (max-width: 768px) {
+        .usp-inner { padding: 72px 20px 72px; }
+        .usp-headline { margin-bottom: 28px; }
+        .usp-stage { gap: 12px; }
+        .usp-scene { margin: 0 -12px; }
+        .usp-item summary { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 13px 0; }
+        .usp-num { font-size: 20px; }
+        .usp-panel { padding: 0 8px 10px 44px; }
+        .usp-list.is-auto .usp-item[open]::after { left: 44px; right: 8px; }
+        .usp-panel p { font-size: 16px; }
+    }
+
+    /* ============================================ */
+    /* The drawing. Every solid has a top (f-t), a  */
+    /* left face (f-l), a right face (f-r) and one  */
+    /* lit edge (f-e). The only colour is amber.    */
+    /* ============================================ */
+    .usp-scene { margin: 0; position: relative; }
+    .usp-scene-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+    .usp-scene[data-active="1"] .on-1,
+    .usp-scene[data-active="2"] .on-2,
+    .usp-scene[data-active="3"] .on-3,
+    .usp-scene[data-active="4"] .on-4,
+    .usp-scene[data-active="5"] .on-5 { --on: 1; }
+
+    .usp-scene .f-e {
+        fill: none;
+        stroke: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.18));
+        stroke-width: 1;
+        stroke-linejoin: round;
+        transition: stroke 0.4s ease calc(var(--on, 0) * var(--d, 0s));
+    }
+    .um-plate .f-t { fill: #141920; }
+    .um-plate .f-l { fill: #0a0d12; }
+    .um-plate .f-r { fill: #07090c; }
+    .um-plate > .f-e { stroke: rgba(255, 255, 255, 0.1); }
+    .um-plate2 .f-t { fill: #171c24; }
+    .um-plate2 .f-l { fill: #0b0e13; }
+    .um-plate2 .f-r { fill: #08090d; }
+    .um-step .f-t { fill: #343a46; }
+    .um-step .f-l { fill: #21262e; }
+    .um-step .f-r { fill: #191d24; }
+    .um-step1 .f-t { fill: #4c5363; }
+    .um-step1 .f-l { fill: #2a303a; }
+    .um-step1 .f-r { fill: #20252d; }
+    .um-cloud .f-t, .um-cloud2 .f-t { fill: #4a5261; }
+    .um-cloud .f-l, .um-cloud2 .f-l { fill: #2a303a; }
+    .um-cloud .f-r, .um-cloud2 .f-r { fill: #20252d; }
+    .um-cloud .f-e { stroke: rgba(255, 255, 255, 0.4); }
+    .um-rack .f-t { fill: #444b59; }
+    .um-rack .f-l { fill: #20252e; }
+    .um-rack .f-r { fill: #191d24; }
+    .um-node .f-t { fill: #596172; }
+    .um-node .f-l { fill: #2b313c; }
+    .um-node .f-r { fill: #20252e; }
+    .um-wall .f-t { fill: #596172; }
+    .um-wall .f-l { fill: #2b313c; }
+    .um-wall .f-r { fill: #20252e; }
+    .um-pad .f-t { fill: #2a303b; }
+    .um-pad .f-l { fill: #1a1e25; }
+    .um-pad .f-r { fill: #15181e; }
+    .um-screen .f-t, .um-phone .f-t { fill: #596172; }
+    .um-screen .f-l, .um-screen .f-r { fill: #12161c; }
+    .um-phone .f-l, .um-phone .f-r { fill: #3b414d; }
+    .um-pcb .f-t { fill: #262b34; }
+    .um-pcb .f-l { fill: #181b21; }
+    .um-pcb .f-r { fill: #13161b; }
+    .um-chip .f-t { fill: #596172; }
+    .um-chip .f-l { fill: #2b313c; }
+    .um-chip .f-r { fill: #20252e; }
+    .um-stele .f-t { fill: #4c5363; }
+    .um-stele .f-l { fill: #272c36; }
+    .um-stele .f-r { fill: #1e222a; }
+    /* The Field Device is light metal, as on /abs. */
+    .um-device .f-t { fill: #e6e8ec; }
+    .um-device .f-l { fill: #b6bbc4; }
+    .um-device .f-r { fill: #8f959f; }
+
+    .usp-grid { fill: none; stroke: rgba(255, 255, 255, 0.055); stroke-width: 1; }
+    .usp-shadow { fill: rgba(0, 0, 0, 0.6); }
+    .usp-shade { fill: rgba(0, 0, 0, 0.5); }
+    .usp-halo { opacity: 0.55; }
+    .usp-halo--1 { opacity: var(--on, 0); transition: opacity 0.6s ease; }
+
+    /* details on the faces */
+    .usp-led {
+        fill: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.3));
+        transition: fill 0.4s ease calc(var(--on, 0) * var(--d, 0s));
+    }
+    .um-cloud .usp-led, .usp-led--on { fill: var(--v-amber); }
+    .usp-ink-line, .usp-ink-bar, .usp-pin { fill: none; stroke-linecap: round; }
+    .usp-ink-line { stroke: rgba(255, 255, 255, 0.2); stroke-width: 0.8; }
+    .usp-ink-bar {
+        stroke: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.5));
+        stroke-width: 1.7;
+        transition: stroke 0.4s ease calc(var(--on, 0) * var(--d, 0s));
+    }
+    .usp-ink-dot { fill: rgba(255, 255, 255, 0.4); }
+    .usp-pin { stroke: rgba(255, 255, 255, 0.28); stroke-width: 0.9; }
+    .usp-glass { fill: #0b0e13; }
+    .usp-app {
+        fill: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.22));
+        transition: fill 0.4s ease calc(var(--on, 0) * var(--d, 0s));
+    }
+
+    /* 1: the podium */
+    .usp-rank {
+        font-family: 'VORNAC Display', var(--v-sans);
+        font-weight: 400;
+        dominant-baseline: central;
+        fill: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.34));
+        transition: fill 0.5s ease;
+    }
+    .usp-model { opacity: var(--on, 0); transition: opacity 0.4s ease; }
+    .usp-model-bg { fill: var(--v-bg-dark); opacity: 0.86; }
+    .usp-model-v {
+        font-family: var(--v-display);
+        font-size: 13.5px;
+        font-weight: 800;
+        fill: var(--v-amber);
+    }
+
+    /* 2: the report and the frameworks */
+    .usp-report-rest, .usp-report, .usp-report-glow, .usp-line, .usp-line-rest, .usp-arc, .usp-border, .usp-border-rest { fill: none; }
+    .usp-report-rest { stroke: rgba(255, 255, 255, 0.12); stroke-width: 1; stroke-dasharray: 2 5; }
+    .usp-report, .usp-report-glow {
+        stroke: var(--v-amber);
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: calc(1 - var(--on, 0));
+        opacity: var(--on, 0);
+        transition: stroke-dashoffset 0.9s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.2s ease;
+    }
+    .usp-report { stroke-width: 2.4; }
+    .usp-report-glow { stroke-width: 8; opacity: calc(var(--on, 0) * 0.35); }
+    .usp-fw-name {
+        font-family: var(--v-display);
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        dominant-baseline: central;
+        fill: color-mix(in srgb, #fff calc(55% + var(--on, 0) * 45%), transparent);
+        transition: fill 0.4s ease calc(var(--on, 0) * var(--d, 0s));
+    }
+    .usp-check { opacity: var(--on, 0); transition: opacity 0.3s ease calc(var(--on, 0) * var(--d, 0s)); }
+    .usp-check circle { fill: var(--v-amber); }
+    .usp-check path { fill: none; stroke: var(--v-ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* 3: the second instance */
+    .usp-mini { opacity: calc(0.4 + var(--on, 0) * 0.6); transition: opacity 0.5s ease 0.35s; }
+    .usp-arc {
+        stroke: var(--v-amber);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: calc(1 - var(--on, 0));
+        opacity: var(--on, 0);
+        transition: stroke-dashoffset 0.8s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.2s ease;
+    }
+    .usp-site, .usp-tag {
+        font-family: var(--v-sans);
+        font-size: 10.5px;
+        font-weight: 600;
+        dominant-baseline: central;
+        fill: #fff;
+        paint-order: stroke;
+        stroke: #0e1116;
+        stroke-width: 3.2px;
+        stroke-linejoin: round;
+    }
+    .usp-tag { text-anchor: middle; }
+    .usp-site { opacity: var(--on, 0); transition: opacity 0.35s ease calc(var(--on, 0) * var(--d, 0s)); }
+
+    /* 4: the targets */
+    .usp-line-rest { stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; stroke-dasharray: 2 5; }
+    .usp-line {
+        stroke: var(--v-amber);
+        stroke-width: 1.9;
+        stroke-dasharray: 1;
+        stroke-dashoffset: calc(1 - var(--on, 0));
+        opacity: var(--on, 0);
+        transition: stroke-dashoffset 0.55s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--on, 0) * var(--d, 0s)),
+                    opacity 0.15s ease calc(var(--on, 0) * var(--d, 0s));
+    }
+    .usp-hit {
+        fill: rgba(255, 163, 23, 0.08);
+        stroke: var(--v-amber);
+        stroke-width: 1.4;
+        opacity: var(--on, 0);
+        transition: opacity 0.4s ease calc(var(--on, 0) * var(--d, 0s));
+    }
+    .usp-tag { opacity: calc(0.5 + var(--on, 0) * 0.5); transition: opacity 0.35s ease calc(var(--on, 0) * var(--d, 0s)); }
+
+    /* 5: the border */
+    .usp-border-rest { stroke: rgba(255, 255, 255, 0.13); stroke-width: 1; stroke-dasharray: 3 4; }
+    .usp-border {
+        stroke: var(--v-amber);
+        stroke-width: 2.2;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: calc(1 - var(--on, 0));
+        opacity: var(--on, 0);
+        transition: stroke-dashoffset 1.3s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.2s ease;
+    }
+    .usp-plate-glow { opacity: var(--on, 0); transition: opacity 0.8s ease 0.3s; }
+    .usp-land {
+        font-family: var(--v-display);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        dominant-baseline: central;
+        fill: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.3));
+        transition: fill 0.5s ease calc(var(--on, 0) * 0.6s);
+    }
+    .usp-lock { opacity: var(--on, 0); transition: opacity 0.35s ease calc(var(--on, 0) * 1.15s); }
+    .usp-lock-bow { fill: none; stroke: var(--v-amber); stroke-width: 2; }
+    .usp-lock-body { fill: var(--v-amber); }
+
+    /* On a phone the drawing is half as large: the names of the targets show
+       only while their USP is open, in a size that can be read. */
+    @media (max-width: 640px) {
+        .usp-tag, .usp-site { font-size: 14px; stroke-width: 4px; }
+        .usp-tag { opacity: var(--on, 0); }
+        /* outwards from the target, so the two names at the apex do not meet */
+        .usp-tag--l { text-anchor: end; }
+        .usp-tag--r { text-anchor: start; }
+        .usp-land { letter-spacing: 0.16em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .usp-scene *, .usp-num, .usp-title { transition: none !important; }
+    }
+</style>

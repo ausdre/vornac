@@ -1,0 +1,188 @@
+{# USP band: the five USPs of VORNAC, directly under the hero of both
+   homepages (brief Arthur, 2026-12-25). A dark full-width band; its styles
+   are a partial of their own, included in the extraHead block of the page:
+
+     {% include "partials/usp-styles.njk" %}
+     ...
+     {% include "partials/usp.njk" %}
+
+   The five statements are given (Arthur, 2026-12-25): our own AI with the
+   model VORNAC v7, audit-ready, cloud or on-premises, the list of what is
+   tested, German data sovereignty. The title of the first is given wording
+   ("die weltweit stärkste Cyberattack KI", Arthur, 2026-12-25; it replaces
+   "Eigene KI"). The other titles, the sentences and the English version are
+   the implementation's wording, not approved. Change both languages
+   together.
+
+   Structure: the drawing (partials/usp-scene.njk, generated) and beside it
+   one <details name="usp" data-u="1..5"> per USP, like the start points of
+   the ABS hero. The title of a USP is always in view; its sentence opens
+   with it. The script at the end sets data-active on the drawing: the USP
+   that is open, or the one whose title is under the pointer. The drawing
+   itself is not pressed (Arthur, 2026-12-25: "too much"), the list is the
+   only control.
+
+   The band plays by itself (Arthur, 2026-12-25: it was not clear that the
+   list has to be pressed for something to happen): once the drawing is in
+   view, the USPs open one after the other, and a line under the open one
+   shows how long it stays. The line is a CSS animation (usp-styles.njk),
+   its end opens the next USP, so line and step cannot drift apart. The
+   pointer over the list or the focus in it holds the line, the band out of
+   view holds it too (is-away), and a press on a title ends the playing for
+   good. With reduced motion nothing plays. The list keeps the height of
+   its tallest state (--usp-reserve), so nothing below it moves. Without
+   JavaScript the
+   browser opens and closes the USPs itself and the drawing keeps
+   data-active="1". No <button>: the Markdown twin drops buttons. #}
+{% set USP = {
+  de: {
+    headline: "Fünf Gründe für VORNAC.",
+    items: [
+      { title: "Die weltweit stärkste Cyberattack-KI",
+        text: "Die Pentests laufen mit VORNAC v7, unserem eigenen Modell. Im unabhängigen Benchmark erzielt es die besten Ergebnisse weltweit." },
+      { title: "100&nbsp;% auditfähig",
+        text: "Jeder Test liefert einen Bericht, der als Nachweis für NIS2, DORA, KRITIS, TISAX und ISO/IEC&nbsp;27001 dient." },
+      { title: "Cloud oder On-Premises",
+        text: "VORNAC läuft in der Cloud, in deutschen Rechenzentren deutscher Betreiber, oder On-Premises im eigenen Netz." },
+      { title: "Von der Web-App bis zur Firmware",
+        text: "VORNAC testet Web-Apps, APIs, Firewalls, SAP-Systeme, interne Netze, Mobile Apps, Firmware und mehr. Mit der <a href=\"" + pageUrls.abs + "\">Assumed Breach Simulation</a> beginnt der Test im internen Netz." },
+      { title: "100&nbsp;% deutsche Datensouveränität",
+        text: "Plattform und Daten liegen ausschließlich in deutschen Rechenzentren deutscher Betreiber oder, bei der Assumed Breach Simulation mit dem Field Device, im Netz des Kunden." }
+    ]
+  },
+  en: {
+    headline: "Five reasons for VORNAC.",
+    items: [
+      { title: "The world's strongest cyberattack AI",
+        text: "The pentests run on VORNAC v7, our own model. In the independent benchmark it achieves the best results worldwide." },
+      { title: "100% audit-ready",
+        text: "Every test delivers a report that serves as evidence for NIS2, DORA, KRITIS, TISAX and ISO/IEC&nbsp;27001." },
+      { title: "Cloud or on-premises",
+        text: "VORNAC runs in the cloud, in German data centres operated by German providers, or on-premises in your own network." },
+      { title: "From web app to firmware",
+        text: "VORNAC tests web apps, APIs, firewalls, SAP systems, internal networks, mobile apps, firmware and more. With the <a href=\"" + pageUrls.abs + "\">Assumed Breach Simulation</a>, the test starts inside the internal network." },
+      { title: "100% German data sovereignty",
+        text: "Platform and data are located exclusively in German data centres operated by German providers or, for the Assumed Breach Simulation with the Field Device, in the customer's network." }
+    ]
+  }
+} %}
+{% set U = USP[locale] or USP.en %}
+<section class="usp" id="usp" data-no-crosslink>
+    <div class="usp-inner">
+        <h2 class="usp-headline v-reveal">{{ U.headline }}</h2>
+        <div class="usp-stage" data-usp-stage>
+            {% include "partials/usp-scene.njk" %}
+            <div class="usp-list">
+                {% for item in U.items %}
+                <details class="usp-item" name="usp" data-u="{{ loop.index }}"{% if loop.first %} open{% endif %}>
+                    <summary><span class="usp-num" aria-hidden="true">{{ loop.index }}</span><span class="usp-title">{{ item.title | safe }}</span></summary>
+                    <div class="usp-panel"><p>{{ item.text | safe }}</p></div>
+                </details>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+(function () {
+    'use strict';
+
+    function setup(stage) {
+        var scene = stage.querySelector('[data-usp-scene]');
+        var items = Array.prototype.slice.call(stage.querySelectorAll('.usp-item'));
+        if (!scene || !items.length || !('open' in items[0])) return;
+
+        var list = stage.querySelector('.usp-list');
+        var visible = false;
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // The list keeps the height of its tallest state: the titles and the
+        // longest sentence. Measured by opening every USP once, in one task.
+        function reserve() {
+            var was = openKey();
+            var tallest = 0;
+            var titles = 0;
+            items.forEach(function (item) {
+                var closeAgain = !item.open;
+                item.open = true;
+                tallest = Math.max(tallest, item.querySelector('.usp-panel').getBoundingClientRect().height);
+                titles += item.querySelector('summary').getBoundingClientRect().height;
+                if (closeAgain) item.open = false;
+            });
+            items.forEach(function (item) { item.open = item.getAttribute('data-u') === was; });
+            list.style.setProperty('--usp-reserve', Math.ceil(titles + tallest) + 'px');
+        }
+
+        function openKey() {
+            for (var i = 0; i < items.length; i++) {
+                if (items[i].open) return items[i].getAttribute('data-u');
+            }
+            return '';
+        }
+        function show(key) {
+            if (visible) scene.setAttribute('data-active', key || '');
+        }
+
+        items.forEach(function (item) {
+            item.addEventListener('toggle', function () {
+                if (item.open) {
+                    items.forEach(function (other) {
+                        if (other !== item && other.open) other.open = false;
+                    });
+                }
+                show(openKey());
+            });
+            // The line under the open USP has run out: the next one opens.
+            item.addEventListener('animationend', function (e) {
+                if (e.target !== item || !list.classList.contains('is-auto') || !item.open) return;
+                items[(items.indexOf(item) + 1) % items.length].open = true;
+            });
+            // The pointer over a title shows its part of the drawing without opening it.
+            var summary = item.querySelector('summary');
+            // A press on a title takes over: the band stops playing.
+            summary.addEventListener('click', function () { list.classList.remove('is-auto'); });
+            summary.addEventListener('mouseenter', function () { show(item.getAttribute('data-u')); });
+            summary.addEventListener('mouseleave', function () { show(openKey()); });
+        });
+
+        reserve();
+        // Only a new width changes the heights; a phone fires resize on every
+        // scroll (address bar), and measuring would restart the line.
+        var resizing = 0;
+        var width = window.innerWidth;
+        window.addEventListener('resize', function () {
+            if (window.innerWidth === width) return;
+            width = window.innerWidth;
+            window.clearTimeout(resizing);
+            resizing = window.setTimeout(reserve, 150);
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+
+        // The first USP lights up when the drawing comes into view, and the
+        // band starts playing. Out of view it waits.
+        if ('IntersectionObserver' in window) {
+            scene.setAttribute('data-active', '');
+            var io = new IntersectionObserver(function (entries) {
+                var inView = entries[0].isIntersecting;
+                list.classList.toggle('is-away', !inView);
+                if (!inView || visible) return;
+                visible = true;
+                show(openKey());
+                if (!still) list.classList.add('is-auto');
+            }, { threshold: 0.3 });
+            io.observe(scene);
+        } else {
+            visible = true;
+        }
+    }
+
+    function init() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-usp-stage]'), setup);
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>

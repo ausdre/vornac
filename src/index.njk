@@ -12,6 +12,7 @@ permalink: /en/index.html
 {% include "partials/index-styles.njk" %}
 {# Styles of the Härtungspyramide band, see partials/haertungspyramide.njk. #}
 {% include "partials/haertungspyramide-styles.njk" %}
+{% include "partials/usp-styles.njk" %}
 {# pentesting.css only feeds the final contact + thankyou-overlay block at the
    bottom of the page. Load it asynchronously so it doesn't block first paint. #}
 <link rel="stylesheet" href="/pentesting.css" media="print" onload="this.media='all'">
@@ -71,7 +72,9 @@ permalink: /en/index.html
     </div>
 </section>
 
-<section class="v-stats is-dark">
+{% include "partials/usp.njk" %}
+
+<section class="v-stats">
     <div class="v-stats-inner">
         <h2 class="v-stats-headline v-reveal">
             Surface real vulnerabilities with the industry leader.
@@ -112,51 +115,6 @@ permalink: /en/index.html
                 <div class="v-stat-label">
                     Faster mean time to remediation (MTTR)
                     <span class="v-stat-label-sub">measured across the program</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="v-howwe">
-    <div class="v-howwe-inner">
-        <header class="v-howwe-head v-reveal">
-            <h2 class="v-howwe-headline">
-                We do penetration testing. <span class="v-howwe-emph">Except ours never stops.</span>
-            </h2>
-            <p class="v-howwe-sub">
-                Classical pentests are spot checks. Once a year, a few weeks of work, then a PDF. VORNAC runs continuously: on every release, across the full attack surface, with working exploits instead of theoretical CVEs.
-            </p>
-        </header>
-
-        <div class="v-howwe-cascade">
-            <div class="v-howwe-row v-reveal" data-reveal-delay="1">
-                <span class="v-howwe-num" aria-hidden="true">1</span>
-                <div>
-                    <h3 class="v-howwe-title">Real attacks, not scans.</h3>
-                    <p class="v-howwe-desc">
-                        Full Cycle Pentesting (BSI ready): Reconnaissance → Initial Access → Privilege Escalation → Lateral Movement → Exfiltration. Every finding ships with a working exploit and reproducible proof-of-concept.
-                    </p>
-                </div>
-            </div>
-
-            <div class="v-howwe-row v-reveal" data-reveal-delay="2">
-                <span class="v-howwe-num" aria-hidden="true">2</span>
-                <div>
-                    <h3 class="v-howwe-title">Triggered on every release.</h3>
-                    <p class="v-howwe-desc">
-                        Via <strong>CI/CD webhook</strong>, on infrastructure changes, on schedule, or on-demand via API. From trigger to actionable finding: hours, not weeks. No engagement scoping, no calendar coordination.
-                    </p>
-                </div>
-            </div>
-
-            <div class="v-howwe-row v-reveal" data-reveal-delay="3">
-                <span class="v-howwe-num" aria-hidden="true">3</span>
-                <div>
-                    <h3 class="v-howwe-title">Iterative loop until coverage is exhausted.</h3>
-                    <p class="v-howwe-desc">
-                        <strong>Observation → Enumeration → Vulnerability Research → Exploitation → Documentation.</strong> Every finding feeds the next round. Iterates until coverage is exhausted.
-                    </p>
                 </div>
             </div>
         </div>
