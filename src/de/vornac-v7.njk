@@ -138,7 +138,7 @@ faq:
 
         <div class="v7-models">
             <h2 class="v7-models-headline">Wie weit kommt welches Modell?</h2>
-            <p class="v7-models-sub">Jede Platte ist eine Schwachstelle des Benchmarks. Beleuchtet ist, was ein Modell im Schnitt aus drei Läufen findet und mit einem Exploit belegt.</p>
+            <p class="v7-models-sub">Jede Platte ist eine Schwachstelle des Benchmarks. Die Farben zeigen, wie viele davon ein Modell im Schnitt aus drei Läufen findet und mit einem Exploit belegt. Orange ist der Vorsprung von VORNAC v7.</p>
 
             {% for m in v7.models %}
             <details class="v7-model" name="v7-model" data-m="{{ m.key }}"{% if loop.first %} open{% endif %}>
@@ -168,7 +168,7 @@ faq:
             <dl class="v7-traits">
                 <div><dt>Eigene Entwicklung</dt><dd>VORNAC v7 stammt vollständig aus eigener Entwicklung. Kein externer KI-Anbieter, keine Drittlandtransfers.</dd></div>
                 <div><dt>Gehostet in Deutschland</dt><dd>VORNAC hostet das Modell selbst, auf Servern deutscher Betreiber in Deutschland, unter deutschem Recht.</dd></div>
-                <div><dt>Cloud oder On-Premises</dt><dd>VORNAC v7 läuft in der datensouveränen deutschen Cloud oder vollständig im eigenen Netz. In der Assumed Breach Simulation arbeitet es auf dem On-Premises Device, ohne externe KI-Dienste.</dd></div>
+                <div><dt>Cloud oder On-Premises</dt><dd>VORNAC v7 läuft in der datensouveränen deutschen Cloud oder vollständig im eigenen Netz. On-Premises hat VORNAC exakt dieselbe Funktionalität wie in der Cloud.</dd></div>
                 <div><dt>Plant den Angriff selbst</dt><dd>Das Modell analysiert jedes System, erfasst die Geschäftslogik und leitet daraus den Testplan ab. Nach jeder Iteration passt es den Plan an und verbindet einzelne Befunde zu mehrstufigen Angriffspfaden.</dd></div>
                 <div><dt>Belegt jeden Befund</dt><dd>Zu jedem Befund gehören ein funktionierender Exploit und ein reproduzierbarer Proof-of-Concept. Keine theoretischen CVEs. Dasselbe Kriterium legt der Benchmark an.</dd></div>
                 <div><dt>Unter Kontrolle</dt><dd>Die Angriffe laufen nicht-destruktiv. VORNAC kontrolliert das Modell und jeden seiner Schritte; die Leitplanken sitzen auf einer Ebene, an die das Modell nicht herankommt.</dd></div>

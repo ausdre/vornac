@@ -8,7 +8,8 @@
 /* this page:                                   */
 /*   - the hero is night: ink ground, the       */
 /*     benchmark drawn as a range of 277 slabs, */
-/*     the four models beside it (dark list)    */
+/*     the four models beside it (dark list),   */
+/*     each model in a tone of its own          */
 /*   - the quote as a dark band                 */
 /* The drawing's own styles follow under        */
 /* "Range". The drawing is generated:           */
@@ -119,6 +120,22 @@
     top: 96px;
     container-type: inline-size;
 }
+/* The colour code (Arthur 2026-12-26): every model has a tone, in the range
+   and in the list. The three models of the leaderboard are three steps of
+   steel, lighter the further a model gets; amber is VORNAC v7 alone and, in
+   the range, only the band where it is ahead. No new accent colour: the
+   steps are the light metal of the device, darkened towards the ground.
+   Each tone as top, left face and right face of a slab. */
+.v7-stage {
+    --v7-g: #eceef1; --v7-g-l: #bcc1ca; --v7-g-r: #9399a3;
+    --v7-o: #a3aab6; --v7-o-l: #7b828f; --v7-o-r: #5f6571;
+    --v7-a: #6a7281; --v7-a-l: #4f5663; --v7-a-r: #3d434e;
+    --v7-v: #ffa317; --v7-v-l: #c07609; --v7-v-r: #8a5508;
+}
+.v7-model[data-m="v"] { --m: var(--v7-v); }
+.v7-model[data-m="g"] { --m: var(--v7-g); }
+.v7-model[data-m="o"] { --m: var(--v7-o); }
+.v7-model[data-m="a"] { --m: var(--v7-a); }
 
 /* The readout over the range: the share of the model that is open */
 .v7-readout {
@@ -214,18 +231,21 @@
     list-style: none;
 }
 .v7-model summary::-webkit-details-marker { display: none; }
+/* The square before a name is the swatch of the model; the open one gets a
+   ring in the same tone */
 .v7-model summary::before {
     content: '';
     align-self: start;
     margin-top: 7px;
     width: 10px;
     height: 10px;
-    border: 1.5px solid rgba(255, 255, 255, 0.4);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    background: var(--m);
+    outline: 1.5px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color 0.2s ease;
 }
-.v7-model[open] summary::before { background: #fff; border-color: #fff; }
-.v7-model[data-m="v"][open] summary::before { background: var(--v-amber); border-color: var(--v-amber); }
-.v7-model summary:hover::before { border-color: var(--v-amber); }
+.v7-model[open] summary::before { outline-color: var(--m); }
+.v7-model:not([open]) summary:hover::before { outline-color: rgba(255, 255, 255, 0.45); }
 .v7-model summary:focus-visible { outline: 2px solid var(--v-amber); outline-offset: 4px; }
 .v7-model-id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .v7-model-name { font-size: 18px; font-weight: 700; line-height: 1.25; color: #fff; }
@@ -250,9 +270,8 @@
     display: block;
     height: 100%;
     width: var(--w);
-    background: rgba(255, 255, 255, 0.85);
+    background: var(--m);
 }
-.v7-model[data-m="v"] .v7-model-bar > span { background: var(--v-amber); }
 .v7-model-panel { padding: 14px 0 4px 24px; }
 .v7-model-panel p {
     margin: 0;
@@ -332,8 +351,10 @@
 /* Range: the benchmark as a field of slabs     */
 /* Night palette on ink. Every slab has a top   */
 /* (p), a left face (l) and a right face (r).   */
-/* The colours: the amber of VORNAC, the light  */
-/* metal of the device, the dark of the ground. */
+/* The colours: the amber of VORNAC, three      */
+/* steps of steel for the models of the         */
+/* leaderboard (--v7-g, -o, -a on the stage),   */
+/* the dark of the ground.                      */
 /* ============================================ */
 
 .v7r { margin: 0; position: relative; }
@@ -346,18 +367,25 @@
 .v7r-plate .r { fill: #07090c; }
 .v7r-plate .e { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 1; stroke-linejoin: round; }
 
-/* The light under the slabs VORNAC v7 reaches */
+/* The light under the slabs VORNAC v7 reaches, one piece per band: pale
+   under the bands in steel, amber under the amber ones */
 .v7r-glow {
-    fill: var(--v-amber);
+    fill: #fff;
     opacity: 0;
-    transition: opacity 1.4s ease 0.3s;
+    transition: opacity 1.4s ease 0.3s, fill 0.6s ease;
 }
-.v7-stage:not([data-active=""]) .v7r-glow { opacity: 0.5; }
+.v7-stage:not([data-active=""]) .v7r-glow { opacity: 0.1; }
+.v7-stage:not([data-active=""]) .v7r-glow--v,
+.v7-stage[data-active="o"] .v7r-glow--g,
+.v7-stage[data-active="a"] :is(.v7r-glow--g, .v7r-glow--o) { fill: var(--v-amber); opacity: 0.6; }
 
 /* ---- the slabs ---- */
-.v7r-slabs .p { fill: #2a303b; }
-.v7r-slabs .l { fill: #191d25; }
-.v7r-slabs .r { fill: #12151b; }
+/* A slab takes its three faces from --p, --l and --r; the state of the
+   stage sets them. */
+.v7r-slabs .t { --p: #2a303b; --l: #191d25; --r: #12151b; }
+.v7r-slabs .p { fill: var(--p); }
+.v7r-slabs .l { fill: var(--l); }
+.v7r-slabs .r { fill: var(--r); }
 .v7r-slabs path {
     transition: fill 0.45s ease;
     transition-delay: calc(var(--i) * 6ms);
@@ -368,21 +396,17 @@
     transition-delay: calc(var(--i) * 6ms);
 }
 .v7-stage:not([data-active=""]) .t.v { transform: translateY(-4px); }
-/* What VORNAC v7 reaches: amber. It stays amber when another model is open,
-   where that model does not get: the amber is then what v7 finds on top. */
-.v7-stage:not([data-active=""]) .t.v .p { fill: #ffa317; }
-.v7-stage:not([data-active=""]) .t.v .l { fill: #c07609; }
-.v7-stage:not([data-active=""]) .t.v .r { fill: #8a5508; }
-/* What the open model of the leaderboard reaches: light metal */
-.v7-stage[data-active="g"] .t.g .p,
-.v7-stage[data-active="o"] .t.o .p,
-.v7-stage[data-active="a"] .t.a .p { fill: #e6e8ec; }
-.v7-stage[data-active="g"] .t.g .l,
-.v7-stage[data-active="o"] .t.o .l,
-.v7-stage[data-active="a"] .t.a .l { fill: #b6bbc4; }
-.v7-stage[data-active="g"] .t.g .r,
-.v7-stage[data-active="o"] .t.o .r,
-.v7-stage[data-active="a"] .t.a .r { fill: #8f959f; }
+/* Amber: what VORNAC v7 reaches and the model it is compared with does not.
+   The rules below take the slabs of that model back out (same specificity,
+   later in the file). */
+.v7-stage:not([data-active=""]) .t.v { --p: var(--v7-v); --l: var(--v7-v-l); --r: var(--v7-v-r); }
+/* VORNAC v7 open: every band in the tone of the model that stops at its
+   end, so amber is left only beyond the best of them. A model of the
+   leaderboard open: its whole reach in its tone, amber beyond it. A slab
+   Claude-Opus-5.5 reaches also carries o and g, hence the order g, o, a. */
+.v7-stage:is([data-active="v"], [data-active="g"]) .t.g { --p: var(--v7-g); --l: var(--v7-g-l); --r: var(--v7-g-r); }
+.v7-stage:is([data-active="v"], [data-active="o"]) .t.o { --p: var(--v7-o); --l: var(--v7-o-l); --r: var(--v7-o-r); }
+.v7-stage:is([data-active="v"], [data-active="a"]) .t.a { --p: var(--v7-a); --l: var(--v7-a-l); --r: var(--v7-a-r); }
 
 /* ---- where each model stops ---- */
 .v7r-line {
@@ -423,6 +447,10 @@
 .v7r-tag--v text,
 .v7r-tag--v .v7r-tag-pct { fill: var(--v-amber); font-weight: 800; }
 .v7r-tag--end { fill: rgba(255, 255, 255, 0.5); font-weight: 500; }
+/* The swatch before a name: the tone of that model's band */
+.v7r-tag--g .v7r-sw { fill: var(--v7-g); }
+.v7r-tag--o .v7r-sw { fill: var(--v7-o); }
+.v7r-tag--a .v7r-sw { fill: var(--v7-a); }
 .v7-stage:not([data-active=""]) .v7r-tag { opacity: 1; }
 
 /* A model of the leaderboard is open: its line and its name, and those of

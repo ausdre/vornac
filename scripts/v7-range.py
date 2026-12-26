@@ -8,15 +8,18 @@ Writes the Nunjucks partial src/_includes/partials/v7-range.njk:
 The drawing is the benchmark as a place: a range of 277 slabs, one for each
 vulnerability of the web part of AgentCyberRange (WebExploitBench, 15 web
 applications). The VORNAC device stands in front of it and floods the range
-with amber, slab by slab, as far as VORNAC v7 gets: 244 of 277 on average.
-Three lines across the range mark where the best models of Anthropic,
-OpenAI and Google on the public leaderboard stop.
+slab by slab, as far as VORNAC v7 gets: 244 of 277 on average. Three lines
+across the range mark where the best models of Anthropic, OpenAI and Google
+on the public leaderboard stop. The range is colour-coded (Arthur
+2026-12-26): every band carries the tone of the model that stops at its
+end, three steps of steel for the three models of the leaderboard, and only
+the band beyond the best of them, where VORNAC v7 is ahead, is amber.
 
 It is a unit chart, drawn in isometry the way the office plan of the ABS
 hero (scripts/abs-plan.py) and the scene of the USP band
 (scripts/usp-scene.py) are drawn: the slabs fill in order, row by row, away
 from the device. The order shows how many vulnerabilities a model finds,
-not which ones. The page says so in the section on the test.
+not which ones. The page says so in the note under the list of models.
 
 The numbers (keep them in step with src/_data/v7.js):
 
@@ -31,9 +34,16 @@ that reach it (a, o, g, v). The page sets data-active on the stage around
 the drawing ("v" or one of the three others, see partials/v7-script.njk)
 and vornac-v7.css lights the slabs from it:
 
-  data-active="v"   slabs 1 to 244 in amber, the three lines in white
-  data-active="g"   slabs 1 to 183 in light metal, 184 to 244 as a dim
-                    amber rest: what VORNAC v7 finds on top (same for o, a)
+  data-active="v"   slabs 1 to 103 in the tone of Claude-Opus-5.5, 104 to
+                    137 in that of GPT-6.2-Astra, 138 to 183 in that of
+                    Gemini-Titanium, 184 to 244 in amber: the lead of
+                    VORNAC v7 over the best model of the leaderboard
+  data-active="g"   slabs 1 to 183 in the tone of Gemini-Titanium, 184 to
+                    244 in amber: the lead over that model (same for o, a)
+
+The tones themselves are custom properties on the stage (vornac-v7.css,
+--v7-a, --v7-o, --v7-g); the list of models and the swatches beside the
+names in the drawing use the same ones.
 
 The device is hardware of VORNAC, so it carries the V of the logo with its
 cut on the lid, in the perspective of the lid (CLAUDE.md, "Marke im
@@ -173,18 +183,25 @@ ext.extend(plate_t + plate_l + plate_r)
 
 
 # ---- the light under the slabs VORNAC v7 reaches: it shows in the gaps ----
-def region(n, z=0.0, grow=0.0):
-    """Outline of the first n slabs, in order."""
-    q, r = divmod(n, ACROSS)
-    g = grow
-    if r == 0:
-        pts = [(-g, -g), (q + g, -g), (q + g, ACROSS + g), (-g, ACROSS + g)]
-    else:
-        pts = [(-g, -g), (q + 1 + g, -g), (q + 1 + g, r + g), (q + g, r + g), (q + g, ACROSS + g), (-g, ACROSS + g)]
+def band(m, n, z=0.0):
+    """Outline of the slabs m to n - 1, in order: the band between two stops."""
+    q0, r0 = divmod(m, ACROSS)
+    q1, r1 = divmod(n - 1, ACROSS)
+    r1 += 1
+    pts = [(q0, r0), (q0, ACROSS)]
+    pts += [(q1 + 1, ACROSS)] if r1 == ACROSS else [(q1, ACROSS), (q1, r1), (q1 + 1, r1)]
+    pts += [(q1 + 1, 0)]
+    pts += [(q0, 0)] if r0 == 0 else [(q0 + 1, 0), (q0 + 1, r0)]
     return [fp(a, b, z) for a, b in pts]
 
 
-parts.append('<polygon class="v7r-glow" filter="url(#v7rBloom)" points="%s"/>' % " ".join(pt(p) for p in region(dict(REACH)["v"], 0.02, 0.12)))
+# One piece of light per band: the page colours each like the slabs above it,
+# so only the band where VORNAC v7 is ahead glows amber.
+glows, start = [], 0
+for key, n in REACH:
+    glows.append('<polygon class="v7r-glow v7r-glow--%s" points="%s"/>' % (key, " ".join(pt(p) for p in band(start, n, 0.02))))
+    start = n
+parts.append('<g filter="url(#v7rBloom)">%s</g>' % "".join(glows))
 
 
 # ---- the slabs, drawn from the back to the front ----
@@ -251,6 +268,8 @@ def wall(key, n):
 
 TAG = 13.0        # font size of a label
 CAP = 9.3         # its cap height: the height of the wordmark in the label
+SW = 8.0          # the swatch before a name: the tone of that model's band
+SWG = 6.0         # between the swatch and the name
 tags = []
 for i, (key, n) in enumerate(REACH):
     line, at = front(n)
@@ -270,10 +289,11 @@ for i, (key, n) in enumerate(REACH):
         ext.append((x + w + 5 + 2 * 7.4 + 58, y + 3))
     else:
         tags.append(
-            '<text class="v7r-tag v7r-tag--%s" style="--n:%d" x="%.1f" y="%.1f">'
-            '<tspan class="v7r-tag-name">%s</tspan><tspan class="v7r-tag-pct" dx="9">{{ P.p_%s }}</tspan></text>'
-            % (key, n, x, y, name, key))
-        ext.append((x + len(name) * 7.4 + 58, y + 3))
+            '<g class="v7r-tag v7r-tag--%s" style="--n:%d">'
+            '<rect class="v7r-sw" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>'
+            '<text x="%.1f" y="%.1f"><tspan class="v7r-tag-name">%s</tspan><tspan class="v7r-tag-pct" dx="9">{{ P.p_%s }}</tspan></text></g>'
+            % (key, n, x, y - SW - 0.6, SW, SW, x + SW + SWG, y, name, key))
+        ext.append((x + SW + SWG + len(name) * 7.4 + 58, y + 3))
 end = fp(ROWS, ACROSS + 0.78, TH)
 tags.append('<text class="v7r-tag v7r-tag--end" style="--n:%d" x="%.1f" y="%.1f">{{ P.end }}</text>' % (TOTAL, end[0], end[1] + 5))
 ext.append((end[0] + 30, end[1] + 3))
@@ -328,8 +348,10 @@ svg = ('<svg class="v7r-svg" viewBox="%.0f %.0f %.0f %.0f" xmlns="http://www.w3.
 
 HEADER = r"""{# The range: the benchmark of the page /vornac-v7 as a drawing. 277 slabs,
    one for each vulnerability in the web part of AgentCyberRange; the VORNAC
-   device in front floods them with amber as far as VORNAC v7 gets, three
-   lines mark where the best models of Anthropic, OpenAI and Google stop.
+   device in front floods them as far as VORNAC v7 gets, three lines mark
+   where the best models of Anthropic, OpenAI and Google stop. Each band has
+   the tone of the model that stops at its end; amber is only the band
+   where VORNAC v7 is ahead.
 
    GENERATED FILE: python3 scripts/v7-range.py writes it. Change the drawing
    or the numbers in that script, not here. Labels in both languages are in
@@ -339,7 +361,7 @@ HEADER = r"""{# The range: the benchmark of the page /vornac-v7 as a drawing. 27
    sets it from the list of models); vornac-v7.css lights the slabs from it.
    Without JavaScript the stage keeps data-active="v". The SVG is
    aria-hidden: the figure carries the description, and every number is
-   text in the list and in the table of the page. #}
+   text in the list of models beside it. #}
 {% set RANGE = {
   de: {
     figure: "Der Benchmark als Feld aus 277 Platten, eine je Schwachstelle: VORNAC v7 erreicht im Schnitt 244 davon, Gemini-Titanium 183, GPT-6.2-Astra 137 und Claude-Opus-5.5 103.",

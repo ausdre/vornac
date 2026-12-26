@@ -115,7 +115,7 @@ faq:
 
         <div class="v7-models">
             <h2 class="v7-models-headline">How far does each model get?</h2>
-            <p class="v7-models-sub">Every slab is one vulnerability of the benchmark. Lit is what a model finds and proves with an exploit, on average over three runs.</p>
+            <p class="v7-models-sub">Every slab is one vulnerability of the benchmark. The colors show how many of them a model finds and proves with an exploit, on average over three runs. Orange is the lead of VORNAC v7.</p>
 
             {% for m in v7.models %}
             <details class="v7-model" name="v7-model" data-m="{{ m.key }}"{% if loop.first %} open{% endif %}>
@@ -145,7 +145,7 @@ faq:
             <dl class="v7-traits">
                 <div><dt>Developed in-house</dt><dd>VORNAC v7 is developed entirely in-house. No external AI provider, no third-country transfers.</dd></div>
                 <div><dt>Hosted in Germany</dt><dd>VORNAC hosts the model itself, on servers run by German operators in Germany, under German law.</dd></div>
-                <div><dt>Cloud or on-premises</dt><dd>VORNAC v7 runs in the data-sovereign German cloud or entirely in your own network. In the Assumed Breach Simulation it works on the On-Premises Device, without external AI services.</dd></div>
+                <div><dt>Cloud or on-premises</dt><dd>VORNAC v7 runs in the data-sovereign German cloud or entirely in your own network. On-premises, VORNAC has exactly the same functionality as in the cloud.</dd></div>
                 <div><dt>Plans the attack itself</dt><dd>The model analyzes every system, captures its business logic and derives the test plan from it. After every iteration it adapts the plan and chains single findings into multi-stage attack paths.</dd></div>
                 <div><dt>Proves every finding</dt><dd>Every finding comes with a working exploit and a reproducible proof-of-concept. No theoretical CVEs. The benchmark applies the same criterion.</dd></div>
                 <div><dt>Under control</dt><dd>The attacks run non-destructively. VORNAC controls the model and every step it takes; the guardrails sit on a layer the model cannot reach.</dd></div>
