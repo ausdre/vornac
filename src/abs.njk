@@ -6,17 +6,15 @@ ogType: website
 author: andre
 faq:
   - q: "What does VORNAC need from the customer for an ABS?"
-    a: "For scenarios in Active Directory, a user account that the customer creates for the test; the open network port needs no credentials. Plus the way in: VPN access for a test account or, for the Field Device, a network port and power."
+    a: "For scenarios in Active Directory, a user account that the customer creates for the test; the open network port needs no credentials. Plus the way in: VPN access for a test account or, for the On-Premises Device, a network port and power."
   - q: "Can an ABS disrupt operations?"
-    a: "The test uses no destructive techniques, no denial of service and no changes to production data, runs in agreed time windows and keeps to exclusion lists for systems that must not be touched. The guardrails sit on a layer the agent cannot reach. With the Field Device, pulling the network cable ends the test at once."
+    a: "The test uses no destructive techniques, no denial of service and no changes to production data, runs in agreed time windows and keeps to exclusion lists for systems that must not be touched. The guardrails sit on a layer the agent cannot reach. With the On-Premises Device, pulling the network cable ends the test at once."
   - q: "Does the works council have to be involved?"
     a: "If the simulation touches employees' accounts and workstations, it can count as a technical system that reveals behaviour or performance; in Germany the works council then has to be involved under Section 87(1) no. 6 BetrVG. The starting position uses a test account created for the purpose, not the account of a real person."
   - q: "Where are the results of an ABS kept?"
-    a: "Over VPN in the VORNAC platform in German data centres, with the Field Device on the device inside the customer's network. In air-gapped environments nothing leaves that network: the customer takes the report off the device through a secure USB export, without confirmation of the findings by a pentester."
+    a: "Over VPN in the VORNAC platform in German data centres, with the On-Premises Device on the device inside the customer's network. In air-gapped environments nothing leaves that network: the customer takes the report off the device through a secure USB export."
   - q: "Who owns the data from an ABS?"
-    a: "The customer. If VORNAC uses the Field Device, the device remains the property of VORNAC."
-  - q: "Is there a trial run before the contract?"
-    a: "Yes, for ABS too. The trial run works over VPN from the cloud against the prospect's network, not with the Field Device."
+    a: "The customer. If VORNAC uses the On-Premises Device, the device remains the property of VORNAC."
 ---
 {# Assumed Breach Simulation (ABS), English version of src/de/abs.njk.
    Decisions, sources and the state of the citations are noted at the top of
@@ -38,7 +36,7 @@ faq:
       "alternateName": "Assumed Breach Simulation",
       "serviceType": "Assumed Breach Simulation (internal attack simulation)",
       "inLanguage": "en",
-      "description": "Internal attack simulation from a valid foothold: the agent finds the way to domain rights and data and proves every step with evidence. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. The agent gets in over a VPN access or with the Field Device on site. Plus TLPT under Article 26 DORA with VORNAC as the red team.",
+      "description": "Internal attack simulation from a valid foothold: the agent finds the way to domain rights and data and proves every step with evidence. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. The agent gets in over a VPN access or with the On-Premises Device on site. Plus TLPT under Article 26 DORA with VORNAC as the red team.",
       "provider": { "@id": "https://www.vornac.com/#organization" },
       "areaServed": [
         { "@type": "Country", "name": "Germany" },
@@ -88,7 +86,7 @@ faq:
         </p>
 
         <div class="abs-hero-actions">
-            {% set btnLabel = "Request a trial run" %}
+            {% set btnLabel = "Book a first call" %}
             {% set btnSource = "abs-hero" %}
             {% include "partials/hero-demo-button.njk" %}
             <a href="#report" class="abs-btn-ghost">What the report shows</a>
@@ -107,7 +105,7 @@ faq:
             <details class="abs-start" name="abs-start" data-s="a">
                 <summary>Open network port</summary>
                 <div class="abs-start-panel">
-                    <p class="abs-start-intro">The Field Device is plugged into an open network port in the meeting room, without credentials.</p>
+                    <p class="abs-start-intro">The On-Premises Device is plugged into an open network port in the meeting room, without credentials.</p>
                     <ol class="abs-start-steps">
                         <li>A workstation asks the network for a name that no server knows. The agent answers and receives the password hash of the account that is signed in. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>LLMNR spoofing</span></li>
                         <li>It relays the hash to the file server, which does not require signing. The account has administrator rights there. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technique: </span>NTLM relay</span></li>
@@ -190,7 +188,6 @@ faq:
         <ul class="abs-way-list">
             <li>The customer sets up VPN access for a test account.</li>
             <li>The credentials are stored encrypted in the platform and deleted at the end of the contract or on request.</li>
-            <li>The trial run before the contract takes this route too.</li>
         </ul>
 
         <div class="abs-way-rest">
@@ -200,7 +197,7 @@ faq:
             </div>
 
             <div class="abs-way-actions">
-                {% set btnLabel = "Request a trial run" %}
+                {% set btnLabel = "Book a first call" %}
                 {% set btnSource = "abs-vpn" %}
                 {% include "partials/hero-demo-button.njk" %}
             </div>
@@ -208,7 +205,7 @@ faq:
     </section>
 
     <section class="abs-way abs-way--device" aria-labelledby="way-device">
-        <h2 class="abs-way-headline" id="way-device">With the Field Device</h2>
+        <h2 class="abs-way-headline" id="way-device">With the On-Premises Device</h2>
         <p class="abs-way-sub">A VORNAC device sits inside the customer's network. The agent and the model that plans its attacks run on it, with no external AI services.</p>
 
         <ul class="abs-way-list">
@@ -221,12 +218,12 @@ faq:
                 <input class="abs-link-input" type="checkbox" id="abs-link-en" role="switch" checked>
                 <label class="abs-link-label" for="abs-link-en"><span class="abs-link-track" aria-hidden="true"></span>Connection to VORNAC</label>
                 {% include "partials/abs-link-figure.njk" %}
-                <p class="abs-link-state abs-link-state--on"><strong>Connected:</strong> The Field Device is connected to VORNAC, and a pentester additionally confirms every critical finding.</p>
-                <p class="abs-link-state abs-link-state--off"><strong>Not connected:</strong> The Field Device works alone inside the network; nothing goes out. The customer takes the report off the device through a secure USB export. There is no manual confirmation by a pentester.</p>
+                <p class="abs-link-state abs-link-state--on"><strong>Connected:</strong> VORNAC keeps the On-Premises Device and the model on it up to date remotely.</p>
+                <p class="abs-link-state abs-link-state--off"><strong>Not connected:</strong> The On-Premises Device works alone inside the network; nothing goes out. The customer takes the report off the device through a secure USB export.</p>
             </div>
 
             <div class="abs-way-actions">
-                {% set btnLabel = "Request the Field Device" %}
+                {% set btnLabel = "Request the device" %}
                 {% set btnSource = "abs-field-device" %}
                 {% include "partials/hero-demo-button.njk" %}
             </div>
@@ -245,7 +242,7 @@ faq:
                 <div class="abs-rules-row"><dt>Control</dt><dd>The guardrails sit on a layer the agent itself cannot reach.</dd></div>
                 <div class="abs-rules-row"><dt>Traces</dt><dd>Only what belongs in the report as evidence is stored.</dd></div>
                 <div class="abs-rules-row"><dt>Credentials</dt><dd>When the agent finds credentials with higher privileges, it uses them, as an attacker would. Only then does the report show how far an attack really reaches.</dd></div>
-                <div class="abs-rules-row abs-rules-row--stop"><dt>Kill switch</dt><dd>With the Field Device, pulling the network cable is enough. Over VPN, the customer disables the access.</dd></div>
+                <div class="abs-rules-row abs-rules-row--stop"><dt>Kill switch</dt><dd>With the On-Premises Device, pulling the network cable is enough. Over VPN, the customer disables the access.</dd></div>
             </dl>
         </div>
     </div>
@@ -267,8 +264,7 @@ faq:
             </dl>
 
             <div class="abs-report-text">
-                <p>Over VPN and with a connected Field Device, a pentester additionally confirms every critical finding. In air-gapped environments there is no manual confirmation: the report from the USB export holds the findings with the agent's evidence, without confirmation by a pentester.</p>
-                <p>ABS runs once or continuously on a schedule, with a <span class="abs-nobr">re-test</span> after every fix. For continuous operation the Field Device stays in the network.</p>
+                <p>ABS runs once or continuously on a schedule, with a <span class="abs-nobr">re-test</span> after every fix. For continuous operation the On-Premises Device stays in the network.</p>
             </div>
         </div>
     </div>
@@ -357,8 +353,8 @@ faq:
 <section class="abs-cta">
     <div class="abs-cta-inner">
         <h2 class="abs-cta-headline">How far does someone get who is already inside?</h2>
-        <p class="abs-cta-sub">A trial run before any contract answers that for a real network. A first call of 30 minutes sets the scope.</p>
-        {% set btnLabel = "Request a trial run" %}
+        <p class="abs-cta-sub">The Assumed Breach Simulation answers that for a real network. A first call of 30 minutes sets the scope.</p>
+        {% set btnLabel = "Book a first call" %}
         {% set btnSource = "abs-cta" %}
         {% include "partials/hero-demo-button.njk" %}
     </div>

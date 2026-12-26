@@ -15,7 +15,7 @@
    the figures of the ways section. The racks stand in two rows spread over
    the server room, the backups in a room of their own, and the routes also
    reach workstations in the open office and in accounting (André
-   2026-12-11). Field Device and platform carry the V of the logo on their
+   2026-12-11). On-Premises Device and platform carry the V of the logo on their
    lids.
    e (own scenario) has no route: the start points glow instead.
    The start point c (a workstation in accounting, taken over) is open when
@@ -29,7 +29,7 @@
     figure: "Angriffspfade in einem gezeichneten Büro: vom Startpunkt über die erreichten Systeme bis zum Ziel.",
     server: "Serverraum", meeting: "Besprechung", accounting: "Buchhaltung",
     corridor: "Flur", reception: "Empfang", office: "Großraumbüro",
-    n_dev: "Field Device", n_ws: "Arbeitsplatz", n_acc: "Arbeitsplatz",
+    n_dev: "On-Premises Device", n_dev_1: "On-Premises", n_dev_2: "Device", n_ws: "Arbeitsplatz", n_acc: "Arbeitsplatz",
     n_dc01: "DC01", n_dc02: "DC02", n_ca: "Zertifikatsdienst", n_sap: "SAP", n_app: "App-Server",
     n_backup: "Backup-Server", n_backups: "Backups", n_file: "Dateiserver", n_share: "Filesharing",
     n_jump: "Verwaltungsserver", n_vpn: "VPN-Zugang"
@@ -38,7 +38,7 @@
     figure: "Attack routes through a drawn office: from the start point across the systems reached to the target.",
     server: "Server room", meeting: "Meeting room", accounting: "Accounting",
     corridor: "Corridor", reception: "Reception", office: "Open office",
-    n_dev: "Field Device", n_ws: "Workstation", n_acc: "Workstation",
+    n_dev: "On-Premises Device", n_dev_1: "On-Premises", n_dev_2: "Device", n_ws: "Workstation", n_acc: "Workstation",
     n_dc01: "DC01", n_dc02: "DC02", n_ca: "CA server", n_sap: "SAP", n_app: "App server",
     n_backup: "Backup server", n_backups: "Backups", n_file: "File server", n_share: "File sharing",
     n_jump: "Management server", n_vpn: "VPN access"
@@ -181,7 +181,7 @@
     <circle class="abs-hit on-b on-d" style="--tb:2.65s;--td:2.65s" cx="-132.5" cy="61.1" r="4.2"/>
     </g>
     <g class="abs-tags">
-    <g class="abs-tag on-a is-start-e is-way" style="--ta:0.25s"><text class="abs-tag-text is-r" x="252.5" y="134.8" text-anchor="start">{{ P.n_dev }}</text></g>
+    <g class="abs-tag on-a is-start-e is-way" style="--ta:0.25s"><text class="abs-tag-text is-r is-line" x="252.5" y="134.8" text-anchor="start">{{ P.n_dev }}</text><text class="abs-tag-text is-r is-stack" x="252.5" y="125.2" text-anchor="start"><tspan x="252.5">{{ P.n_dev_1 }}</tspan><tspan x="252.5" dy="1.1em">{{ P.n_dev_2 }}</tspan></text></g>
     <g class="abs-tag on-b on-d is-start-e is-way is-gate" style="--tb:0.25s;--td:0.25s"><text class="abs-tag-text is-l" x="-29.8" y="3.3" text-anchor="end">{{ P.n_vpn }}</text></g>
     <g class="abs-tag on-a has-num" style="--ta:0.95s"><g class="abs-num" data-s="a"><circle cx="85.0" cy="208.5" r="7"/><text x="85.0" y="209.0" text-anchor="middle">1</text></g><text class="abs-tag-text is-l" x="74.5" y="208.1" text-anchor="end">{{ P.n_ws }}</text></g>
     <g class="abs-tag on-c is-start-e" style="--tc:0.25s"><text class="abs-tag-text is-r" x="276.6" y="196.9" text-anchor="start">{{ P.n_acc }}</text></g>

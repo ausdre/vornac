@@ -6,39 +6,44 @@ ogType: website
 author: andre
 faq:
   - q: "Was braucht VORNAC für eine ABS vom Kunden?"
-    a: "Für Szenarien im Active Directory ein Benutzerkonto, das der Kunde dafür anlegt; die freie Netzwerkdose braucht keine Zugangsdaten. Dazu den Weg ins Netz: einen VPN-Zugang für ein Testkonto oder, für das Field Device, einen Netzwerkanschluss und Strom."
+    a: "Für Szenarien im Active Directory ein Benutzerkonto, das der Kunde dafür anlegt; die freie Netzwerkdose braucht keine Zugangsdaten. Dazu den Weg ins Netz: einen VPN-Zugang für ein Testkonto oder, für das On-Premises Device, einen Netzwerkanschluss und Strom."
   - q: "Kann eine ABS den Betrieb stören?"
-    a: "Der Test arbeitet ohne destruktive Verfahren, ohne Denial of Service und ohne Veränderung von Produktivdaten, in vereinbarten Zeitfenstern und mit Ausschlusslisten für Systeme, die nicht angefasst werden. Die Leitplanken sitzen auf einer Ebene, an die der Agent nicht herankommt. Beim Field Device beendet ein gezogenes Netzwerkkabel den Test sofort."
+    a: "Der Test arbeitet ohne destruktive Verfahren, ohne Denial of Service und ohne Veränderung von Produktivdaten, in vereinbarten Zeitfenstern und mit Ausschlusslisten für Systeme, die nicht angefasst werden. Die Leitplanken sitzen auf einer Ebene, an die der Agent nicht herankommt. Beim On-Premises Device beendet ein gezogenes Netzwerkkabel den Test sofort."
   - q: "Muss der Betriebsrat beteiligt werden?"
     a: "Berührt die Simulation Konten und Arbeitsplätze von Mitarbeitern, kann sie als technische Einrichtung gelten, die Verhalten oder Leistung erkennen lässt; dann ist der Betriebsrat nach § 87 Abs. 1 Nr. 6 BetrVG zu beteiligen. Die Startposition besetzt ein eigens angelegtes Testkonto, nicht das Konto einer realen Person."
   - q: "Wo liegen die Ergebnisse einer ABS?"
-    a: "Über VPN in der VORNAC-Plattform in deutschen Rechenzentren, mit dem Field Device auf dem Gerät im Netz des Kunden. In Air-gapped-Umgebungen verlässt nichts dieses Netz: Den Bericht holt der Kunde per sicherem USB-Export vom Gerät, ohne Bestätigung der Befunde durch einen Pentester."
+    a: "Über VPN in der VORNAC-Plattform in deutschen Rechenzentren, mit dem On-Premises Device auf dem Gerät im Netz des Kunden. In Air-gapped-Umgebungen verlässt nichts dieses Netz: Den Bericht holt der Kunde per sicherem USB-Export vom Gerät."
   - q: "Wem gehören die Daten aus einer ABS?"
-    a: "Dem Kunden. Setzt VORNAC das Field Device ein, bleibt das Gerät Eigentum von VORNAC."
-  - q: "Gibt es einen Testlauf vor Vertragsschluss?"
-    a: "Ja, auch für ABS. Der Testlauf läuft über VPN aus der Cloud gegen das Netz des Interessenten, nicht mit dem Field Device."
+    a: "Dem Kunden. Setzt VORNAC das On-Premises Device ein, bleibt das Gerät Eigentum von VORNAC."
 ---
 {# Assumed Breach Simulation (ABS), Angebotsseite seit 2026-12-10,
    veröffentlichungsreif seit 2026-12-11 (Auftrag André).
 
    Vorgaben André 2026-12-10: Zwei Wege ins Netz, VPN-Zugang aus der Cloud
-   und Betrieb vor Ort mit dem Field Device. Startpunkte: freie
+   und Betrieb vor Ort mit dem On-Premises Device. Startpunkte: freie
    Netzwerkdose, Benutzerkonto, übernommener Arbeitsplatz, Zugang eines
    Dienstleisters und ein eigenes Szenario des Kunden (Szenarien im Active
    Directory setzen ein Benutzerkonto voraus). Ohne Verbindung holt der
    Kunde den Bericht per sicherem USB-Export vom Gerät. Im Text heißt das
    Gerät "Field Device", als Bild eine Zeichnung; den Hersteller nennt die
-   Seite nicht. Der Testlauf vor Vertragsschluss gilt auch für ABS, aber nur
-   über VPN aus der Cloud. Die Seite sagt, dass VORNAC TLPT durchführt:
+   Seite nicht. Die Seite sagt, dass VORNAC TLPT durchführt:
    Wortlaut nach der TLPT-Regel in CLAUDE.md ("Finanzsektor"), also stellt
    VORNAC das Red Team und erfüllt Art. 27; das Finanzunternehmen führt
    den TLPT durch. Kein Preis auf der Seite.
 
    Vorgaben André 2026-12-11: FAQ und allgemeine Formulierungen (Titel,
-   Beschreibung, Hero, Abschluss) handeln von ABS; VPN und Field Device
+   Beschreibung, Hero, Abschluss) handeln von ABS; VPN und On-Premises Device
    sind darin nur ein Unterpunkt. Kein WireGuard, keine Bildunterschrift
-   unter der Zeichnung, kein V anstelle des Logos. Den Satz zur Bestätigung
-   im Abschnitt "Der Bericht" hat André vorgegeben.
+   unter der Zeichnung, kein V anstelle des Logos.
+
+   Vorgabe Arthur 2026-12-26: Die Seite spricht nicht mehr von Pentestern
+   und nicht von einer Bestätigung der Befunde durch Menschen (gilt für die
+   ganze Website, siehe CLAUDE.md, "Kein Pentester im Text"). Damit sind der
+   Absatz zur Bestätigung im Abschnitt "Der Bericht" (Wortlaut André vom
+   2026-12-11), die Hälfte des Zustandstexts am Schalter und der Schluss
+   der FAQ zu den Ergebnissen entfallen. Das Gerät heißt seitdem
+   "On-Premises Device" statt "Field Device", und den Testlauf vor
+   Vertragsschluss (Vorgabe André 2026-12-10) gibt es auf keiner Seite mehr.
 
    Die Grafik
    ist ein Partial (partials/abs-plan.njk) und wird von einem Skript
@@ -72,7 +77,7 @@ faq:
       "alternateName": "Assumed Breach Simulation",
       "serviceType": "Assumed Breach Simulation (interne Angriffssimulation)",
       "inLanguage": "de",
-      "description": "Interne Angriffssimulation von einem gültigen Zugang aus: Der Agent sucht den Weg zu Domänenrechten und Daten und belegt jeden Schritt mit einem Nachweis. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Ins Netz kommt der Agent über einen VPN-Zugang oder mit dem Field Device vor Ort. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team.",
+      "description": "Interne Angriffssimulation von einem gültigen Zugang aus: Der Agent sucht den Weg zu Domänenrechten und Daten und belegt jeden Schritt mit einem Nachweis. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Ins Netz kommt der Agent über einen VPN-Zugang oder mit dem On-Premises Device vor Ort. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team.",
       "provider": { "@id": "https://www.vornac.com/#organization" },
       "areaServed": [
         { "@type": "Country", "name": "Germany" },
@@ -122,7 +127,7 @@ faq:
         </p>
 
         <div class="abs-hero-actions">
-            {% set btnLabel = "Testlauf anfragen" %}
+            {% set btnLabel = "Erstgespräch vereinbaren" %}
             {% set btnSource = "abs-hero" %}
             {% include "partials/hero-demo-button.njk" %}
             <a href="#bericht" class="abs-btn-ghost">Was der Bericht zeigt</a>
@@ -141,7 +146,7 @@ faq:
             <details class="abs-start" name="abs-start" data-s="a">
                 <summary>Freie Netzwerkdose</summary>
                 <div class="abs-start-panel">
-                    <p class="abs-start-intro">Das Field Device steckt in einer freien Netzwerkdose im Besprechungsraum, ohne Zugangsdaten.</p>
+                    <p class="abs-start-intro">Das On-Premises Device steckt in einer freien Netzwerkdose im Besprechungsraum, ohne Zugangsdaten.</p>
                     <ol class="abs-start-steps">
                         <li>Ein Arbeitsplatz fragt im Netz nach einem Namen, den kein Server kennt. Der Agent antwortet und erhält dafür den Passwort-Hash des angemeldeten Kontos. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>LLMNR-Spoofing</span></li>
                         <li>Den Hash reicht er an den Dateiserver weiter, der keine Signierung verlangt. Dort hat das Konto Administratorrechte. <span class="abs-tech" data-no-crosslink><span class="abs-sr">Technik: </span>NTLM-Relay</span></li>
@@ -224,7 +229,6 @@ faq:
         <ul class="abs-way-list">
             <li>Der Kunde richtet einen VPN-Zugang für ein Testkonto ein.</li>
             <li>Die Zugangsdaten liegen verschlüsselt in der Plattform und werden nach Vertragsende oder auf Wunsch gelöscht.</li>
-            <li>Auf diesem Weg läuft auch der Testlauf vor Vertragsschluss.</li>
         </ul>
 
         <div class="abs-way-rest">
@@ -234,7 +238,7 @@ faq:
             </div>
 
             <div class="abs-way-actions">
-                {% set btnLabel = "Testlauf anfragen" %}
+                {% set btnLabel = "Erstgespräch vereinbaren" %}
                 {% set btnSource = "abs-vpn" %}
                 {% include "partials/hero-demo-button.njk" %}
             </div>
@@ -242,7 +246,7 @@ faq:
     </section>
 
     <section class="abs-way abs-way--device" aria-labelledby="weg-device">
-        <h2 class="abs-way-headline" id="weg-device">Mit dem Field Device</h2>
+        <h2 class="abs-way-headline" id="weg-device">Mit dem On-Premises Device</h2>
         <p class="abs-way-sub">Ein Gerät von VORNAC steht im Netz des Kunden. Der Agent und das Modell, das seine Angriffe plant, laufen darauf, ohne externe KI-Dienste.</p>
 
         <ul class="abs-way-list">
@@ -255,12 +259,12 @@ faq:
                 <input class="abs-link-input" type="checkbox" id="abs-link-de" role="switch" checked>
                 <label class="abs-link-label" for="abs-link-de"><span class="abs-link-track" aria-hidden="true"></span>Verbindung zu VORNAC</label>
                 {% include "partials/abs-link-figure.njk" %}
-                <p class="abs-link-state abs-link-state--on"><strong>Mit Verbindung:</strong> Das Field Device ist mit VORNAC verbunden, und zusätzlich bestätigt ein Pentester jeden kritischen Befund.</p>
-                <p class="abs-link-state abs-link-state--off"><strong>Ohne Verbindung:</strong> Das Field Device arbeitet allein im Netz, nichts geht nach außen. Den Bericht holt der Kunde per sicherem USB-Export vom Gerät. Die manuelle Bestätigung durch einen Pentester entfällt.</p>
+                <p class="abs-link-state abs-link-state--on"><strong>Mit Verbindung:</strong> VORNAC hält das On-Premises Device und das Modell darauf aus der Ferne aktuell.</p>
+                <p class="abs-link-state abs-link-state--off"><strong>Ohne Verbindung:</strong> Das On-Premises Device arbeitet allein im Netz, nichts geht nach außen. Den Bericht holt der Kunde per sicherem USB-Export vom Gerät.</p>
             </div>
 
             <div class="abs-way-actions">
-                {% set btnLabel = "Field Device anfragen" %}
+                {% set btnLabel = "Gerät anfragen" %}
                 {% set btnSource = "abs-field-device" %}
                 {% include "partials/hero-demo-button.njk" %}
             </div>
@@ -279,7 +283,7 @@ faq:
                 <div class="abs-rules-row"><dt>Kontrolle</dt><dd>Die Leitplanken sitzen auf einer Ebene, an die der Agent selbst nicht herankommt.</dd></div>
                 <div class="abs-rules-row"><dt>Spuren</dt><dd>Gespeichert wird nur, was als Nachweis in den Bericht gehört.</dd></div>
                 <div class="abs-rules-row"><dt>Zugangsdaten</dt><dd>Findet der Agent Zugangsdaten mit höheren Rechten, nutzt er sie weiter, wie es ein Angreifer täte. Nur so zeigt der Bericht, wie weit ein Angriff tatsächlich reicht.</dd></div>
-                <div class="abs-rules-row abs-rules-row--stop"><dt>Not-Aus</dt><dd>Beim Field Device genügt es, das Netzwerkkabel zu ziehen. Über VPN sperrt der Kunde den Zugang.</dd></div>
+                <div class="abs-rules-row abs-rules-row--stop"><dt>Not-Aus</dt><dd>Beim On-Premises Device genügt es, das Netzwerkkabel zu ziehen. Über VPN sperrt der Kunde den Zugang.</dd></div>
             </dl>
         </div>
     </div>
@@ -301,8 +305,7 @@ faq:
             </dl>
 
             <div class="abs-report-text">
-                <p>Über VPN und beim Field Device mit Verbindung bestätigt zusätzlich ein Pentester jeden kritischen Befund. In Air-gapped-Umgebungen entfällt die manuelle Bestätigung: Der Bericht vom USB-Export enthält die Befunde mit den Nachweisen des Agenten, ohne Bestätigung durch einen Pentester.</p>
-                <p>ABS läuft einmalig oder fortlaufend nach Zeitplan, mit <span class="abs-nobr">Re-Test</span> nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das Field Device im Netz.</p>
+                <p>ABS läuft einmalig oder fortlaufend nach Zeitplan, mit <span class="abs-nobr">Re-Test</span> nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das On-Premises Device im Netz.</p>
             </div>
         </div>
     </div>
@@ -391,8 +394,8 @@ faq:
 <section class="abs-cta">
     <div class="abs-cta-inner">
         <h2 class="abs-cta-headline">Wie weit kommt jemand, der schon drin ist?</h2>
-        <p class="abs-cta-sub">Für das eigene Netz zeigt das ein Testlauf vor Vertragsschluss. Den Rahmen klärt ein Erstgespräch von 30 Minuten.</p>
-        {% set btnLabel = "Testlauf anfragen" %}
+        <p class="abs-cta-sub">Für das eigene Netz zeigt das die Assumed Breach Simulation. Den Rahmen klärt ein Erstgespräch von 30 Minuten.</p>
+        {% set btnLabel = "Erstgespräch vereinbaren" %}
         {% set btnSource = "abs-cta" %}
         {% include "partials/hero-demo-button.njk" %}
     </div>

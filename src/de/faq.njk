@@ -36,7 +36,7 @@ ogType: website
       "name": "Wo werden VORNAC-Daten gespeichert?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Alle Kundendaten (Test-Konfigurationen, Roh-Befunde, Proof-of-Concept-Evidenz, Reports, Audit-Logs) werden ausschließlich in deutschen Rechenzentren deutscher Betreiber (Hetzner, Centron) unter deutscher Jurisdiktion oder, bei der Assumed Breach Simulation mit dem Field Device, im Netz des Kunden verarbeitet und gespeichert. Nicht „irgendwo in der EU“: Deutschland. Keine Auftragsverarbeiter außerhalb Deutschlands. Kein US Cloud Act. Die Verarbeitung entspricht standardmäßig DSGVO und BDSG, nicht auf Nachfrage. Genau das ist einer der Gründe, warum regulierte Kunden unter DORA / KRITIS / NIS2 / TISAX VORNAC wählen: IKT-Drittparteienrisiko-Anforderungen an den Datenstandort werden ohne vertragliche Sonderkonstruktionen erfüllt."
+        "text": "Alle Kundendaten (Test-Konfigurationen, Roh-Befunde, Proof-of-Concept-Evidenz, Reports, Audit-Logs) werden ausschließlich in deutschen Rechenzentren deutscher Betreiber unter deutscher Jurisdiktion oder On-Premises im Netz des Kunden verarbeitet und gespeichert. Nicht „irgendwo in der EU“: Deutschland. Keine Auftragsverarbeiter außerhalb Deutschlands. Kein US Cloud Act. Die Verarbeitung entspricht standardmäßig DSGVO und BDSG, nicht auf Nachfrage. Genau das ist einer der Gründe, warum regulierte Kunden unter DORA / KRITIS / NIS2 / TISAX VORNAC wählen: IKT-Drittparteienrisiko-Anforderungen an den Datenstandort werden ohne vertragliche Sonderkonstruktionen erfüllt."
       }
     },
     {
@@ -100,15 +100,7 @@ ogType: website
       "name": "Was kostet kontinuierliches Pentesting?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "VORNAC wird pro Zielsystem lizenziert, nicht pro Engagement und nicht pro Pentest. Die Gebühr richtet sich nach der Anzahl der Zielsysteme im Scope, unabhängig von deren Komplexität, und enthält unbegrenzt viele Test-Läufe über die Vertragslaufzeit: bei jedem Release, jeder Infrastrukturänderung, on-demand per Weboberfläche oder API. Verkauft wird kein einzelner Pentest, sondern kontinuierliche Sicherheit pro System im Scope. Im Vergleich zu manuellen Jahres-Pentests ergeben sich bis zu 75% geringere externe Pentest-Kosten, und gleichzeitig unendliche Tests statt einmal im Jahr. Ein konkretes Angebot folgt im persönlichen Gespräch."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Welche Qualifizierungen haben meine Ansprechpartner bei VORNAC?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Jeder feste Ansprechpartner bei VORNAC ist selbst praktizierender Offensive-Security-Experte, kein Account-Manager mit Pentest-Deck. Jeder Pentester hält mindestens eine der folgenden Qualifizierungen: OSCP (Offensive Security Certified Professional), OSEP (Experienced Penetration Tester), CISSP (Certified Information Systems Security Professional) oder einen BSI-anerkannten Kompetenz-Nachweis, dazu Praxiserfahrung in regulierten Branchen. Triage, Scope-Gespräche und Remediation-Calls gehen direkt an jemanden, der die Arbeit selbst macht. Auf dem Engagement-Record sehen Auditoren Credentials, die sie bereits kennen."
+        "text": "VORNAC wird pro Zielsystem lizenziert, nicht pro Engagement und nicht pro Pentest. Die Gebühr richtet sich nach der Anzahl der Zielsysteme im Scope, unabhängig von deren Komplexität, und enthält unbegrenzt viele Test-Läufe über die Vertragslaufzeit: bei jedem Release, jeder Infrastrukturänderung, on-demand per Weboberfläche oder API. Verkauft wird kein einzelner Pentest, sondern kontinuierliche Sicherheit pro System im Scope. Im Vergleich zu manuellen Jahres-Pentests berichten Kunden bis zu 75 % geringere externe Pentest-Kosten, und gleichzeitig Tests jede Woche statt einmal im Jahr. Ein konkretes Angebot folgt im 30-Minuten-Erstgespräch."
       }
     },
     {
@@ -116,7 +108,7 @@ ogType: website
       "name": "Wie integriert sich VORNAC in CI/CD-Pipelines?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pentests lassen sich aus jedem CI/CD-System per Webhook auslösen, bei Commit, Merge, Deploy oder nach Zeitplan. Unterstützt werden GitHub Actions, GitLab CI, Jenkins, Azure DevOps, Bitbucket Pipelines, CircleCI. Befunde werden ins Ticketing-System zurückgegeben (z.B. Jira), mit Schweregrad, reproduzierbarem Proof-of-Concept und Remediation-Hinweisen, sodass Entwicklungsteams sie wie reguläre Development-Tickets bearbeiten. Ergebnis: validierte Sicherheitsrückmeldung im gleichen Pipeline-Lauf, der ohnehin den Code ausliefert. Kein separates Engagement-Scoping, keine Berater-Kalenderabstimmung."
+        "text": "Pentests lassen sich aus jedem CI/CD-System per Webhook auslösen, bei Commit, Merge, Deploy oder nach Zeitplan. Unterstützt werden GitHub Actions, GitLab CI, Jenkins, Azure DevOps, Bitbucket Pipelines, CircleCI. Befunde werden ins Ticketing-System zurückgegeben (z. B. Jira), mit Schweregrad, reproduzierbarem Proof-of-Concept und Remediation-Hinweisen, sodass Entwicklungsteams sie wie reguläre Development-Tickets bearbeiten. Ergebnis: validierte Sicherheitsrückmeldung im gleichen Pipeline-Lauf, der ohnehin den Code ausliefert. Kein separates Engagement-Scoping, keine Berater-Kalenderabstimmung."
       }
     },
     {
@@ -154,7 +146,7 @@ ogType: website
 
         <details class="faq-item" id="data-storage">
             <summary>Wo werden VORNAC-Daten gespeichert?</summary>
-            <div class="faq-item-body">Alle Kundendaten (Test-Konfigurationen, Roh-Befunde, Proof-of-Concept-Evidenz, Reports, Audit-Logs) werden ausschließlich in deutschen Rechenzentren deutscher Betreiber unter deutscher Jurisdiktion oder, bei der Assumed Breach Simulation mit dem Field Device, im Netz des Kunden verarbeitet und gespeichert. Nicht „irgendwo in der EU“: Deutschland. Keine Auftragsverarbeiter außerhalb Deutschlands. Kein US Cloud Act. Die Verarbeitung entspricht standardmäßig DSGVO und BDSG, nicht auf Nachfrage. Genau das ist einer der Gründe, warum regulierte Kunden unter DORA / KRITIS / NIS2 / TISAX VORNAC wählen: IKT-Drittparteienrisiko-Anforderungen an den Datenstandort werden ohne vertragliche Sonderkonstruktionen erfüllt.</div>
+            <div class="faq-item-body">Alle Kundendaten (Test-Konfigurationen, Roh-Befunde, Proof-of-Concept-Evidenz, Reports, Audit-Logs) werden ausschließlich in deutschen Rechenzentren deutscher Betreiber unter deutscher Jurisdiktion oder On-Premises im Netz des Kunden verarbeitet und gespeichert. Nicht „irgendwo in der EU“: Deutschland. Keine Auftragsverarbeiter außerhalb Deutschlands. Kein US Cloud Act. Die Verarbeitung entspricht standardmäßig DSGVO und BDSG, nicht auf Nachfrage. Genau das ist einer der Gründe, warum regulierte Kunden unter DORA / KRITIS / NIS2 / TISAX VORNAC wählen: IKT-Drittparteienrisiko-Anforderungen an den Datenstandort werden ohne vertragliche Sonderkonstruktionen erfüllt.</div>
         </details>
 
         <details class="faq-item" id="audit-reports">
@@ -194,17 +186,12 @@ ogType: website
 
         <details class="faq-item" id="cost">
             <summary>Was kostet kontinuierliches Pentesting?</summary>
-            <div class="faq-item-body">VORNAC wird pro Zielsystem lizenziert, nicht pro Engagement und nicht pro Pentest. Die Gebühr richtet sich nach der Anzahl der Zielsysteme im Scope, unabhängig von deren Komplexität, und enthält unbegrenzt viele Test-Läufe über die Vertragslaufzeit: bei jedem Release, jeder Infrastrukturänderung, on-demand per UI oder API. Verkauft wird kein einzelner Pentest, sondern kontinuierliche Sicherheit pro System im Scope. Im Vergleich zu manuellen Jahres-Pentests (typischerweise 15–30k € pro Scope) plus den Lücken dazwischen berichten Kunden bis zu 75 % geringere externe Pentest-Kosten, und gleichzeitig Tests jede Woche statt einmal im Jahr. Ein konkretes Angebot folgt im 30-Minuten-Erstgespräch, sobald der Perimeter klar ist.</div>
-        </details>
-
-        <details class="faq-item" id="contacts">
-            <summary>Welche Qualifizierungen haben meine Ansprechpartner bei VORNAC?</summary>
-            <div class="faq-item-body">Jeder feste Ansprechpartner bei VORNAC ist selbst praktizierender Offensive-Security-Experte, kein Account-Manager mit Pentest-Deck. Jeder Pentester hält mindestens eine der folgenden Qualifizierungen: OSCP (Offensive Security Certified Professional), OSEP (Experienced Penetration Tester), CISSP (Certified Information Systems Security Professional) oder einen BSI-anerkannten Kompetenz-Nachweis, dazu Praxiserfahrung in regulierten Branchen. Triage, Scope-Gespräche und Remediation-Calls gehen direkt an jemanden, der die Arbeit selbst macht. Auf dem Engagement-Record sehen Auditoren Credentials, die sie bereits kennen.</div>
+            <div class="faq-item-body">VORNAC wird pro Zielsystem lizenziert, nicht pro Engagement und nicht pro Pentest. Die Gebühr richtet sich nach der Anzahl der Zielsysteme im Scope, unabhängig von deren Komplexität, und enthält unbegrenzt viele Test-Läufe über die Vertragslaufzeit: bei jedem Release, jeder Infrastrukturänderung, on-demand per Weboberfläche oder API. Verkauft wird kein einzelner Pentest, sondern kontinuierliche Sicherheit pro System im Scope. Im Vergleich zu manuellen Jahres-Pentests berichten Kunden bis zu 75&nbsp;% geringere externe Pentest-Kosten, und gleichzeitig Tests jede Woche statt einmal im Jahr. Ein konkretes Angebot folgt im 30-Minuten-Erstgespräch.</div>
         </details>
 
         <details class="faq-item" id="ci-cd">
             <summary>Wie integriert sich VORNAC in CI/CD-Pipelines?</summary>
-            <div class="faq-item-body">Pentests lassen sich aus jedem CI/CD-System per Webhook auslösen, bei Commit, Merge, Deploy oder nach Zeitplan. Unterstützt werden GitHub Actions, GitLab CI, Jenkins, Azure DevOps, Bitbucket Pipelines, CircleCI. Befunde werden ins Ticketing-System zurückgegeben (Jira), mit Schweregrad, reproduzierbarem Proof-of-Concept und Remediation-Hinweisen, sodass Entwicklungsteams sie wie reguläre Development-Tickets bearbeiten. Ergebnis: validierte Sicherheitsrückmeldung im gleichen Pipeline-Lauf, der ohnehin den Code ausliefert. Kein separates Engagement-Scoping, keine Berater-Kalenderabstimmung.</div>
+            <div class="faq-item-body">Pentests lassen sich aus jedem CI/CD-System per Webhook auslösen, bei Commit, Merge, Deploy oder nach Zeitplan. Unterstützt werden GitHub Actions, GitLab CI, Jenkins, Azure DevOps, Bitbucket Pipelines, CircleCI. Befunde werden ins Ticketing-System zurückgegeben (z.&nbsp;B. Jira), mit Schweregrad, reproduzierbarem Proof-of-Concept und Remediation-Hinweisen, sodass Entwicklungsteams sie wie reguläre Development-Tickets bearbeiten. Ergebnis: validierte Sicherheitsrückmeldung im gleichen Pipeline-Lauf, der ohnehin den Code ausliefert. Kein separates Engagement-Scoping, keine Berater-Kalenderabstimmung.</div>
         </details>
 
         <details class="faq-item" id="vergleich">

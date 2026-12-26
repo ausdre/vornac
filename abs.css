@@ -11,7 +11,7 @@
 /*     plan drawn as a sectional model, the     */
 /*     start points beside it (dark accordion)  */
 /*   - the two ways in as a split, VPN on white, */
-/*     the Field Device on ink with the switch  */
+/*     the On-Premises Device on ink with the switch  */
 /*   - the fields of the report as the stops  */
 /*     of an amber route                        */
 /* The plan's own styles follow under "Plan".   */
@@ -279,7 +279,7 @@
 /* Night palette on ink. Every solid has a top  */
 /* (f-t), a left face (f-l), a right face (f-r) */
 /* and one lit edge (f-e). The only colour is   */
-/* the amber of the Field Device and the route. */
+/* the amber of the On-Premises Device and the route. */
 /* ============================================ */
 
 .abs-plan { margin: 0; position: relative; }
@@ -324,7 +324,7 @@
 .m-printer .f-t { fill: #3a404c; }
 .m-printer .f-l { fill: #22262e; }
 .m-printer .f-r { fill: #1a1d24; }
-/* The Field Device is the one light object in the room. */
+/* The On-Premises Device is the one light object in the room. */
 .m-device .f-t { fill: #e6e8ec; }
 .m-device .f-l { fill: #b6bbc4; }
 .m-device .f-r { fill: #8f959f; }
@@ -415,6 +415,8 @@
 /* Every system keeps its name in view, dimmed; the route lights its own */
 .abs-tag.is-way { opacity: 0.6; }
 .abs-tag.is-sys { opacity: 0.5; }
+/* The name of the device has a two-line form for phones. */
+.abs-tag-text.is-stack { display: none; }
 .abs-tag-text {
     font-family: var(--v-sans);
     font-size: 10px;
@@ -472,6 +474,8 @@
     /* The drawing goes nearly edge to edge. */
     .abs-plan { margin: 0 -18px; }
     .abs-tag-text { font-size: 18px; stroke-width: 5.5px; }
+    .abs-tag-text.is-line { display: none; }
+    .abs-tag-text.is-stack { display: inline; }
     .has-num .abs-tag-text.is-r { transform: translateX(6px); }
     .has-num .abs-tag-text.is-l { transform: translateX(-6px); }
     /* Ten names do not fit side by side at a size a phone can read: here
@@ -531,7 +535,7 @@
 }
 
 /* ============================================ */
-/* Two ways in: VPN on white, Field Device on   */
+/* Two ways in: VPN on white, On-Premises Device on   */
 /* ink. Four shared rows so both halves line up */
 /* (as in vendor-assessment.css).               */
 /* ============================================ */
@@ -689,7 +693,7 @@
 .abs-lf-shadow { fill: rgba(0, 0, 0, 0.55); }
 .abs-lf-lan { fill: none; stroke: rgba(255, 255, 255, 0.4); stroke-width: 2.2; stroke-linecap: round; }
 .abs-lf-port { fill: #0e1116; stroke: rgba(255, 255, 255, 0.4); stroke-width: 1; }
-/* The Field Device: a rounded body of brushed metal, lit from the upper
+/* The On-Premises Device: a rounded body of brushed metal, lit from the upper
    left, with the V of the logo on its lid (scripts/abs-figures.py) */
 .abs-fd-side { fill: url(#absFdSide); }
 .abs-fd-depth { fill: url(#absFdDepth); }

@@ -32,7 +32,7 @@ def proj(x, y, z=0.0):
 
 # ------------------------------------------------------------ the V mark
 # The V of the logo with its cut (logo-vornac-white.svg, logo-vornac-black.svg),
-# drawn on the hardware of VORNAC: the Field Device and the platform.
+# drawn on the hardware of VORNAC: the On-Premises Device and the platform.
 V_PATH = "M0 0h50.1l67 126L187.09 0h49L114.06 207.74z"
 V_CUT = ('x1="339.35" x2="339.35" y1="894.62" y2="1102.62" '
          'gradientTransform="matrix(.48429 -.87489 1.06616 .90262 -1217.88 -510.577)" gradientUnits="userSpaceOnUse"')
@@ -61,7 +61,7 @@ def v_fit(hw, hh, margin=0.8):
 
 def v_on_lid(b, gid, colour, mid):
     """The V lying on the top face of box b, as large as the face allows.
-    White on the dark platform, ink on the light Field Device; `mid` is
+    White on the dark platform, ink on the light On-Premises Device; `mid` is
     the opacity in the middle of the cut (.04 for white, .2 for ink, as in
     the two logo files)."""
     cx, cy = proj((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, b.z1)
@@ -197,9 +197,9 @@ gate.extra = "".join(
     for i in range(3))
 
 # meeting room: the table stands against the back wall, chairs in front, so
-# route c passes well in front of the Field Device on it: flat, of light
+# route c passes well in front of the On-Premises Device on it: flat, of light
 # metal, with our V on the lid and its amber light in front, as in the
-# figure of the ways section (scripts/abs-figures.py). The Field Device
+# figure of the ways section (scripts/abs-figures.py). The On-Premises Device
 # stands above the workstation of route a, so the route runs straight down.
 box(8.2, 10.4, 0.25, 1.55, 0, 0.4, "table")
 for x0, y0 in [(8.5, 1.7), (9.5, 1.7)]:
@@ -212,7 +212,7 @@ dev.extra = (v_on_lid(dev, "absPlanFdV", "#0e1116", ".2")
 
 # accounting: two desks at the back, one in front. The front one is the
 # workstation of c: far enough right that its route rises clear of the
-# Field Device, far enough left that its name fits beside it on a phone.
+# On-Premises Device, far enough left that its name fits beside it on a phone.
 DESKS_ACC = [(11.0, 0.6), (12.55, 0.6), (11.65, 2.0)]
 # open office: two rows of five desks
 DESKS_OFF = [(x, y) for y in (5.6, 7.4) for x in (4.8, 6.8, 8.8, 10.8, 12.5)]
@@ -550,7 +550,7 @@ def start_ring(key, b, r=0.62):
     return ('<ellipse class="abs-startring" data-s="%s" cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f"/>'
             % (" ".join(starts), cx, cy, r * C * S * 1.15, r * 0.5 * S * 1.15))
 
-# cable from the wall socket to the Field Device; the socket sits in the
+# cable from the wall socket to the On-Premises Device; the socket sits in the
 # back wall left of the device, so its name covers neither socket nor cable
 def socket_cable(xs, xd, y_dev, z_dev):
     """Socket at xs in the back wall, cable to the back of a device at xd."""
@@ -637,7 +637,13 @@ for key, (dx, dy, side) in TAG_AT.items():
         cls.append("has-num")
         tx = bx + 10.5 if side == "r" else bx - 10.5
     anchor = "start" if side == "r" else "end"
-    inner.append('<text class="abs-tag-text is-%s" x="%.1f" y="%.1f" text-anchor="%s">{{ P.n_%s }}</text>' % (side, tx, by + 0.6, anchor, key))
+    if key == "dev":
+        # "On-Premises Device" is too long for one line beside the device
+        # on a phone, where names are set larger: there it takes two lines.
+        inner.append('<text class="abs-tag-text is-%s is-line" x="%.1f" y="%.1f" text-anchor="%s">{{ P.n_dev }}</text>' % (side, tx, by + 0.6, anchor))
+        inner.append('<text class="abs-tag-text is-%s is-stack" x="%.1f" y="%.1f" text-anchor="%s"><tspan x="%.1f">{{ P.n_dev_1 }}</tspan><tspan x="%.1f" dy="1.1em">{{ P.n_dev_2 }}</tspan></text>' % (side, tx, by - 9.0, anchor, tx, tx))
+    else:
+        inner.append('<text class="abs-tag-text is-%s" x="%.1f" y="%.1f" text-anchor="%s">{{ P.n_%s }}</text>' % (side, tx, by + 0.6, anchor, key))
     parts.append('<g class="abs-tag %s" style="%s">%s</g>' % (" ".join(cls), ";".join(st), "".join(inner)))
 parts.append("</g>")
 
@@ -667,7 +673,7 @@ HEADER = r"""{# ABS plan: an office drawn as a sectional model, seen from above 
    the figures of the ways section. The racks stand in two rows spread over
    the server room, the backups in a room of their own, and the routes also
    reach workstations in the open office and in accounting (André
-   2026-12-11). Field Device and platform carry the V of the logo on their
+   2026-12-11). On-Premises Device and platform carry the V of the logo on their
    lids.
    e (own scenario) has no route: the start points glow instead.
    The start point c (a workstation in accounting, taken over) is open when
@@ -681,7 +687,7 @@ HEADER = r"""{# ABS plan: an office drawn as a sectional model, seen from above 
     figure: "Angriffspfade in einem gezeichneten Büro: vom Startpunkt über die erreichten Systeme bis zum Ziel.",
     server: "Serverraum", meeting: "Besprechung", accounting: "Buchhaltung",
     corridor: "Flur", reception: "Empfang", office: "Großraumbüro",
-    n_dev: "Field Device", n_ws: "Arbeitsplatz", n_acc: "Arbeitsplatz",
+    n_dev: "On-Premises Device", n_dev_1: "On-Premises", n_dev_2: "Device", n_ws: "Arbeitsplatz", n_acc: "Arbeitsplatz",
     n_dc01: "DC01", n_dc02: "DC02", n_ca: "Zertifikatsdienst", n_sap: "SAP", n_app: "App-Server",
     n_backup: "Backup-Server", n_backups: "Backups", n_file: "Dateiserver", n_share: "Filesharing",
     n_jump: "Verwaltungsserver", n_vpn: "VPN-Zugang"
@@ -690,7 +696,7 @@ HEADER = r"""{# ABS plan: an office drawn as a sectional model, seen from above 
     figure: "Attack routes through a drawn office: from the start point across the systems reached to the target.",
     server: "Server room", meeting: "Meeting room", accounting: "Accounting",
     corridor: "Corridor", reception: "Reception", office: "Open office",
-    n_dev: "Field Device", n_ws: "Workstation", n_acc: "Workstation",
+    n_dev: "On-Premises Device", n_dev_1: "On-Premises", n_dev_2: "Device", n_ws: "Workstation", n_acc: "Workstation",
     n_dc01: "DC01", n_dc02: "DC02", n_ca: "CA server", n_sap: "SAP", n_app: "App server",
     n_backup: "Backup server", n_backups: "Backups", n_file: "File server", n_share: "File sharing",
     n_jump: "Management server", n_vpn: "VPN access"
