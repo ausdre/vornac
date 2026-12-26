@@ -214,12 +214,6 @@
     color: #fff;
     margin: 0 0 10px;
 }
-.v7-models-sub {
-    font-size: 15.5px;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.6);
-    margin: 0 0 14px;
-}
 .v7-model summary {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;

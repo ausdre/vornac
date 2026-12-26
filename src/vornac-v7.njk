@@ -115,7 +115,6 @@ faq:
 
         <div class="v7-models">
             <h2 class="v7-models-headline">How far does each model get?</h2>
-            <p class="v7-models-sub">Every slab is one vulnerability of the benchmark. The colors show how many of them a model finds and proves with an exploit, on average over three runs. Orange is the lead of VORNAC v7.</p>
 
             {% for m in v7.models %}
             <details class="v7-model" name="v7-model" data-m="{{ m.key }}"{% if loop.first %} open{% endif %}>
