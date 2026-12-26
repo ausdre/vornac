@@ -46,7 +46,7 @@ const pages = [
       key: "vergleich-pentera-alternative",
       tag: "Vergleich",
       title: "Pentera-Alternative aus Deutschland: VORNAC im Vergleich",
-      blurb: "Angriffsfläche, Rechtsträger und Hosting-Land (US-Gruppe mit Vertriebsgesellschaft in Hamburg, Surface auf AWS in der EU), Nachweisformat und Preislogik, mit öffentlichen Quellen und Datum."
+      blurb: "Angriffsfläche, Rechtsträger und Hosting-Land (US-Unternehmensgruppe mit Vertriebsgesellschaft in Hamburg, Pentera Surface auf AWS in der EU), Nachweisformat und Preislogik, mit öffentlichen Quellen und Datum."
     },
     {
       key: "vergleich-horizon3-alternative",
@@ -70,7 +70,7 @@ const pages = [
       key: "vergleich-xbow-alternative",
       tag: "Vergleich",
       title: "XBOW-Alternative aus Deutschland: VORNAC im Vergleich",
-      blurb: "Autonomer Pentester für Web-Anwendungen und APIs aus Seattle gegenüber VORNAC mit neun Angriffsflächen, keine veröffentlichte Region und keine Preise bei XBOW, Nachweisformat je Befund."
+      blurb: "Autonomer Pentester aus Seattle für Web-Anwendungen und APIs gegenüber VORNAC mit neun Angriffsflächen; XBOW nennt weder Region noch Preise; Nachweisformat je Befund."
     },
     {
       key: "vergleich-fleuret-alternative",

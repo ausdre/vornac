@@ -20,7 +20,7 @@ ogType: website
       "name": "Was ist kontinuierliches Pentesting?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kontinuierliches Pentesting wird im Gegensatz zu traditionellem Pentesting, bei jedem Release, jeder Infrastrukturänderung oder nach Zeitplan ausgeführt, anstatt im Jahresrhythmus als einzelnes Projekt. Echte Exploit-Ketten werden über die gesamte Angriffsfläche (Web, APIs, Cloud, Identity, Binaries, internes Netzwerk) abgespielt und liefern ausnutzbar belegte Befunde innerhalb von Stunden, nicht Wochen. Ziel: die Lücke zwischen Code-Änderung und Audit-Evidenz so klein wie möglich halten. Jeder Befund kommt mit reproduzierbarem Proof-of-Concept, Business-Impact und Maßnahmenplan."
+        "text": "Kontinuierliches Pentesting läuft bei jedem Release, bei jeder Infrastrukturänderung oder nach Zeitplan, nicht einmal im Jahr als einzelnes Projekt. Echte Exploit-Ketten laufen über die gesamte Angriffsfläche (Web, APIs, Cloud, Identity, Binaries, internes Netzwerk) und liefern innerhalb von Stunden statt Wochen Befunde mit nachgewiesener Ausnutzbarkeit. Das Ziel: den Abstand zwischen Code-Änderung und Nachweis für das Audit so klein wie möglich halten. Zu jedem Befund gehören ein reproduzierbarer Proof-of-Concept, der Business-Impact und ein Maßnahmenplan."
       }
     },
     {
@@ -28,7 +28,7 @@ ogType: website
       "name": "Was ist der Unterschied zwischen Pentesting und Vulnerability Scanning?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ein Vulnerability-Scanner (z.B. Nessus, Qualys, Greenbone) prüft Assets gegen eine Datenbank bekannter CVEs und Fehlkonfigurationen und gibt eine Liste aus. Meist tausende Befunde, viel Rauschen, kein Exploit-Kontext. Ein Penetration Test verkettet diese Befunde zu echten Angriffspfaden: er belegt, ob eine Schwachstelle in der konkreten Umgebung tatsächlich ausnutzbar ist, eskaliert Privilegien, bewegt sich lateral und erreicht die Daten oder Systeme, die ein Angreifer angreifen würde. Scanner beantworten „was könnte falsch sein“; Pentests beantworten „was ein Angreifer heute tatsächlich erreichen kann“. Auditoren unter NIS2, DORA und KRITIS unterscheiden beides ausdrücklich."
+        "text": "Ein Schwachstellenscanner (Vulnerability Scanner, z. B. Nessus, Qualys, Greenbone) gleicht Assets mit einer Datenbank bekannter CVEs und Fehlkonfigurationen ab und gibt eine Liste aus: meist Tausende Befunde, viel Rauschen, kein Exploit-Kontext. Ein Penetrationstest verkettet solche Befunde zu echten Angriffspfaden: Er belegt, ob eine Schwachstelle in der konkreten Umgebung tatsächlich ausnutzbar ist, weitet Rechte aus, bewegt sich lateral und erreicht die Daten oder Systeme, auf die es ein Angreifer abgesehen hätte. Scanner beantworten die Frage, was falsch sein könnte; Pentests zeigen, was ein Angreifer heute tatsächlich erreichen kann. Auditoren unterscheiden unter NIS2, DORA und KRITIS ausdrücklich zwischen beidem."
       }
     },
     {
@@ -36,15 +36,15 @@ ogType: website
       "name": "Wo werden VORNAC-Daten gespeichert?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Alle Kundendaten (Test-Konfigurationen, Roh-Befunde, Proof-of-Concept-Evidenz, Reports, Audit-Logs) werden ausschließlich in deutschen Rechenzentren deutscher Betreiber unter deutscher Jurisdiktion oder On-Premises im Netz des Kunden verarbeitet und gespeichert. Nicht „irgendwo in der EU“: Deutschland. Keine Auftragsverarbeiter außerhalb Deutschlands. Kein US Cloud Act. Die Verarbeitung entspricht standardmäßig DSGVO und BDSG, nicht auf Nachfrage. Genau das ist einer der Gründe, warum regulierte Kunden unter DORA / KRITIS / NIS2 / TISAX VORNAC wählen: IKT-Drittparteienrisiko-Anforderungen an den Datenstandort werden ohne vertragliche Sonderkonstruktionen erfüllt."
+        "text": "Alle Kundendaten (Testkonfigurationen, Rohbefunde, Proof-of-Concept-Nachweise, Berichte, Audit-Logs) werden ausschließlich in deutschen Rechenzentren deutscher Betreiber unter deutschem Recht oder On-Premises im Netz des Kunden verarbeitet und gespeichert. Nicht „irgendwo in der EU“, sondern in Deutschland. Keine Auftragsverarbeiter außerhalb Deutschlands. Kein US Cloud Act. Die Verarbeitung entspricht standardmäßig DSGVO und BDSG, nicht erst auf Nachfrage. Das ist einer der Gründe, warum regulierte Kunden unter DORA, KRITIS, NIS2 und TISAX VORNAC wählen: Die Anforderungen an den Datenstandort aus dem IKT-Drittparteienrisiko sind ohne vertragliche Sonderkonstruktionen erfüllt."
       }
     },
     {
       "@type": "Question",
-      "name": "Welche Reports liefert VORNAC für Audits?",
+      "name": "Welche Berichte liefert VORNAC für Audits?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jeder Testzyklus erzeugt einen auditfähigen Report, der die Befunde NIS2 (§ 30 BSIG), DORA, KRITIS, TISAX und ISO/IEC 27001 zuordnet. Kein separater Export pro Regelwerk, keine Umformatierung. Der Report landet direkt im Audit-Ordner."
+        "text": "Jeder Testzyklus erzeugt einen auditfähigen Bericht, der die Befunde NIS2 (§ 30 BSIG), DORA, KRITIS, TISAX und ISO/IEC 27001 zuordnet. Kein eigener Export je Regelwerk, keine Umformatierung. Der Bericht kann direkt in den Audit-Ordner."
       }
     },
     {
@@ -60,7 +60,7 @@ ogType: website
       "name": "Was ist DORA und wer ist betroffen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Der Digital Operational Resilience Act (DORA, EU-Verordnung 2022/2554) regelt verbindlich IKT-Risikomanagement, Vorfallmeldung, Resilienztests und Drittparteienrisiko für den Finanzsektor in der EU. DORA gilt für Banken, Zahlungs- und E-Geld-Institute, Wertpapierfirmen, Versicherer und Rückversicherer, Vermögensverwalter, Krypto-Dienstleister und die kritischen IKT-Drittanbieter, die diese Unternehmen beliefern. DORA ist seit 17. Januar 2025 vollständig anwendbar. Die Aufsicht erwartet belegbare Evidenz, keine Policy-Dokumente allein."
+        "text": "Der Digital Operational Resilience Act (DORA, EU-Verordnung 2022/2554) regelt verbindlich IKT-Risikomanagement, Vorfallmeldung, Resilienztests und Drittparteienrisiko für den Finanzsektor in der EU. DORA gilt für Banken, Zahlungs- und E-Geld-Institute, Wertpapierfirmen, Versicherer und Rückversicherer, Vermögensverwalter, Krypto-Dienstleister und die kritischen IKT-Drittanbieter, die diese Unternehmen beliefern. DORA ist seit 17. Januar 2025 vollständig anwendbar. Die Aufsicht erwartet belastbare Nachweise, nicht allein Richtliniendokumente."
       }
     },
     {
@@ -76,7 +76,7 @@ ogType: website
       "name": "Was ist TISAX und wer ist betroffen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TISAX (Trusted Information Security Assessment Exchange) ist das Informationssicherheits-Assessment der deutschen Automobilindustrie, verwaltet von der ENX Association und basierend auf dem VDA-ISA-Katalog. Automobil-OEMs (VW, BMW, Mercedes-Benz, Audi, Porsche und andere) sowie viele Tier-N-Zulieferer verlangen TISAX vertraglich von ihren Partnern, typischerweise bevor Prototypen-, Personen- oder Connected-Vehicle-Daten ausgetauscht werden. Die Assessment-Levels reichen von AL1 (Selbst-Assessment) bis AL3 (Vor-Ort-Audit durch akkreditierten Prüfdienstleister). Labels sind drei Jahre gültig."
+        "text": "TISAX (Trusted Information Security Assessment Exchange) ist das Informationssicherheits-Assessment der deutschen Automobilindustrie, getragen von der ENX Association auf Grundlage des VDA-ISA-Katalogs. Automobilhersteller (VW, BMW, Mercedes-Benz, Audi, Porsche und andere) und viele Zulieferer aller Stufen verlangen TISAX vertraglich von ihren Partnern, in der Regel bevor Prototypen-, Personen- oder Fahrzeugdaten ausgetauscht werden. Die Assessment-Level reichen von AL1 (Selbsteinschätzung) bis AL3 (Prüfung vor Ort durch einen akkreditierten Prüfdienstleister). Labels gelten drei Jahre."
       }
     },
     {
@@ -92,7 +92,7 @@ ogType: website
       "name": "Was ist TLPT und wann ist es Pflicht?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TLPT (Threat-Led Penetration Testing, bedrohungsorientierte Penetrationstests) ist ein Red-Team-Test gegen die Live-Produktionssysteme eines Finanzunternehmens, der Taktiken, Techniken und Verfahren realer Angreifer nachbildet. Pflicht ist er nach Art. 26 DORA mindestens alle drei Jahre, aber nur für die Finanzunternehmen, die die BaFin nach den Kriterien der Delegierten Verordnung (EU) 2025/1190 dafür bestimmt. Die BaFin ist TLPT-Behörde, die Deutsche Bundesbank begleitet die Tests operativ nach den TIBER-DE-Prozessen; Scope, Bedrohungsanalysebericht und Red-Team-Testplan brauchen die Freigabe der Behörde. VORNAC erfüllt die Anforderungen an externe Tester nach Art. 27 DORA und Art. 7 der Delegierten Verordnung (EU) 2025/1190 und stellt im TLPT das Red Team; die Nachweise dazu erhält das Kontrollteam des Finanzunternehmens bei der Auswahl. Die kontinuierlichen Penetrationstests gehören zum Testprogramm nach Art. 24 und 25 DORA, ihre Befunde dienen als Vorbereitung auf einen TLPT."
+        "text": "TLPT (Threat-Led Penetration Testing, bedrohungsorientierte Penetrationstests) ist ein Red-Team-Test an den Live-Produktionssystemen eines Finanzunternehmens, der Taktiken, Techniken und Verfahren realer Angreifer nachbildet. Pflicht ist er nach Art. 26 DORA mindestens alle drei Jahre, aber nur für die Finanzunternehmen, die die BaFin nach den Kriterien der Delegierten Verordnung (EU) 2025/1190 dafür bestimmt. Die BaFin ist TLPT-Behörde, die Deutsche Bundesbank begleitet die Tests operativ nach den TIBER-DE-Prozessen; Scope, Bedrohungsanalysebericht und Red-Team-Testplan brauchen die Freigabe der Behörde. VORNAC erfüllt die Anforderungen an externe Tester nach Art. 27 DORA und Art. 7 der Delegierten Verordnung (EU) 2025/1190 und stellt im TLPT das Red Team; die Nachweise dazu erhält das Kontrollteam des Finanzunternehmens bei der Auswahl. Die kontinuierlichen Penetrationstests gehören zum Testprogramm nach Art. 24 und 25 DORA, ihre Befunde dienen als Vorbereitung auf einen TLPT."
       }
     },
     {
@@ -100,15 +100,15 @@ ogType: website
       "name": "Was kostet kontinuierliches Pentesting?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "VORNAC wird pro Zielsystem lizenziert, nicht pro Engagement und nicht pro Pentest. Die Gebühr richtet sich nach der Anzahl der Zielsysteme im Scope, unabhängig von deren Komplexität, und enthält unbegrenzt viele Test-Läufe über die Vertragslaufzeit: bei jedem Release, jeder Infrastrukturänderung, on-demand per Weboberfläche oder API. Verkauft wird kein einzelner Pentest, sondern kontinuierliche Sicherheit pro System im Scope. Im Vergleich zu manuellen Jahres-Pentests berichten Kunden bis zu 75 % geringere externe Pentest-Kosten, und gleichzeitig Tests jede Woche statt einmal im Jahr. Ein konkretes Angebot folgt im 30-Minuten-Erstgespräch."
+        "text": "VORNAC wird pro Zielsystem lizenziert, nicht pro Auftrag und nicht pro Pentest. Die Gebühr richtet sich nach der Anzahl der Zielsysteme im Scope, unabhängig von deren Komplexität, und enthält beliebig viele Testläufe während der Vertragslaufzeit: bei jedem Release, bei jeder Infrastrukturänderung, auf Abruf per Web-Oberfläche oder API. Verkauft wird kein einzelner Pentest, sondern kontinuierliche Sicherheit je System im Scope. Im Vergleich zu jährlichen manuellen Pentests berichten Kunden von bis zu 75 % geringeren externen Pentest-Kosten, bei Tests jede Woche statt einmal im Jahr. Ein konkretes Angebot gibt es nach dem Erstgespräch von 30 Minuten."
       }
     },
     {
       "@type": "Question",
-      "name": "Wie integriert sich VORNAC in CI/CD-Pipelines?",
+      "name": "Wie lässt sich VORNAC in CI/CD-Pipelines einbinden?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pentests lassen sich aus jedem CI/CD-System per Webhook auslösen, bei Commit, Merge, Deploy oder nach Zeitplan. Unterstützt werden GitHub Actions, GitLab CI, Jenkins, Azure DevOps, Bitbucket Pipelines, CircleCI. Befunde werden ins Ticketing-System zurückgegeben (z. B. Jira), mit Schweregrad, reproduzierbarem Proof-of-Concept und Remediation-Hinweisen, sodass Entwicklungsteams sie wie reguläre Development-Tickets bearbeiten. Ergebnis: validierte Sicherheitsrückmeldung im gleichen Pipeline-Lauf, der ohnehin den Code ausliefert. Kein separates Engagement-Scoping, keine Berater-Kalenderabstimmung."
+        "text": "Pentests lassen sich aus jedem CI/CD-System per Webhook starten, bei Commit, Merge, Deploy oder nach Zeitplan. Unterstützt werden GitHub Actions, GitLab CI, Jenkins, Azure DevOps, Bitbucket Pipelines und CircleCI. Die Befunde gehen ins Ticketsystem (z. B. Jira), mit Schweregrad, reproduzierbarem Proof-of-Concept und Hinweisen zur Behebung, sodass Entwicklungsteams sie wie gewöhnliche Entwicklungstickets bearbeiten. Das Ergebnis: geprüfte Rückmeldung zur Sicherheit im selben Pipeline-Lauf, der ohnehin den Code ausliefert. Kein eigenes Scoping je Auftrag, keine Terminabstimmung mit Beratern."
       }
     },
     {
@@ -136,22 +136,22 @@ ogType: website
 
         <details class="faq-item" id="continuous-pentesting">
             <summary>Was ist kontinuierliches Pentesting?</summary>
-            <div class="faq-item-body">Kontinuierliches Pentesting wird im Gegensatz zu traditionellem Pentesting, bei jedem Release, jeder Infrastrukturänderung oder nach Zeitplan ausgeführt, anstatt im Jahresrhythmus als einzelnes Projekt. Echte Exploit-Ketten werden über die gesamte Angriffsfläche (Web, APIs, Cloud, Identity, Binaries, internes Netzwerk) abgespielt und liefern ausnutzbar belegte Befunde innerhalb von Stunden, nicht Wochen. Ziel: die Lücke zwischen Code-Änderung und Audit-Evidenz so klein wie möglich halten. Jeder Befund kommt mit reproduzierbarem Proof-of-Concept, Business-Impact und Maßnahmenplan.</div>
+            <div class="faq-item-body">Kontinuierliches Pentesting läuft bei jedem Release, bei jeder Infrastrukturänderung oder nach Zeitplan, nicht einmal im Jahr als einzelnes Projekt. Echte Exploit-Ketten laufen über die gesamte Angriffsfläche (Web, APIs, Cloud, Identity, Binaries, internes Netzwerk) und liefern innerhalb von Stunden statt Wochen Befunde mit nachgewiesener Ausnutzbarkeit. Das Ziel: den Abstand zwischen Code-Änderung und Nachweis für das Audit so klein wie möglich halten. Zu jedem Befund gehören ein reproduzierbarer Proof-of-Concept, der Business-Impact und ein Maßnahmenplan.</div>
         </details>
 
         <details class="faq-item" id="pentest-vs-scan">
             <summary>Was ist der Unterschied zwischen Pentesting und Vulnerability Scanning?</summary>
-            <div class="faq-item-body">Ein Vulnerability-Scanner (z.B. Nessus, Qualys, Greenbone) prüft Assets gegen eine Datenbank bekannter CVEs und Fehlkonfigurationen und gibt eine Liste aus. Meist tausende Befunde, viel Rauschen, kein Exploit-Kontext. Ein Penetration Test verkettet diese Befunde zu echten Angriffspfaden: er belegt, ob eine Schwachstelle in der konkreten Umgebung tatsächlich ausnutzbar ist, eskaliert Privilegien, bewegt sich lateral und erreicht die Daten oder Systeme, die ein Angreifer angreifen würde. Scanner beantworten „was könnte falsch sein“; Pentests beantworten „was ein Angreifer heute tatsächlich erreichen kann“. Auditoren unter NIS2, DORA und KRITIS unterscheiden beides ausdrücklich.</div>
+            <div class="faq-item-body">Ein Schwachstellenscanner (Vulnerability Scanner, z.&nbsp;B. Nessus, Qualys, Greenbone) gleicht Assets mit einer Datenbank bekannter CVEs und Fehlkonfigurationen ab und gibt eine Liste aus: meist Tausende Befunde, viel Rauschen, kein Exploit-Kontext. Ein Penetrationstest verkettet solche Befunde zu echten Angriffspfaden: Er belegt, ob eine Schwachstelle in der konkreten Umgebung tatsächlich ausnutzbar ist, weitet Rechte aus, bewegt sich lateral und erreicht die Daten oder Systeme, auf die es ein Angreifer abgesehen hätte. Scanner beantworten die Frage, was falsch sein könnte; Pentests zeigen, was ein Angreifer heute tatsächlich erreichen kann. Auditoren unterscheiden unter NIS2, DORA und KRITIS ausdrücklich zwischen beidem.</div>
         </details>
 
         <details class="faq-item" id="data-storage">
             <summary>Wo werden VORNAC-Daten gespeichert?</summary>
-            <div class="faq-item-body">Alle Kundendaten (Test-Konfigurationen, Roh-Befunde, Proof-of-Concept-Evidenz, Reports, Audit-Logs) werden ausschließlich in deutschen Rechenzentren deutscher Betreiber unter deutscher Jurisdiktion oder On-Premises im Netz des Kunden verarbeitet und gespeichert. Nicht „irgendwo in der EU“: Deutschland. Keine Auftragsverarbeiter außerhalb Deutschlands. Kein US Cloud Act. Die Verarbeitung entspricht standardmäßig DSGVO und BDSG, nicht auf Nachfrage. Genau das ist einer der Gründe, warum regulierte Kunden unter DORA / KRITIS / NIS2 / TISAX VORNAC wählen: IKT-Drittparteienrisiko-Anforderungen an den Datenstandort werden ohne vertragliche Sonderkonstruktionen erfüllt.</div>
+            <div class="faq-item-body">Alle Kundendaten (Testkonfigurationen, Rohbefunde, Proof-of-Concept-Nachweise, Berichte, Audit-Logs) werden ausschließlich in deutschen Rechenzentren deutscher Betreiber unter deutschem Recht oder On-Premises im Netz des Kunden verarbeitet und gespeichert. Nicht „irgendwo in der EU“, sondern in Deutschland. Keine Auftragsverarbeiter außerhalb Deutschlands. Kein US Cloud Act. Die Verarbeitung entspricht standardmäßig DSGVO und BDSG, nicht erst auf Nachfrage. Das ist einer der Gründe, warum regulierte Kunden unter DORA, KRITIS, NIS2 und TISAX VORNAC wählen: Die Anforderungen an den Datenstandort aus dem IKT-Drittparteienrisiko sind ohne vertragliche Sonderkonstruktionen erfüllt.</div>
         </details>
 
         <details class="faq-item" id="audit-reports">
-            <summary>Welche Reports liefert VORNAC für Audits?</summary>
-            <div class="faq-item-body">Jeder Testzyklus erzeugt einen auditfähigen Report, der die Befunde NIS2 (§ 30 BSIG), DORA, KRITIS, TISAX und ISO/IEC 27001 zuordnet. Kein separater Export pro Regelwerk, keine Umformatierung. Der Report landet direkt im Audit-Ordner.</div>
+            <summary>Welche Berichte liefert VORNAC für Audits?</summary>
+            <div class="faq-item-body">Jeder Testzyklus erzeugt einen auditfähigen Bericht, der die Befunde NIS2 (§ 30 BSIG), DORA, KRITIS, TISAX und ISO/IEC 27001 zuordnet. Kein eigener Export je Regelwerk, keine Umformatierung. Der Bericht kann direkt in den Audit-Ordner.</div>
         </details>
 
         <details class="faq-item" id="nis2">
@@ -161,7 +161,7 @@ ogType: website
 
         <details class="faq-item" id="dora">
             <summary>Was ist DORA und wer ist betroffen?</summary>
-            <div class="faq-item-body">Der Digital Operational Resilience Act (DORA, EU-Verordnung 2022/2554) regelt verbindlich IKT-Risikomanagement, Vorfallmeldung, Resilienztests und Drittparteienrisiko für den Finanzsektor in der EU. DORA gilt für Banken, Zahlungs- und E-Geld-Institute, Wertpapierfirmen, Versicherer und Rückversicherer, Vermögensverwalter, Krypto-Dienstleister und die kritischen IKT-Drittanbieter, die diese Unternehmen beliefern. DORA ist seit 17. Januar 2025 vollständig anwendbar. Die Aufsicht erwartet belegbare Evidenz, keine Policy-Dokumente allein.</div>
+            <div class="faq-item-body">Der Digital Operational Resilience Act (DORA, EU-Verordnung 2022/2554) regelt verbindlich IKT-Risikomanagement, Vorfallmeldung, Resilienztests und Drittparteienrisiko für den Finanzsektor in der EU. DORA gilt für Banken, Zahlungs- und E-Geld-Institute, Wertpapierfirmen, Versicherer und Rückversicherer, Vermögensverwalter, Krypto-Dienstleister und die kritischen IKT-Drittanbieter, die diese Unternehmen beliefern. DORA ist seit 17. Januar 2025 vollständig anwendbar. Die Aufsicht erwartet belastbare Nachweise, nicht allein Richtliniendokumente.</div>
         </details>
 
         <details class="faq-item" id="kritis">
@@ -171,7 +171,7 @@ ogType: website
 
         <details class="faq-item" id="tisax">
             <summary>Was ist TISAX und wer ist betroffen?</summary>
-            <div class="faq-item-body">TISAX (Trusted Information Security Assessment Exchange) ist das Informationssicherheits-Assessment der deutschen Automobilindustrie, verwaltet von der ENX Association und basierend auf dem VDA-ISA-Katalog. Automobil-OEMs (VW, BMW, Mercedes-Benz, Audi, Porsche und andere) sowie viele Tier-N-Zulieferer verlangen TISAX vertraglich von ihren Partnern, typischerweise bevor Prototypen-, Personen- oder Connected-Vehicle-Daten ausgetauscht werden. Die Assessment-Levels reichen von AL1 (Selbst-Assessment) bis AL3 (Vor-Ort-Audit durch akkreditierten Prüfdienstleister). Labels sind drei Jahre gültig.</div>
+            <div class="faq-item-body">TISAX (Trusted Information Security Assessment Exchange) ist das Informationssicherheits-Assessment der deutschen Automobilindustrie, getragen von der ENX Association auf Grundlage des VDA-ISA-Katalogs. Automobilhersteller (VW, BMW, Mercedes-Benz, Audi, Porsche und andere) und viele Zulieferer aller Stufen verlangen TISAX vertraglich von ihren Partnern, in der Regel bevor Prototypen-, Personen- oder Fahrzeugdaten ausgetauscht werden. Die Assessment-Level reichen von AL1 (Selbsteinschätzung) bis AL3 (Prüfung vor Ort durch einen akkreditierten Prüfdienstleister). Labels gelten drei Jahre.</div>
         </details>
 
         <details class="faq-item" id="vait-bait">
@@ -181,17 +181,17 @@ ogType: website
 
         <details class="faq-item" id="tlpt">
             <summary>Was ist TLPT und wann ist es Pflicht?</summary>
-            <div class="faq-item-body">TLPT (Threat-Led Penetration Testing, bedrohungsorientierte Penetrationstests) ist ein Red-Team-Test gegen die Live-Produktionssysteme eines Finanzunternehmens, der Taktiken, Techniken und Verfahren realer Angreifer nachbildet. Pflicht ist er nach Art. 26 DORA mindestens alle drei Jahre, aber nur für die Finanzunternehmen, die die BaFin nach den Kriterien der Delegierten Verordnung (EU) 2025/1190 dafür bestimmt. Die BaFin ist TLPT-Behörde, die Deutsche Bundesbank begleitet die Tests operativ nach den TIBER-DE-Prozessen; Scope, Bedrohungsanalysebericht und Red-Team-Testplan brauchen die Freigabe der Behörde. VORNAC erfüllt die Anforderungen an externe Tester nach Art. 27 DORA und Art. 7 der Delegierten Verordnung (EU) 2025/1190 und stellt im TLPT das Red Team; die Nachweise dazu erhält das Kontrollteam des Finanzunternehmens bei der Auswahl. Die kontinuierlichen Penetrationstests gehören zum Testprogramm nach Art. 24 und 25 DORA, ihre Befunde dienen als Vorbereitung auf einen TLPT.</div>
+            <div class="faq-item-body">TLPT (Threat-Led Penetration Testing, bedrohungsorientierte Penetrationstests) ist ein Red-Team-Test an den Live-Produktionssystemen eines Finanzunternehmens, der Taktiken, Techniken und Verfahren realer Angreifer nachbildet. Pflicht ist er nach Art. 26 DORA mindestens alle drei Jahre, aber nur für die Finanzunternehmen, die die BaFin nach den Kriterien der Delegierten Verordnung (EU) 2025/1190 dafür bestimmt. Die BaFin ist TLPT-Behörde, die Deutsche Bundesbank begleitet die Tests operativ nach den TIBER-DE-Prozessen; Scope, Bedrohungsanalysebericht und Red-Team-Testplan brauchen die Freigabe der Behörde. VORNAC erfüllt die Anforderungen an externe Tester nach Art. 27 DORA und Art. 7 der Delegierten Verordnung (EU) 2025/1190 und stellt im TLPT das Red Team; die Nachweise dazu erhält das Kontrollteam des Finanzunternehmens bei der Auswahl. Die kontinuierlichen Penetrationstests gehören zum Testprogramm nach Art. 24 und 25 DORA, ihre Befunde dienen als Vorbereitung auf einen TLPT.</div>
         </details>
 
         <details class="faq-item" id="cost">
             <summary>Was kostet kontinuierliches Pentesting?</summary>
-            <div class="faq-item-body">VORNAC wird pro Zielsystem lizenziert, nicht pro Engagement und nicht pro Pentest. Die Gebühr richtet sich nach der Anzahl der Zielsysteme im Scope, unabhängig von deren Komplexität, und enthält unbegrenzt viele Test-Läufe über die Vertragslaufzeit: bei jedem Release, jeder Infrastrukturänderung, on-demand per Weboberfläche oder API. Verkauft wird kein einzelner Pentest, sondern kontinuierliche Sicherheit pro System im Scope. Im Vergleich zu manuellen Jahres-Pentests berichten Kunden bis zu 75&nbsp;% geringere externe Pentest-Kosten, und gleichzeitig Tests jede Woche statt einmal im Jahr. Ein konkretes Angebot folgt im 30-Minuten-Erstgespräch.</div>
+            <div class="faq-item-body">VORNAC wird pro Zielsystem lizenziert, nicht pro Auftrag und nicht pro Pentest. Die Gebühr richtet sich nach der Anzahl der Zielsysteme im Scope, unabhängig von deren Komplexität, und enthält beliebig viele Testläufe während der Vertragslaufzeit: bei jedem Release, bei jeder Infrastrukturänderung, auf Abruf per Web-Oberfläche oder API. Verkauft wird kein einzelner Pentest, sondern kontinuierliche Sicherheit je System im Scope. Im Vergleich zu jährlichen manuellen Pentests berichten Kunden von bis zu 75&nbsp;% geringeren externen Pentest-Kosten, bei Tests jede Woche statt einmal im Jahr. Ein konkretes Angebot gibt es nach dem Erstgespräch von 30 Minuten.</div>
         </details>
 
         <details class="faq-item" id="ci-cd">
-            <summary>Wie integriert sich VORNAC in CI/CD-Pipelines?</summary>
-            <div class="faq-item-body">Pentests lassen sich aus jedem CI/CD-System per Webhook auslösen, bei Commit, Merge, Deploy oder nach Zeitplan. Unterstützt werden GitHub Actions, GitLab CI, Jenkins, Azure DevOps, Bitbucket Pipelines, CircleCI. Befunde werden ins Ticketing-System zurückgegeben (z.&nbsp;B. Jira), mit Schweregrad, reproduzierbarem Proof-of-Concept und Remediation-Hinweisen, sodass Entwicklungsteams sie wie reguläre Development-Tickets bearbeiten. Ergebnis: validierte Sicherheitsrückmeldung im gleichen Pipeline-Lauf, der ohnehin den Code ausliefert. Kein separates Engagement-Scoping, keine Berater-Kalenderabstimmung.</div>
+            <summary>Wie lässt sich VORNAC in CI/CD-Pipelines einbinden?</summary>
+            <div class="faq-item-body">Pentests lassen sich aus jedem CI/CD-System per Webhook starten, bei Commit, Merge, Deploy oder nach Zeitplan. Unterstützt werden GitHub Actions, GitLab CI, Jenkins, Azure DevOps, Bitbucket Pipelines und CircleCI. Die Befunde gehen ins Ticketsystem (z.&nbsp;B. Jira), mit Schweregrad, reproduzierbarem Proof-of-Concept und Hinweisen zur Behebung, sodass Entwicklungsteams sie wie gewöhnliche Entwicklungstickets bearbeiten. Das Ergebnis: geprüfte Rückmeldung zur Sicherheit im selben Pipeline-Lauf, der ohnehin den Code ausliefert. Kein eigenes Scoping je Auftrag, keine Terminabstimmung mit Beratern.</div>
         </details>
 
         <details class="faq-item" id="vergleich">
@@ -199,7 +199,7 @@ ogType: website
             <div class="faq-item-body">Pentera und Horizon3 (NodeZero) validieren die Infrastruktur als Ganzes nach Assets, VORNAC prüft je Zielsystem in der Tiefe mit Testrollen des Kunden und in allen Umgebungen. Cymulate und Picus sind Plattformen für Breach and Attack Simulation: Sie messen, ob Schutzmaßnahmen auf bekannte Techniken reagieren, VORNAC belegt mit Proof-of-Concept, dass ein Angriff auf ein konkretes System gelingt. Vertragspartner bei VORNAC ist eine deutsche GmbH, Betrieb und Datenhaltung liegen bei deutschen Betreibern in Deutschland. Die Vergleichsseiten nennen je Anbieter Angriffsfläche, Rechtsträger, Hosting-Land, Nachweisformat und Preislogik mit Quellen und Datum. Alle Vergleiche: <a href="{{ pageUrls.vergleich }}">Vergleichsseiten</a>.</div>
         </details>
 
-        <p class="faq-cta">Frage hier nicht beantwortet? <a href="{{ site.contact.bookDemo }}" target="_blank" rel="noopener">30-Minuten-Erstgespräch buchen</a>.</p>
+        <p class="faq-cta">Frage nicht dabei? <a href="{{ site.contact.bookDemo }}" target="_blank" rel="noopener">30-Minuten-Erstgespräch buchen</a>.</p>
 
     </div>
 </section>

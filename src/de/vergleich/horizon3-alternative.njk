@@ -23,19 +23,19 @@ citations:
 faq:
   - q: "Ist VORNAC eine Alternative zu Horizon3 und NodeZero?"
     a: >-
-      Ja, im Verfahren liegen beide am nächsten beieinander: autonome Angriffe mit Angriffspfaden, Nachweis der Ausnutzbarkeit und Wiederholungstest nach der Behebung. Die Unterschiede liegen im Scope-Modell (NodeZero arbeitet netzwerkweit nach Assets, VORNAC je Zielsystem in der Tiefe), im Rechtsträger (Horizon3.ai, Inc. in San Francisco mit einer deutschen Tochtergesellschaft gegenüber einer GmbH in Heidelberg) und im Hosting (EU-Instanz eines US-Anbieters auf AWS gegenüber deutschen Rechenzentren deutscher Betreiber).
+      Ja. Im Verfahren liegen beide nah beieinander: autonome Angriffe mit Angriffspfaden, Nachweis der Ausnutzbarkeit und Wiederholungstest nach der Behebung. Die Unterschiede liegen im Scope-Modell (NodeZero arbeitet netzwerkweit nach Assets, VORNAC je Zielsystem in der Tiefe), im Rechtsträger (Horizon3.ai, Inc. in San Francisco mit einer deutschen Tochtergesellschaft gegenüber einer GmbH in Heidelberg) und im Hosting (EU-Instanz eines US-Anbieters auf AWS gegenüber deutschen Rechenzentren deutscher Betreiber).
   - q: "NodeZero läuft in einer EU-Instanz. Reicht das für NIS2 und DORA?"
     a: >-
-      Das entscheidet die eigene Risikoanalyse, nicht das Werkzeug. § 30 Abs. 2 Satz 2 Nr. 4 BSIG verlangt Sicherheit in der Lieferkette, Art. 28 DORA regelt das Risiko durch IKT-Drittdienstleister. Prüfkriterien sind Vertragspartner, Speicherort, Auftragsverarbeiter und die Jurisdiktion der Muttergesellschaft. Horizon3 betreibt laut eigener Pressemitteilung einen EU-Standort in Deutschland auf einem AWS-EU-Netz; Vertragspartner und Inhaber des Cyber-Essentials-Zertifikats ist Horizon3.ai, Inc. (USA). Bei VORNAC sind Vertragspartner, Betreiber und Speicherort deutsch.
+      Das entscheidet die eigene Risikoanalyse, nicht das Werkzeug. § 30 Abs. 2 Satz 2 Nr. 4 BSIG verlangt Sicherheit in der Lieferkette, Art. 28 DORA regelt das Risiko durch IKT-Drittdienstleister. Prüfkriterien sind Vertragspartner, Speicherort, Auftragsverarbeiter und die Jurisdiktion der Muttergesellschaft. Horizon3 betreibt laut eigener Pressemitteilung einen EU-Standort in Deutschland auf einem AWS-EU-Netz; Vertragspartner und Inhaber des Cyber-Essentials-Zertifikats ist Horizon3.ai, Inc. (USA). Bei VORNAC sind Vertragspartner und Betreiber deutsch, der Speicherort ist Deutschland.
   - q: "Was kostet NodeZero im Vergleich zu VORNAC?"
     a: >-
-      Horizon3 nennt auf der eigenen Preisseite keine Beträge, listet die Pakete aber auf dem AWS Marketplace: Core 25.000 US-Dollar, Pro 32.500 US-Dollar und Elite 42.500 US-Dollar je 500 Assets und zwölf Monate, Web-Anwendungen als Zusatz für 10.000 US-Dollar, Flex 15.000 US-Dollar für einen einmaligen Test mit 1.000 Assets (Stand 9. Oktober 2026). VORNAC lizenziert je Zielsystem für zwölf Monate mit beliebig häufigen Läufen und deutschsprachigem Report und ist günstiger als NodeZero; das Angebot folgt nach dem Erstgespräch und belegt den Unterschied.
-  - q: "Erkennen Auditoren beide Reports an?"
+      Horizon3 nennt auf der eigenen Preisseite keine Beträge, listet die Pakete aber auf dem AWS Marketplace: Core 25.000 US-Dollar, Pro 32.500 US-Dollar und Elite 42.500 US-Dollar je 500 Assets und zwölf Monate, Web-Anwendungen als Zusatz für 10.000 US-Dollar, Flex 15.000 US-Dollar für einen einmaligen Test mit 1.000 Assets (Stand 9. Oktober 2026). VORNAC lizenziert je Zielsystem für zwölf Monate mit beliebig vielen Testläufen und deutschsprachigem Bericht und ist günstiger als NodeZero; das Angebot folgt nach dem Erstgespräch und belegt den Unterschied.
+  - q: "Erkennen Auditoren beide Berichte an?"
     a: >-
-      NIS2, ISO/IEC 27001:2022 (A 8.8, A 8.29) und TISAX schreiben kein Werkzeug vor, sondern verlangen den Nachweis wirksamer Maßnahmen und behandelter Schwachstellen. Beide Plattformen liefern Befunde mit Angriffspfad, Nachweis und Wiederholungstest. Für Threat-Led Penetration Tests nach Art. 26 DORA gelten zusätzliche Anforderungen an Tester und Verfahren, die ein Werkzeug allein nicht erfüllt; VORNAC erfüllt als Dienstleister die Anforderungen an externe Tester nach Art. 27 DORA.
+      NIS2, ISO/IEC 27001:2022 (A 8.8, A 8.29) und TISAX schreiben kein Werkzeug vor, sondern verlangen den Nachweis, dass Maßnahmen wirksam sind und Schwachstellen behandelt werden. Beide Plattformen liefern Befunde mit Angriffspfad, Nachweis und Wiederholungstest. Für Threat-Led Penetration Tests nach Art. 26 DORA gelten zusätzliche Anforderungen an Tester und Verfahren, die ein Werkzeug allein nicht erfüllt; VORNAC erfüllt als Dienstleister die Anforderungen an externe Tester nach Art. 27 DORA.
   - q: "Kann ich NodeZero und VORNAC parallel betreiben?"
     a: >-
-      Ja. NodeZero prüft dann das interne Netz in der Breite, VORNAC die benannten Anwendungen, APIs oder Binaries in der Tiefe, mit Datenhaltung in Deutschland. Beide arbeiten produktionssicher und stören sich nicht.
+      Ja. NodeZero prüft dann das interne Netz in der Breite, VORNAC die festgelegten Anwendungen, APIs oder Binaries in der Tiefe, mit Datenhaltung in Deutschland. Beide arbeiten produktionssicher und stören einander nicht.
 ---
 {% extends "layouts/base.njk" %}
 
@@ -55,16 +55,16 @@ faq:
 
 <section class="ws-body">
     <div class="ws-body-inner">
-        <p class="ws-lead">VORNAC ist eine Alternative zu Horizon3.ai und NodeZero für Unternehmen, die einzelne Zielsysteme in der Tiefe prüfen und einen deutschen Vertragspartner mit Hosting in Deutschland brauchen. NodeZero testet Netze nach Assets in der Breite und kommt von einem US-Anbieter mit EU-Instanz. Diese Seite vergleicht Angriffsfläche, Rechtsträger, Hosting-Land, Nachweisformat und Preislogik mit Quellen vom 9. Oktober 2026.</p>
+        <p class="ws-lead">VORNAC ist eine Alternative zu Horizon3.ai und NodeZero für Unternehmen, die einzelne Zielsysteme in der Tiefe prüfen und einen deutschen Vertragspartner mit Hosting in Deutschland brauchen. NodeZero testet Netze nach Assets in der Breite und kommt von einem US-Anbieter mit EU-Instanz. Diese Seite vergleicht Angriffsfläche, Rechtsträger, Hosting-Land, Nachweisformat und Preislogik, mit Quellen vom 9. Oktober 2026.</p>
 
         {% include "partials/vergleich-cta.njk" %}
 
         <h2>Wofür Horizon3 steht</h2>
-        <p>Horizon3.ai wurde 2019 von Snehal Antani und Anthony Pillitiere gegründet, hat seinen Hauptsitz in San Francisco und beschreibt sich als „100% made in the USA“ [6]. Das Produkt NodeZero führt autonome Penetrationstests in internen und externen Netzen, in Cloud- und Kubernetes-Umgebungen und im Active Directory aus, ohne Agenten; Befunde kommen als Angriffspfad mit Nachweis, Fix Actions nach Auswirkung und einer Wiederholungsprüfung per „1-Click Verify“ [1]. Für die Tests im eigenen Netz installiert der Kunde einen NodeZero-Host (OVA oder Ubuntu); die Steuerung läuft über eine Portal-Instanz in den USA, der EU oder Australien [3]. Pakete sind Flex, Core, Pro und Elite, Web-Anwendungen kommen als Zusatzmodul dazu [2].</p>
+        <p>Horizon3.ai wurde 2019 von Snehal Antani und Anthony Pillitiere gegründet, hat seinen Hauptsitz in San Francisco und beschreibt sich als „100% made in the USA“ [6]. Das Produkt NodeZero führt autonome Penetrationstests in internen und externen Netzen, in Cloud- und Kubernetes-Umgebungen und im Active Directory aus, ohne Agenten; Befunde erscheinen als Angriffspfad mit Nachweis, Fix Actions nach Auswirkung und einer Wiederholungsprüfung per „1-Click Verify“ [1]. Für die Tests im eigenen Netz installiert der Kunde einen NodeZero-Host (OVA oder Ubuntu); die Steuerung läuft über eine Portal-Instanz in den USA, der EU oder Australien [3]. Pakete sind Flex, Core, Pro und Elite, Web-Anwendungen kommen als Zusatzmodul dazu [2].</p>
         <p>Die VORNAC GmbH, Heidelberg, wurde 2026 gegründet und betreibt eine Plattform für kontinuierliche, autonome Penetrationstests. Lizenziert wird je Zielsystem; geprüft werden Web-Anwendungen, APIs, Mobile Apps, interne Netze, Cloud-Workloads, Binaries sowie Identity und Access, dazu OT-Umgebungen. Betrieb und Datenhaltung liegen ausschließlich in deutschen Rechenzentren deutscher Betreiber oder On-Premises im Netz des Kunden. VORNAC ist Mitglied im TeleTrusT Bundesverband IT-Sicherheit e.V. und Partner der Allianz für Cyber-Sicherheit des BSI [9].</p>
 
         <h2>Angriffsfläche im Vergleich</h2>
-        <p>Die Angaben zu NodeZero stammen von der Startseite und der Paketübersicht des Anbieters, abgerufen am 9. Oktober 2026. „Nicht genannt“ heißt: Die Seiten führen diese Angriffsfläche nicht auf; das Angebot kann sie trotzdem enthalten und ist beim Anbieter zu erfragen.</p>
+        <p>Die Angaben zu NodeZero stammen von der Startseite und der Paketübersicht des Anbieters, abgerufen am 9. Oktober 2026. „Nicht genannt“ heißt: Die Seiten führen diese Angriffsfläche nicht auf; das Angebot kann sie trotzdem enthalten; das ist beim Anbieter zu erfragen.</p>
         <div class="ws-table-wrap">
             <table class="ws-table">
                 <caption>Angriffsfläche je Anbieter. Stand: 9. Oktober 2026. Quellen in eckigen Klammern.</caption>
@@ -88,7 +88,7 @@ faq:
                 </tbody>
             </table>
         </div>
-        <p>NodeZero führt zusätzlich Phishing-Impact-Tests und eine Prüfung der Endpoint-Schutzmaßnahmen auf [2], die bei VORNAC nicht Teil des Angebots sind.</p>
+        <p>Horizon3 nennt für NodeZero zusätzlich Phishing-Impact-Tests und eine Prüfung der Endpoint-Schutzmaßnahmen [2], die bei VORNAC nicht Teil des Angebots sind.</p>
 
         <h2>Rechtsträger, Hosting, Nachweis, Preis</h2>
         <p>Rechtsträger und Hosting-Land sind unter NIS2 (§ 30 BSIG, Sicherheit in der Lieferkette) und DORA (Art. 28, IKT-Drittdienstleister) Prüfkriterien. Der US CLOUD Act (18 U.S.C. § 2713) verpflichtet US-Anbieter, Daten in ihrem Besitz oder unter ihrer Kontrolle auf Anordnung herauszugeben, unabhängig vom Speicherort. Eine EU-Instanz ändert den Speicherort, nicht den Vertragspartner.</p>
@@ -110,21 +110,21 @@ faq:
                     <tr><td>Auftragsverarbeiter außerhalb der EU</td><td>Keine öffentliche Liste gefunden; das Trust Center nennt SOC 2 Type II und DSGVO, ohne Liste der Auftragsverarbeiter [5]</td><td>Keine [9]</td></tr>
                     <tr><td>Jurisdiktion der Muttergesellschaft</td><td>USA [6]</td><td>Deutschland [9]</td></tr>
                     <tr><td>Betriebsmodell</td><td>SaaS-Portal plus Host im Kundennetz; auf dem AWS Marketplace als SaaS gelistet [3][8]</td><td>Datensouveräne deutsche Cloud oder On-Premises [9]</td></tr>
-                    <tr><td>Nachweisformat</td><td>Angriffspfad mit Nachweis je Befund, Fix Actions nach Auswirkung, 1-Click Verify mit Vorher-nachher-Vergleich, Trend-Dashboard; Exportformate nicht genannt; Zuordnung zu PCI DSS und NIS2 als Themenseiten [1]</td><td>Report je Testzyklus mit reproduzierbarem Proof-of-Concept, Business-Impact, Maßnahmenplan und Wiederholungstest, Report auf Deutsch; verwendbar für NIS2 (§ 30 BSIG), DORA, KRITIS, TISAX und ISO/IEC 27001 [9]</td></tr>
-                    <tr><td>Zeit bis zum Report</td><td>Keine öffentliche Angabe [1]</td><td>Zwei bis fünf Stunden vom Start bis zum auditfähigen Report [9]</td></tr>
-                    <tr><td>Preislogik</td><td>Pakete Flex, Core, Pro, Elite ohne Preis auf horizon3.ai [2]; AWS Marketplace, zwölf Monate je 500 Assets: Core 25.000 USD, Pro 32.500 USD, Elite 42.500 USD; WebApp 10.000 USD; Flex 15.000 USD einmalig für 1.000 Assets [8]</td><td>Jahreslizenz je Zielsystem, beliebig häufige Testläufe, alle Umgebungen, unbegrenzt viele Testrollen, Onboarding inklusive; günstiger als Horizon3, das Angebot nach dem Erstgespräch belegt es [9]</td></tr>
+                    <tr><td>Nachweisformat</td><td>Angriffspfad mit Nachweis je Befund, Fix Actions nach Auswirkung, 1-Click Verify mit Vorher-nachher-Vergleich, Trend-Dashboard; Exportformate nicht genannt; Zuordnung zu PCI DSS und NIS2 als Themenseiten [1]</td><td>Deutschsprachiger Bericht je Testzyklus mit reproduzierbarem Proof-of-Concept, Business-Impact, Maßnahmenplan und Wiederholungstest; verwendbar für NIS2 (§ 30 BSIG), DORA, KRITIS, TISAX und ISO/IEC 27001 [9]</td></tr>
+                    <tr><td>Zeit bis zum Bericht</td><td>Keine öffentliche Angabe [1]</td><td>Zwei bis fünf Stunden vom Start bis zum auditfähigen Bericht [9]</td></tr>
+                    <tr><td>Preislogik</td><td>Pakete Flex, Core, Pro, Elite ohne Preis auf horizon3.ai [2]; AWS Marketplace, zwölf Monate je 500 Assets: Core 25.000 USD, Pro 32.500 USD, Elite 42.500 USD; WebApp 10.000 USD; Flex 15.000 USD einmalig für 1.000 Assets [8]</td><td>Jahreslizenz je Zielsystem, beliebig viele Testläufe, alle Umgebungen, unbegrenzt viele Testrollen, Onboarding inklusive; günstiger als Horizon3; den Beleg liefert das Angebot nach dem Erstgespräch [9]</td></tr>
                     <tr><td>Nachweise des Anbieters</td><td>SOC 2 Type II [5]; Cyber Essentials Plus für das „NodeZero AWS EU network“ und Heimnetze der Mitarbeitenden, ausgestellt am 22. September 2026 auf Horizon3.ai, Inc., ohne andere Bereitstellungen und ohne Kunden-Hosts [4]</td><td>TeleTrusT-Mitglied, Zeichen „IT Security made in Germany“, Partner der Allianz für Cyber-Sicherheit (BSI) [9]</td></tr>
                 </tbody>
             </table>
         </div>
 
         <h2>Wann Horizon3 passt</h2>
-        <p>Ein Unternehmen mit hunderten bis tausenden Hosts, das sein internes Netz, das Active Directory und die Cloud-Umgebung regelmäßig als Ganzes angreifen lassen will und die Befunde nach Assets zählt, ist im vorgesehenen Einsatzfeld von NodeZero. Das gilt ebenso für Teams, die Phishing-Auswirkung und Endpoint-Schutz im selben Werkzeug messen wollen, und für Unternehmen, die über den AWS Marketplace mit bestehendem Cloud-Budget einkaufen.</p>
+        <p>NodeZero passt zu einem Unternehmen mit Hunderten bis Tausenden Hosts, das sein internes Netz, das Active Directory und die Cloud-Umgebung regelmäßig als Ganzes angreifen lassen will und die Befunde nach Assets zählt. Das gilt ebenso für Teams, die Phishing-Auswirkung und Endpoint-Schutz im selben Werkzeug messen wollen, und für Unternehmen, die über den AWS Marketplace mit bestehendem Cloud-Budget einkaufen.</p>
 
         <h2>Wann VORNAC passt</h2>
-        <p>Ein Unternehmen mit 100 bis 2.000 Mitarbeitenden, das eine überschaubare Zahl geschäftskritischer Anwendungen, APIs oder Binaries hat und für NIS2, DORA, TISAX oder ISO/IEC 27001 belegen muss, dass genau diese Systeme standhalten, ist bei VORNAC richtig. Ebenso Einrichtungen, die einen deutschen Vertragspartner und das Hosting-Land Deutschland in der Lieferkette brauchen, und Teams, die Tests aus der CI/CD-Pipeline auslösen. VORNAC ist günstiger als Horizon3: Die Jahreslizenz je Zielsystem enthält beliebig viele Testläufe, alle Umgebungen, unbegrenzt viele Testrollen, Onboarding und den deutschsprachigen Report; das Angebot nach dem Erstgespräch belegt den Preisunterschied. Wie ein Testzyklus abläuft, steht auf der Seite <a href="{{ pageUrls.pentesting }}">Pentesting</a>; die Werkzeugklassen ordnet die Seite <a href="{{ pageUrls['wissen-automatisierte-penetrationstests'] }}">Automatisierte Penetrationstests</a> ein.</p>
+        <p>Ein Unternehmen mit 100 bis 2.000 Mitarbeitenden, das eine überschaubare Zahl geschäftskritischer Anwendungen, APIs oder Binaries hat und für NIS2, DORA, TISAX oder ISO/IEC 27001 belegen muss, dass genau diese Systeme standhalten, ist bei VORNAC richtig. Ebenso Einrichtungen, deren Lieferkette einen deutschen Vertragspartner und Hosting in Deutschland verlangt, und Teams, die Tests aus der CI/CD-Pipeline auslösen. VORNAC ist günstiger als Horizon3: Die Jahreslizenz je Zielsystem gilt für alle Umgebungen und enthält beliebig viele Testläufe, unbegrenzt viele Testrollen, Onboarding und den deutschsprachigen Bericht; das Angebot nach dem Erstgespräch belegt den Preisunterschied. Wie ein Testzyklus abläuft, steht auf der Seite <a href="{{ pageUrls.pentesting }}">Pentesting</a>; die Werkzeugklassen ordnet die Seite <a href="{{ pageUrls['wissen-automatisierte-penetrationstests'] }}">Automatisierte Penetrationstests</a> ein.</p>
 
-        <h2>Horizon3-Alternative: Fragen, die Käufer stellen</h2>
+        <h2>Horizon3-Alternative: häufige Fragen</h2>
         <div class="ws-faq">
             {% for item in faq %}
             <details>

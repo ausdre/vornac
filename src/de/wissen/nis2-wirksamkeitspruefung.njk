@@ -21,7 +21,7 @@ citations:
 faq:
   - q: "Verlangt NIS2 einen Penetrationstest?"
     a: >-
-      Das BSIG schreibt keinen Penetrationstest namentlich vor. § 30 Abs. 2 Satz 2 Nr. 5 verlangt das Management von Schwachstellen, Nr. 6 verlangt Konzepte und Verfahren zur Bewertung der Wirksamkeit der Risikomanagementmaßnahmen. Ein Penetrationstest ist der gängige technische Nachweis dafür, dass Maßnahmen einem realen Angriff standhalten; er füllt beide Anforderungen mit belegbaren Ergebnissen.
+      Das BSIG schreibt keinen Penetrationstest namentlich vor. § 30 Abs. 2 Satz 2 Nr. 5 verlangt das Management von Schwachstellen, Nr. 6 verlangt Konzepte und Verfahren zur Bewertung der Wirksamkeit der Risikomanagementmaßnahmen. Ein Penetrationstest ist der gängige technische Nachweis dafür, dass Maßnahmen einem realen Angriff standhalten; er liefert für beide Anforderungen belegbare Ergebnisse.
   - q: "Wie oft muss die Wirksamkeit bewertet werden?"
     a: >-
       Das Gesetz nennt keine feste Frist. Das BSI beschreibt die Wirksamkeitsbewertung als fortlaufenden Prozess, nicht als einmaliges Ereignis, und verweist auf Kennzahlen, die kontinuierlich überwacht werden. Der Rhythmus muss zum Risiko und zur Änderungsrate der Systeme passen. Belastbar ist ein Lauf nach jeder relevanten Änderung plus ein fester Turnus.
@@ -30,11 +30,11 @@ faq:
       Ein Scan listet bekannte Schwachstellen und Fehlkonfigurationen, ohne sie auszunutzen. Er belegt damit, dass ein Problem existieren könnte, nicht, ob eine Maßnahme einem Angriff standhält. Für die Ergebniswirksamkeit im Sinne des BSI braucht es einen Test, der den Angriff tatsächlich durchführt und das Ergebnis dokumentiert.
   - q: "Ersetzt ein GRC-Tool den technischen Test?"
     a: >-
-      Nein. GRC-Plattformen ordnen Richtlinien und Kontrollen den Anforderungen zu, sammeln Belege aus angebundenen Systemen und verfolgen Aufgaben. Sie zeigen, dass eine Maßnahme beschrieben und konfiguriert ist. Ob sie unter Angriff hält, prüfen sie nicht, weil sie nichts angreifen. Beides ergänzt sich: Das GRC-Tool hält die Dokumentation, der Penetrationstest liefert den Beleg.
+      Nein. GRC-Plattformen ordnen Richtlinien und Kontrollen den Anforderungen zu, sammeln Belege aus angebundenen Systemen und verfolgen Aufgaben. Sie zeigen, dass eine Maßnahme beschrieben und konfiguriert ist. Ob die Maßnahme einem Angriff standhält, prüfen die Plattformen nicht, weil sie nichts angreifen. Beides ergänzt sich: Das GRC-Tool führt die Dokumentation, der Penetrationstest liefert den Beleg.
   - q: "Was muss die Dokumentation der Wirksamkeitsbewertung enthalten?"
     a: >-
       § 30 Abs. 1 Satz 3 BSIG verlangt, die Einhaltung der Pflichten zu dokumentieren. Für einen Testlauf gehören dazu Datum und Scope, das Vorgehen, jeder Befund mit Reproduktionsschritten und Bewertung, die abgeleiteten Maßnahmen mit Verantwortlichen sowie das Ergebnis des Wiederholungstests. Aus mehreren Läufen entstehen die Kennzahlen, die das BSI für Reifegrad 4 erwartet.
-  - q: "Gilt das auch für Betreiber kritischer Anlagen?"
+  - q: "Gilt § 30 BSIG auch für Betreiber kritischer Anlagen?"
     a: >-
       Ja. Betreiber kritischer Anlagen sind besonders wichtige Einrichtungen und unterliegen § 30 BSIG in vollem Umfang. Zusätzlich gelten für sie die Nachweispflichten nach § 39 BSIG und die besonderen Anforderungen nach § 31 BSIG; die Wirksamkeitsbewertung fließt dort in die Nachweisprüfung ein.
 ---
@@ -89,7 +89,7 @@ faq:
 
         <h2>Was GRC-Plattformen leisten und wo der technische Nachweis beginnt</h2>
         <p>Werkzeuge wie Vanta, Kertos, Secfix oder DataGuard ordnen Richtlinien und Kontrollen den Anforderungen zu, sammeln Belege aus angebundenen Systemen und verfolgen Aufgaben bis zur Erledigung. Das deckt die konzeptionelle Eignung ab und einen Teil der Umsetzungstreue: Es zeigt, dass eine Maßnahme beschrieben ist und dass Konfigurationen den Vorgaben entsprechen. Ob die Maßnahme einem Angriff standhält, sagt ein GRC-Tool nicht, denn es greift nichts an.</p>
-        <p>Ein Schwachstellenscanner geht einen Schritt weiter. Er listet bekannte Schwachstellen und Fehlkonfigurationen, nutzt sie aber nicht aus. Der Nachweis der Ergebniswirksamkeit entsteht erst, wenn jemand die Maßnahme unter realen Bedingungen bricht oder daran scheitert. Das ist die Aufgabe eines Penetrationstests (Penetration Test): Er verkettet Schwachstellen zu Angriffspfaden, weist die Ausnutzbarkeit nach und dokumentiert, welche Schutzmaßnahme den Angriff gestoppt hat und welche nicht.</p>
+        <p>Ein Schwachstellenscanner geht einen Schritt weiter. Er listet bekannte Schwachstellen und Fehlkonfigurationen, nutzt sie aber nicht aus. Der Nachweis der Ergebniswirksamkeit entsteht erst, wenn jemand die Maßnahme unter realen Bedingungen überwindet oder an ihr scheitert. Das ist die Aufgabe eines Penetrationstests (Penetration Test): Er verkettet Schwachstellen zu Angriffspfaden, weist die Ausnutzbarkeit nach und dokumentiert, welche Schutzmaßnahme den Angriff gestoppt hat und welche nicht.</p>
         <div class="ws-table-wrap">
             <table class="ws-table">
                 <caption>Die drei Ebenen des BSI und die Werkzeugklassen, die sie belegen. Stand: 9. September 2026.</caption>
@@ -152,7 +152,7 @@ faq:
             </table>
         </div>
 
-        <h2>Turnus, Dokumentation und Reportinhalt</h2>
+        <h2>Turnus, Dokumentation und Inhalt des Berichts</h2>
         <p>Das Gesetz nennt für die Wirksamkeitsbewertung keine Frist. Aus der Lesart des BSI folgt aber ein Maßstab: Kennzahlen, die kontinuierlich überwacht werden, entstehen nicht aus einem Jahrestest. Ein Penetrationstest, der einmal im Jahr als Projekt läuft, liefert einen Messpunkt. Ein Test, der nach jeder relevanten Änderung und zusätzlich in festem Rhythmus läuft, liefert eine Zeitreihe, aus der sich Reifegrad 4 belegen lässt.</p>
         <p>Für die Dokumentation nach § 30 Abs. 1 Satz 3 hat sich in Prüfungen ein fester Aufbau je Testlauf bewährt:</p>
         <ul>
@@ -163,10 +163,10 @@ faq:
             <li>Abgeleitete Maßnahmen mit Verantwortlichen und Terminen</li>
             <li>Ergebnis des Wiederholungstests nach der Behebung</li>
         </ul>
-        <p>Aus mehreren Läufen entstehen die Kennzahlen: Anzahl belegter Angriffspfade je Lauf, Zeit von Befund bis Behebung, Anteil der Befunde, die nach der Behebung erneut auftreten. Diese Zahlen tragen die Management-Berichte, die das BSI verlangt, und sie sind die Grundlage für den kontinuierlichen Verbesserungsprozess.</p>
+        <p>Aus mehreren Läufen entstehen die Kennzahlen: Anzahl belegter Angriffspfade je Lauf, Zeit von Befund bis Behebung, Anteil der Befunde, die nach der Behebung erneut auftreten. Diese Zahlen sind die Grundlage der Berichte an die Unternehmensleitung, die das BSI verlangt, und des kontinuierlichen Verbesserungsprozesses.</p>
 
         <h2>Was VORNAC dazu beiträgt</h2>
-        <p>Die VORNAC GmbH, Heidelberg, betreibt eine Plattform für kontinuierliche, autonome Penetrationstests. Je Zielsystem läuft der Test auf Abruf, nach Zeitplan oder ausgelöst aus der CI/CD-Pipeline in der produktiven Umgebung, mit realen Exploits und ohne destruktive Schritte. Jeder Befund kommt mit reproduzierbarem Proof-of-Concept, Business-Impact und Maßnahmenplan; nach der Behebung prüft ein Wiederholungslauf, ob die Lücke geschlossen ist. Der Report ist so aufgebaut, dass er die oben genannten Punkte für Nr. 5 und Nr. 6 abdeckt und zugleich unter DORA, KRITIS, TISAX und ISO/IEC 27001 verwendbar bleibt.</p>
+        <p>Die VORNAC GmbH, Heidelberg, betreibt eine Plattform für kontinuierliche, autonome Penetrationstests. Je Zielsystem läuft der Test in der produktiven Umgebung, auf Abruf, nach Zeitplan oder von der CI/CD-Pipeline ausgelöst, mit realen Exploits und ohne destruktive Schritte. Zu jedem Befund gehören ein reproduzierbarer Proof-of-Concept, der Business-Impact und ein Maßnahmenplan; nach der Behebung prüft ein Wiederholungslauf, ob die Lücke geschlossen ist. Der Bericht ist so aufgebaut, dass er die oben genannten Punkte für Nr. 5 und Nr. 6 abdeckt und zugleich unter DORA, KRITIS, TISAX und ISO/IEC 27001 verwendbar bleibt.</p>
         <p>Betrieb und Datenhaltung liegen ausschließlich in deutschen Rechenzentren deutscher Betreiber oder On-Premises im Netz des Kunden; es gibt keinen US-Cloud-Anbieter in der Verarbeitungskette. Mehr zum Ablauf steht auf der Seite <a href="{{ pageUrls.pentesting }}">Pentesting</a>, zu den Anforderungen wichtiger Einrichtungen auf der Seite <a href="{{ pageUrls['industries-enterprise'] }}">NIS2 für Unternehmen</a>.</p>
 
         <h2>Häufige Fragen</h2>
@@ -195,7 +195,7 @@ faq:
 </article>
 
 <aside class="ws-cta">
-    <p>Wie ein Testlauf gegen ein echtes Zielsystem als Wirksamkeitsnachweis aussieht, zeigt ein Erstgespräch: 30 Minuten.</p>
+    <p>Wie ein Testlauf an einem echten Zielsystem als Wirksamkeitsnachweis aussieht, zeigt ein Erstgespräch von 30 Minuten.</p>
     <a href="{{ site.contact.bookDemo }}">Erstgespräch vereinbaren</a>
 </aside>
 {% endblock %}
