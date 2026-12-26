@@ -4,11 +4,13 @@
    The band is night on ink, like the hero of /abs: one drawing in isometry
    (partials/usp-scene.njk, written by scripts/usp-scene.py) and the five
    USPs beside it. The headline is set like the other section headlines of
-   the homepage (.v-stats-headline), the numbers in VORNAC Display like the
-   other figures of the page.
+   the homepage (.v-stats-headline). The USPs carry no numbers (Arthur,
+   2026-12-25: the points have no order).
 
-   How the drawing lights up: the figure carries data-active (1..5). Every
-   element that belongs to a USP carries on-<n>; the first rule below sets
+   How the drawing lights up: the figure carries data-active, the name of
+   the part of the drawing that belongs to the open USP (1..5, see
+   scripts/usp-scene.py; not the place of the USP in the list). Every
+   element that belongs to a part carries on-<n>; the first rule below sets
    --on to 1 on those of the active USP, and each element derives its
    colour, opacity or stroke from --on. --d is the delay within a USP (the
    lines reach the targets one after the other).
@@ -57,7 +59,7 @@
     .usp-list.is-auto .usp-item[open]::after {
         content: '';
         position: absolute;
-        left: 52px;
+        left: 0;
         right: 28px;
         bottom: 0;
         height: 2px;
@@ -74,7 +76,7 @@
     @keyframes usp-step { to { transform: scaleX(1); } }
     .usp-item summary {
         display: grid;
-        grid-template-columns: 44px minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         align-items: baseline;
         gap: 0 8px;
         padding: 16px 0;
@@ -82,14 +84,6 @@
         list-style: none;
     }
     .usp-item summary::-webkit-details-marker { display: none; }
-    .usp-num {
-        font-family: 'VORNAC Display', var(--v-sans);
-        font-weight: 400;
-        font-size: 24px;
-        line-height: 1;
-        color: rgba(255, 255, 255, 0.3);
-        transition: color 0.25s ease;
-    }
     .usp-title {
         font-family: var(--v-display);
         font-size: clamp(26px, 2.3vw, 34px);
@@ -111,12 +105,10 @@
         transition: transform 0.18s ease;
     }
     .usp-item[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
-    .usp-item[open] .usp-num,
-    .usp-item summary:hover .usp-num { color: var(--v-amber); }
     .usp-item[open] .usp-title,
     .usp-item summary:hover .usp-title { color: #fff; }
     .usp-item summary:focus-visible { outline: 2px solid var(--v-amber); outline-offset: 4px; }
-    .usp-panel { padding: 0 28px 14px 52px; }
+    .usp-panel { padding: 0 28px 14px 0; }
     .usp-panel p {
         margin: 0;
         font-size: 16.5px;
@@ -144,17 +136,17 @@
         .usp-headline { margin-bottom: 28px; }
         .usp-stage { gap: 12px; }
         .usp-scene { margin: 0 -12px; }
-        .usp-item summary { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 13px 0; }
-        .usp-num { font-size: 20px; }
-        .usp-panel { padding: 0 8px 10px 44px; }
-        .usp-list.is-auto .usp-item[open]::after { left: 44px; right: 8px; }
+        .usp-item summary { padding: 13px 0; }
+        .usp-panel { padding: 0 8px 10px 0; }
+        .usp-list.is-auto .usp-item[open]::after { right: 8px; }
         .usp-panel p { font-size: 16px; }
     }
 
     /* ============================================ */
     /* The drawing. Every solid has a top (f-t), a  */
     /* left face (f-l), a right face (f-r) and one  */
-    /* lit edge (f-e). The only colour is amber.    */
+    /* lit edge (f-e). The colour is amber; the red */
+    /* of the flag on the plate is the only other.  */
     /* ============================================ */
     .usp-scene { margin: 0; position: relative; }
     .usp-scene-svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -179,16 +171,6 @@
     .um-plate2 .f-t { fill: #171c24; }
     .um-plate2 .f-l { fill: #0b0e13; }
     .um-plate2 .f-r { fill: #08090d; }
-    .um-step .f-t { fill: #343a46; }
-    .um-step .f-l { fill: #21262e; }
-    .um-step .f-r { fill: #191d24; }
-    .um-step1 .f-t { fill: #4c5363; }
-    .um-step1 .f-l { fill: #2a303a; }
-    .um-step1 .f-r { fill: #20252d; }
-    .um-cloud .f-t, .um-cloud2 .f-t { fill: #4a5261; }
-    .um-cloud .f-l, .um-cloud2 .f-l { fill: #2a303a; }
-    .um-cloud .f-r, .um-cloud2 .f-r { fill: #20252d; }
-    .um-cloud .f-e { stroke: rgba(255, 255, 255, 0.4); }
     .um-rack .f-t { fill: #444b59; }
     .um-rack .f-l { fill: #20252e; }
     .um-rack .f-r { fill: #191d24; }
@@ -213,10 +195,15 @@
     .um-stele .f-t { fill: #4c5363; }
     .um-stele .f-l { fill: #272c36; }
     .um-stele .f-r { fill: #1e222a; }
-    /* The Field Device is light metal, as on /abs. */
+    /* The platform of VORNAC and its second instance: light metal, like
+       the Field Device on /abs. Nothing else in the drawing is light. */
     .um-device .f-t { fill: #e6e8ec; }
     .um-device .f-l { fill: #b6bbc4; }
     .um-device .f-r { fill: #8f959f; }
+    .um-device > .f-e {
+        stroke: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.85));
+        stroke-width: 1.2;
+    }
 
     .usp-grid { fill: none; stroke: rgba(255, 255, 255, 0.055); stroke-width: 1; }
     .usp-shadow { fill: rgba(0, 0, 0, 0.6); }
@@ -229,7 +216,7 @@
         fill: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.3));
         transition: fill 0.4s ease calc(var(--on, 0) * var(--d, 0s));
     }
-    .um-cloud .usp-led, .usp-led--on { fill: var(--v-amber); }
+    .usp-led--on { fill: var(--v-amber); }
     .usp-ink-line, .usp-ink-bar, .usp-pin { fill: none; stroke-linecap: round; }
     .usp-ink-line { stroke: rgba(255, 255, 255, 0.2); stroke-width: 0.8; }
     .usp-ink-bar {
@@ -245,22 +232,10 @@
         transition: fill 0.4s ease calc(var(--on, 0) * var(--d, 0s));
     }
 
-    /* 1: the podium */
-    .usp-rank {
-        font-family: 'VORNAC Display', var(--v-sans);
-        font-weight: 400;
-        dominant-baseline: central;
-        fill: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.34));
-        transition: fill 0.5s ease;
-    }
-    .usp-model { opacity: var(--on, 0); transition: opacity 0.4s ease; }
-    .usp-model-bg { fill: var(--v-bg-dark); opacity: 0.86; }
-    .usp-model-v {
-        font-family: var(--v-display);
-        font-size: 13.5px;
-        font-weight: 800;
-        fill: var(--v-amber);
-    }
+    /* 1: our own AI. The platform lights up: its light on the plate, its
+       lamp and its edges. */
+    .usp-own { fill: var(--v-amber); opacity: calc(var(--on, 0) * 0.85); transition: opacity 0.6s ease; }
+    .usp-led-glow { fill: var(--v-amber); opacity: calc(0.3 + var(--on, 0) * 0.7); transition: opacity 0.5s ease; }
 
     /* 2: the report and the frameworks */
     .usp-report-rest, .usp-report, .usp-report-glow, .usp-line, .usp-line-rest, .usp-arc, .usp-border, .usp-border-rest { fill: none; }
@@ -333,7 +308,19 @@
     }
     .usp-tag { opacity: calc(0.5 + var(--on, 0) * 0.5); transition: opacity 0.35s ease calc(var(--on, 0) * var(--d, 0s)); }
 
-    /* 5: the border */
+    /* 5: German ground. The flag lies on the plate in shaded tones and
+       comes up while its USP is open; the black stripe stays as it is. The
+       red is the red of the site (vornac-red), the gold is the amber. */
+    .usp-flag--k { fill: #06080b; }
+    .usp-flag--r {
+        fill: color-mix(in srgb, #ff4b4b calc(34% + var(--on, 0) * 34%), #0e1116);
+        transition: fill 0.7s ease;
+    }
+    .usp-flag--g {
+        fill: color-mix(in srgb, var(--v-amber) calc(34% + var(--on, 0) * 38%), #0e1116);
+        transition: fill 0.7s ease 0.12s;
+    }
+    /* the border */
     .usp-border-rest { stroke: rgba(255, 255, 255, 0.13); stroke-width: 1; stroke-dasharray: 3 4; }
     .usp-border {
         stroke: var(--v-amber);
@@ -344,7 +331,6 @@
         opacity: var(--on, 0);
         transition: stroke-dashoffset 1.3s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.2s ease;
     }
-    .usp-plate-glow { opacity: var(--on, 0); transition: opacity 0.8s ease 0.3s; }
     .usp-land {
         font-family: var(--v-display);
         font-size: 9.5px;
@@ -352,8 +338,9 @@
         letter-spacing: 0.18em;
         text-transform: uppercase;
         dominant-baseline: central;
-        fill: color-mix(in srgb, var(--v-amber) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.3));
-        transition: fill 0.5s ease calc(var(--on, 0) * 0.6s);
+        /* on the gold stripe: light while the flag is shaded, ink once it is lit */
+        fill: color-mix(in srgb, var(--v-ink) calc(var(--on, 0) * 100%), rgba(255, 255, 255, 0.42));
+        transition: fill 0.5s ease calc(var(--on, 0) * 0.2s);
     }
     .usp-lock { opacity: var(--on, 0); transition: opacity 0.35s ease calc(var(--on, 0) * 1.15s); }
     .usp-lock-bow { fill: none; stroke: var(--v-amber); stroke-width: 2; }
@@ -371,6 +358,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .usp-scene *, .usp-num, .usp-title { transition: none !important; }
+        .usp-scene *, .usp-title { transition: none !important; }
     }
 </style>

@@ -6,19 +6,28 @@
      ...
      {% include "partials/usp.njk" %}
 
-   The five statements are given (Arthur, 2026-12-25): our own AI with the
-   model VORNAC v7, audit-ready, cloud or on-premises, the list of what is
-   tested, German data sovereignty. The title of the first is given wording
-   ("die weltweit stärkste Cyberattack KI", Arthur, 2026-12-25; it replaces
-   "Eigene KI"). The other titles, the sentences and the English version are
-   the implementation's wording, not approved. Change both languages
-   together.
+   The five statements are given (Arthur, 2026-12-25): our own AI, German
+   data sovereignty, cloud or on-premises, the list of what is tested,
+   audit-ready. The first says "own AI" and that we host it and control it
+   and every step (Arthur, 2026-12-25, second round; before that it named
+   the model VORNAC v7 and a benchmark, and for some hours its title was
+   "Die weltweit stärkste Cyberattack-KI"). The other titles, the sentences
+   and the English version are the implementation's wording, not approved.
+   Change both languages together.
+
+   The USPs have no order (Arthur, 2026-12-25): no numbers in the list.
+   Their sequence in the list is given all the same: sovereignty second,
+   audit-ready last (Arthur swapped the two on 2026-12-25).
 
    Structure: the drawing (partials/usp-scene.njk, generated) and beside it
-   one <details name="usp" data-u="1..5"> per USP, like the start points of
-   the ABS hero. The title of a USP is always in view; its sentence opens
-   with it. The script at the end sets data-active on the drawing: the USP
-   that is open, or the one whose title is under the pointer. The drawing
+   one <details name="usp" data-u="..."> per USP, like the start points of
+   the ABS hero. data-u is `part`, the name of the part of the drawing that
+   belongs to the USP (1 platform, 2 report and frameworks, 3 second
+   instance, 4 targets, 5 flag and border; see scripts/usp-scene.py), not
+   the place in the list. The title of a USP is always in view; its sentence
+   opens with it. The script at the end sets data-active on the drawing: the
+   part of the USP that is open, or of the one whose title is under the
+   pointer. The drawing
    itself is not pressed (Arthur, 2026-12-25: "too much"), the list is the
    only control.
 
@@ -38,31 +47,31 @@
   de: {
     headline: "Fünf Gründe für VORNAC.",
     items: [
-      { title: "Die weltweit stärkste Cyberattack-KI",
-        text: "Die Pentests laufen mit VORNAC v7, unserem eigenen Modell. Im unabhängigen Benchmark erzielt es die besten Ergebnisse weltweit." },
-      { title: "100&nbsp;% auditfähig",
-        text: "Jeder Test liefert einen Bericht, der als Nachweis für NIS2, DORA, KRITIS, TISAX und ISO/IEC&nbsp;27001 dient." },
-      { title: "Cloud oder On-Premises",
+      { part: 1, title: "Eigene KI",
+        text: "Die Pentests laufen mit unserer eigenen KI. Wir hosten sie selbst und kontrollieren sie und jeden ihrer Schritte." },
+      { part: 5, title: "100&nbsp;% deutsche Datensouveränität",
+        text: "Plattform und Daten liegen ausschließlich in deutschen Rechenzentren deutscher Betreiber oder, bei der Assumed Breach Simulation mit dem Field Device, im Netz des Kunden." },
+      { part: 3, title: "Cloud oder On-Premises",
         text: "VORNAC läuft in der Cloud, in deutschen Rechenzentren deutscher Betreiber, oder On-Premises im eigenen Netz." },
-      { title: "Von der Web-App bis zur Firmware",
+      { part: 4, title: "Von der Web-App bis zur Firmware",
         text: "VORNAC testet Web-Apps, APIs, Firewalls, SAP-Systeme, interne Netze, Mobile Apps, Firmware und mehr. Mit der <a href=\"" + pageUrls.abs + "\">Assumed Breach Simulation</a> beginnt der Test im internen Netz." },
-      { title: "100&nbsp;% deutsche Datensouveränität",
-        text: "Plattform und Daten liegen ausschließlich in deutschen Rechenzentren deutscher Betreiber oder, bei der Assumed Breach Simulation mit dem Field Device, im Netz des Kunden." }
+      { part: 2, title: "100&nbsp;% auditfähig",
+        text: "Jeder Test liefert einen Bericht, der als Nachweis für NIS2, DORA, KRITIS, TISAX und ISO/IEC&nbsp;27001 dient." }
     ]
   },
   en: {
     headline: "Five reasons for VORNAC.",
     items: [
-      { title: "The world's strongest cyberattack AI",
-        text: "The pentests run on VORNAC v7, our own model. In the independent benchmark it achieves the best results worldwide." },
-      { title: "100% audit-ready",
-        text: "Every test delivers a report that serves as evidence for NIS2, DORA, KRITIS, TISAX and ISO/IEC&nbsp;27001." },
-      { title: "Cloud or on-premises",
+      { part: 1, title: "Our own AI",
+        text: "The pentests run on our own AI. We host it ourselves and control it and every step it takes." },
+      { part: 5, title: "100% German data sovereignty",
+        text: "Platform and data are located exclusively in German data centres operated by German providers or, for the Assumed Breach Simulation with the Field Device, in the customer's network." },
+      { part: 3, title: "Cloud or on-premises",
         text: "VORNAC runs in the cloud, in German data centres operated by German providers, or on-premises in your own network." },
-      { title: "From web app to firmware",
+      { part: 4, title: "From web app to firmware",
         text: "VORNAC tests web apps, APIs, firewalls, SAP systems, internal networks, mobile apps, firmware and more. With the <a href=\"" + pageUrls.abs + "\">Assumed Breach Simulation</a>, the test starts inside the internal network." },
-      { title: "100% German data sovereignty",
-        text: "Platform and data are located exclusively in German data centres operated by German providers or, for the Assumed Breach Simulation with the Field Device, in the customer's network." }
+      { part: 2, title: "100% audit-ready",
+        text: "Every test delivers a report that serves as evidence for NIS2, DORA, KRITIS, TISAX and ISO/IEC&nbsp;27001." }
     ]
   }
 } %}
@@ -74,8 +83,8 @@
             {% include "partials/usp-scene.njk" %}
             <div class="usp-list">
                 {% for item in U.items %}
-                <details class="usp-item" name="usp" data-u="{{ loop.index }}"{% if loop.first %} open{% endif %}>
-                    <summary><span class="usp-num" aria-hidden="true">{{ loop.index }}</span><span class="usp-title">{{ item.title | safe }}</span></summary>
+                <details class="usp-item" name="usp" data-u="{{ item.part }}"{% if loop.first %} open{% endif %}>
+                    <summary><span class="usp-title">{{ item.title | safe }}</span></summary>
                     <div class="usp-panel"><p>{{ item.text | safe }}</p></div>
                 </details>
                 {% endfor %}

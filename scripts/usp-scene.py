@@ -7,14 +7,23 @@ Writes the Nunjucks partial src/_includes/partials/usp-scene.njk:
 
 One scene in isometry, night on ink, drawn the way the office plan of the
 ABS hero is drawn (scripts/abs-plan.py). It carries the five USPs of the
-band (partials/usp.njk); the band sets data-active on the figure (1..5)
-and the styles (partials/usp-styles.njk) light the part that belongs to it:
+band (partials/usp.njk); the band sets data-active on the figure and the
+styles (partials/usp-styles.njk) light the part that belongs to it. The
+numbers are the names of the parts, not an order: the list in usp.njk
+shows the USPs without numbers and in an order of its own.
 
-  1  own model      the platform stands on the first step of a podium
+  1  own AI         the platform lights up: a flat device of light metal
+                    with our V on its lid
   2  audit-ready    a report runs from the platform to the frameworks
   3  cloud or on-premises  the same platform a second time, in a building
-  4  what is tested eight targets in two wings, the lines reach them in turn
-  5  sovereignty    the border around the plate the platform stands on
+  4  what is tested seven targets around the plate, the lines reach them in turn
+  5  sovereignty    the plate is German ground: the flag lies on it, in
+                    shaded tones, and the border around it closes
+
+There is no podium any more and no name of a model above the platform
+(Arthur, 2026-12-25: USP 1 says "own AI", no benchmark), and the Field
+Device is not one of the targets any more: a device with our V among the
+targets was not understood.
 
 The geometry lives here, the labels in the header of the partial (de | en,
 see HEADER below). Run again after changing the geometry; never edit the SVG
@@ -44,19 +53,13 @@ def pt(p):
 
 # ------------------------------------------------------------ the V mark
 # The V of the logo with its cut (logo-vornac-white.svg, logo-vornac-black.svg),
-# drawn on the hardware of VORNAC: the platform, its second instance and the
-# Field Device. Every V has a gradient of its own under its own id.
+# drawn on the hardware of VORNAC: the platform and its second instance.
+# Every V has a gradient of its own under its own id.
 V_PATH = "M0 0h50.1l67 126L187.09 0h49L114.06 207.74z"
 V_CUT = ('x1="339.35" x2="339.35" y1="894.62" y2="1102.62" '
          'gradientTransform="matrix(.48429 -.87489 1.06616 .90262 -1217.88 -510.577)" gradientUnits="userSpaceOnUse"')
 V_PTS = [(0, 0), (50.1, 0), (117.1, 126), (187.09, 0), (236.09, 0), (114.06, 207.74)]
 KV = 0.5 / C      # a mark lying on a top face along its diagonals: squashed by 0.5 / cos 30
-# The letters ORNAC of the wordmark (logo-vornac-white.svg), for the name of the model.
-ORNAC = ("M297.22 43.48h125l-.11 121.34H297.22zm-1-43.45-44.99 43.45.17 121.34 44.82 42.92h125l44.69-42.92.18-121.34L421.22.03z"
-         "m212.99 0L670.06 0l41 42v58l-29 27-9 7h-8l55.87 73.74H669.2l-95-115.71h90v-48l-109.99-1v164.71h-45z"
-         "M754.05 0l149.99 122.03L904 0h41.1l-.06 208.03-147.99-122v121.71h-43z"
-         "m340.8 0 127.34 207.74h-166.16l23-42.74h69l-52-89-77.26 131.74h-50.73z"
-         "m178.17 0H1448l-40.99 43-135.99.48V162l4 2.82h130.99l41.99 42.92h-175.98l-44.53-42.92-.6-121.34z")
 
 
 def v_stops(colour, mid):
@@ -230,65 +233,64 @@ top = []          # tags, checks and arcs, over every solid
 ext = []          # points that have to be inside the viewBox
 
 PL = 2.9          # half side of the plate
-PZ = 0.12         # its height
+PZ = 0.16         # its height
+PS = 1.2          # half side of the platform
+DH = 0.6          # its height
 
-# ---- 5: the plate the platform stands on, with its border ----
+# ---- 5: the plate the platform stands on: German ground, with its border ----
 plate = box(-PL, PL, -PL, PL, 0, PZ, "plate")
 IN = PL - 0.22
 border = [proj(-IN, -IN, PZ), proj(IN, -IN, PZ), proj(IN, IN, PZ), proj(-IN, IN, PZ)]
-# the name of the country lies on the plate along its front left edge, right
-# of the line the report takes, and ends at the lock in the front corner
-tx, ty = proj(0.9, 2.3, PZ)
+# The flag lies on the plate inside the border, its stripes along x: black
+# at the back, gold at the front. Every stripe runs on under the next one,
+# so no seam shows between them. A shade over all three darkens the back.
+FL = IN - 0.26
+
+
+def stripe(y0, cls):
+    return poly([proj(-FL, y0, PZ), proj(FL, y0, PZ), proj(FL, FL, PZ), proj(-FL, FL, PZ)], "usp-flag usp-flag--%s on-5" % cls)
+
+
+flag_q = [proj(-FL, -FL, PZ), proj(FL, -FL, PZ), proj(FL, FL, PZ), proj(-FL, FL, PZ)]
+flag = (stripe(-FL, "k") + stripe(-FL / 3, "r") + stripe(FL / 3, "g")
+        + '<polygon class="usp-flag-shade" points="%s" fill="url(#uspFlagShade)"/>' % " ".join(pt(q) for q in flag_q))
+# the name of the country lies on the gold stripe in front of the platform,
+# right of the line the report takes
+tx, ty = proj(1.25, (PS + FL) / 2, PZ)
 lx, ly = proj(IN, IN, PZ)
+# what the platform throws on the plate: its shadow, and its light while USP 1 is open
+base = [proj(-PS, -PS, PZ), proj(PS, -PS, PZ), proj(PS, PS, PZ), proj(-PS, PS, PZ)]
+GL = PS + 0.34
+glow = [proj(-GL, -GL, PZ), proj(GL, -GL, PZ), proj(GL, GL, PZ), proj(-GL, GL, PZ)]
 plate.extra = (
-    '<polygon class="usp-plate-glow on-5" points="%s" fill="url(#uspPlate)"/>' % " ".join(pt(p) for p in border)
-    + '<path class="usp-border-rest" d="M%s Z"/>' % " L".join(pt(p) for p in border)
+    flag
+    + '<path class="usp-border-rest" d="M%s Z"/>' % " L".join(pt(q) for q in border)
     + '<path class="usp-border on-5" pathLength="1" d="M%s L%s L%s L%s Z"/>' % (pt(border[2]), pt(border[3]), pt(border[0]), pt(border[1]))
     + '<text class="usp-land on-5" text-anchor="middle" transform="matrix(%.4f,0.5,%.4f,0.5,%.1f,%.1f)">{{ P.land }}</text>' % (C, -C, tx, ty)
+    + '<g filter="url(#uspSoft)">%s</g>' % poly([(x + 5, y + 9) for x, y in base], "usp-shade")
+    + '<polygon class="usp-own on-1" filter="url(#uspSoft)" points="%s"/>' % " ".join(pt(q) for q in glow)
 )
 lock = ('<g class="usp-lock on-5" transform="translate(%.1f,%.1f)">'
         '<path class="usp-lock-bow" d="M-3.6,-9 v-3.4 a3.6,3.6 0 0 1 7.2,0 v3.4"/>'
         '<rect class="usp-lock-body" x="-5.6" y="-9" width="11.2" height="9" rx="1.4"/></g>' % (lx, ly - 2))
 
-# ---- 1: the podium, the platform on its first step ----
-STEP = 0.8
-s2 = box(-3 * STEP, -STEP, -STEP, STEP, PZ, PZ + 0.65, "step")
-s1 = box(-STEP, STEP, -STEP, STEP, PZ, PZ + 1.0, "step1", cls="on-1")
-s3 = box(STEP, 3 * STEP, -STEP, STEP, PZ, PZ + 0.42, "step")
-for b, n, size, cls in ((s2, "2", 13, ""), (s1, "1", 20, " on-1"), (s3, "3", 9, "")):
-    cx, cy = b.fl(0.5, 0.5)
-    b.extra = '<text class="usp-rank%s" font-size="%d" text-anchor="middle" transform="matrix(%.4f,0.5,0,1,%.1f,%.1f)">%s</text>' % (cls, size, C, cx, cy, n)
+# ---- 1: the platform: a flat device of light metal, our V on its lid ----
+dev = box(-PS, PS, -PS, PS, PZ, PZ + DH, "device", cls="usp-dev on-1")
+ex, ey = dev.fl(0.5, 0.5)
+dev.extra = ('<circle class="usp-led-glow" cx="%.1f" cy="%.1f" r="8" filter="url(#uspSoft)"/>' % (ex, ey)
+             + dot((ex, ey), 2.8, "usp-led usp-led--on")
+             + v_on_lid(dev, "uspV1", "#0E1116", ".2"))
+TOPZ = dev.z1
 
-PS = 0.65         # half side of the platform
-Z1 = s1.z1
-slabs = [box(-PS, PS, -PS, PS, Z1 + a, Z1 + b, "cloud") for a, b in ((0.0, 0.48), (0.6, 1.08))]
-for sl in slabs:
-    sl.extra = "".join(dot(sl.fl(0.14 + i * 0.12, 0.5), 1.3, "usp-led") for i in range(2))
-slabs[-1].extra += v_on_lid(slabs[-1], "uspV1", "#fff", ".04")
-TOPZ = slabs[-1].z1
-ext.append(proj(0, 0, TOPZ + 1.4))
-
-# the name of the model above the platform: the wordmark, then "v7"
-LOGO_H = 9.0
-ls = LOGO_H / 208.0
-mx, my = proj(0, 0, TOPZ)
-tag_w = 1448 * ls + 5 + 17
-gx0, gy0 = mx - tag_w / 2, my - PS * S - 22
-top.append('<g class="usp-model on-1 on-2 on-4 on-5">'
-           '<rect class="usp-model-bg" x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2"/>' % (gx0 - 7, gy0 - 6, tag_w + 14, LOGO_H + 12)
-           + '<g transform="translate(%.1f,%.1f) scale(%.5f)"><linearGradient id="uspV0" %s>%s</linearGradient>'
-           '<path fill="url(#uspV0)" d="%s"/><path fill="#fff" d="%s"/></g>'
-           '<text class="usp-model-v" x="%.1f" y="%.1f">v7</text></g>'
-           % (gx0, gy0, ls, V_CUT, v_stops("#fff", ".04"), V_PATH, ORNAC, gx0 + 1448 * ls + 5, gy0 + LOGO_H))
-
-# ---- 4: eight targets in two wings, open towards the viewer ----
+# ---- 4: seven targets around the back of the plate, open towards the viewer ----
 R = 5.4
+AP = 4.7          # the target at the apex, where the wings meet, stands a little closer
 LABEL_UP = 58.0   # the names of the targets above the ground, in screen units
-SLOTS = [-3.6, -1.3, 1.0, 3.3]
-# left wing from the outside in, right wing from the inside out: the order
-# the names are read in on screen
-TARGETS = [("web", "L", 3), ("api", "L", 2), ("fw", "L", 1), ("sap", "L", 0),
-           ("net", "R", 0), ("abs", "R", 1), ("mob", "R", 2), ("fwr", "R", 3)]
+# three in the left wing from the outside in, one at the apex, three in the
+# right wing from the inside out: the order the names are read in on screen.
+# The number is where the target stands along its wing.
+TARGETS = [("web", "L", 3.3), ("api", "L", 0.6), ("fw", "L", -2.1), ("sap", "M", 0.0),
+           ("net", "R", -2.1), ("mob", "R", 0.6), ("fwr", "R", 3.3)]
 
 
 def builder(wing, ca, cb, cls, style):
@@ -348,10 +350,6 @@ def make_target(kind, wing, ca, cb, cls, style):
         for b0 in (-0.55, -0.15, 0.25):
             h = B(-0.6, -0.3, b0, b0 + 0.3, 0, 0.34, "node")
             tallest = tallest or h
-    elif kind == "abs":
-        d = B(-0.42, 0.42, -0.42, 0.42, 0, 0.22, "device")
-        d.extra = dot(big(d, 0.5, 0.5), 1.6, "usp-led usp-led--on") + v_on_lid(d, "uspVfd", "#0E1116", ".2")
-        tallest = d
     elif kind == "mob":
         B(-0.24, 0.24, -0.4, 0.4, 0, 0.06, "pad")
         p = B(-0.05, 0.05, -0.3, 0.3, 0.06, 1.12, "phone")
@@ -376,11 +374,15 @@ def make_target(kind, wing, ca, cb, cls, style):
 
 tags = []
 for i, (key, wing, slot) in enumerate(TARGETS):
-    ca, cb = -R, SLOTS[slot]
-    x, y = (ca, cb) if wing == "L" else (cb, ca)
+    if wing == "M":
+        ca, cb, frame = -AP, -AP, "L"
+        x, y = ca, cb
+    else:
+        ca, cb, frame = -R, slot, wing
+        x, y = (ca, cb) if wing == "L" else (cb, ca)
     d = 0.15 + i * 0.16
     style = "--d:%.2fs" % (d + 0.45)
-    tallest = make_target(key, wing, ca, cb, "usp-t on-4", style)
+    tallest = make_target(key, frame, ca, cb, "usp-t on-4", style)
     # the line from the edge of the plate to the target
     k = PL / max(abs(x), abs(y))
     n = math.hypot(x, y)
@@ -391,8 +393,8 @@ for i, (key, wing, slot) in enumerate(TARGETS):
     floor.append('<ellipse class="usp-hit on-4" style="%s" cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f"/>' % (style, cx, cy, 0.82 * 1.2247 * S, 0.82 * 0.7071 * S))
     floor.append('<ellipse class="usp-shade" cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" filter="url(#uspSoft)"/>' % (cx + 3, cy + 5, 0.7 * 1.2247 * S, 0.7 * 0.7071 * S))
     # every name stands at one height above the ground its target stands on:
-    # neighbours in a wing are 36 units apart in height, so no name meets
-    # the next one, however tall its target is
+    # neighbours are about 40 units apart in height, so no name meets the
+    # next one, however tall its target is
     lx_, ly_ = proj(x, y, 0)
     ty_ = ly_ - LABEL_UP
     tags.append('<text class="usp-tag usp-tag--%s on-4" style="%s" x="%.1f" y="%.1f">{{ P.t_%s }}</text>' % (wing.lower(), style, lx_, ty_, key))
@@ -404,7 +406,7 @@ RX = -0.4
 FW_Y0, FW_Y1, FW_H, FW_W = 5.0, 5.14, 0.82, 1.5
 FRAMEWORKS = ["nis2", "dora", "kritis", "tisax", "iso"]
 FW_X0 = RX - (len(FRAMEWORKS) * 1.6 - 0.1) / 2
-path = [proj(RX, STEP, PZ), proj(RX, PL, PZ), proj(RX, PL, 0), proj(RX, FW_Y0 - 0.35, 0)]
+path = [proj(RX, PS, PZ), proj(RX, PL, PZ), proj(RX, PL, 0), proj(RX, FW_Y0 - 0.35, 0)]
 plate.after = ('<path class="usp-report-rest" d="M%s"/>' % " L".join(pt(p) for p in path)
                + '<path class="usp-report-glow on-2" pathLength="1" d="M%s"/>' % " L".join(pt(p) for p in path)
                + '<path class="usp-report on-2" pathLength="1" d="M%s"/>' % " L".join(pt(p) for p in path)
@@ -426,27 +428,24 @@ BX0, BX1, BY0, BY1 = 4.3, 6.1, 0.9, 2.7
 box(BX0, BX1, BY0, BY1, 0, 0.1, "plate2", cls="usp-prem on-3")
 box(BX0, BX0 + 0.12, BY0, BY1, 0.1, 0.78, "wall", cls="usp-prem on-3")
 box(BX0 + 0.12, BX1, BY0, BY0 + 0.12, 0.1, 0.78, "wall", cls="usp-prem on-3")
-MS = 0.42
+MS = 0.5
 MX, MY = (BX0 + BX1) / 2 + 0.08, (BY0 + BY1) / 2 + 0.08
-mini = [box(MX - MS, MX + MS, MY - MS, MY + MS, 0.1 + a, 0.1 + b, "cloud2", cls="usp-mini on-3") for a, b in ((0.0, 0.3), (0.38, 0.68))]
-for sl in mini:
-    sl.extra = dot(sl.fl(0.2, 0.5), 1.1, "usp-led")
-mini[-1].extra += v_on_lid(mini[-1], "uspV2", "#fff", ".04")
+mini = box(MX - MS, MX + MS, MY - MS, MY + MS, 0.1, 0.1 + DH * MS / PS, "device", cls="usp-mini on-3")
+mini.extra = dot(mini.fl(0.5, 0.5), 1.4, "usp-led usp-led--on") + v_on_lid(mini, "uspV2", "#0E1116", ".2")
 cx, cy = proj((BX0 + BX1) / 2, (BY0 + BY1) / 2, 0)
 floor.append('<ellipse class="usp-shade" cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" filter="url(#uspSoft)"/>' % (cx + 4, cy + 8, 1.15 * 1.2247 * S, 1.15 * 0.7071 * S))
 
 # the arc from the platform to its second instance
-P0, P2 = (PS, 0.2, TOPZ - 0.3), (MX, MY, mini[-1].z1 + 0.05)
-P1 = ((P0[0] + P2[0]) / 2, (P0[1] + P2[1]) / 2, 3.6)
+P0, P2 = (PS, 0.2, TOPZ - 0.12), (MX, MY, mini.z1 + 0.05)
+P1 = ((P0[0] + P2[0]) / 2, (P0[1] + P2[1]) / 2, 3.0)
 arc = []
 for i in range(25):
     t = i / 24
     arc.append(proj(*[(1 - t) ** 2 * P0[k] + 2 * (1 - t) * t * P1[k] + t * t * P2[k] for k in range(3)]))
 top.append('<path class="usp-arc on-3" pathLength="1" d="M%s"/>' % " L".join(pt(p) for p in arc))
-ox, oy = proj(MX, MY, 0.78)
 ox, oy = proj(BX1, BY0, 0.45)
 top.append('<text class="usp-site on-3" style="--d:.55s" x="%.1f" y="%.1f" text-anchor="start">{{ P.onprem }}</text>' % (ox + 10, oy))
-kx, ky = proj(PS, -PS, TOPZ - 0.3)
+kx, ky = proj(PS, -PS, TOPZ - 0.1)
 top.append('<text class="usp-site on-3" x="%.1f" y="%.1f" text-anchor="start">{{ P.cloud }}</text>' % (kx + 12, ky))
 ext.append((ox + 84, oy))
 
@@ -487,10 +486,10 @@ defs = """<defs>
       <filter id="uspBlur" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="10"/></filter>
       <filter id="uspSoft" x="-50%%" y="-50%%" width="200%%" height="200%%"><feGaussianBlur stdDeviation="3.4"/></filter>
       <radialGradient id="uspHalo" cx="50%%" cy="50%%" r="50%%"><stop offset="0" stop-color="#ffa317" stop-opacity=".3"/><stop offset=".5" stop-color="#ffa317" stop-opacity=".1"/><stop offset="1" stop-color="#ffa317" stop-opacity="0"/></radialGradient>
-      <radialGradient id="uspPlate" cx="50%%" cy="50%%" r="70%%"><stop offset="0" stop-color="#ffa317" stop-opacity=".02"/><stop offset=".7" stop-color="#ffa317" stop-opacity=".1"/><stop offset="1" stop-color="#ffa317" stop-opacity=".22"/></radialGradient>
+      <linearGradient id="uspFlagShade" gradientUnits="userSpaceOnUse" x1="0" y1="%.1f" x2="0" y2="%.1f"><stop offset="0" stop-color="#05070a" stop-opacity=".62"/><stop offset=".55" stop-color="#05070a" stop-opacity=".12"/><stop offset="1" stop-color="#05070a" stop-opacity="0"/></linearGradient>
       <radialGradient id="uspFadeG" cx="50%%" cy="50%%" r="50%%"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <mask id="uspFade" maskUnits="userSpaceOnUse" x="%.0f" y="%.0f" width="%.0f" height="%.0f"><ellipse cx="0" cy="0" rx="%.0f" ry="%.0f" fill="url(#uspFadeG)"/></mask>
-    </defs>""" % (minx, miny, W, Hh, W * 0.56, Hh * 0.62)
+    </defs>""" % (flag_q[0][1], flag_q[2][1], minx, miny, W, Hh, W * 0.56, Hh * 0.62)
 
 svg = ('<svg class="usp-scene-svg" viewBox="%.0f %.0f %.0f %.0f" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">\n    %s\n    %s\n  </svg>'
        % (minx, miny, W, Hh, defs, "\n    ".join(parts)))
@@ -502,32 +501,32 @@ HEADER = r"""{# USP scene: the five USPs of the band on the homepage in one draw
    or the labels in that script, not here. Labels in both languages are in
    the SCENE dictionary below (and in the script's HEADER).
 
-   Used by partials/usp.njk. The band sets data-active on the figure (1..5,
-   the USP that is open); partials/usp-styles.njk lights what belongs to it:
-   the podium under the platform (1), the report on its way to the
-   frameworks (2), the second instance of the platform in a building (3),
-   the lines to the eight targets (4), the border around the plate (5).
-   Without JavaScript the figure keeps data-active="1". The drawing itself
-   is not pressed: the list beside it is the only control (Arthur,
-   2026-12-25).
+   Used by partials/usp.njk. The band sets data-active on the figure (the
+   part that belongs to the USP that is open; the numbers name the parts,
+   they are not an order); partials/usp-styles.njk lights it: the platform
+   (1), the report on its way to the frameworks (2), the second instance of
+   the platform in a building (3), the lines to the seven targets (4), the
+   flag on the plate and the border around it (5). Without JavaScript the
+   figure keeps data-active="1". The drawing itself is not pressed: the
+   list beside it is the only control (Arthur, 2026-12-25).
 
-   The platform, its second instance and the Field Device carry the V of
-   the logo with its cut; the name of the model is the wordmark, not text.
-   The SVG is aria-hidden: the figure carries the accessible description,
-   and every statement is text in the list next to it. #}
+   The platform and its second instance are flat devices of light metal
+   and carry the V of the logo with its cut on the lid. The SVG is
+   aria-hidden: the figure carries the accessible description, and every
+   statement is text in the list next to it. #}
 {% set SCENE = {
   de: {
-    figure: "Die fünf Stärken von VORNAC in einer Zeichnung: die Plattform mit dem eigenen Modell in der Mitte, um sie herum die Ziele der Tests, die Regelwerke und der Betrieb in der Cloud oder im eigenen Netz.",
+    figure: "Die fünf Stärken von VORNAC in einer Zeichnung: die Plattform mit der eigenen KI in der Mitte auf deutschem Boden, um sie herum die Ziele der Tests, die Regelwerke und der Betrieb in der Cloud oder im eigenen Netz.",
     land: "Deutschland", cloud: "Cloud", onprem: "On-Premises",
     t_web: "Web-Apps", t_api: "APIs", t_fw: "Firewalls", t_sap: "SAP-Systeme",
-    t_net: "Interne Netze", t_abs: "Assumed Breach", t_mob: "Mobile Apps", t_fwr: "Firmware",
+    t_net: "Interne Netze", t_mob: "Mobile Apps", t_fwr: "Firmware",
     f_nis2: "NIS2", f_dora: "DORA", f_kritis: "KRITIS", f_tisax: "TISAX", f_iso: "ISO 27001"
   },
   en: {
-    figure: "The five strengths of VORNAC in one drawing: the platform with its own model in the middle, around it the targets of the tests, the frameworks and operation in the cloud or in the customer's own network.",
+    figure: "The five strengths of VORNAC in one drawing: the platform with its own AI in the middle on German ground, around it the targets of the tests, the frameworks and operation in the cloud or in the customer's own network.",
     land: "Germany", cloud: "Cloud", onprem: "On-premises",
     t_web: "Web apps", t_api: "APIs", t_fw: "Firewalls", t_sap: "SAP systems",
-    t_net: "Internal networks", t_abs: "Assumed Breach", t_mob: "Mobile apps", t_fwr: "Firmware",
+    t_net: "Internal networks", t_mob: "Mobile apps", t_fwr: "Firmware",
     f_nis2: "NIS2", f_dora: "DORA", f_kritis: "KRITIS", f_tisax: "TISAX", f_iso: "ISO 27001"
   }
 } %}
