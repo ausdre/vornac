@@ -16,6 +16,7 @@ module.exports = {
       ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
       abs: "Assumed Breach",
+      v7: "VORNAC v7",
       industries: "Industries",
       customers: "Customers",
       research: "Research",
@@ -60,7 +61,8 @@ module.exports = {
       { key: "ot-pentesting",     label: "OT Pentesting" },
       { key: "ctem",              label: "Exposure Management" },
       { key: "vendor-assessment", label: "Vendor Assessment" },
-      { key: "abs",               label: "Assumed Breach" }
+      { key: "abs",               label: "Assumed Breach" },
+      { key: "vornac-v7",         label: "VORNAC v7" }
     ],
     navOverview: "All industries",
     navResearchHome: "Research index",
@@ -134,6 +136,7 @@ module.exports = {
       ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
       abs: "Assumed Breach",
+      v7: "VORNAC v7",
       industries: "Industrien",
       customers: "Kunden",
       research: "Research",
@@ -169,7 +172,8 @@ module.exports = {
       { key: "ot-pentesting",     label: "OT Pentesting" },
       { key: "ctem",              label: "Exposure Management" },
       { key: "vendor-assessment", label: "Vendor Assessment" },
-      { key: "abs",               label: "Assumed Breach" }
+      { key: "abs",               label: "Assumed Breach" },
+      { key: "vornac-v7",         label: "VORNAC v7" }
     ],
     navOverview: "Alle Industrien",
     navResearchHome: "Research-Übersicht",

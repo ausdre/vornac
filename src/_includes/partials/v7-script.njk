@@ -1,0 +1,93 @@
+{# VORNAC v7 page: ties the list of models to the drawing in the hero.
+
+   Each model is a <details name="v7-model" data-m="v|g|o|a">; the stage
+   around the drawing (partials/v7-range.njk) and the list carries the key
+   of the open model in data-active, and vornac-v7.css lights the slabs,
+   the lines and the readout from it. Without JavaScript the browser opens
+   and closes the models itself (the name attribute keeps one open) and the
+   stage keeps data-active="v": the range as VORNAC v7 leaves it, with all
+   four names.
+
+   With JavaScript:
+     - the range starts dark and floods when it comes into view; the
+       figures of the readout count up while it does
+     - opening a model closes the others and shows its reach
+   The partial is included directly after the stage, inside the hero, so
+   the script runs before the first paint and the range does not flash.
+   With reduced motion nothing counts and the range stands lit from the
+   start. No dependencies. #}
+<script>
+(function () {
+    'use strict';
+
+    var stage = document.querySelector('[data-v7-stage]');
+    if (!stage || stage.hasAttribute('data-v7-ready')) return;
+    var models = Array.prototype.slice.call(stage.querySelectorAll('.v7-model'));
+    if (!models.length || !('open' in models[0])) return;
+    stage.setAttribute('data-v7-ready', '');
+
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var running = [];
+
+    function count(key, ms) {
+        running.forEach(function (stop) { stop(); });
+        running = [];
+        var item = stage.querySelector('.v7-readout-item[data-m="' + key + '"]');
+        if (!item) return;
+        Array.prototype.forEach.call(item.querySelectorAll('[data-v7-to]'), function (el) {
+            var to = parseInt(el.getAttribute('data-v7-to'), 10);
+            if (reduce || !window.requestAnimationFrame || !(to > 0)) { el.textContent = String(to); return; }
+            var t0 = null;
+            var raf = 0;
+            function frame(now) {
+                if (t0 === null) t0 = now;
+                var k = Math.min(1, (now - t0) / ms);
+                var eased = 1 - Math.pow(1 - k, 3);
+                el.textContent = String(Math.round(to * eased));
+                if (k < 1) raf = window.requestAnimationFrame(frame);
+            }
+            el.textContent = '0';
+            raf = window.requestAnimationFrame(frame);
+            running.push(function () { window.cancelAnimationFrame(raf); el.textContent = String(to); });
+        });
+    }
+
+    function show(key, ms) {
+        if (!key) return;
+        stage.setAttribute('data-active', key);
+        count(key, ms);
+    }
+
+    var visible = false;
+    var pending = null;
+
+    models.forEach(function (model) {
+        model.addEventListener('toggle', function () {
+            if (!model.open) return;
+            models.forEach(function (other) {
+                if (other !== model && other.open) other.open = false;
+            });
+            var key = model.getAttribute('data-m');
+            if (!visible) { pending = key; return; }
+            if (stage.getAttribute('data-active') !== key) show(key, 900);
+        });
+    });
+
+    var first = stage.querySelector('.v7-model[open]');
+    pending = first ? first.getAttribute('data-m') : 'v';
+
+    var range = stage.querySelector('.v7r');
+    if (!reduce && range && 'IntersectionObserver' in window) {
+        stage.setAttribute('data-active', '');
+        var io = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            io.disconnect();
+            visible = true;
+            show(pending, 1700);
+        }, { threshold: 0.25 });
+        io.observe(range);
+    } else {
+        visible = true;
+    }
+})();
+</script>

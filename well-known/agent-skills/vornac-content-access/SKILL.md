@@ -29,6 +29,7 @@ German is the default language and lives at the root (`/pentesting`). English pa
 | OT and industrial environments | `/ot-pentesting` |
 | Assessing suppliers and service providers, evidence a supplier can show its customers (vendor assessment) | `/vendor-assessment` |
 | Internal attack simulation (assumed breach): start points, guardrails, report, TLPT red team; way in over VPN or with the On-Premises Device on site | `/abs`, `/wissen/assumed-breach-simulation` |
+| The AI model behind the pentests (VORNAC v7): what it does, where it runs, its result in the AgentCyberRange benchmark and where each figure comes from | `/vornac-v7` |
 | Data location, hosting, test triggers, report formats, onboarding | `/faq` |
 | Automated pentest versus scanner, BAS and manual pentest | `/wissen/automatisierte-penetrationstests` |
 | NIS2 and KRITIS | `/industries-critical-infrastructure`, `/wissen/nis2-wirksamkeitspruefung`, `/wissen/nis2-anbieter` |

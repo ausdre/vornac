@@ -44,6 +44,8 @@ const STATIC_PAGES = [
   { key: "vendor-assessment",                  en: `${EN}/vendor-assessment`,                  de: "/vendor-assessment" },
   // ABS (Assumed Breach Simulation): internal attack simulation over VPN or with the On-Premises Device on site.
   { key: "abs",                                en: `${EN}/abs`,                                de: "/abs" },
+  // VORNAC v7: the AI model behind the pentests, with its result in the AgentCyberRange benchmark.
+  { key: "vornac-v7",                          en: `${EN}/vornac-v7`,                          de: "/vornac-v7" },
   // Wissen (German first; `en: null` until the English version exists).
   { key: "wissen",                             en: null,                                       de: "/wissen" },
   { key: "wissen-nis2-wirksamkeitspruefung",   en: null,                                       de: "/wissen/nis2-wirksamkeitspruefung" },

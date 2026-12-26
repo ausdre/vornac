@@ -276,6 +276,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("press.css");
   eleventyConfig.addPassthroughCopy("vendor-assessment.css");
   eleventyConfig.addPassthroughCopy("abs.css");
+  eleventyConfig.addPassthroughCopy("vornac-v7.css");
   // The campaign stylesheet is only shipped while the campaign pages are
   // online (registry entry without `offline: true`).
   if (!PAGES.some((p) => p.key === "gewinnspiel-2026" && p.offline)) {
@@ -303,6 +304,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addWatchTarget("./wissen.css");
   eleventyConfig.addWatchTarget("./vendor-assessment.css");
   eleventyConfig.addWatchTarget("./abs.css");
+  eleventyConfig.addWatchTarget("./vornac-v7.css");
   eleventyConfig.addWatchTarget("./press.css");
   eleventyConfig.addWatchTarget("./500-pentests.css");
 

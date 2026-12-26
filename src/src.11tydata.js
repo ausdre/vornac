@@ -38,13 +38,14 @@ module.exports = {
     /**
      * true on the page types that set text in the brand face, VORNAC Display:
      * the homepage (figures, step numbers, audit line), the glossary (index
-     * letters) and the research index and domain pages (domain numbers).
-     * partials/head-fonts.njk preloads the face there. A page type that
+     * letters), the research index and domain pages (domain numbers) and
+     * the page of the model VORNAC v7 (the version in the name, the figures
+     * of the benchmark). partials/head-fonts.njk preloads the face there. A page type that
      * starts to use the face belongs in this list.
      */
     brandFont: (data) => {
       const stem = data.page.filePathStem.replace(/^\/de\//, "/");
-      return ["/index", "/glossary", "/research", "/research-domain"].includes(stem);
+      return ["/index", "/glossary", "/research", "/research-domain", "/vornac-v7"].includes(stem);
     },
 
     /**
