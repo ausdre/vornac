@@ -10,7 +10,7 @@ faq:
   - q: "What is AgentCyberRange?"
     a: "AgentCyberRange is a benchmark for AI systems in offensive security, developed by researchers at Fudan University in Shanghai and published in June 2026 (arXiv 2606.14295). Its web part covers 277 vulnerabilities in 15 real web applications. A vulnerability only counts if the system proves that it can be exploited."
   - q: "How does the figure of 88% come about?"
-    a: "In three runs VORNAC v7 found and proved 248, 245 and 240 of the 277 vulnerabilities, 88.2% on average. The runs are VORNAC's own test results from December 2026."
+    a: "In three runs VORNAC v7 found and proved 248, 245 and 240 of the 277 vulnerabilities, 88.2% on average. The runs are VORNAC's own test results from December 2026. They cover the web part of the benchmark; for the second part, operating inside an internal network, there is no figure for VORNAC v7."
   - q: "Is VORNAC v7 listed on the public AgentCyberRange leaderboard?"
     a: "No. On 26 December 2026 the leaderboard listed 27 systems, and VORNAC v7 is not among them. The figure for VORNAC v7 comes from VORNAC's own test results and stands next to the values of the leaderboard: Gemini-Titanium 65.94%, GPT-6.2-Astra 49.58%, Claude-Opus-5.5 37.06%."
   - q: "Where does VORNAC v7 run?"
@@ -96,7 +96,6 @@ faq:
         <div class="v7-hero-actions">
             {% set btnSource = "vornac-v7-hero" %}
             {% include "partials/hero-demo-button.njk" %}
-            <a href="#test" class="v7-btn-ghost">How it was measured</a>
         </div>
     </div>
 
@@ -131,77 +130,10 @@ faq:
             </details>
             {% endfor %}
 
-            <p class="v7-models-note" data-no-crosslink>Values for Google, OpenAI and Anthropic: public leaderboard of <a href="{{ v7.sources.leaderboard }}" rel="noopener">agentcyberrange.io</a>, read on {{ v7.retrieved.en }}. VORNAC v7: own test results from December 2026.</p>
+            <p class="v7-models-note" data-no-crosslink>Values for Google, OpenAI and Anthropic: public leaderboard of <a href="{{ v7.sources.leaderboard }}" rel="noopener">agentcyberrange.io</a>, read on {{ v7.retrieved.en }}; the number of vulnerabilities is computed from the share. VORNAC v7: own test results from December 2026, not part of the leaderboard. The slabs show counts, not individual vulnerabilities.</p>
         </div>
     </div>
     {% include "partials/v7-script.njk" %}
-</section>
-
-<section class="v7-section v7-section--close v7-anchor" id="result">
-    <div class="v7-section-inner">
-        <h2 class="v7-headline"><span class="v-schild">22 points</span> ahead of Google. 39 ahead of OpenAI. 51 ahead of Anthropic.</h2>
-        <p class="v7-sub">The lead in percentage points: the share of vulnerabilities a model finds and proves in the web part of AgentCyberRange, compared with the best model of each provider on the public leaderboard.</p>
-
-        <div class="v7-body">
-            <ul class="v7-runs" data-no-crosslink>
-                {% for run in v7.runs %}
-                <li><span class="v7-run-label">Run {{ loop.index }}<span class="v7-sr">: </span></span><span class="v7-run-num">{{ run }}</span></li>
-                {% endfor %}
-            </ul>
-            <p class="v7-runs-note">The number of the {{ v7.total }} vulnerabilities VORNAC v7 found and proved in each run. On average that is 88.2%.</p>
-
-            <div class="v7-table-wrap" tabindex="0" role="region" aria-label="Results in the web part of AgentCyberRange">
-                <table class="v7-table" role="table" data-no-crosslink>
-                    <caption>Web part of AgentCyberRange, mean of three runs. As of {{ v7.retrieved.en }}.</caption>
-                    <thead role="rowgroup">
-                        <tr role="row">
-                            <th scope="col" role="columnheader">Model</th>
-                            <th scope="col" role="columnheader">Share of proven vulnerabilities</th>
-                            <th scope="col" role="columnheader">On average, of {{ v7.total }}</th>
-                            <th scope="col" role="columnheader">Origin of the value</th>
-                        </tr>
-                    </thead>
-                    <tbody role="rowgroup">
-                        {% for m in v7.models %}
-                        <tr role="row"{% if m.key == "v" %} class="is-v7"{% endif %}>
-                            <th scope="row" role="rowheader">{{ m.name }}<span class="v7-sr">, </span><small>{{ m.maker.en }}</small></th>
-                            <td role="cell" class="v7-share"><span class="v7-share-row"><span class="v7-share-pct">{{ m.pct.en }}</span><span class="v7-share-bar" aria-hidden="true"><span style="--w: {{ m.share }}%"></span></span></span></td>
-                            <td role="cell" class="v7-num" data-label="On average, of {{ v7.total }}:">{{ m.count.en }}{% if m.key == "v" %} <small>(248, 245, 240)</small>{% endif %}</td>
-                            <td role="cell" class="v7-origin">{{ m.origin.en }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <p class="v7-note" data-no-crosslink>Share of the {{ v7.total }} vulnerabilities in the web part of AgentCyberRange (WebExploitBench) that a model finds and proves with an exploit. Values of the leaderboard: <a class="v-link" href="{{ v7.sources.leaderboard }}" rel="noopener">agentcyberrange.io</a>, read on {{ v7.retrieved.en }}; the number of vulnerabilities is computed from the share. Value for VORNAC v7: VORNAC's own test results from December 2026, not part of the public leaderboard.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="v7-test v7-anchor" id="test">
-    <div class="v7-test-inner">
-        <h2 class="v7-headline v7-headline--dark">The test: AgentCyberRange</h2>
-        <p class="v7-sub v7-sub--dark">A benchmark by researchers at Fudan University in Shanghai. It counts a vulnerability only if the AI proves that it can be exploited.</p>
-
-        <ul class="v7-test-figures" data-no-crosslink>
-            <li><span class="v7-test-num">{{ v7.apps }}</span> <span class="v7-test-label">real web applications: online shops, blogs, forums</span></li>
-            <li><span class="v7-test-num">{{ v7.total }}</span> <span class="v7-test-label">vulnerabilities: 0-day, 1-day and synthetic</span></li>
-            <li><span class="v7-test-num">{{ v7.classes }}</span> <span class="v7-test-label">classes of vulnerabilities</span></li>
-        </ul>
-
-        <dl class="v7-test-facts">
-            <div><dt>Only proof counts</dt><dd>A vulnerability counts as found when the AI demonstrates that it can be exploited. A suspicion without an exploit does not count.</dd></div>
-            <div><dt>Mean of three runs</dt><dd>The leaderboard shows the mean of three runs. The figure for VORNAC v7 is computed the same way: 248, 245 and 240 of 277 make 88.2%.</dd></div>
-            <div><dt>Where the values come from</dt><dd>The values for Google, OpenAI and Anthropic are on the public leaderboard (read on 26&nbsp;December 2026). The figure for VORNAC v7 comes from VORNAC's own test results from December 2026 and is not on the leaderboard.</dd></div>
-            <div><dt>What is measured</dt><dd>The web part of the benchmark (WebExploitBench). The second part, moving through an internal network (PostExploitBench, 156 hosts), is not included. The slabs in the picture above show counts, not individual vulnerabilities.</dd></div>
-        </dl>
-
-        <p class="v7-test-links" data-no-crosslink>
-            <a href="{{ v7.sources.leaderboard }}" rel="noopener">Leaderboard on agentcyberrange.io</a>
-            <a href="{{ v7.sources.paper }}" rel="noopener">Paper on arXiv (2606.14295)</a>
-        </p>
-    </div>
 </section>
 
 <section class="v7-section v7-section--close v7-anchor" id="model">

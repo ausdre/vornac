@@ -9,8 +9,6 @@
 /*   - the hero is night: ink ground, the       */
 /*     benchmark drawn as a range of 277 slabs, */
 /*     the four models beside it (dark list)    */
-/*   - the three runs as figures in the brand   */
-/*     face, the result table with bars         */
 /*   - the quote as a dark band                 */
 /* The drawing's own styles follow under        */
 /* "Range". The drawing is generated:           */
@@ -19,7 +17,7 @@
 
 .v7-anchor { scroll-margin-top: 96px; }
 
-:is(.v7-hero, .v7-section, .v7-test, .v7-quote, .v7-cta) :is(p, li, dd) { text-wrap: pretty; }
+:is(.v7-hero, .v7-section, .v7-quote, .v7-cta) :is(p, li, dd) { text-wrap: pretty; }
 .v7-nobr { white-space: nowrap; }
 
 .v7-sr {
@@ -105,17 +103,6 @@
     flex-wrap: wrap;
     justify-content: center;
 }
-.v7-btn-ghost {
-    color: #fff;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 6px 0;
-    border-bottom: 2px solid #fff;
-    transition: opacity 0.15s;
-    letter-spacing: -0.005em;
-}
-.v7-btn-ghost:hover { opacity: 0.65; }
 
 /* ---- Stage: the range and the four models ---- */
 .v7-stage {
@@ -291,7 +278,6 @@
 /* Glossary cross-links on dark surfaces of this page: the global a.x-term is
    #000 (input.css) and would vanish. Same treatment as abs.css. */
 .v7-hero a.x-term,
-.v7-test a.x-term,
 .v7-quote a.x-term,
 .v7-cta a.x-term {
     color: inherit;
@@ -302,8 +288,6 @@
 }
 .v7-hero a.x-term:hover,
 .v7-hero a.x-term:focus-visible,
-.v7-test a.x-term:hover,
-.v7-test a.x-term:focus-visible,
 .v7-quote a.x-term:hover,
 .v7-quote a.x-term:focus-visible,
 .v7-cta a.x-term:hover,
@@ -533,7 +517,6 @@
     text-align: center;
     text-wrap: balance;
 }
-.v7-headline--dark { color: #fff; }
 .v7-sub {
     font-size: 17px;
     line-height: 1.55;
@@ -544,109 +527,8 @@
     text-align: center;
     text-wrap: balance;
 }
-.v7-sub--dark { color: rgba(255, 255, 255, 0.72); }
 .v7-body { margin-top: 64px; }
 .v7-body--narrow { max-width: 820px; margin-left: auto; margin-right: auto; }
-
-/* ---- The three runs: figures in the brand face ---- */
-.v7-runs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-align: center;
-}
-/* The label comes first in the markup ("Lauf 1: 248"), the figure stands on top */
-.v7-runs li { display: flex; flex-direction: column-reverse; align-items: center; }
-.v7-runs-note {
-    margin: 30px auto 76px;
-    max-width: 620px;
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.55;
-    color: var(--v-ink-2);
-    text-align: center;
-    text-wrap: balance;
-}
-.v7-run-num {
-    display: block;
-    font-family: var(--v-wordmark);
-    font-weight: 400;
-    font-size: clamp(54px, 7.4vw, 112px);
-    line-height: 0.9;
-    letter-spacing: 0;
-    color: var(--v-ink);
-}
-.v7-run-label {
-    display: block;
-    margin-top: 16px;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--v-ink);
-}
-
-/* ---- Result table with bars ---- */
-.v7-table-wrap { overflow-x: auto; }
-.v7-table-wrap:focus-visible { outline: 2px solid var(--v-amber); outline-offset: 4px; }
-.v7-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-    line-height: 1.5;
-}
-.v7-table caption {
-    caption-side: bottom;
-    text-align: left;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--v-ink-2);
-    padding-top: 14px;
-}
-.v7-note {
-    margin: 10px 0 0;
-    max-width: 900px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--v-ink-2);
-}
-.v7-table th,
-.v7-table td {
-    text-align: left;
-    vertical-align: top;
-    padding: 18px 22px 18px 0;
-    border-bottom: 1px solid var(--v-line);
-    color: var(--v-ink-2);
-}
-.v7-table thead th {
-    font-size: 14px;
-    font-weight: 600;
-    padding-top: 0;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--v-rule);
-}
-.v7-table th[scope="row"] { color: var(--v-ink); font-weight: 700; font-size: 16.5px; white-space: nowrap; }
-.v7-table th[scope="row"] small { display: block; font-size: 13.5px; font-weight: 500; color: var(--v-ink-2); white-space: normal; }
-.v7-table td.v7-num { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.v7-table td.v7-num small { font-size: 13px; }
-.v7-table td.v7-share { width: 40%; min-width: 240px; }
-.v7-share-row { display: flex; align-items: center; gap: 14px; }
-.v7-share-pct {
-    flex: 0 0 auto;
-    min-width: 4.6em;
-    font-family: var(--v-display);
-    font-weight: 900;
-    font-size: 26px;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--v-ink);
-    font-variant-numeric: tabular-nums;
-}
-.v7-share-bar { flex: 1 1 auto; height: 14px; background: var(--v-line-soft); }
-.v7-share-bar > span { display: block; height: 100%; width: var(--w); background: var(--v-ink); }
-.v7-table tr.is-v7 .v7-share-bar > span { background: var(--v-amber); }
 
 /* ---- What makes the model: six points, no frames ---- */
 .v7-traits {
@@ -713,88 +595,6 @@
     gap: 18px 44px;
 }
 .v7-use-links a { font-size: 17px; font-weight: 700; }
-
-/* ============================================ */
-/* The test (dark band)                         */
-/* ============================================ */
-
-.v7-test {
-    background: var(--v-bg-dark);
-    font-family: var(--v-sans);
-    position: relative;
-    z-index: 1;
-}
-.v7-test-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 110px 40px;
-}
-.v7-test-figures {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    margin: 64px 0 0;
-    padding: 0;
-    list-style: none;
-    text-align: center;
-}
-.v7-test-num {
-    display: block;
-    font-family: var(--v-wordmark);
-    font-weight: 400;
-    font-size: clamp(54px, 7.4vw, 112px);
-    line-height: 0.9;
-    letter-spacing: 0;
-    color: var(--v-amber);
-}
-.v7-test-label {
-    display: block;
-    margin: 18px auto 0;
-    max-width: 22ch;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.4;
-    color: rgba(255, 255, 255, 0.78);
-}
-.v7-test-facts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 44px 72px;
-    max-width: 980px;
-    margin: 80px auto 0;
-}
-.v7-test-facts dt {
-    font-family: var(--v-display);
-    font-size: 26px;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    font-weight: 900;
-    color: #fff;
-    margin: 0 0 10px;
-}
-.v7-test-facts dd {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.74);
-}
-.v7-test-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px 40px;
-    margin: 64px 0 0;
-}
-.v7-test-links a {
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-color: var(--v-amber);
-    text-underline-offset: 5px;
-    text-decoration-thickness: 2px;
-}
-.v7-test-links a:hover { color: var(--v-amber); }
 
 /* ============================================ */
 /* Quote (dark band)                            */
@@ -913,46 +713,10 @@
     .v7-headline { font-size: clamp(25px, 7vw, 34px); }
     .v7-sub { font-size: 15px; }
     .v7-body { margin-top: 44px; }
-    .v7-runs { gap: 10px; }
-    .v7-run-num { font-size: clamp(26px, 8.6vw, 54px); }
-    .v7-run-label { font-size: 14px; margin-top: 10px; }
-    .v7-runs-note { margin: 22px auto 52px; font-size: 15px; }
-    /* The table stacks: one block per model, the head row leaves the picture */
-    .v7-table,
-    .v7-table tbody,
-    .v7-table tr,
-    .v7-table th,
-    .v7-table td { display: block; }
-    .v7-table thead {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-    }
-    .v7-table { display: flex; flex-direction: column; }
-    .v7-table caption { display: block; order: 2; padding-top: 14px; }
-    .v7-table tbody tr { padding: 22px 0; border-bottom: 1px solid var(--v-line); }
-    .v7-table tbody tr:first-child { padding-top: 0; }
-    .v7-table tbody th,
-    .v7-table tbody td { padding: 0; border: 0; }
-    .v7-table th[scope="row"] { font-size: 18px; white-space: normal; }
-    .v7-table td.v7-share { width: auto; min-width: 0; margin: 14px 0 12px; }
-    .v7-share-pct { font-size: 30px; min-width: 4.2em; }
-    .v7-table td.v7-num { white-space: normal; }
-    .v7-table td.v7-num::before { content: attr(data-label) " "; }
-    .v7-table td.v7-origin { margin-top: 2px; }
     .v7-traits { grid-template-columns: 1fr; gap: 34px; }
     .v7-use-targets { gap: 10px 24px; margin-bottom: 40px; }
     .v7-use-links { flex-direction: column; align-items: center; }
     .v7-traits dt { font-size: 24px; }
-    .v7-test-inner { padding: 72px 24px; }
-    .v7-test-figures { margin-top: 44px; gap: 12px; }
-    .v7-test-num { font-size: clamp(34px, 11.5vw, 54px); }
-    .v7-test-label { font-size: 14px; margin-top: 12px; }
-    .v7-test-facts { grid-template-columns: 1fr; gap: 32px; margin-top: 56px; }
-    .v7-test-facts dt { font-size: 23px; }
-    .v7-test-links { margin-top: 48px; }
     .v7-quote-inner { padding: 80px 24px; }
     .v7-quote-by { margin-top: 28px; font-size: 15px; }
     .v7-cta-inner { padding: 60px 24px; }
