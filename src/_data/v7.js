@@ -48,8 +48,8 @@ module.exports = {
       slabs: 244,
       share: 88.2,
       panel: {
-        de: "Im Schnitt <strong>244 von 277</strong> Schwachstellen gefunden und mit einem Exploit belegt. Die drei Läufe: 248, 245 und 240. Eigene Testergebnisse von VORNAC vom Dezember 2026.",
-        en: "On average <strong>244 of 277</strong> vulnerabilities found and proven with an exploit. The three runs: 248, 245 and 240. VORNAC's own test results from December 2026."
+        de: "Im Schnitt <strong>244 von 277</strong> Schwachstellen gefunden und mit einem Exploit belegt. Eigene Testergebnisse von VORNAC vom Dezember 2026.",
+        en: "On average <strong>244 of 277</strong> vulnerabilities found and proven with an exploit. VORNAC's own test results from December 2026."
       }
     },
     {
