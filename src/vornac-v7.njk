@@ -137,6 +137,15 @@ faq:
     {% include "partials/v7-script.njk" %}
 </section>
 
+<section class="v7-quote">
+    <div class="v7-quote-inner" data-no-crosslink>
+        <blockquote>
+            <p>“Until now, the assumption was that only the big AI labs in the US had offensive AI capabilities at this level. <span class="v7-quote-end"><em class="v-schild"><span>We are showing that we</span> <span>compete at the very top.</span></em>”</span></p>
+        </blockquote>
+        <p class="v7-quote-by"><strong>Arthur Raess</strong>, Co-founder and Managing Director, VORNAC GmbH (translated from German)</p>
+    </div>
+</section>
+
 {# How VORNAC v7 works (since 2026-12-27): the notes are in the German
    file. The agents carry no names; the drawing is generated
    (scripts/v7-system.py). #}
@@ -151,31 +160,31 @@ faq:
             </div>
             <div class="v7-steps" data-no-crosslink>
                 <details class="v7-step" name="v7-step" data-s="1" open>
-                    <summary><span class="v7-step-num">1</span><span class="v7-sr">. </span><span class="v7-step-title">Capture the target</span></summary>
+                    <summary><span class="v7-step-title">Capture the target</span></summary>
                     <div class="v7-step-panel"><p>VORNAC&nbsp;v7 analyzes the target system and captures its business logic.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="2">
-                    <summary><span class="v7-step-num">2</span><span class="v7-sr">. </span><span class="v7-step-title">Derive the test plan</span></summary>
+                    <summary><span class="v7-step-title">Derive the test plan</span></summary>
                     <div class="v7-step-panel"><p>The test plan follows from the business logic. Every task in it goes to the agent built for it.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="3">
-                    <summary><span class="v7-step-num">3</span><span class="v7-sr">. </span><span class="v7-step-title">Attack</span></summary>
+                    <summary><span class="v7-step-title">Attack</span></summary>
                     <div class="v7-step-panel"><p>The agents attack, each with its own task. All attacks run non-destructively.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="4">
-                    <summary><span class="v7-step-num">4</span><span class="v7-sr">. </span><span class="v7-step-title">Prove the finding</span></summary>
+                    <summary><span class="v7-step-title">Prove the finding</span></summary>
                     <div class="v7-step-panel"><p>Every finding comes with a working exploit and a reproducible proof-of-concept. No theoretical CVEs.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="5">
-                    <summary><span class="v7-step-num">5</span><span class="v7-sr">. </span><span class="v7-step-title">Chain the findings</span></summary>
+                    <summary><span class="v7-step-title">Chain the findings</span></summary>
                     <div class="v7-step-panel"><p>VORNAC&nbsp;v7 chains single findings into multi-stage attack paths.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="6">
-                    <summary><span class="v7-step-num">6</span><span class="v7-sr">. </span><span class="v7-step-title">Adapt the plan</span></summary>
+                    <summary><span class="v7-step-title">Adapt the plan</span></summary>
                     <div class="v7-step-panel"><p>After every iteration VORNAC&nbsp;v7 adapts the plan and hands out the next tasks.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="7">
-                    <summary><span class="v7-step-num v7-step-num--rail" aria-hidden="true"></span><span class="v7-step-title">Guardrails</span></summary>
+                    <summary><span class="v7-step-title">Guardrails</span></summary>
                     <div class="v7-step-panel"><p>No denial of service, no changes to production data, no destructive techniques. VORNAC controls every step; the guardrails sit on a layer no agent can reach.</p></div>
                 </details>
             </div>
@@ -184,7 +193,7 @@ faq:
     {% include "partials/v7-system-script.njk" %}
 </section>
 
-<section class="v7-section v7-section--close v7-anchor" id="model">
+<section class="v7-section v7-anchor" id="model">
     <div class="v7-section-inner">
         <h2 class="v7-headline">Sovereign in operation.</h2>
         <p class="v7-sub">VORNAC v7 is the model behind VORNAC's pentests.</p>
@@ -196,15 +205,6 @@ faq:
                 <div><dt>Cloud or on-premises</dt><dd>VORNAC v7 runs in the data-sovereign German cloud or entirely in your own network. On-premises, VORNAC has exactly the same functionality as in the cloud.</dd></div>
             </dl>
         </div>
-    </div>
-</section>
-
-<section class="v7-quote">
-    <div class="v7-quote-inner" data-no-crosslink>
-        <blockquote>
-            <p>“Until now, the assumption was that only the big AI labs in the US had offensive AI capabilities at this level. <em>We are showing that we compete at the very top.</em>”</p>
-        </blockquote>
-        <p class="v7-quote-by"><strong>Arthur Raess</strong>, Co-founder and Managing Director, VORNAC GmbH (translated from German)</p>
     </div>
 </section>
 

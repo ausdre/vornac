@@ -54,11 +54,12 @@ faq:
    Skript erzeugt, siehe Kopf des Partials. Kein <button> in der Liste der
    Modelle, damit der Markdown-Zwilling den Text behält.
 
-   Aufbau seit 2026-12-27: Hero, "Für jede Aufgabe das richtige Modell."
-   (#arbeitsweise, die Arbeitsweise als Multi-Modell-System mit eigener
-   Zeichnung, siehe den Kommentar dort), "Souverän im Betrieb." (#modell,
-   die drei Punkte zur Souveränität; die drei Punkte zum Angriff stehen
-   seitdem in der Sektion davor), Zitat, Einsatz, FAQ, Schluss.
+   Aufbau seit 2026-12-27: Hero, Zitat (weiß), "Für jede Aufgabe das
+   richtige Modell." (#arbeitsweise, die Arbeitsweise als
+   Multi-Modell-System mit eigener Zeichnung, siehe den Kommentar dort),
+   "Souverän im Betrieb." (#modell, die drei Punkte zur Souveränität; die
+   drei Punkte zum Angriff stehen seitdem in der Sektion davor), Einsatz,
+   FAQ, Schluss.
 
    Das Zitat ist der Anfang des Zitats von Arthur Raess aus der
    Pressemeldung, gekürzt an einer Satzgrenze.
@@ -166,6 +167,21 @@ faq:
     {% include "partials/v7-script.njk" %}
 </section>
 
+{# Das Zitat steht seit 2026-12-27 hier, zwischen Hero und Arbeitsweise, auf
+   Weiß (Arthur 2026-12-27: "mach das vor die \"für jede aufgabe das richtige
+   modell\" section. mit weißem hintergrund"; vorher ein dunkles Band nach
+   dem Abschnitt zum Modell). Auf Weiß trägt Amber keine Schrift, die
+   Hervorhebung ist deshalb das Schild (.v-schild); das ist Voreinstellung
+   der Umsetzung. #}
+<section class="v7-quote">
+    <div class="v7-quote-inner" data-no-crosslink>
+        <blockquote>
+            <p>„Bisher hieß es, offensive <span class="v7-nobr">KI-Fähigkeiten</span> auf diesem Niveau hätten nur die großen <span class="v7-nobr">KI-Labore</span> in den USA. <span class="v7-quote-end"><em class="v-schild"><span>Wir zeigen, dass wir</span> <span>an der Weltspitze mitspielen.</span></em>“</span></p>
+        </blockquote>
+        <p class="v7-quote-by"><strong>Arthur Raess</strong>, Mitgründer und Geschäftsführer, VORNAC GmbH</p>
+    </div>
+</section>
+
 {# So arbeitet VORNAC v7 (seit 2026-12-27). Arthur 2026-12-27: VORNAC v7 ist
    ein Multi-Modell-System, "je nach dem, welche cyberaufgabe gerade
    ansteht, wird auf den jeweiligen agenten verteilt"; die Sektion soll
@@ -175,7 +191,8 @@ faq:
    kein Vergleich mit früheren Versionen in dieser Sektion. Der Wortlaut
    ist Voreinstellung der Umsetzung. Die Zeichnung ist erzeugt
    (scripts/v7-system.py), nie von Hand ändern. Kein <button> in der Liste,
-   damit der Markdown-Zwilling die Schritte behält. #}
+   damit der Markdown-Zwilling die Schritte behält. Die Liste trägt keine
+   Nummern (Arthur 2026-12-27: "mach die nummerierung hier raus"). #}
 <section class="v7-work v7-anchor" id="arbeitsweise">
     <div class="v7-work-inner">
         <h2 class="v7-headline">Für jede Aufgabe das richtige Modell.</h2>
@@ -187,31 +204,31 @@ faq:
             </div>
             <div class="v7-steps" data-no-crosslink>
                 <details class="v7-step" name="v7-step" data-s="1" open>
-                    <summary><span class="v7-step-num">1</span><span class="v7-sr">. </span><span class="v7-step-title">Ziel erfassen</span></summary>
+                    <summary><span class="v7-step-title">Ziel erfassen</span></summary>
                     <div class="v7-step-panel"><p>VORNAC&nbsp;v7 analysiert das Zielsystem und erfasst seine Geschäftslogik.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="2">
-                    <summary><span class="v7-step-num">2</span><span class="v7-sr">. </span><span class="v7-step-title">Testplan ableiten</span></summary>
+                    <summary><span class="v7-step-title">Testplan ableiten</span></summary>
                     <div class="v7-step-panel"><p>Aus der Geschäftslogik entsteht der Testplan. Jede Aufgabe daraus geht an den Agenten, der dafür gebaut ist.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="3">
-                    <summary><span class="v7-step-num">3</span><span class="v7-sr">. </span><span class="v7-step-title">Angreifen</span></summary>
+                    <summary><span class="v7-step-title">Angreifen</span></summary>
                     <div class="v7-step-panel"><p>Die Agenten greifen an, jeder mit seiner Aufgabe. Alle Angriffe laufen nicht-destruktiv.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="4">
-                    <summary><span class="v7-step-num">4</span><span class="v7-sr">. </span><span class="v7-step-title">Befund belegen</span></summary>
+                    <summary><span class="v7-step-title">Befund belegen</span></summary>
                     <div class="v7-step-panel"><p>Zu jedem Befund gehören ein funktionierender Exploit und ein reproduzierbarer Proof-of-Concept. Keine theoretischen CVEs.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="5">
-                    <summary><span class="v7-step-num">5</span><span class="v7-sr">. </span><span class="v7-step-title">Befunde verketten</span></summary>
+                    <summary><span class="v7-step-title">Befunde verketten</span></summary>
                     <div class="v7-step-panel"><p>VORNAC&nbsp;v7 verbindet einzelne Befunde zu mehrstufigen Angriffspfaden.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="6">
-                    <summary><span class="v7-step-num">6</span><span class="v7-sr">. </span><span class="v7-step-title">Plan anpassen</span></summary>
+                    <summary><span class="v7-step-title">Plan anpassen</span></summary>
                     <div class="v7-step-panel"><p>Nach jeder Iteration passt VORNAC&nbsp;v7 den Plan an und verteilt die nächsten Aufgaben.</p></div>
                 </details>
                 <details class="v7-step" name="v7-step" data-s="7">
-                    <summary><span class="v7-step-num v7-step-num--rail" aria-hidden="true"></span><span class="v7-step-title">Leitplanken</span></summary>
+                    <summary><span class="v7-step-title">Leitplanken</span></summary>
                     <div class="v7-step-panel"><p>Kein Denial of Service, keine Veränderung von Produktivdaten, keine destruktiven Verfahren. VORNAC kontrolliert jeden Schritt; die Leitplanken sitzen auf einer Ebene, an die kein Agent herankommt.</p></div>
                 </details>
             </div>
@@ -220,7 +237,7 @@ faq:
     {% include "partials/v7-system-script.njk" %}
 </section>
 
-<section class="v7-section v7-section--close v7-anchor" id="modell">
+<section class="v7-section v7-anchor" id="modell">
     <div class="v7-section-inner">
         <h2 class="v7-headline">Souverän im Betrieb.</h2>
         <p class="v7-sub">VORNAC v7 ist das Modell hinter den Pentests von VORNAC.</p>
@@ -232,15 +249,6 @@ faq:
                 <div><dt>Cloud oder On-Premises</dt><dd>VORNAC v7 läuft in der datensouveränen deutschen Cloud oder vollständig im eigenen Netz. On-Premises hat VORNAC exakt dieselbe Funktionalität wie in der Cloud.</dd></div>
             </dl>
         </div>
-    </div>
-</section>
-
-<section class="v7-quote">
-    <div class="v7-quote-inner" data-no-crosslink>
-        <blockquote>
-            <p>„Bisher hieß es, offensive KI-Fähigkeiten auf diesem Niveau hätten nur die großen KI-Labore in den USA. <em>Wir zeigen, dass wir an der Weltspitze mitspielen.</em>“</p>
-        </blockquote>
-        <p class="v7-quote-by"><strong>Arthur Raess</strong>, Mitgründer und Geschäftsführer, VORNAC GmbH</p>
     </div>
 </section>
 

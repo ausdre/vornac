@@ -43,7 +43,10 @@ module.exports = {
     {
       key: "v",
       name: "VORNAC v7",
-      by: { de: "Heidelberg, Deutschland", en: "Heidelberg, Germany" },
+      // Company and country, like the three models of the leaderboard
+      // (Arthur 2026-12-27: "schreib bei und VORNAC, Deutschland"; before:
+      // the city).
+      by: { de: "VORNAC, Deutschland", en: "VORNAC, Germany" },
       round: 88,
       slabs: 244,
       share: 88.2,
