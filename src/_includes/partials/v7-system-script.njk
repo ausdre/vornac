@@ -1,0 +1,116 @@
+{# VORNAC v7 page: ties the steps of the section "how it works" to its
+   drawing.
+
+   Each step is a <details name="v7-step" data-s="1..7">; the stage around
+   the drawing (partials/v7-system.njk) and the list carries the key of the
+   open step in data-active, and vornac-v7.css lights the parts of the
+   drawing from it. Without JavaScript the browser opens and closes the
+   steps itself (the name attribute keeps one open) and the stage keeps
+   data-active="1".
+
+   With JavaScript:
+     - the drawing starts dark and the first step lights up when it comes
+       into view
+     - the section plays by itself while it is in view, like the USP band
+       of the homepage (partials/usp.njk): the amber line under the open
+       step is a CSS animation, and its end opens the next step, so line
+       and beat cannot drift apart. The pointer over the list and the focus
+       in it hold the line, out of view it waits, and a press on a title
+       ends the playing.
+     - the pointer over a title shows its part of the drawing without
+       opening it
+     - the list keeps the height of its tallest state (--v7w-reserve), so
+       nothing below it moves when the steps change
+   With reduced motion nothing plays. No dependencies. #}
+<script>
+(function () {
+    'use strict';
+
+    var stage = document.querySelector('[data-v7-work]');
+    if (!stage || stage.hasAttribute('data-v7-ready')) return;
+    var list = stage.querySelector('.v7-steps');
+    var items = Array.prototype.slice.call(stage.querySelectorAll('.v7-step'));
+    if (!list || !items.length || !('open' in items[0])) return;
+    stage.setAttribute('data-v7-ready', '');
+
+    var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var visible = false;
+
+    function openKey() {
+        for (var i = 0; i < items.length; i++) {
+            if (items[i].open) return items[i].getAttribute('data-s');
+        }
+        return '';
+    }
+    function show(key) {
+        if (visible) stage.setAttribute('data-active', key || '');
+    }
+
+    // The list keeps the height of its tallest state: the titles and the
+    // longest text. Measured by opening every step once, in one task.
+    function reserve() {
+        var was = openKey();
+        var tallest = 0;
+        var titles = 0;
+        items.forEach(function (item) {
+            var closeAgain = !item.open;
+            item.open = true;
+            tallest = Math.max(tallest, item.querySelector('.v7-step-panel').getBoundingClientRect().height);
+            titles += item.querySelector('summary').getBoundingClientRect().height;
+            if (closeAgain) item.open = false;
+        });
+        items.forEach(function (item) { item.open = item.getAttribute('data-s') === was; });
+        list.style.setProperty('--v7w-reserve', Math.ceil(titles + tallest) + 'px');
+    }
+
+    items.forEach(function (item) {
+        item.addEventListener('toggle', function () {
+            if (item.open) {
+                items.forEach(function (other) {
+                    if (other !== item && other.open) other.open = false;
+                });
+            }
+            show(openKey());
+        });
+        // The line under the open step has run out: the next one opens.
+        item.addEventListener('animationend', function (e) {
+            if (e.target !== item || !list.classList.contains('is-auto') || !item.open) return;
+            items[(items.indexOf(item) + 1) % items.length].open = true;
+        });
+        var summary = item.querySelector('summary');
+        // A press on a title takes over: the section stops playing.
+        summary.addEventListener('click', function () { list.classList.remove('is-auto'); });
+        summary.addEventListener('mouseenter', function () { show(item.getAttribute('data-s')); });
+        summary.addEventListener('mouseleave', function () { show(openKey()); });
+    });
+
+    reserve();
+    // Only a new width changes the heights; a phone fires resize on every
+    // scroll (address bar), and measuring would restart the line.
+    var resizing = 0;
+    var width = window.innerWidth;
+    window.addEventListener('resize', function () {
+        if (window.innerWidth === width) return;
+        width = window.innerWidth;
+        window.clearTimeout(resizing);
+        resizing = window.setTimeout(reserve, 150);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+
+    var drawing = stage.querySelector('.v7w');
+    if (drawing && 'IntersectionObserver' in window) {
+        stage.setAttribute('data-active', '');
+        var io = new IntersectionObserver(function (entries) {
+            var inView = entries[0].isIntersecting;
+            list.classList.toggle('is-away', !inView);
+            if (!inView || visible) return;
+            visible = true;
+            show(openKey());
+            if (!still) list.classList.add('is-auto');
+        }, { threshold: 0.3 });
+        io.observe(drawing);
+    } else {
+        visible = true;
+    }
+})();
+</script>

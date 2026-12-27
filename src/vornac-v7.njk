@@ -7,6 +7,8 @@ author: andre
 faq:
   - q: "What is VORNAC v7?"
     a: "VORNAC v7 is the AI model for offensive security by VORNAC GmbH, Heidelberg. It plans attacks on a target system on its own, runs them non-destructively and proves every finding with a proof-of-concept. The model is developed entirely in-house."
+  - q: "Is VORNAC v7 a single model?"
+    a: "No. VORNAC v7 is a system of several specialized models. Depending on the task at hand in an attack, the work goes to the agent built for it. The guardrails sit on a layer no agent can reach."
   - q: "What is AgentCyberRange?"
     a: "AgentCyberRange is a benchmark for AI systems in offensive security, developed by researchers at Fudan University in Shanghai and published in June 2026 (arXiv 2606.14295). Its web part covers 277 vulnerabilities in 15 real web applications. A vulnerability only counts if the system proves that it can be exploited."
   - q: "How does the figure of 88% come about?"
@@ -135,9 +137,56 @@ faq:
     {% include "partials/v7-script.njk" %}
 </section>
 
+{# How VORNAC v7 works (since 2026-12-27): the notes are in the German
+   file. The agents carry no names; the drawing is generated
+   (scripts/v7-system.py). #}
+<section class="v7-work v7-anchor" id="how">
+    <div class="v7-work-inner">
+        <h2 class="v7-headline">The right model for every task.</h2>
+        <p class="v7-sub">VORNAC v7 is a system of specialized models. Every task in an attack goes to the agent built for it.</p>
+
+        <div class="v7-work-stage" data-v7-work data-active="1">
+            <div class="v7-work-drawing">
+                {% include "partials/v7-system.njk" %}
+            </div>
+            <div class="v7-steps" data-no-crosslink>
+                <details class="v7-step" name="v7-step" data-s="1" open>
+                    <summary><span class="v7-step-num">1</span><span class="v7-sr">. </span><span class="v7-step-title">Capture the target</span></summary>
+                    <div class="v7-step-panel"><p>VORNAC&nbsp;v7 analyzes the target system and captures its business logic.</p></div>
+                </details>
+                <details class="v7-step" name="v7-step" data-s="2">
+                    <summary><span class="v7-step-num">2</span><span class="v7-sr">. </span><span class="v7-step-title">Derive the test plan</span></summary>
+                    <div class="v7-step-panel"><p>The test plan follows from the business logic. Every task in it goes to the agent built for it.</p></div>
+                </details>
+                <details class="v7-step" name="v7-step" data-s="3">
+                    <summary><span class="v7-step-num">3</span><span class="v7-sr">. </span><span class="v7-step-title">Attack</span></summary>
+                    <div class="v7-step-panel"><p>The agents attack, each with its own task. All attacks run non-destructively.</p></div>
+                </details>
+                <details class="v7-step" name="v7-step" data-s="4">
+                    <summary><span class="v7-step-num">4</span><span class="v7-sr">. </span><span class="v7-step-title">Prove the finding</span></summary>
+                    <div class="v7-step-panel"><p>Every finding comes with a working exploit and a reproducible proof-of-concept. No theoretical CVEs.</p></div>
+                </details>
+                <details class="v7-step" name="v7-step" data-s="5">
+                    <summary><span class="v7-step-num">5</span><span class="v7-sr">. </span><span class="v7-step-title">Chain the findings</span></summary>
+                    <div class="v7-step-panel"><p>VORNAC&nbsp;v7 chains single findings into multi-stage attack paths.</p></div>
+                </details>
+                <details class="v7-step" name="v7-step" data-s="6">
+                    <summary><span class="v7-step-num">6</span><span class="v7-sr">. </span><span class="v7-step-title">Adapt the plan</span></summary>
+                    <div class="v7-step-panel"><p>After every iteration VORNAC&nbsp;v7 adapts the plan and hands out the next tasks.</p></div>
+                </details>
+                <details class="v7-step" name="v7-step" data-s="7">
+                    <summary><span class="v7-step-num v7-step-num--rail" aria-hidden="true"></span><span class="v7-step-title">Guardrails</span></summary>
+                    <div class="v7-step-panel"><p>No denial of service, no changes to production data, no destructive techniques. VORNAC controls every step; the guardrails sit on a layer no agent can reach.</p></div>
+                </details>
+            </div>
+        </div>
+    </div>
+    {% include "partials/v7-system-script.njk" %}
+</section>
+
 <section class="v7-section v7-section--close v7-anchor" id="model">
     <div class="v7-section-inner">
-        <h2 class="v7-headline">Strong in attack, sovereign in operation.</h2>
+        <h2 class="v7-headline">Sovereign in operation.</h2>
         <p class="v7-sub">VORNAC v7 is the model behind VORNAC's pentests.</p>
 
         <div class="v7-body">
@@ -145,9 +194,6 @@ faq:
                 <div><dt>Developed in-house</dt><dd>VORNAC v7 is developed entirely in-house. No external AI provider, no third-country transfers.</dd></div>
                 <div><dt>Hosted in Germany</dt><dd>VORNAC hosts the model itself, on servers run by German operators in Germany, under German law.</dd></div>
                 <div><dt>Cloud or on-premises</dt><dd>VORNAC v7 runs in the data-sovereign German cloud or entirely in your own network. On-premises, VORNAC has exactly the same functionality as in the cloud.</dd></div>
-                <div><dt>Plans the attack itself</dt><dd>The model analyzes every system, captures its business logic and derives the test plan from it. After every iteration it adapts the plan and chains single findings into multi-stage attack paths.</dd></div>
-                <div><dt>Proves every finding</dt><dd>Every finding comes with a working exploit and a reproducible proof-of-concept. No theoretical CVEs. The benchmark applies the same criterion.</dd></div>
-                <div><dt>Under control</dt><dd>The attacks run non-destructively. VORNAC controls the model and every step it takes; the guardrails sit on a layer the model cannot reach.</dd></div>
             </dl>
         </div>
     </div>
