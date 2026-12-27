@@ -117,12 +117,16 @@
         max-width: 46ch;
         text-wrap: pretty;
     }
+    /* The amber line under a link is a background, not a text decoration:
+       a text decoration stops under the logo (the name of the model in the
+       link of "Eigene KI" is the wordmark, an inline block). */
     .usp-panel a {
         color: #fff;
-        text-decoration: underline;
-        text-decoration-color: var(--v-amber);
-        text-decoration-thickness: 2px;
-        text-underline-offset: 3px;
+        text-decoration: none;
+        padding-bottom: 1px;
+        background: linear-gradient(var(--v-amber), var(--v-amber)) 0 100% / 100% 2px no-repeat;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
     }
     .usp-panel a:hover,
     .usp-panel a:focus-visible { color: var(--v-amber); }

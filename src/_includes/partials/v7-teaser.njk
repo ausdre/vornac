@@ -1,0 +1,76 @@
+{# Teaser for the page of the AI model VORNAC v7, on both homepages directly
+   above the USP band (brief Arthur, 2026-12-27: "mach auf der home über
+   'fünf gründe für vornac' eine kurze teaser section. mit link auf die
+   modell seite"). Its styles are a partial of their own, included in the
+   extraHead block of the page:
+
+     {% include "partials/v7-teaser-styles.njk" %}
+     ...
+     {% include "partials/v7-teaser.njk" %}
+     {% include "partials/usp.njk" %}
+
+   Built from the stats pattern of the homepage (.v-stats.is-dark, four
+   figures in the brand face): the share of VORNAC v7 beside the best
+   models of Google, OpenAI and Anthropic. The figures come from
+   src/_data/v7.js, as on the page of the model; the tones of the three
+   other models are the colour code of that page (vornac-v7.css).
+
+   The name line ("Unser KI-Modell VORNAC v7", Arthur's name for the menu
+   entry) and the headline (the claim of the model page's hero, Arthur's
+   wording) are his words; the sentence, the link label, the note and the
+   English version are the implementation's wording, not approved. Change
+   both languages together.
+
+   VORNAC v7 is not an entry of the public leaderboard: the note under the
+   figures says that the 88 % are VORNAC's own test results (CLAUDE.md,
+   "VORNAC v7"). Do not drop the note while the figures stand here. #}
+{% set V7T = {
+  de: {
+    name: "Unser KI-Modell VORNAC",
+    headline: "Das weltbeste <span class=\"v7t-nb\">Cyberattack-KI-Modell.</span>",
+    intro: "Im Benchmark AgentCyberRange findet und belegt VORNAC v7 im Schnitt 88&nbsp;% der Schwachstellen, mehr als die besten Modelle von Google, OpenAI und Anthropic.",
+    link: "Zum KI-Modell",
+    note_a: "VORNAC v7: eigene Testergebnisse vom Dezember 2026, nicht Teil der öffentlichen Rangliste. Übrige Werte: das jeweils beste Modell des Anbieters in der Rangliste von ",
+    note_b: ", Abruf am " + v7.retrieved.de + ". Gemessen ist der Web-Teil des Benchmarks: 277 Schwachstellen in 15 realen Webanwendungen."
+  },
+  en: {
+    name: "Our AI model VORNAC",
+    headline: "The world's best <span class=\"v7t-nb\">cyberattack AI model.</span>",
+    intro: "In the AgentCyberRange benchmark, VORNAC v7 finds and proves 88% of the vulnerabilities on average, more than the best models from Google, OpenAI and Anthropic.",
+    link: "See the AI model",
+    note_a: "VORNAC v7: own test results from December 2026, not part of the public leaderboard. Other values: each provider's best model on the leaderboard of ",
+    note_b: ", read on " + v7.retrieved.en + ". Measured is the web part of the benchmark: 277 vulnerabilities in 15 real web applications."
+  }
+} %}
+{% set T7 = V7T[locale] or V7T.en %}
+<section class="v-stats is-dark v7t" id="ki-modell" data-no-crosslink>
+    <div class="v-stats-inner">
+        <h2 class="v-stats-headline v-reveal"><span class="v7t-name">{{ T7.name }} <span class="v7t-ver">v7</span><span class="v7t-sr">: </span></span>{{ T7.headline | safe }}</h2>
+        <p class="v-stats-intro v-reveal">{{ T7.intro | safe }}</p>
+
+        <div class="v-stats-grid is-four">
+            {% for m in v7.models %}
+            <div class="v-stat v-reveal" data-m="{{ m.key }}" data-reveal-delay="{{ loop.index }}">
+                <div class="v-stat-number">
+                    <span class="v-stat-num" data-countup="{{ m.round }}">{{ m.round }}</span><span class="v-stat-unit">%</span>
+                </div>
+                <div class="v-stat-label">
+                    {{ m.name }}
+                    <span class="v-stat-label-sub">{{ m.by[locale] or m.by.en }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <p class="v7t-actions v-reveal">
+            <a class="v7t-link" href="{{ pageUrls['vornac-v7'] }}">
+                {{ T7.link }}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </a>
+        </p>
+        <p class="v7t-note">{{ T7.note_a }}<a href="{{ v7.sources.leaderboard }}" rel="noopener">agentcyberrange.io</a>{{ T7.note_b }}</p>
+    </div>
+</section>
