@@ -1,0 +1,59 @@
+{# JSON-LD for the page of one press release: the WebPage, the release as a
+   NewsArticle published by the Organization (the node itself comes from
+   layouts/base.njk and is only referenced here), and the trail Presse >
+   release. The PDF is the release's media object.
+
+   Inputs in scope: title, description, locale, site, canonicalPath,
+   published, updated, release, pageUrls. #}
+{% set r = release[locale] %}
+{% set pageAbs = canonicalPath | absoluteUrl(site.domain) %}
+{% set pressAbs = pageUrls.press | absoluteUrl(site.domain) %}
+{% set ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": pageAbs,
+      "url": pageAbs,
+      "name": title,
+      "description": description,
+      "inLanguage": locale,
+      "datePublished": published,
+      "dateModified": updated,
+      "isPartOf": { "@id": site.websiteId },
+      "publisher": { "@id": site.organizationId },
+      "about": { "@id": site.organizationId },
+      "breadcrumb": { "@id": pageAbs + "#breadcrumb" },
+      "mainEntity": { "@id": pageAbs + "#release" }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": pageAbs + "#release",
+      "headline": r.title,
+      "alternativeHeadline": r.deck,
+      "description": r.summary,
+      "articleSection": press.types.pressemitteilung[locale],
+      "datePublished": published,
+      "dateModified": updated,
+      "inLanguage": locale,
+      "author": { "@id": site.organizationId },
+      "publisher": { "@id": site.organizationId },
+      "about": { "@id": site.organizationId },
+      "mainEntityOfPage": { "@id": pageAbs },
+      "associatedMedia": {
+        "@type": "MediaObject",
+        "contentUrl": r.pdf | absoluteUrl(site.domain),
+        "encodingFormat": "application/pdf"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": pageAbs + "#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": press.ui[locale].h1, "item": pressAbs },
+        { "@type": "ListItem", "position": 2, "name": r.title, "item": pageAbs }
+      ]
+    }
+  ]
+} %}
+<script type="application/ld+json">{{ ld | jsonLd | safe }}</script>

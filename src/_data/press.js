@@ -25,6 +25,10 @@
  * partials/organization-schema.njk and /legal).
  */
 
+/* Press releases live in a file of their own (one record per release with
+   the text of both languages); the press page lists them. */
+const releases = require("./pressReleases.js").list;
+
 const PHONE = "+49 6221 6479525";
 const PHONE_DISPLAY = "+49 6221 647 95 25";
 
@@ -43,6 +47,7 @@ const types = {
   gastbeitrag:  { de: "Gastbeitrag",      en: "Guest article" },
   erwaehnung:   { de: "Erwähnung",        en: "Mention" },
   auszeichnung: { de: "Auszeichnung",     en: "Award" },
+  pressemitteilung: { de: "Pressemitteilung", en: "Press release" },
   paper:        { de: "Forschungspapier", en: "Research paper" },
   podcast:      { de: "Podcast",          en: "Podcast" },
   video:        { de: "Video",            en: "Video" },
@@ -333,13 +338,14 @@ module.exports = {
   ],
 
   types,
+  releases,
   coverage,
   awards,
   publications,
   kit,
 
-  /** Day of the newest entry in the three lists; see `added` above. */
-  updated: latestEntryDate([coverage, awards, publications]),
+  /** Day of the newest entry in the four lists; see `added` above. */
+  updated: latestEntryDate([coverage, awards, publications, releases]),
 
   /** UI strings for partials/press-render.njk. */
   ui: {
@@ -348,6 +354,13 @@ module.exports = {
       awardsHeading: "Auszeichnungen",
       awardsSub: "Preise, die VORNAC für die Plattform erhalten hat, mit Veranstalter und Datum.",
       awardLink: "Zur Preisträgerseite",
+      releasesHeading: "Pressemitteilungen",
+      releasesSub: "Mitteilungen von VORNAC mit PDF, neueste zuerst.",
+      releasePdf: "PDF herunterladen",
+      releaseAll: "Alle Pressemitteilungen",
+      releaseContact: "Zum Pressekontakt",
+      releaseNote: "Die vollständige Pressemitteilung mit Unternehmensprofil steht als PDF bereit.",
+      releaseTitleSuffix: "Pressemitteilung",
       coverageHeading: "Pressespiegel",
       coverageSub: "Berichte, Interviews und Fachbeiträge über VORNAC in Fach- und Wirtschaftsmedien, neueste zuerst.",
       coveragePdf: "PDF",
@@ -377,6 +390,13 @@ module.exports = {
       awardsHeading: "Awards",
       awardsSub: "Prizes VORNAC has received for the platform, with the awarding body and date.",
       awardLink: "Winners page",
+      releasesHeading: "Press releases",
+      releasesSub: "Releases from VORNAC with PDF, newest first.",
+      releasePdf: "Download PDF",
+      releaseAll: "All press releases",
+      releaseContact: "Press contact",
+      releaseNote: "The complete press release with the company profile is available as a PDF.",
+      releaseTitleSuffix: "Press release",
       coverageHeading: "Coverage",
       coverageSub: "Reports, interviews and trade-journal articles about VORNAC in specialist and business media, newest first.",
       coveragePdf: "PDF",

@@ -1,0 +1,28 @@
+---
+pagination:
+  data: press.releases
+  size: 1
+  alias: release
+  addAllPagesToCollections: false
+ogType: article
+bodyClass: press-page-body
+eleventyComputed:
+  permalink: "/en/press/{{ release.en.slug }}.html"
+  i18nKey: "{{ release.key }}"
+  title: "{{ release.en.title | safe }} · Press release | VORNAC"
+  description: "{{ release.en.summary | safe }}"
+---
+{# One page per press release (src/_data/pressReleases.js), English. Markup
+   and JSON-LD are shared with the other language:
+   partials/press-release-render.njk, partials/press-release-schema.njk.
+   Styles: press.css, block "Press release". #}
+{% extends "layouts/base.njk" %}
+
+{% block extraHead %}
+<link rel="stylesheet" href="/press.css">
+{% include "partials/press-release-schema.njk" %}
+{% endblock %}
+
+{% block content %}
+{% include "partials/press-release-render.njk" %}
+{% endblock %}

@@ -114,7 +114,8 @@ module.exports = {
      *
      * Resolution order:
      *   1. `published` / `updated` in the page's own front matter
-     *   2. the paginated record (research note or domain from research.js)
+     *   2. the paginated record (research note or domain from research.js,
+     *      press release from pressReleases.js)
      *   3. the registry entry in dates.js (git history via pageDates.json)
      *
      * Both feed article:published_time / article:modified_time in
@@ -125,6 +126,7 @@ module.exports = {
       if (data.published) return data.published;
       if (data.note && data.note.published) return data.note.published;
       if (data.domain && data.domain.published) return data.domain.published;
+      if (data.release && data.release.date) return data.release.date;
       return lookupDate(data, "created");
     },
 
@@ -132,6 +134,7 @@ module.exports = {
       if (data.updated) return data.updated;
       if (data.note && data.note.updated) return data.note.updated;
       if (data.domain && data.domain.updated) return data.domain.updated;
+      if (data.release && (data.release.updated || data.release.date)) return data.release.updated || data.release.date;
       return lookupDate(data, "modified");
     },
 

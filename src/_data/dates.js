@@ -13,6 +13,7 @@
  *   byKey["pentesting"].de             -> { created, modified }   (per registry key and locale)
  *   byKey["research-note-<id>"].de     -> { created, modified }   (from research.js)
  *   byKey["press"].de                  -> { created, modified }   (git, or press.js if later)
+ *   byKey["press-release-<id>"].de     -> { created, modified }   (from pressReleases.js)
  *
  * Templates get the current page's values as `published` and `updated`
  * through src/src.11tydata.js and can override both in front matter.
@@ -37,7 +38,7 @@ for (const stem of Object.keys(pageDates)) {
   if (!m) continue;
   const locale = m[1] ? "de" : "en";
   const key = m[2].split("/").join("-");
-  if (key === "research-note" || key === "research-domain" || key === "sitemap" || key === "404" || key === "feed") continue;
+  if (key === "research-note" || key === "research-domain" || key === "press-release" || key === "sitemap" || key === "404" || key === "feed") continue;
   byKey[key] = byKey[key] || {};
   byKey[key][locale] = pageDates[stem];
 }
@@ -67,6 +68,12 @@ for (const d of research.domains) {
 for (const n of research.allNotes) {
   const dates = { created: n.published, modified: n.updated };
   byKey[`research-note-${n.id}`] = { de: dates, en: dates };
+}
+
+// Press releases: dated by the release itself, the same in both locales.
+for (const r of press.releases) {
+  const dates = { created: r.date, modified: r.updated || r.date };
+  byKey[r.key] = { de: dates, en: dates };
 }
 
 function latest(a, b) {

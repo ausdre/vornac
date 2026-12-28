@@ -12,9 +12,12 @@
  *
  * Dynamic entries: per-research-domain pages are appended at the bottom by
  * deriving from src/_data/research.js. Each gets the key `research-<id>`
- * matching the i18nKey set in the paginated template.
+ * matching the i18nKey set in the paginated template. Press releases come
+ * from src/_data/pressReleases.js the same way (key `press-release-<id>`,
+ * one slug per language under /presse and /en/press).
  */
 const research = require("./research.js");
+const pressReleases = require("./pressReleases.js");
 
 // URL scheme: German is the root locale, English is prefixed with /en.
 //   de: "/pentesting"   en: "/en/pentesting"
@@ -83,8 +86,15 @@ const RESEARCH_NOTE_PAGES = research.allNotes.map((n) => ({
   de: `/research/${n.domain}/${n.id}`
 }));
 
+const PRESS_RELEASE_PAGES = pressReleases.list.map((r) => ({
+  key: r.key,
+  en: r.url.en,
+  de: r.url.de
+}));
+
 module.exports = [
   ...STATIC_PAGES,
+  ...PRESS_RELEASE_PAGES,
   ...RESEARCH_DOMAIN_PAGES,
   ...RESEARCH_NOTE_PAGES
 ];

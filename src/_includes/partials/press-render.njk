@@ -56,6 +56,37 @@
     </section>
     {% endif %}
 
+    {#- Press releases of VORNAC: one page per release and language
+        (partials/press-release-render.njk), the PDF beside it. The tile shows
+        the first page of the PDF of this language. -#}
+    {% if press.releases.length %}
+    <section class="ps-section" id="pressemitteilungen">
+        <div class="ps-section-inner">
+            <header class="ps-head">
+                <h2 class="ps-headline">{{ ui.releasesHeading }}</h2>
+                <p class="ps-sub">{{ ui.releasesSub }}</p>
+            </header>
+            <div class="ps-list" data-no-crosslink>
+                {% for rel in press.releases %}
+                {% set r = rel[locale] %}
+                {% set href = rel.url[locale] %}
+                <article class="ps-item">
+                    <a class="ps-thumb ps-thumb--cover" href="{{ href }}" tabindex="-1" aria-hidden="true">
+                        <img src="{{ r.thumb }}" alt="" loading="lazy" decoding="async">
+                    </a>
+                    <div class="ps-item-body">
+                        <p class="ps-item-meta ps-item-meta--top"><time datetime="{{ rel.date }}">{{ rel.dateLabel[locale] }}</time><span class="ps-dot" aria-hidden="true">·</span>{{ press.types.pressemitteilung[locale] }}</p>
+                        <h3 class="ps-item-title"><a href="{{ href }}">{{ r.title }}</a></h3>
+                        <p class="ps-item-text">{{ r.summary }}</p>
+                        <p class="ps-item-meta"><a href="{{ r.pdf }}" download>{{ ui.releasePdf }}</a><span class="ps-dot" aria-hidden="true">·</span>{{ r.pdfMeta }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
     {% if press.coverage.length %}
     <section class="ps-section" id="pressespiegel">
         <div class="ps-section-inner">

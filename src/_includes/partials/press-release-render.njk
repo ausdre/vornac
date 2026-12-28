@@ -1,0 +1,79 @@
+{# Page of one press release, shared by src/de/press-release.njk and
+   src/press-release.njk. Text from src/_data/pressReleases.js (`release`,
+   the pagination alias), strings from press.ui[locale].
+
+   The <article> holds the release itself, from the headline to the note on
+   the test. What is not part of its text stands in the <aside> after it:
+   the offer to editors, the PDF and the links. data-no-crosslink keeps the
+   automatic glossary links out of the wording of the release.
+
+   No <button> and nothing hidden: the Markdown twin keeps the whole text.
+   The bars of the chart are decoration (aria-hidden); who and how much
+   stand as text in every row.
+
+   Inputs in scope: locale, release, press, pageUrls, v7. #}
+{% set ui = press.ui[locale] %}
+{% set r = release[locale] %}
+
+<main class="press-page pr-page">
+
+    <article class="pr-article" data-no-crosslink>
+        <header class="pr-head">
+            <div class="pr-head-inner">
+                <h1 class="pr-title">{{ r.title }}</h1>
+                <p class="pr-deck">{{ r.deck }}</p>
+                <p class="pr-meta">{{ press.types.pressemitteilung[locale] }} · {{ r.place }}, <time datetime="{{ release.date }}">{{ release.dateLabel[locale] }}</time></p>
+            </div>
+        </header>
+
+        <div class="pr-body">
+            <p class="pr-lead">{{ r.lead }}</p>
+
+            {% if r.chart %}
+            <figure class="pr-chart">
+                <p class="pr-chart-title">{{ r.chart.title }}</p>
+                <ul class="pr-chart-rows">
+                    {% for row in r.chart.rows %}
+                    <li class="pr-chart-row{% if row.own %} is-own{% endif %}">
+                        <span class="pr-chart-who"><strong>{{ row.who }}</strong> <span class="pr-chart-what">{{ row.what }}</span><span class="pr-sr">: </span></span>
+                        <span class="pr-chart-bar" aria-hidden="true"><i style="width: {{ row.value }}%"></i></span>
+                        <span class="pr-chart-val">{{ row.value }}{{ r.chart.unit }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <figcaption class="pr-chart-caption">{{ r.chart.caption | replace("agentcyberrange.io", '<a href="' + v7.sources.leaderboard + '" rel="noopener">agentcyberrange.io</a>') | safe }}</figcaption>
+            </figure>
+            {% endif %}
+
+            {% for p in r.body %}
+            <p>{{ p }}</p>
+            {% endfor %}
+
+            {% if r.about %}
+            <h2 class="pr-about-heading">{{ r.about.heading }}</h2>
+            <p class="pr-about">{{ r.about.text }}</p>
+            {% endif %}
+        </div>
+    </article>
+
+    <aside class="pr-aside">
+        <div class="pr-aside-inner">
+            {% if r.offer %}<p class="pr-offer" data-no-crosslink>{{ r.offer }}</p>{% endif %}
+            <p class="pr-actions">
+                <a class="ps-contact-btn pr-pdf" href="{{ r.pdf }}" download>
+                    {{ ui.releasePdf }}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 19 19 12"/></svg>
+                </a>
+            </p>
+            <p class="pr-note">{{ ui.releaseNote }} {{ r.pdfMeta }}.</p>
+            <p class="pr-links">
+                <a class="ps-link" href="{{ pageUrls.press }}#pressekontakt">{{ ui.releaseContact }}</a>
+                {% for l in release.links %}
+                <a class="ps-link" href="{{ pageUrls[l.page] }}">{{ l.label[locale] }}</a>
+                {% endfor %}
+                <a class="ps-link" href="{{ pageUrls.press }}#pressemitteilungen">{{ ui.releaseAll }}</a>
+            </p>
+        </div>
+    </aside>
+
+</main>
