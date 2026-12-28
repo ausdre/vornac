@@ -955,7 +955,9 @@
 .v7-quote blockquote p {
     margin: 0;
     font-family: var(--v-display);
-    font-size: clamp(30px, 4.2vw, 60px);
+    /* Below about 400px the type follows the width, so the longer line on
+       the shield still fits the column and the plate keeps its two lines. */
+    font-size: min(7.4vw, clamp(30px, 4.2vw, 60px));
     line-height: 1.06;
     letter-spacing: -0.03em;
     font-weight: 800;
@@ -963,23 +965,25 @@
     text-wrap: balance;
 }
 /* The emphasis is the shield (.v-schild in input.css): amber carries no type
-   on white. The last sentence stands on a line of its own; its two lines are
-   block spans, so the plate is as wide as the longer one and not as wide as
-   the column. The closing mark stays beside the plate, and the padding on
-   the left is its width, so the plate itself stands in the middle. */
+   on white. The sentence on the shield stands on a line of its own; its two
+   lines are block spans, so the plate is as wide as the longer one and not
+   as wide as the column. Since 2026-12-28 the quote goes on after the
+   shield (the wording of the press release): the rest stands below the
+   plate, and the closing mark at its end, no longer beside the plate. */
 .v7-quote-end {
     display: block;
     margin-top: 0.2em;
-    padding-left: 0.4em;
-    white-space: nowrap;
 }
 .v7-quote blockquote em {
-    max-width: calc(100% - 0.5em);
+    max-width: 100%;
     margin: 0;
     padding: 0.1em 0.36em 0.14em;
-    white-space: normal;
 }
 .v7-quote blockquote em > span { display: block; }
+.v7-quote-tail {
+    display: block;
+    margin-top: 0.24em;
+}
 .v7-quote-by {
     margin: 36px 0 0;
     font-size: 16px;
