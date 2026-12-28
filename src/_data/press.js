@@ -86,8 +86,27 @@ function latestEntryDate(lists) {
    against the published page on 2026-12-18 (section 8 there); the
    Security.Table opinion piece of 2026-12-22 could not be fetched (the site
    refuses automated requests): title and teaser from the search listing on
-   2026-12-23, author and date from Arthur Raess (section 9 there). */
+   2026-12-23, author and date from Arthur Raess (section 9 there); the
+   Süddeutsche Zeitung article of 2026-12-28 could not be fetched either
+   (the site refuses automated requests, the search included): headline,
+   date, author, teaser and the passage that quotes André Feigenbutz come
+   from two screenshots of the article supplied by Arthur Raess on
+   2026-12-28 (section 10 there). */
 const coverage = withDates([
+  {
+    date: "2026-12-28",
+    added: "2026-12-28",
+    outlet: "Süddeutsche Zeitung",
+    title: "Hier kommt die Kalaschnikow für Hacker",
+    url: "https://www.sueddeutsche.de/wirtschaft/artex-ki-hacking-cybersicherheit-palo-alto-networks-microsoft-li.3599443",
+    type: "erwaehnung",
+    author: "Max Muth",
+    summary: {
+      de: "Bericht über KI-Hacking-Tools wie Artex, die potenziell jeden zum gefährlichen Angreifer machen. André Feigenbutz, Mitgründer von VORNAC, wird dazu zitiert, wie mehrere KI-Agenten zusammenarbeiten: „Die Agenten rennen nicht kopflos durch die Gegend, sondern haben ein gemeinsames Gedächtnis.“",
+      en: "Report on AI hacking tools such as Artex, which can potentially turn anyone into a dangerous attacker. André Feigenbutz, co-founder of VORNAC, is quoted on how several AI agents work together: they do not run around aimlessly but share a common memory."
+    },
+    lang: "de"
+  },
   {
     date: "2026-12-22",
     added: "2026-12-23",
