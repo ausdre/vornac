@@ -83,6 +83,11 @@
     letter-spacing: -0.045em;
     text-wrap: balance;
 }
+/* The claim breaks between its two parts, never inside the phrase ("an der
+   Weltspitze", "among the world's best"): each part is an inline block, so
+   it moves to the next line as a whole and only breaks inside where it is
+   wider than the column (English, on the phone). */
+.v7-hero-seg { display: inline-block; }
 .v7-hero-origin {
     margin-top: 0.32em;
     font-size: clamp(23px, 3.36vw, 52px);
