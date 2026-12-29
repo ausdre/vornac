@@ -87,7 +87,12 @@
                         <p class="ps-item-meta ps-item-meta--top"><time datetime="{{ rel.date }}">{{ rel.dateLabel[locale] }}</time><span class="ps-dot" aria-hidden="true">·</span>{{ press.types.pressemitteilung[locale] }}</p>
                         <h3 class="ps-item-title"><a href="{{ href }}">{{ r.title }}</a></h3>
                         <p class="ps-item-text">{{ r.summary }}</p>
-                        {% if r.pdf %}<p class="ps-item-meta"><a href="{{ r.pdf }}" download>{{ ui.releasePdf }}</a><span class="ps-dot" aria-hidden="true">·</span>{{ r.pdfMeta }}</p>{% endif %}
+                        {#- The PDF is offered in both languages wherever it is
+                            offered, the one of this page first. The spaces
+                            around the dot keep the two links apart in the
+                            Markdown twin, which drops the dot (aria-hidden). -#}
+                        {% set other = 'en' if locale == 'de' else 'de' %}
+                        {% if rel.de.pdf or rel.en.pdf %}<p class="ps-item-meta">{{ ui.releasePdf }}: {% for l in [locale, other] %}{% if rel[l].pdf %}{% if not loop.first and r.pdf %} <span class="ps-dot ps-dot--sp" aria-hidden="true">·</span> {% endif %}<a href="{{ rel[l].pdf }}" download{% if l != locale %} hreflang="{{ l }}"{% endif %}>{{ ui.releasePdfLang[l] }}</a>{% endif %}{% endfor %}</p>{% endif %}
                     </div>
                 </article>
                 {% endfor %}

@@ -59,16 +59,20 @@
     <aside class="pr-aside">
         <div class="pr-aside-inner">
             {% if r.offer %}<p class="pr-offer" data-no-crosslink>{{ r.offer }}</p>{% endif %}
-            {#- No PDF on file for this release (r.pdf empty): no button and
-                no note; the links below stay. -#}
-            {% if r.pdf %}
+            {#- The PDF is offered in both languages, the one of this page
+                first. No PDF on file for this release: no button and no
+                note; the links below stay. -#}
+            {% set other = 'en' if locale == 'de' else 'de' %}
+            {% if release.de.pdf or release.en.pdf %}
             <p class="pr-actions">
-                <a class="ps-contact-btn pr-pdf" href="{{ r.pdf }}" download>
-                    {{ ui.releasePdf }}
+                {% for l in [locale, other] %}{% if release[l].pdf %}
+                <a class="ps-contact-btn pr-pdf" href="{{ release[l].pdf }}" download{% if l != locale %} hreflang="{{ l }}"{% endif %}>
+                    {{ ui.releasePdfIn[l] }}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 19 19 12"/></svg>
                 </a>
+                {% endif %}{% endfor %}
             </p>
-            <p class="pr-note">{{ ui.releaseNote }} {{ r.pdfMeta }}.</p>
+            <p class="pr-note">{{ ui.releaseNoteBoth if (release.de.pdf and release.en.pdf) else ui.releaseNote }}</p>
             {% endif %}
             <p class="pr-links">
                 <a class="ps-link" href="{{ pageUrls.press }}#pressekontakt">{{ ui.releaseContact }}</a>
