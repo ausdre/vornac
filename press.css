@@ -550,7 +550,10 @@
 }
 .pr-chart-row {
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr) 4.2em;
+    /* The last column holds a figure with one decimal ("65,9 %") on one
+       line; every row is its own grid, so it is a fixed width and the
+       bars stay comparable. */
+    grid-template-columns: 150px minmax(0, 1fr) 5.1em;
     align-items: center;
     gap: 0 20px;
 }
@@ -673,7 +676,7 @@
     .pr-body .pr-lead { font-size: 17.5px; }
     .pr-aside-inner { padding: 56px 24px 96px; }
     /* Chart: who above its bar, the figure at the end of the bar */
-    .pr-chart-row { grid-template-columns: minmax(0, 1fr) 3.6em; gap: 6px 14px; }
+    .pr-chart-row { grid-template-columns: minmax(0, 1fr) 4.4em; gap: 6px 14px; }
     .pr-chart-who { grid-column: 1 / -1; }
     .pr-chart-who strong { display: inline; }
     .pr-chart-bar { height: 22px; }
