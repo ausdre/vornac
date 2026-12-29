@@ -37,7 +37,7 @@
                     <li class="pr-chart-row{% if row.own %} is-own{% endif %}">
                         <span class="pr-chart-who"><strong>{{ row.who }}</strong> <span class="pr-chart-what">{{ row.what }}</span><span class="pr-sr">: </span></span>
                         <span class="pr-chart-bar" aria-hidden="true"><i style="width: {{ row.value }}%"></i></span>
-                        <span class="pr-chart-val">{{ row.value }}{{ r.chart.unit }}</span>
+                        <span class="pr-chart-val">{{ row.label or row.value }}{{ r.chart.unit }}</span>
                     </li>
                     {% endfor %}
                 </ul>
@@ -59,6 +59,9 @@
     <aside class="pr-aside">
         <div class="pr-aside-inner">
             {% if r.offer %}<p class="pr-offer" data-no-crosslink>{{ r.offer }}</p>{% endif %}
+            {#- No PDF on file for this release (r.pdf empty): no button and
+                no note; the links below stay. -#}
+            {% if r.pdf %}
             <p class="pr-actions">
                 <a class="ps-contact-btn pr-pdf" href="{{ r.pdf }}" download>
                     {{ ui.releasePdf }}
@@ -66,6 +69,7 @@
                 </a>
             </p>
             <p class="pr-note">{{ ui.releaseNote }} {{ r.pdfMeta }}.</p>
+            {% endif %}
             <p class="pr-links">
                 <a class="ps-link" href="{{ pageUrls.press }}#pressekontakt">{{ ui.releaseContact }}</a>
                 {% for l in release.links %}

@@ -1,13 +1,19 @@
 {# JSON-LD for the page of one press release: the WebPage, the release as a
    NewsArticle published by the Organization (the node itself comes from
    layouts/base.njk and is only referenced here), and the trail Presse >
-   release. The PDF is the release's media object.
+   release. The PDF is the release's media object; a release without a PDF
+   on file (r.pdf empty) has none, the filter drops the empty field.
 
    Inputs in scope: title, description, locale, site, canonicalPath,
    published, updated, release, pageUrls. #}
 {% set r = release[locale] %}
 {% set pageAbs = canonicalPath | absoluteUrl(site.domain) %}
 {% set pressAbs = pageUrls.press | absoluteUrl(site.domain) %}
+{% set media = {
+  "@type": "MediaObject",
+  "contentUrl": r.pdf | absoluteUrl(site.domain),
+  "encodingFormat": "application/pdf"
+} if r.pdf else null %}
 {% set ld = {
   "@context": "https://schema.org",
   "@graph": [
@@ -40,11 +46,7 @@
       "publisher": { "@id": site.organizationId },
       "about": { "@id": site.organizationId },
       "mainEntityOfPage": { "@id": pageAbs },
-      "associatedMedia": {
-        "@type": "MediaObject",
-        "contentUrl": r.pdf | absoluteUrl(site.domain),
-        "encodingFormat": "application/pdf"
-      }
+      "associatedMedia": media
     },
     {
       "@type": "BreadcrumbList",

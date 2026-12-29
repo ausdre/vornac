@@ -1,6 +1,6 @@
 ---
-title: "VORNAC v7: Cyberattack-KI-Modell aus Deutschland, 88 % im AgentCyberRange · VORNAC"
-description: "VORNAC v7 ist das KI-Modell hinter den Pentests von VORNAC. Im Benchmark AgentCyberRange findet und belegt es im Schnitt 88 % von 277 Schwachstellen in 15 realen Webanwendungen; das beste Modell der öffentlichen Rangliste erreicht 66 %. Eigene Entwicklung, gehostet in Deutschland, in der Cloud oder On-Premises."
+title: "VORNAC v7: Cyberattack-KI-Modell aus Deutschland, 71,7 % im AgentCyberRange · VORNAC"
+description: "VORNAC v7 ist das KI-Modell hinter den Pentests von VORNAC. Im Benchmark AgentCyberRange findet und belegt es im Schnitt 71,7 % von 277 Schwachstellen in 15 realen Webanwendungen; das beste Modell der öffentlichen Rangliste erreicht 65,9 %. Eigene Entwicklung, gehostet in Deutschland, in der Cloud oder On-Premises."
 i18nKey: vornac-v7
 ogType: website
 author: andre
@@ -11,8 +11,8 @@ faq:
     a: "Nein. VORNAC v7 ist ein System aus mehreren spezialisierten Modellen. Je nachdem, welche Aufgabe im Angriff ansteht, geht sie an den Agenten, der dafür gebaut ist. Die Leitplanken sitzen auf einer Ebene, an die kein Agent herankommt."
   - q: "Was ist AgentCyberRange?"
     a: "AgentCyberRange ist ein Benchmark für KI-Systeme in der offensiven Sicherheit, entwickelt von Forschern der Fudan-Universität in Shanghai und im Juni 2026 veröffentlicht (arXiv 2606.14295). Der Web-Teil umfasst 277 Schwachstellen in 15 realen Webanwendungen. Eine Schwachstelle zählt nur, wenn das System belegt, dass sie sich ausnutzen lässt."
-  - q: "Wie kommt der Wert von 88 % zustande?"
-    a: "In drei Läufen hat VORNAC v7 248, 245 und 240 der 277 Schwachstellen gefunden und belegt, im Schnitt 88,2 %. Die Läufe sind eigene Testergebnisse von VORNAC vom Dezember 2026. Gemessen ist der Web-Teil des Benchmarks; für den zweiten Teil, das Vorgehen im internen Netz, gibt es keinen Wert von VORNAC v7."
+  - q: "Wie kommt der Wert von 71,7 % zustande?"
+    a: "VORNAC v7 hat im Schnitt 71,7 % der 277 Schwachstellen gefunden und belegt. Der Wert stammt aus eigenen Testergebnissen von VORNAC vom Dezember 2026. Gemessen ist der Web-Teil des Benchmarks; für den zweiten Teil, das Vorgehen im internen Netz, gibt es keinen Wert von VORNAC v7."
   - q: "Steht VORNAC v7 in der öffentlichen Rangliste von AgentCyberRange?"
     a: "Nein. Die Rangliste führte am 26. Dezember 2026 27 Systeme, VORNAC v7 ist nicht darunter. Der Wert von VORNAC v7 stammt aus eigenen Testergebnissen von VORNAC und steht neben den Werten der Rangliste: Gemini-Titanium 65,94 %, GPT-6.2-Astra 49,58 %, Claude-Opus-5.5 37,06 %."
   - q: "Wo läuft VORNAC v7?"
@@ -41,18 +41,24 @@ faq:
    Zahlen: src/_data/v7.js (Quellen und Abrufdatum dort). Die Werte von
    Google, OpenAI und Anthropic stehen in der öffentlichen Rangliste von
    agentcyberrange.io (Abruf 2026-12-26). Der Wert von VORNAC v7 stammt aus
-   eigenen Testergebnissen von VORNAC (Pressemeldung vom 2026-12-21: 248,
-   245 und 240 von 277) und steht nicht in der Rangliste. Jede Stelle, die
-   die 88 % zeigt, sagt das oder steht neben einer Stelle, die es sagt
-   (Hinweis unter der Liste, Text des Modells in der Liste, FAQ). Nie
-   "Platz 1 der Rangliste", nie "unabhängig getestet".
+   eigenen Testergebnissen von VORNAC und steht nicht in der Rangliste. Er
+   heißt seit 2026-12-29 71,7 % (Arthur 2026-12-29: "ich habe bereinigte
+   zahlen. unser ergebnis ist 71,7% NICHT 88%. überarbeite alles."); die
+   88 % und die Läufe 248, 245 und 240 aus der Pressemeldung vom
+   2026-12-21 stehen nirgends mehr, nicht wieder einführen. Bekannt ist nur
+   der Anteil: Die Zahl der Schwachstellen (199 von 277) ist daraus
+   errechnet, einzelne Läufe nennt die Seite nicht. Jede Stelle, die den
+   Wert zeigt, sagt, woher er kommt, oder steht neben einer Stelle, die es
+   sagt (Hinweis unter der Liste, Text des Modells in der Liste, FAQ). Nie
+   "Platz 1 der Rangliste", nie "unabhängig getestet". Alle vier Anteile
+   stehen mit einer Nachkommastelle da (Voreinstellung der Umsetzung).
 
    Arthur 2026-12-26: Die Abschnitte "Ergebnis" (Überschrift mit dem
    Vorsprung in Prozentpunkten, die drei Läufe als große Zahlen, die
    Ergebnistabelle) und "Der Test: AgentCyberRange" sind entfernt, nicht
    wieder einführen. Was nur dort stand und zur Einordnung der Zahlen
    gehört, steht seitdem im Hinweis unter der Liste (Anzahl aus dem Anteil
-   errechnet, Platten zeigen Anzahlen) und in der FAQ zum Wert von 88 %
+   errechnet, Platten zeigen Anzahlen) und in der FAQ zum Wert von 71,7 %
    (nur der Web-Teil ist gemessen).
 
    Die Zeichnung ist ein Partial (partials/v7-range.njk) und wird von einem
@@ -93,7 +99,7 @@ faq:
       "applicationCategory": "SecurityApplication",
       "applicationSubCategory": "KI-Modell für offensive Sicherheit (autonomes Pentesting)",
       "inLanguage": "de",
-      "description": "KI-Modell der VORNAC GmbH, Heidelberg, für offensive Sicherheit: plant Angriffe auf ein Zielsystem selbst, führt sie nicht-destruktiv aus und belegt jeden Befund mit einem Proof-of-Concept. Im Benchmark AgentCyberRange (Web-Teil, 277 Schwachstellen in 15 Webanwendungen) im Schnitt 88,2 % in eigenen Testergebnissen von VORNAC vom Dezember 2026; das beste Modell der öffentlichen Rangliste erreicht 65,94 % (Abruf 26. Dezember 2026). Eigene Entwicklung, Betrieb ausschließlich in deutschen Rechenzentren deutscher Betreiber oder On-Premises im Netz des Kunden.",
+      "description": "KI-Modell der VORNAC GmbH, Heidelberg, für offensive Sicherheit: plant Angriffe auf ein Zielsystem selbst, führt sie nicht-destruktiv aus und belegt jeden Befund mit einem Proof-of-Concept. Im Benchmark AgentCyberRange (Web-Teil, 277 Schwachstellen in 15 Webanwendungen) im Schnitt 71,7 % in eigenen Testergebnissen von VORNAC vom Dezember 2026; das beste Modell der öffentlichen Rangliste erreicht 65,94 % (Abruf 26. Dezember 2026). Eigene Entwicklung, Betrieb ausschließlich in deutschen Rechenzentren deutscher Betreiber oder On-Premises im Netz des Kunden.",
       "creator": { "@id": "https://www.vornac.com/#organization" },
       "provider": { "@id": "https://www.vornac.com/#organization" },
       "countryOfOrigin": { "@type": "Country", "name": "Germany" },
@@ -133,7 +139,7 @@ faq:
             <span class="v7-hero-claim"><span class="v7-hero-seg">Cyberattack-KI</span> <span class="v7-hero-seg">an der Weltspitze.</span></span>
             <span class="v7-hero-origin">Entwickelt und gehostet in Deutschland.</span>
         </h1>
-        <p class="v7-hero-subline">Im Benchmark AgentCyberRange findet und belegt <strong>VORNAC v7 im Schnitt 88&nbsp;% der Schwachstellen</strong> in 15 realen Webanwendungen. Das beste Modell der öffentlichen Rangliste, <span class="v7-nobr">Gemini-Titanium</span> von Google, kommt auf 66&nbsp;%.</p>
+        <p class="v7-hero-subline">Im Benchmark AgentCyberRange findet und belegt <strong>VORNAC v7 im Schnitt 71,7&nbsp;% der Schwachstellen</strong> in 15 realen Webanwendungen. Das beste Modell der öffentlichen Rangliste, <span class="v7-nobr">Gemini-Titanium</span> von Google, kommt auf 65,9&nbsp;%.</p>
         <div class="v7-hero-actions">
             {% set btnSource = "vornac-v7-hero" %}
             {% include "partials/hero-demo-button.njk" %}
@@ -145,7 +151,7 @@ faq:
             <div class="v7-readout" aria-hidden="true" data-no-crosslink>
                 {% for m in v7.models %}
                 <div class="v7-readout-item" data-m="{{ m.key }}">
-                    <p class="v7-readout-figure"><span class="v7-readout-num" data-v7-to="{{ m.round }}">{{ m.round }}</span><span class="v7-readout-unit">%</span></p>
+                    <p class="v7-readout-figure"><span class="v7-readout-num" data-v7-to="{{ m.pct.en }}">{{ m.pct.de }}</span><span class="v7-readout-unit">%</span></p>
                     <p class="v7-readout-name">{{ m.name }}</p>
                     <p class="v7-readout-count"><b data-v7-to="{{ m.slabs }}">{{ m.slabs }}</b> von {{ v7.total }} Schwachstellen</p>
                 </div>
@@ -161,7 +167,7 @@ faq:
             <details class="v7-model" name="v7-model" data-m="{{ m.key }}"{% if loop.first %} open{% endif %}>
                 <summary>
                     <span class="v7-model-id"><span class="v7-model-name">{{ m.name }}</span><span class="v7-sr">, </span><span class="v7-model-by">{{ m.by.de }}</span><span class="v7-sr">: </span></span>
-                    <span class="v7-model-pct">{{ m.round }}&nbsp;%</span>
+                    <span class="v7-model-pct">{{ m.pct.de }}&nbsp;%</span>
                     <span class="v7-model-bar" aria-hidden="true"><span style="--w: {{ m.share }}%"></span></span>
                 </summary>
                 <div class="v7-model-panel">
@@ -170,7 +176,7 @@ faq:
             </details>
             {% endfor %}
 
-            <p class="v7-models-note" data-no-crosslink>Werte von Google, OpenAI und Anthropic: öffentliche Rangliste von <a href="{{ v7.sources.leaderboard }}" rel="noopener">agentcyberrange.io</a>, Abruf am {{ v7.retrieved.de }}; die Zahl der Schwachstellen ist aus dem Anteil errechnet. VORNAC v7: eigene Testergebnisse vom Dezember 2026, nicht Teil der Rangliste. Die Platten zeigen Anzahlen, nicht einzelne Schwachstellen.</p>
+            <p class="v7-models-note" data-no-crosslink>Werte von Google, OpenAI und Anthropic: öffentliche Rangliste von <a href="{{ v7.sources.leaderboard }}" rel="noopener">agentcyberrange.io</a>, Abruf am {{ v7.retrieved.de }}. VORNAC v7: eigene Testergebnisse vom Dezember 2026, nicht Teil der Rangliste. Die Zahl der Schwachstellen ist bei allen vier Modellen aus dem Anteil errechnet. Die Platten zeigen Anzahlen, nicht einzelne Schwachstellen.</p>
         </div>
     </div>
     {% include "partials/v7-script.njk" %}

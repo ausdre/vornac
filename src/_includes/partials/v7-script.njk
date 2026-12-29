@@ -35,20 +35,33 @@
         var item = stage.querySelector('.v7-readout-item[data-m="' + key + '"]');
         if (!item) return;
         Array.prototype.forEach.call(item.querySelectorAll('[data-v7-to]'), function (el) {
-            var to = parseInt(el.getAttribute('data-v7-to'), 10);
-            if (reduce || !window.requestAnimationFrame || !(to > 0)) { el.textContent = String(to); return; }
+            // data-v7-to is the figure as a number ("71.7", "199"); the
+            // element's own text is the figure as the page prints it
+            // ("71,7" on the German page). Decimals and separator are read
+            // from that text, kept in data-v7-text so a count that is cut
+            // short still ends on it.
+            var text = el.getAttribute('data-v7-text');
+            if (text === null) {
+                text = el.textContent;
+                el.setAttribute('data-v7-text', text);
+            }
+            var to = parseFloat(el.getAttribute('data-v7-to'));
+            var cut = text.search(/[.,]/);
+            var sep = cut < 0 ? '' : text.charAt(cut);
+            var dec = cut < 0 ? 0 : text.length - cut - 1;
+            if (reduce || !window.requestAnimationFrame || !(to > 0)) { el.textContent = text; return; }
             var t0 = null;
             var raf = 0;
             function frame(now) {
                 if (t0 === null) t0 = now;
                 var k = Math.min(1, (now - t0) / ms);
                 var eased = 1 - Math.pow(1 - k, 3);
-                el.textContent = String(Math.round(to * eased));
+                el.textContent = k < 1 ? (to * eased).toFixed(dec).replace('.', sep) : text;
                 if (k < 1) raf = window.requestAnimationFrame(frame);
             }
-            el.textContent = '0';
+            el.textContent = (0).toFixed(dec).replace('.', sep);
             raf = window.requestAnimationFrame(frame);
-            running.push(function () { window.cancelAnimationFrame(raf); el.textContent = String(to); });
+            running.push(function () { window.cancelAnimationFrame(raf); el.textContent = text; });
         });
     }
 

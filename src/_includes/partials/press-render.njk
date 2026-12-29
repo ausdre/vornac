@@ -71,14 +71,23 @@
                 {% set r = rel[locale] %}
                 {% set href = rel.url[locale] %}
                 <article class="ps-item">
+                    {#- A release without its PDF on file (r.thumb and r.pdf
+                        empty) shows the name on the tile, like a report
+                        without a visual, and no download line. -#}
+                    {% if r.thumb %}
                     <a class="ps-thumb ps-thumb--cover" href="{{ href }}" tabindex="-1" aria-hidden="true">
                         <img src="{{ r.thumb }}" alt="" loading="lazy" decoding="async">
                     </a>
+                    {% else %}
+                    <a class="ps-thumb ps-thumb--name" href="{{ href }}" tabindex="-1" aria-hidden="true">
+                        <span class="ps-thumb-name">VORNAC</span>
+                    </a>
+                    {% endif %}
                     <div class="ps-item-body">
                         <p class="ps-item-meta ps-item-meta--top"><time datetime="{{ rel.date }}">{{ rel.dateLabel[locale] }}</time><span class="ps-dot" aria-hidden="true">·</span>{{ press.types.pressemitteilung[locale] }}</p>
                         <h3 class="ps-item-title"><a href="{{ href }}">{{ r.title }}</a></h3>
                         <p class="ps-item-text">{{ r.summary }}</p>
-                        <p class="ps-item-meta"><a href="{{ r.pdf }}" download>{{ ui.releasePdf }}</a><span class="ps-dot" aria-hidden="true">·</span>{{ r.pdfMeta }}</p>
+                        {% if r.pdf %}<p class="ps-item-meta"><a href="{{ r.pdf }}" download>{{ ui.releasePdf }}</a><span class="ps-dot" aria-hidden="true">·</span>{{ r.pdfMeta }}</p>{% endif %}
                     </div>
                 </article>
                 {% endfor %}

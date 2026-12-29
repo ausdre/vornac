@@ -8,7 +8,7 @@ Writes the Nunjucks partial src/_includes/partials/v7-range.njk:
 The drawing is the benchmark as a place: a range of 277 slabs, one for each
 vulnerability of the web part of AgentCyberRange (WebExploitBench, 15 web
 applications). The VORNAC device stands in front of it and floods the range
-slab by slab, as far as VORNAC v7 gets: 244 of 277 on average. Three lines
+slab by slab, as far as VORNAC v7 gets: 199 of 277 on average. Three lines
 across the range mark where the best models of Anthropic, OpenAI and Google
 on the public leaderboard stop. The range is colour-coded (Arthur
 2026-12-26): every band carries the tone of the model that stops at its
@@ -24,7 +24,8 @@ not which ones. The page says so in the note under the list of models.
 The numbers (keep them in step with src/_data/v7.js):
 
   TOTAL   277   vulnerabilities in the web part of the benchmark
-  v       244   VORNAC v7, mean of the runs 248, 245 and 240 (244.33)
+  v       199   VORNAC v7,       71.7 %  of 277 (198.61); Arthur 2026-12-29:
+                corrected figure, before that 244 (88.2 %)
   g       183   Gemini-Titanium, 65.94 % of 277 (182.65)
   o       137   GPT-6.2-Astra,   49.58 % of 277 (137.34)
   a       103   Claude-Opus-5.5, 37.06 % of 277 (102.66)
@@ -36,10 +37,10 @@ and vornac-v7.css lights the slabs from it:
 
   data-active="v"   slabs 1 to 103 in the tone of Claude-Opus-5.5, 104 to
                     137 in that of GPT-6.2-Astra, 138 to 183 in that of
-                    Gemini-Titanium, 184 to 244 in amber: the lead of
+                    Gemini-Titanium, 184 to 199 in amber: the lead of
                     VORNAC v7 over the best model of the leaderboard
   data-active="g"   slabs 1 to 183 in the tone of Gemini-Titanium, 184 to
-                    244 in amber: the lead over that model (same for o, a)
+                    199 in amber: the lead over that model (same for o, a)
 
 The tones themselves are custom properties on the stage (vornac-v7.css,
 --v7-a, --v7-o, --v7-g); the list of models and the swatches beside the
@@ -68,7 +69,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else str(
 
 ACROSS = 14       # slabs in a row
 TOTAL = 277
-REACH = [("a", 103), ("o", 137), ("g", 183), ("v", 244)]
+REACH = [("a", 103), ("o", 137), ("g", 183), ("v", 199)]
 NAMES = {"a": "Claude-Opus-5.5", "o": "GPT-6.2-Astra", "g": "Gemini-Titanium", "v": "VORNAC v7"}
 ROWS = math.ceil(TOTAL / ACROSS)
 
@@ -223,7 +224,17 @@ ext.extend([fp(ROWS, 0, TH), fp(0, ACROSS, 0)])
 
 
 # ---- where each model stops: a line across the range, its name at the edge ----
-def front(n):
+def front(n, floor=0):
+    """The line where a model stops, and where its name stands at the edge.
+
+    The name stands at the end of the line, one row of the range is 12 px on
+    screen and a label is 13 px tall: two models that stop within a row of
+    each other would set their names into one another. `floor` is the lowest
+    row the name may take (two rows above the name before it); the name then
+    moves along the edge, away from the device, and stays beside its line.
+    Since 2026-12-29 this is the case for VORNAC v7 (row 14) and
+    Gemini-Titanium (row 13). Returns the row the name took.
+    """
     q, r = divmod(n, ACROSS)
     z = TH
     out = ACROSS + 0.5
@@ -231,7 +242,8 @@ def front(n):
         pts = [(q, -0.1), (q, out)]
     else:
         pts = [(q + 1, -0.1), (q + 1, r), (q, r), (q, out)]
-    return [fp(a, b, z) for a, b in pts], fp(q, ACROSS + 0.78, z)
+    row = max(q, floor)
+    return [fp(a, b, z) for a, b in pts], fp(row, ACROSS + 0.78, z), row
 
 
 # A curtain of light stands on each line: the stop as a place, not only a
@@ -271,8 +283,11 @@ CAP = 9.3         # its cap height: the height of the wordmark in the label
 SW = 8.0          # the swatch before a name: the tone of that model's band
 SWG = 6.0         # between the swatch and the name
 tags = []
+LABEL_ROWS = 2    # rows between two names at the edge (24 px on screen)
+floor = 0
 for i, (key, n) in enumerate(REACH):
-    line, at = front(n)
+    line, at, row = front(n, floor)
+    floor = row + LABEL_ROWS
     parts.append(wall(key, n))
     parts.append('<path class="v7r-line v7r-line--%s" pathLength="1" style="--n:%d" d="M%s"/>' % (key, n, " L".join(pt(p) for p in line)))
     name = NAMES[key]
@@ -364,13 +379,13 @@ HEADER = r"""{# The range: the benchmark of the page /vornac-v7 as a drawing. 27
    text in the list of models beside it. #}
 {% set RANGE = {
   de: {
-    figure: "Der Benchmark als Feld aus 277 Platten, eine je Schwachstelle: VORNAC v7 erreicht im Schnitt 244 davon, Gemini-Titanium 183, GPT-6.2-Astra 137 und Claude-Opus-5.5 103.",
-    p_v: "88 %", p_g: "66 %", p_o: "50 %", p_a: "37 %",
+    figure: "Der Benchmark als Feld aus 277 Platten, eine je Schwachstelle: VORNAC v7 erreicht im Schnitt 199 davon, Gemini-Titanium 183, GPT-6.2-Astra 137 und Claude-Opus-5.5 103.",
+    p_v: "71,7 %", p_g: "65,9 %", p_o: "49,6 %", p_a: "37,1 %",
     end: "277"
   },
   en: {
-    figure: "The benchmark as a field of 277 slabs, one per vulnerability: VORNAC v7 reaches 244 of them on average, Gemini-Titanium 183, GPT-6.2-Astra 137 and Claude-Opus-5.5 103.",
-    p_v: "88%", p_g: "66%", p_o: "50%", p_a: "37%",
+    figure: "The benchmark as a field of 277 slabs, one per vulnerability: VORNAC v7 reaches 199 of them on average, Gemini-Titanium 183, GPT-6.2-Astra 137 and Claude-Opus-5.5 103.",
+    p_v: "71.7%", p_g: "65.9%", p_o: "49.6%", p_a: "37.1%",
     end: "277"
   }
 } %}

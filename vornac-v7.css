@@ -345,6 +345,12 @@
     .v7-readout-name { font-size: 17px; margin-top: 10px; }
     .v7-readout-count { font-size: 14px; }
 }
+/* The shares carry one decimal since 2026-12-29 ("65,9 %"): on the
+   narrowest phones the figure steps down so "Gemini-Titanium" stays on one
+   line beside it. */
+@media (max-width: 360px) {
+    .v7-model-pct { font-size: 30px; }
+}
 
 /* ============================================ */
 /* Range: the benchmark as a field of slabs     */
@@ -497,7 +503,7 @@
        Without them the range alone fills the column (numbers from
        scripts/v7-range.py, which prints them). */
     .v7r-tags { display: none; }
-    .v7r-svg { width: 110%; max-width: none; margin-left: -0.3%; }
+    .v7r-svg { width: 104.6%; max-width: none; margin-left: -0.3%; }
     .v7r-line { stroke-width: 2.6; }
     .v7r-line--v { stroke-width: 3.4; }
 }

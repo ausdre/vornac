@@ -29,10 +29,12 @@
  * Fields per language: `slug`, `title`, `deck`, `place`, `summary` (list on
  * the press page and meta description: say whose measurement it is whenever
  * it names the figure), `lead`, `chart` (optional: `title`, `rows` of `who`,
- * `what`, `value` in percent, `own` for VORNAC's bar, `caption`), `body`
+ * `what`, `value` in percent, `label` where the printed figure differs from
+ * the number ("71,7" in German), `own` for VORNAC's bar, `caption`), `body`
  * (paragraphs), `about` (optional: `heading`, `text`), `offer`, `pdf`,
  * `pdfMeta`, `thumb` (first page of the PDF, pdftoppm at 60 dpi, like the
- * other press-thumb-*.jpg).
+ * other press-thumb-*.jpg); the three are null while a release has no PDF
+ * on file.
  *
  * The figures of a chart are those of the release on its day. They are
  * written here and not read from src/_data/v7.js: a release does not change
@@ -40,6 +42,18 @@
  *
  * `links` (optional, per release): pages of this site the release leads to,
  * each a registry key with a label per language.
+ *
+ * Corrected figure (Arthur, 2026-12-29: "ich habe bereinigte zahlen. unser
+ * ergebnis ist 71,7% NICHT 88%. überarbeite alles."): the release of
+ * 2026-12-29 said 88 percent for VORNAC. Summary, lead and chart of both
+ * languages carry 71.7 since that day; nothing else in the text named the
+ * figure. The two PDFs and their cover images still said 88 percent and
+ * cannot be corrected here (they are exports of VORNAC's own document), so
+ * they are out of the repo and the record has no `pdf`, `pdfMeta` and
+ * `thumb` until VORNAC delivers the corrected PDFs. The templates show a
+ * release without them (no download, the name on the tile, no media object
+ * in the JSON-LD). Until the PDFs are back, the text on the site is not the
+ * wording of a PDF on file. Do not bring the old files back.
  *
  * `date` is the date of the release (YYYY-MM-DD), `updated` the day its text
  * on the site last changed. A new release: one record here, the two PDFs and
@@ -59,12 +73,12 @@ const releases = [
       title: "Heidelberger Cybersicherheitsunternehmen VORNAC findet im Benchmark mehr Sicherheitslücken als die großen KI-Modelle aus den USA",
       deck: "Cybersecurity als unterschätzter Wettbewerbsfaktor für den Wirtschaftsstandort Deutschland, und was deutsche KI-Technologie tatsächlich leisten kann",
       place: "Heidelberg",
-      summary: "VORNAC hat mit seiner KI im Benchmark WebExploitBench im Schnitt 88 Prozent der versteckten Sicherheitslücken gefunden, das zeigt eine aktuelle Messung des Unternehmens. Das beste System der öffentlichen Rangliste, Gemini Titanium von Google, kommt auf 66 Prozent.",
-      lead: "Das Heidelberger Cybersicherheitsunternehmen VORNAC hat mit seiner KI im Benchmark WebExploitBench im Schnitt 88 Prozent der versteckten Sicherheitslücken gefunden. Das zeigt eine aktuelle Messung des Unternehmens. Das beste System auf der öffentlichen Rangliste des Tests, Googles Spezialmodell Gemini Titanium, kommt auf 66 Prozent. Die besten Modelle von OpenAI, GPT-6.2 Astra, und Anthropic liegen bei 50 und 37 Prozent.",
+      summary: "VORNAC hat mit seiner KI im Benchmark WebExploitBench im Schnitt 71,7 Prozent der versteckten Sicherheitslücken gefunden, das zeigt eine aktuelle Messung des Unternehmens. Das beste System der öffentlichen Rangliste, Gemini Titanium von Google, kommt auf 66 Prozent.",
+      lead: "Das Heidelberger Cybersicherheitsunternehmen VORNAC hat mit seiner KI im Benchmark WebExploitBench im Schnitt 71,7 Prozent der versteckten Sicherheitslücken gefunden. Das zeigt eine aktuelle Messung des Unternehmens. Das beste System auf der öffentlichen Rangliste des Tests, Googles Spezialmodell Gemini Titanium, kommt auf 66 Prozent. Die besten Modelle von OpenAI, GPT-6.2 Astra, und Anthropic liegen bei 50 und 37 Prozent.",
       chart: {
         title: "Anteil gefundener Sicherheitslücken im Benchmark WebExploitBench",
         rows: [
-          { who: "VORNAC", what: "v7", value: 88, own: true },
+          { who: "VORNAC", what: "v7", value: 71.7, label: "71,7", own: true },
           { who: "Google", what: "Gemini-Titanium", value: 66 },
           { who: "OpenAI", what: "GPT-6.2-Astra", value: 50 },
           { who: "Anthropic", what: "Claude-Opus-5.5", value: 37 }
@@ -88,21 +102,25 @@ const releases = [
         text: "AgentCyberRange ist ein Test von Forschern der Fudan University in Shanghai, das Paper dazu erschien im Juni 2026. Der hier gemessene Teil umfasst 15 echte Internet-Anwendungen mit 277 Sicherheitslücken. Eine Lücke zählt nur, wenn die KI nachweist, dass sie sich ausnutzen lässt. Die Werte der öffentlichen Rangliste haben den Stand 28.\u00a0Dezember 2026."
       },
       offer: "VORNAC bietet Redaktionen eine Live-Demo der Plattform, ein Hintergrundgespräch oder Interview mit den beiden Gründern und Einsicht in die Nachweise und Protokolle des Tests an.",
-      pdf: "/vornac-pressemitteilung-ki-benchmark-2026-12-29.pdf",
-      pdfMeta: "PDF, 0,2 MB",
-      thumb: "/press-thumb-pm-2026-12-29-de.jpg"
+      // No PDF and no cover on file since 2026-12-29, see the note on the
+      // corrected figure at the head of this file. Back with the corrected
+      // PDF: pdf "/vornac-pressemitteilung-ki-benchmark-2026-12-29.pdf",
+      // pdfMeta "PDF, 0,2 MB", thumb "/press-thumb-pm-2026-12-29-de.jpg".
+      pdf: null,
+      pdfMeta: null,
+      thumb: null
     },
     en: {
       slug: "ai-benchmark-webexploitbench",
       title: "German Cybersecurity Company Finds More Vulnerabilities in Benchmark Than the Leading U.S. AI Models",
       deck: "Result from VORNAC shows European-built security AI can compete with the largest U.S. labs while keeping data under the customer’s control",
       place: "Heidelberg, Germany",
-      summary: "VORNAC’s AI found an average of 88% of the hidden security vulnerabilities in WebExploitBench, in a recent run of the benchmark conducted by the company. The top system on the public leaderboard, Google’s Gemini Titanium, scores 66%.",
-      lead: "VORNAC, a German cybersecurity company, today announced that its AI found an average of 88% of the hidden security vulnerabilities in WebExploitBench, a benchmark that tests how well AI systems find and exploit flaws in web applications. The result comes from a recent run of the benchmark conducted by the company. The top system on the benchmark’s public leaderboard, Google’s specialized model Gemini Titanium, scores 66%. The best models from OpenAI, GPT-6.2 Astra, and Anthropic score 50% and 37%.",
+      summary: "VORNAC’s AI found an average of 71.7% of the hidden security vulnerabilities in WebExploitBench, in a recent run of the benchmark conducted by the company. The top system on the public leaderboard, Google’s Gemini Titanium, scores 66%.",
+      lead: "VORNAC, a German cybersecurity company, today announced that its AI found an average of 71.7% of the hidden security vulnerabilities in WebExploitBench, a benchmark that tests how well AI systems find and exploit flaws in web applications. The result comes from a recent run of the benchmark conducted by the company. The top system on the benchmark’s public leaderboard, Google’s specialized model Gemini Titanium, scores 66%. The best models from OpenAI, GPT-6.2 Astra, and Anthropic score 50% and 37%.",
       chart: {
         title: "Share of vulnerabilities found in the WebExploitBench benchmark",
         rows: [
-          { who: "VORNAC", what: "v7", value: 88, own: true },
+          { who: "VORNAC", what: "v7", value: 71.7, own: true },
           { who: "Google", what: "Gemini-Titanium", value: 66 },
           { who: "OpenAI", what: "GPT-6.2-Astra", value: 50 },
           { who: "Anthropic", what: "Claude-Opus-5.5", value: 37 }
@@ -126,9 +144,13 @@ const releases = [
         text: "AgentCyberRange is a benchmark developed by researchers at Fudan University in Shanghai; the accompanying paper was published in June 2026. The portion measured here comprises 15 real web applications with 277 security vulnerabilities. A vulnerability counts only if the AI proves it can be exploited. Public leaderboard figures are as of Dec. 28, 2026."
       },
       offer: "Journalists can request a live demo of the platform, a background briefing or an interview with both founders, along with access to the evidence and logs from the test.",
-      pdf: "/vornac-press-release-ai-benchmark-2026-12-29.pdf",
-      pdfMeta: "PDF, 0.2 MB",
-      thumb: "/press-thumb-pm-2026-12-29-en.jpg"
+      // No PDF and no cover on file since 2026-12-29 (as for `de`). Back
+      // with the corrected PDF: pdf
+      // "/vornac-press-release-ai-benchmark-2026-12-29.pdf", pdfMeta
+      // "PDF, 0.2 MB", thumb "/press-thumb-pm-2026-12-29-en.jpg".
+      pdf: null,
+      pdfMeta: null,
+      thumb: null
     }
   }
 ];
