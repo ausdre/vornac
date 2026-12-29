@@ -17,7 +17,9 @@
  *     ist 71,7% NICHT 88%. überarbeite alles."). Until that day the page
  *     showed 88.2 % with the runs 248, 245 and 240 of 277 (press release of
  *     VORNAC of 2026-12-21); those figures are withdrawn, do not bring them
- *     back. Only the share is known: no counts per run. VORNAC v7 is not an
+ *     back. The base stays 277 vulnerabilities (Arthur, 2026-12-29: "ja
+ *     277 bleibt"). Known are the share and the base, not the counts per
+ *     run. VORNAC v7 is not an
  *     entry of the public leaderboard; every place that shows the figure
  *     says where it comes from.
  *
