@@ -19,10 +19,10 @@ const pages = [
       blurb: "Die fünf Phasen nach Gartner mit Zuständigkeiten und Werkzeugen im Mittelstand, was in 48 Stunden implementierbar ist, sechs Kennzahlen und der Nachweis für ISO/IEC 27001 A.8.8, NIS2, TISAX und DORA. Mit Anbietern nach Phase und Datenhaltung."
     },
     {
-      key: "wissen-assumed-breach-simulation",
+      key: "wissen-breach-and-attack-simulation",
       tag: "Verfahren",
-      title: "Assumed Breach Simulation: Sicherheit und Compliance für deutsche Unternehmen",
-      blurb: "Ablauf in acht Schritten, Abgrenzung zu Breach and Attack Simulation, Nachweis für NIS2, TISAX, ISO/IEC 27001 und DORA, deutsche Besonderheiten bei Datenhaltung, Betriebsrat und Zertifizierung, Anbieter nach Ansatz und Sitz."
+      title: "Breach and Attack Simulation: Sicherheit und Compliance für deutsche Unternehmen",
+      blurb: "Ablauf in acht Schritten, Abgrenzung zur Kontrollvalidierung unter demselben Namen, Nachweis für NIS2, TISAX, ISO/IEC 27001 und DORA, deutsche Besonderheiten bei Datenhaltung, Betriebsrat und Zertifizierung, Anbieter nach Ansatz und Sitz."
     },
     {
       key: "wissen-dora-resilienztests",
@@ -58,7 +58,7 @@ const pages = [
       key: "vergleich-cymulate-alternative",
       tag: "Vergleich",
       title: "Cymulate-Alternative aus Deutschland: VORNAC im Vergleich",
-      blurb: "Breach and Attack Simulation gegenüber automatisiertem Penetrationstest: was BAS belegt und was nicht, Rechtsträger in Israel und den USA, Hosting auf AWS in mehreren Regionen, Nachweisformat und Preislogik."
+      blurb: "Breach and Attack Simulation als Kontrollvalidierung gegenüber automatisiertem Penetrationstest: was sie belegt und was nicht, Rechtsträger in Israel und den USA, Hosting auf AWS in mehreren Regionen, Nachweisformat und Preislogik."
     },
     {
       key: "vergleich-picus-alternative",

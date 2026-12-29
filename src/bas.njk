@@ -1,22 +1,24 @@
 ---
-title: "Assumed Breach Simulation (ABS): attack simulation inside the network · VORNAC"
-description: "VORNAC ABS attacks the internal network from a valid foothold and proves every step to domain rights and data. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. Plus TLPT under Article 26 DORA with VORNAC as the red team."
-i18nKey: abs
+title: "Breach and Attack Simulation (BAS): attack simulation inside the network · VORNAC"
+description: "VORNAC BAS attacks the internal network from a valid foothold and proves every step to domain rights and data. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. Plus TLPT under Article 26 DORA with VORNAC as the red team."
+i18nKey: bas
 ogType: website
 author: andre
 faq:
-  - q: "What does VORNAC need from the customer for an ABS?"
+  - q: "What does VORNAC need from the customer for a BAS?"
     a: "For scenarios in Active Directory, a user account that the customer creates for the test; the open network port needs no credentials. Plus the way in: VPN access for a test account or, for the On-Premises Device, a network port and power."
-  - q: "Can an ABS disrupt operations?"
+  - q: "Can a BAS disrupt operations?"
     a: "The test uses no destructive techniques, no denial of service and no changes to production data, runs in agreed time windows and keeps to exclusion lists for systems that must not be touched. The guardrails sit on a layer the agent cannot reach. With the On-Premises Device, pulling the network cable ends the test at once."
   - q: "Does the works council have to be involved?"
     a: "If the simulation touches employees' accounts and workstations, it can count as a technical system that reveals behaviour or performance; in Germany the works council then has to be involved under Section 87(1) no. 6 BetrVG. The starting position uses a test account created for the purpose, not the account of a real person."
-  - q: "Where are the results of an ABS kept?"
+  - q: "Where are the results of a BAS kept?"
     a: "Over VPN in the VORNAC platform in German data centres, with the On-Premises Device on the device inside the customer's network. In air-gapped environments nothing leaves that network: the customer takes the report off the device through a secure USB export."
-  - q: "Who owns the data from an ABS?"
+  - q: "Who owns the data from a BAS?"
     a: "The customer. If VORNAC uses the On-Premises Device, the device remains the property of VORNAC."
 ---
-{# Assumed Breach Simulation (ABS), English version of src/de/abs.njk.
+{# Breach and Attack Simulation (BAS), English version of src/de/bas.njk.
+   Called Assumed Breach Simulation (ABS) and served at /en/abs until
+   2026-12-29; see the German file.
    Decisions, sources and the state of the citations are noted at the top of
    the German template. Change both versions together. Styles: /abs.css. #}
 {% extends "layouts/base.njk" %}
@@ -32,9 +34,9 @@ faq:
       "@type": "Service",
       "@id": "{{ canonicalPath | absoluteUrl(site.domain) }}#service",
       "dateModified": "{{ updated }}",
-      "name": "VORNAC ABS",
-      "alternateName": "Assumed Breach Simulation",
-      "serviceType": "Assumed Breach Simulation (internal attack simulation)",
+      "name": "VORNAC BAS",
+      "alternateName": "Breach and Attack Simulation",
+      "serviceType": "Breach and Attack Simulation (internal attack simulation)",
       "inLanguage": "en",
       "description": "Internal attack simulation from a valid foothold: the agent finds the way to domain rights and data and proves every step with evidence. Once or continuously, with a re-test after every fix and findings mapped to NIS2, DORA, ISO/IEC 27001 and TISAX. The agent gets in over a VPN access or with the On-Premises Device on site. Plus TLPT under Article 26 DORA with VORNAC as the red team.",
       "provider": { "@id": "https://www.vornac.com/#organization" },
@@ -55,7 +57,7 @@ faq:
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ pageUrls.index | absoluteUrl(site.domain) }}" },
-        { "@type": "ListItem", "position": 2, "name": "Assumed Breach Simulation", "item": "{{ canonicalPath | absoluteUrl(site.domain) }}" }
+        { "@type": "ListItem", "position": 2, "name": "Breach and Attack Simulation", "item": "{{ canonicalPath | absoluteUrl(site.domain) }}" }
       ]
     },
     {
@@ -78,11 +80,11 @@ faq:
     <div class="abs-hero-inner" data-no-crosslink>
         <h1 class="abs-hero-headline" id="abs-title">
             <span>VORNAC</span>
-            <span>ABS</span>
+            <span>BAS</span>
         </h1>
 
         <p class="abs-hero-subline">
-            <strong>Assumed Breach Simulation.</strong> The attack starts where an attacker stands after the first success: inside the network, with a valid foothold. VORNAC proves step by step how far they get from there.
+            <strong>Breach and Attack Simulation.</strong> The attack starts where an attacker stands after the first success: inside the network, with a valid foothold. VORNAC proves step by step how far they get from there.
         </p>
 
         <div class="abs-hero-actions">
@@ -173,7 +175,7 @@ faq:
 
         <div class="abs-case-body">
             <p>That is what the forensic report on the attack on Südwestfalen-IT, a municipal IT service provider in Germany, records. On 18 October 2023 the attackers signed in over the VPN for the first time; there was no multi-factor authentication. By 29 October they held administrator rights in the Windows domain through which the provider served its customers. The report names an administrator password, stored in decryptable form in a Group Policy since 2014, as the most likely way there. In the end, 961 systems carried the ransom note of the Akira group.</p>
-            <p>An Assumed Breach Simulation starts where the attackers stood on 18 October: with a valid foothold inside the network. A password in a Group Policy is exactly the kind of finding it looks for before an attacker uses it.</p>
+            <p>A Breach and Attack Simulation starts where the attackers stood on 18 October: with a valid foothold inside the network. A password in a Group Policy is exactly the kind of finding it looks for before an attacker uses it.</p>
         </div>
 
         <p class="abs-source">Source: r-tec IT Security GmbH, <a class="v-link" href="https://www.sit.nrw/fileadmin/user_upload/SIT_Incident_Response_v1.1.pdf" rel="noopener">forensic report on the security incident at Südwestfalen-IT</a> (German), version 1.1 of 19 January 2024, pp. 5, 7, 23, 24 and 26, published by Südwestfalen-IT, retrieved 10 December 2026.</p>
@@ -264,7 +266,7 @@ faq:
             </dl>
 
             <div class="abs-report-text">
-                <p>ABS runs once or continuously on a schedule, with a <span class="abs-nobr">re-test</span> after every fix. For continuous operation the On-Premises Device stays in the network.</p>
+                <p>BAS runs once or continuously on a schedule, with a <span class="abs-nobr">re-test</span> after every fix. For continuous operation the On-Premises Device stays in the network.</p>
             </div>
         </div>
     </div>
@@ -275,7 +277,7 @@ faq:
         <h2 class="abs-headline abs-headline--dark">TLPT: VORNAC provides the red team</h2>
         <div class="abs-tlpt-body">
             <p>Threat-led penetration testing under Article 26 DORA is carried out by the financial entity that the TLPT authority requires to do so. VORNAC provides the red team and meets the requirements for external testers under Article 27 DORA and Article 7 of Delegated Regulation (EU) 2025/1190; the control team receives the evidence for this during selection.</p>
-            <p>The TLPT is a project of its own, alongside ABS. The findings from ABS are preparation for TLPT: they show in advance how far an attacker gets inside the network.</p>
+            <p>The TLPT is a project of its own, alongside BAS. The findings from BAS are preparation for TLPT: they show in advance how far an attacker gets inside the network.</p>
         </div>
     </div>
 </section>
@@ -294,11 +296,11 @@ faq:
                 <div class="abs-perimeter" aria-hidden="true"><span>Perimeter</span></div>
                 <div class="abs-zone abs-zone--in">
                     <p class="abs-zone-name" aria-hidden="true">Inside</p>
-                    <div class="abs-offer abs-offer--here"><span class="abs-offer-name"><span class="v-schild">ABS</span></span><span class="abs-offer-desc">The internal network, from a valid foothold.</span></div>
+                    <div class="abs-offer abs-offer--here"><span class="abs-offer-name"><span class="v-schild">BAS</span></span><span class="abs-offer-desc">The internal network, from a valid foothold.</span></div>
                 </div>
                 <a class="abs-offer abs-offer--wide" href="{{ pageUrls.pentesting }}"><span class="abs-offer-name"><span class="v-arrow-link">Pentesting</span></span><span class="abs-offer-desc">One target system in full, outside and inside.</span></a>
             </div>
-            <p class="abs-note">How Assumed Breach Simulation differs from breach and attack simulation is set out in the <a class="v-link" href="{{ pageUrls.glossary }}#term-assumed-breach-simulation">glossary</a>.</p>
+            <p class="abs-note">What breach and attack simulation covers is set out in the <a class="v-link" href="{{ pageUrls.glossary }}#term-bas">glossary</a>.</p>
         </div>
     </div>
 </section>
@@ -316,7 +318,7 @@ faq:
                             <th scope="col">Framework</th>
                             <th scope="col">Reference</th>
                             <th scope="col">Requirement (short form)</th>
-                            <th scope="col">Contribution of ABS</th>
+                            <th scope="col">Contribution of BAS</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -353,7 +355,7 @@ faq:
 <section class="abs-cta">
     <div class="abs-cta-inner">
         <h2 class="abs-cta-headline">How far does someone get who is already inside?</h2>
-        <p class="abs-cta-sub">The Assumed Breach Simulation answers that for a real network. A first call of 30 minutes sets the scope.</p>
+        <p class="abs-cta-sub">The Breach and Attack Simulation answers that for a real network. A first call of 30 minutes sets the scope.</p>
         {% set btnLabel = "Book a first call" %}
         {% set btnSource = "abs-cta" %}
         {% include "partials/hero-demo-button.njk" %}

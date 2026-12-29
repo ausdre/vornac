@@ -1,22 +1,28 @@
 ---
-title: "Assumed Breach Simulation (ABS): Angriffssimulation im internen Netz · VORNAC"
-description: "VORNAC ABS greift das interne Netz von einem gültigen Zugang aus an und belegt jeden Schritt bis zu Domänenrechten und Daten. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team."
-i18nKey: abs
+title: "Breach and Attack Simulation (BAS): Angriffssimulation im internen Netz · VORNAC"
+description: "VORNAC BAS greift das interne Netz von einem gültigen Zugang aus an und belegt jeden Schritt bis zu Domänenrechten und Daten. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team."
+i18nKey: bas
 ogType: website
 author: andre
 faq:
-  - q: "Was braucht VORNAC für eine ABS vom Kunden?"
+  - q: "Was braucht VORNAC für eine BAS vom Kunden?"
     a: "Für Szenarien im Active Directory ein Benutzerkonto, das der Kunde dafür anlegt; die freie Netzwerkdose braucht keine Zugangsdaten. Dazu den Weg ins Netz: einen VPN-Zugang für ein Testkonto oder, für das On-Premises Device, einen Netzwerkanschluss und Strom."
-  - q: "Kann eine ABS den Betrieb stören?"
+  - q: "Kann eine BAS den Betrieb stören?"
     a: "Der Test arbeitet ohne destruktive Verfahren, ohne Denial of Service und ohne Veränderung von Produktivdaten, in vereinbarten Zeitfenstern und mit Ausschlusslisten für Systeme, die nicht angefasst werden. Die Leitplanken sitzen auf einer Ebene, an die der Agent nicht herankommt. Beim On-Premises Device beendet ein gezogenes Netzwerkkabel den Test sofort."
   - q: "Muss der Betriebsrat beteiligt werden?"
     a: "Berührt die Simulation Konten und Arbeitsplätze von Mitarbeitern, kann sie als technische Einrichtung gelten, die Verhalten oder Leistung erkennen lässt; dann ist der Betriebsrat nach § 87 Abs. 1 Nr. 6 BetrVG zu beteiligen. Die Startposition besetzt ein eigens angelegtes Testkonto, nicht das Konto einer realen Person."
-  - q: "Wo liegen die Ergebnisse einer ABS?"
+  - q: "Wo liegen die Ergebnisse einer BAS?"
     a: "Über VPN in der VORNAC-Plattform in deutschen Rechenzentren, mit dem On-Premises Device auf dem Gerät im Netz des Kunden. In Air-gapped-Umgebungen verlässt nichts dieses Netz: Den Bericht holt der Kunde per sicherem USB-Export vom Gerät."
-  - q: "Wem gehören die Daten aus einer ABS?"
+  - q: "Wem gehören die Daten aus einer BAS?"
     a: "Dem Kunden. Setzt VORNAC das On-Premises Device ein, bleibt das Gerät Eigentum von VORNAC."
 ---
-{# Assumed Breach Simulation (ABS), Angebotsseite seit 2026-12-10,
+{# Breach and Attack Simulation (BAS).
+   Bis 2026-12-29 hieß das Angebot Assumed Breach Simulation (ABS) und die
+   Seite lag unter /abs (Arthur 2026-12-29: "benenn ÜBERALL auf der seite
+   ABS ... in BAS (Breach and attack simulation) um", und: "das produkt ist
+   exakt das selbe, es ändert sich nur der namen"). Styles, Partials,
+   Skripte, Klassen und die Quellen der Demo-Anfragen heißen weiter abs-.
+   Angebotsseite seit 2026-12-10,
    veröffentlichungsreif seit 2026-12-11 (Auftrag André).
 
    Vorgaben André 2026-12-10: Zwei Wege ins Netz, VPN-Zugang aus der Cloud
@@ -32,7 +38,7 @@ faq:
    den TLPT durch. Kein Preis auf der Seite.
 
    Vorgaben André 2026-12-11: FAQ und allgemeine Formulierungen (Titel,
-   Beschreibung, Hero, Abschluss) handeln von ABS; VPN und On-Premises Device
+   Beschreibung, Hero, Abschluss) handeln von BAS; VPN und On-Premises Device
    sind darin nur ein Unterpunkt. Kein WireGuard, keine Bildunterschrift
    unter der Zeichnung, kein V anstelle des Logos.
 
@@ -54,11 +60,11 @@ faq:
    der r-tec IT Security GmbH, Version 1.1 vom 19.01.2024, mit Seiten.
    Fundstellen der Regelwerke-Tabelle: § 30 Abs. 2 Satz 2 BSIG wie auf der
    Seite Vendor Assessment geprüft (zehn Nummern); DORA-Wortlaut nach der
-   Regel in CLAUDE.md; ISO/IEC 27001 wie auf der Wissen-Seite ABS; TISAX
+   Regel in CLAUDE.md; ISO/IEC 27001 wie auf der Wissen-Seite BAS; TISAX
    5.2.6 trägt in ISA2027 dieselbe Nummer (DQS, Kontrollanalyse ISA 2027,
    abgerufen am 2026-12-10). Bei jeder Änderung die Zeile "Stand" mitziehen.
 
-   Die englische Fassung liegt in src/abs.njk. Beide gemeinsam ändern.
+   Die englische Fassung liegt in src/bas.njk. Beide gemeinsam ändern.
    Styles: /abs.css. #}
 {% extends "layouts/base.njk" %}
 
@@ -73,9 +79,9 @@ faq:
       "@type": "Service",
       "@id": "{{ canonicalPath | absoluteUrl(site.domain) }}#service",
       "dateModified": "{{ updated }}",
-      "name": "VORNAC ABS",
-      "alternateName": "Assumed Breach Simulation",
-      "serviceType": "Assumed Breach Simulation (interne Angriffssimulation)",
+      "name": "VORNAC BAS",
+      "alternateName": "Breach and Attack Simulation",
+      "serviceType": "Breach and Attack Simulation (interne Angriffssimulation)",
       "inLanguage": "de",
       "description": "Interne Angriffssimulation von einem gültigen Zugang aus: Der Agent sucht den Weg zu Domänenrechten und Daten und belegt jeden Schritt mit einem Nachweis. Einmalig oder fortlaufend, mit Re-Test nach jeder Behebung und Zuordnung der Befunde zu NIS2, DORA, ISO/IEC 27001 und TISAX. Ins Netz kommt der Agent über einen VPN-Zugang oder mit dem On-Premises Device vor Ort. Dazu TLPT nach Art. 26 DORA mit VORNAC als Red Team.",
       "provider": { "@id": "https://www.vornac.com/#organization" },
@@ -96,7 +102,7 @@ faq:
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "{{ pageUrls.index | absoluteUrl(site.domain) }}" },
-        { "@type": "ListItem", "position": 2, "name": "Assumed Breach Simulation", "item": "{{ canonicalPath | absoluteUrl(site.domain) }}" }
+        { "@type": "ListItem", "position": 2, "name": "Breach and Attack Simulation", "item": "{{ canonicalPath | absoluteUrl(site.domain) }}" }
       ]
     },
     {
@@ -119,11 +125,11 @@ faq:
     <div class="abs-hero-inner" data-no-crosslink>
         <h1 class="abs-hero-headline" id="abs-title">
             <span>VORNAC</span>
-            <span>ABS</span>
+            <span>BAS</span>
         </h1>
 
         <p class="abs-hero-subline">
-            <strong>Assumed Breach Simulation.</strong> Der Angriff beginnt dort, wo ein Angreifer nach dem ersten Erfolg steht: im internen Netz, mit einem gültigen Zugang. VORNAC belegt Schritt für Schritt, wie weit er von dort kommt.
+            <strong>Breach and Attack Simulation.</strong> Der Angriff beginnt dort, wo ein Angreifer nach dem ersten Erfolg steht: im internen Netz, mit einem gültigen Zugang. VORNAC belegt Schritt für Schritt, wie weit er von dort kommt.
         </p>
 
         <div class="abs-hero-actions">
@@ -214,7 +220,7 @@ faq:
 
         <div class="abs-case-body">
             <p>So steht es im Forensikbericht zum Angriff auf die Südwestfalen-IT, einen kommunalen IT-Dienstleister. Am 18. Oktober 2023 meldeten sich die Angreifer zum ersten Mal über das VPN an; eine Multi-Faktor-Authentifizierung gab es dort nicht. Am 29. Oktober hatten sie Administratorrechte in der Windows-Domäne, über die der Dienstleister seine Kunden versorgte. Als wahrscheinlichsten Weg dorthin nennt der Bericht ein Administratorpasswort, das seit 2014 entschlüsselbar in einer Gruppenrichtlinie lag. Am Ende trugen 961 Systeme die Erpressernachricht der Gruppe Akira.</p>
-            <p>Eine Assumed Breach Simulation setzt dort an, wo die Angreifer am 18. Oktober standen: mit einem gültigen Zugang im Netz. Ein Passwort in einer Gruppenrichtlinie ist genau die Art Befund, nach der sie sucht, bevor ein Angreifer ihn nutzt.</p>
+            <p>Eine Breach and Attack Simulation setzt dort an, wo die Angreifer am 18. Oktober standen: mit einem gültigen Zugang im Netz. Ein Passwort in einer Gruppenrichtlinie ist genau die Art Befund, nach der sie sucht, bevor ein Angreifer ihn nutzt.</p>
         </div>
 
         <p class="abs-source">Quelle: r-tec IT Security GmbH, <a class="v-link" href="https://www.sit.nrw/fileadmin/user_upload/SIT_Incident_Response_v1.1.pdf" rel="noopener">Forensikbericht zum Sicherheitsvorfall bei der Südwestfalen-IT</a>, Version 1.1 vom 19. Januar 2024, S. 5, 7, 23, 24 und 26, veröffentlicht von der Südwestfalen-IT, abgerufen am 10. Dezember 2026.</p>
@@ -305,7 +311,7 @@ faq:
             </dl>
 
             <div class="abs-report-text">
-                <p>ABS läuft einmalig oder fortlaufend nach Zeitplan, mit <span class="abs-nobr">Re-Test</span> nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das On-Premises Device im Netz.</p>
+                <p>BAS läuft einmalig oder fortlaufend nach Zeitplan, mit <span class="abs-nobr">Re-Test</span> nach jeder Behebung. Für den fortlaufenden Betrieb bleibt das On-Premises Device im Netz.</p>
             </div>
         </div>
     </div>
@@ -316,7 +322,7 @@ faq:
         <h2 class="abs-headline abs-headline--dark">TLPT: VORNAC stellt das Red Team</h2>
         <div class="abs-tlpt-body">
             <p>Den bedrohungsorientierten Penetrationstest nach Art. 26 DORA führt das Finanzunternehmen durch, das die TLPT-Behörde dazu verpflichtet. VORNAC stellt darin das Red Team und erfüllt die Anforderungen an externe Tester nach Art. 27 DORA und Art. 7 der Delegierten Verordnung (EU) 2025/1190; die Nachweise dazu erhält das Kontrollteam bei der Auswahl.</p>
-            <p>Der TLPT ist ein eigenes Projekt neben ABS. Die Befunde aus ABS sind Vorbereitung auf TLPT: Sie zeigen vorher, wie weit ein Angreifer im internen Netz kommt. Was DORA an Tests im Einzelnen verlangt, steht auf der Seite <a href="{{ pageUrls['wissen-dora-resilienztests'] }}">DORA-Resilienztests</a>.</p>
+            <p>Der TLPT ist ein eigenes Projekt neben BAS. Die Befunde aus BAS sind Vorbereitung auf TLPT: Sie zeigen vorher, wie weit ein Angreifer im internen Netz kommt. Was DORA an Tests im Einzelnen verlangt, steht auf der Seite <a href="{{ pageUrls['wissen-dora-resilienztests'] }}">DORA-Resilienztests</a>.</p>
         </div>
     </div>
 </section>
@@ -335,11 +341,11 @@ faq:
                 <div class="abs-perimeter" aria-hidden="true"><span>Perimeter</span></div>
                 <div class="abs-zone abs-zone--in">
                     <p class="abs-zone-name" aria-hidden="true">Innen</p>
-                    <div class="abs-offer abs-offer--here"><span class="abs-offer-name"><span class="v-schild">ABS</span></span><span class="abs-offer-desc">Das interne Netz, ab einem gültigen Zugang.</span></div>
+                    <div class="abs-offer abs-offer--here"><span class="abs-offer-name"><span class="v-schild">BAS</span></span><span class="abs-offer-desc">Das interne Netz, ab einem gültigen Zugang.</span></div>
                 </div>
                 <a class="abs-offer abs-offer--wide" href="{{ pageUrls.pentesting }}"><span class="abs-offer-name"><span class="v-arrow-link">Pentesting</span></span><span class="abs-offer-desc">Ein Zielsystem vollständig, außen wie innen.</span></a>
             </div>
-            <p class="abs-note">Wie sich ABS von Breach and Attack Simulation und vom externen Penetrationstest unterscheidet, erklärt die Wissen-Seite <a class="v-link" href="{{ pageUrls['wissen-assumed-breach-simulation'] }}">Assumed Breach Simulation</a>.</p>
+            <p class="abs-note">Welche Verfahren unter dem Namen Breach and Attack Simulation laufen und wie sie sich vom externen Penetrationstest unterscheiden, erklärt die Wissen-Seite <a class="v-link" href="{{ pageUrls['wissen-breach-and-attack-simulation'] }}">Breach and Attack Simulation</a>.</p>
         </div>
     </div>
 </section>
@@ -357,7 +363,7 @@ faq:
                             <th scope="col">Regelwerk</th>
                             <th scope="col">Fundstelle</th>
                             <th scope="col">Anforderung (Kurzform)</th>
-                            <th scope="col">Beitrag von ABS</th>
+                            <th scope="col">Beitrag von BAS</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -394,7 +400,7 @@ faq:
 <section class="abs-cta">
     <div class="abs-cta-inner">
         <h2 class="abs-cta-headline">Wie weit kommt jemand, der schon drin ist?</h2>
-        <p class="abs-cta-sub">Für das eigene Netz zeigt das die Assumed Breach Simulation. Den Rahmen klärt ein Erstgespräch von 30 Minuten.</p>
+        <p class="abs-cta-sub">Für das eigene Netz zeigt das die Breach and Attack Simulation. Den Rahmen klärt ein Erstgespräch von 30 Minuten.</p>
         {% set btnLabel = "Erstgespräch vereinbaren" %}
         {% set btnSource = "abs-cta" %}
         {% include "partials/hero-demo-button.njk" %}

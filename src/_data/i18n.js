@@ -15,7 +15,7 @@ module.exports = {
       otPentesting: "OT Pentesting",
       ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
-      abs: "Assumed Breach",
+      bas: "Breach and Attack Simulation",
       industries: "Industries",
       customers: "Customers",
       research: "Research",
@@ -60,7 +60,7 @@ module.exports = {
       { key: "ot-pentesting",     label: "OT Pentesting" },
       { key: "ctem",              label: "Exposure Management" },
       { key: "vendor-assessment", label: "Vendor Assessment" },
-      { key: "abs",               label: "Assumed Breach" }
+      { key: "bas",               label: "Breach and Attack Simulation" }
     ],
     navOverview: "All industries",
     navResearchHome: "Research index",
@@ -133,7 +133,7 @@ module.exports = {
       otPentesting: "OT Pentesting",
       ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
-      abs: "Assumed Breach",
+      bas: "Breach and Attack Simulation",
       industries: "Industrien",
       customers: "Kunden",
       research: "Research",
@@ -169,7 +169,7 @@ module.exports = {
       { key: "ot-pentesting",     label: "OT Pentesting" },
       { key: "ctem",              label: "Exposure Management" },
       { key: "vendor-assessment", label: "Vendor Assessment" },
-      { key: "abs",               label: "Assumed Breach" }
+      { key: "bas",               label: "Breach and Attack Simulation" }
     ],
     navOverview: "Alle Industrien",
     navResearchHome: "Research-Übersicht",
