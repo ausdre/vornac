@@ -7,13 +7,13 @@
     "created": "2026-05-27",
     "modified": "2026-12-26"
   },
-  "/abs": {
-    "created": "2026-12-12",
-    "modified": "2026-12-26"
-  },
   "/apply": {
     "created": "2026-05-27",
     "modified": "2026-11-19"
+  },
+  "/bas": {
+    "created": "2026-12-12",
+    "modified": "2026-12-29"
   },
   "/ctem": {
     "created": "2026-09-06",
@@ -27,13 +27,13 @@
     "created": "2026-05-27",
     "modified": "2026-12-26"
   },
-  "/de/abs": {
-    "created": "2026-12-12",
-    "modified": "2026-12-26"
-  },
   "/de/apply": {
     "created": "2026-05-27",
     "modified": "2026-11-19"
+  },
+  "/de/bas": {
+    "created": "2026-12-12",
+    "modified": "2026-12-29"
   },
   "/de/ctem": {
     "created": "2026-09-06",
@@ -45,7 +45,7 @@
   },
   "/de/faq": {
     "created": "2026-07-07",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/gewinnspiel-2026": {
     "created": "2026-12-21",
@@ -57,7 +57,7 @@
   },
   "/de/index": {
     "created": "2026-05-27",
-    "modified": "2026-12-27"
+    "modified": "2026-12-29"
   },
   "/de/industries-automotive": {
     "created": "2026-05-27",
@@ -93,7 +93,7 @@
   },
   "/de/pentesting": {
     "created": "2026-05-27",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/press-release": {
     "created": "2026-12-28",
@@ -133,27 +133,27 @@
   },
   "/de/vergleich/cymulate-alternative": {
     "created": "2026-10-09",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/vergleich/fleuret-alternative": {
     "created": "2026-10-09",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/vergleich/horizon3-alternative": {
     "created": "2026-10-09",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/vergleich/pentera-alternative": {
     "created": "2026-10-09",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/vergleich/picus-alternative": {
     "created": "2026-10-09",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/vergleich/xbow-alternative": {
     "created": "2026-10-09",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/vornac-v7": {
     "created": "2026-12-26",
@@ -163,25 +163,25 @@
     "created": "2026-09-09",
     "modified": "2026-10-28"
   },
-  "/de/wissen/assumed-breach-simulation": {
-    "created": "2026-10-01",
-    "modified": "2026-12-26"
-  },
   "/de/wissen/automatisierte-penetrationstests": {
     "created": "2026-10-01",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
+  },
+  "/de/wissen/breach-and-attack-simulation": {
+    "created": "2026-10-01",
+    "modified": "2026-12-29"
   },
   "/de/wissen/ctem-in-der-praxis": {
     "created": "2026-10-01",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/wissen/dora-resilienztests": {
     "created": "2026-10-01",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/wissen/nis2-anbieter": {
     "created": "2026-10-01",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/de/wissen/nis2-wirksamkeitspruefung": {
     "created": "2026-09-09",
@@ -205,7 +205,7 @@
   },
   "/index": {
     "created": "2026-05-27",
-    "modified": "2026-12-27"
+    "modified": "2026-12-29"
   },
   "/industries-automotive": {
     "created": "2026-05-27",
@@ -241,7 +241,7 @@
   },
   "/pentesting": {
     "created": "2026-05-27",
-    "modified": "2026-12-26"
+    "modified": "2026-12-29"
   },
   "/press-release": {
     "created": "2026-12-28",
