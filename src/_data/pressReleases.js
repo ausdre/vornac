@@ -44,8 +44,8 @@
  * each a registry key with a label per language.
  *
  * Corrected figure (Arthur, 2026-12-29: "ich habe bereinigte zahlen. unser
- * ergebnis ist 71,7% NICHT 88%. überarbeite alles."): the release of
- * 2026-12-29 said 88 percent for VORNAC. The two PDFs and their cover
+ * ergebnis ist 71,7% NICHT 88%. überarbeite alles."): the release, then
+ * dated 2026-12-29, said 88 percent for VORNAC. The two PDFs and their cover
  * images with that figure went out of the repo the same day. Arthur then
  * delivered corrected PDFs, the ones on file (his second set of that day,
  * "here you go. update"; a first set rounded to 72, 66, 50 and 37 and was
@@ -56,16 +56,22 @@
  * summary, lead and chart of both languages follow them. Do not round the
  * figures and do not bring the earlier files back.
  *
+ * Date of the release: 2026-12-30 (Arthur, 2026-12-29: "hab nochmal ein
+ * update vom datum gemacht"; the PDFs he sent with it differ from the ones
+ * before in the dateline only). Until then it was dated 2026-12-29. The
+ * file names of the PDFs and covers carry the date of the release, so they
+ * end in 2026-12-30; the release was never live under the old names.
+ *
  * `date` is the date of the release (YYYY-MM-DD), `updated` the day its text
- * on the site last changed. A new release: one record here, the two PDFs and
+ * on the site last changed, never before `date`. A new release: one record here, the two PDFs and
  * the two cover images in the repo root, one line per language in llms.txt.
  */
 
 const releases = [
   {
     id: "ki-benchmark-2026-12",
-    date: "2026-12-29",
-    updated: "2026-12-29",
+    date: "2026-12-30",
+    updated: "2026-12-30",
     links: [
       { page: "vornac-v7", label: { de: "Zum KI-Modell VORNAC v7", en: "See the AI model VORNAC v7" } }
     ],
@@ -103,9 +109,9 @@ const releases = [
         text: "AgentCyberRange ist ein Test von Forschern der Fudan University in Shanghai, das Paper dazu erschien im Juni 2026. Der hier gemessene Teil umfasst 15 echte Internet-Anwendungen mit 277 Sicherheitslücken. Eine Lücke zählt nur, wenn die KI nachweist, dass sie sich ausnutzen lässt. Die Werte der öffentlichen Rangliste haben den Stand 28.\u00a0Dezember 2026."
       },
       offer: "VORNAC bietet Redaktionen eine Live-Demo der Plattform, ein Hintergrundgespräch oder Interview mit den beiden Gründern und Einsicht in die Nachweise und Protokolle des Tests an.",
-      pdf: "/vornac-pressemitteilung-ki-benchmark-2026-12-29.pdf",
+      pdf: "/vornac-pressemitteilung-ki-benchmark-2026-12-30.pdf",
       pdfMeta: "PDF, 0,2 MB",
-      thumb: "/press-thumb-pm-2026-12-29-de.jpg"
+      thumb: "/press-thumb-pm-2026-12-30-de.jpg"
     },
     en: {
       slug: "ai-benchmark-webexploitbench",
@@ -141,9 +147,9 @@ const releases = [
         text: "AgentCyberRange is a benchmark developed by researchers at Fudan University in Shanghai; the accompanying paper was published in June 2026. The portion measured here comprises 15 real web applications with 277 security vulnerabilities. A vulnerability counts only if the AI proves it can be exploited. Public leaderboard figures are as of Dec. 28, 2026."
       },
       offer: "Journalists can request a live demo of the platform, a background briefing or an interview with both founders, along with access to the evidence and logs from the test.",
-      pdf: "/vornac-press-release-ai-benchmark-2026-12-29.pdf",
+      pdf: "/vornac-press-release-ai-benchmark-2026-12-30.pdf",
       pdfMeta: "PDF, 0.2 MB",
-      thumb: "/press-thumb-pm-2026-12-29-en.jpg"
+      thumb: "/press-thumb-pm-2026-12-30-en.jpg"
     }
   }
 ];
