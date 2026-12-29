@@ -331,7 +331,7 @@ module.exports = {
     { label: { de: "Gründer und Geschäftsführer", en: "Founders and managing directors" }, value: { de: "André Feigenbutz, Arthur Raess", en: "André Feigenbutz, Arthur Raess" } },
     { label: { de: "Sitz", en: "Registered office" }, value: { de: "Carl-Friedrich-Gauß-Ring 5, 69124 Heidelberg", en: "Carl-Friedrich-Gauß-Ring 5, 69124 Heidelberg" } },
     { label: { de: "Handelsregister", en: "Commercial register" }, value: { de: "HRB 757584, Amtsgericht Mannheim", en: "HRB 757584, Amtsgericht Mannheim" } },
-    { label: { de: "Leistungen", en: "Services" }, value: { de: "Kontinuierliches Pentesting, Assumed Breach Simulation, CTEM, OT-Pentesting, Lieferantenprüfung (Vendor Assessment)", en: "Continuous pentesting, assumed breach simulation, CTEM, OT pentesting, vendor assessment" } },
+    { label: { de: "Leistungen", en: "Services" }, value: { de: "Kontinuierliches Pentesting, Breach and Attack Simulation, CTEM, OT-Pentesting, Lieferantenprüfung (Vendor Assessment)", en: "Continuous pentesting, breach and attack simulation, CTEM, OT pentesting, vendor assessment" } },
     { label: { de: "Datenhaltung", en: "Data residency" }, value: { de: "Ausschließlich deutsche Rechenzentren deutscher Betreiber oder On-Premises im Netz des Kunden", en: "German data centres run by German operators only, or on-premises in the customer's network" } },
     { label: { de: "Mitgliedschaften", en: "Memberships" }, value: { de: "TeleTrusT Bundesverband IT-Sicherheit e.V., Allianz für Cyber-Sicherheit (BSI)", en: "TeleTrusT Bundesverband IT-Sicherheit e.V., Alliance for Cyber Security (BSI)" } },
     { label: { de: "Siegel", en: "Seal" }, value: { de: "IT Security made in Germany (TeleTrusT)", en: "IT Security made in Germany (TeleTrusT)" } }

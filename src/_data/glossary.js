@@ -990,8 +990,8 @@ const TERMS = [
   T("automated-penetration-testing", "Automated Penetration Testing", "engagement",
     "Automated Penetration Testing (autonomous pentesting)",
     "Automatisierte Penetrationstests (autonomes Pentesting)",
-    "Security testing in which software executes attack techniques against a target on its own, exploits the weaknesses it finds and proves exploitability. Differs from a vulnerability scan by the exploit evidence and from BAS by searching for unknown attack paths rather than replaying known ones.",
-    "Sicherheitsprüfung, bei der Software Angriffstechniken selbstständig gegen ein Zielsystem ausführt, gefundene Schwachstellen ausnutzt und die Ausnutzbarkeit belegt. Vom Schwachstellenscan unterscheidet sie der Exploit-Nachweis, von BAS die Suche nach unbekannten Angriffspfaden statt dem Abspielen bekannter.",
+    "Security testing in which software executes attack techniques against a target on its own, exploits the weaknesses it finds and proves exploitability. Differs from a vulnerability scan by the exploit evidence and from control validation, which replays a library of known techniques, by searching for unknown attack paths.",
+    "Sicherheitsprüfung, bei der Software Angriffstechniken selbstständig gegen ein Zielsystem ausführt, gefundene Schwachstellen ausnutzt und die Ausnutzbarkeit belegt. Vom Schwachstellenscan unterscheidet sie der Exploit-Nachweis, von der Kontrollvalidierung, die eine Bibliothek bekannter Techniken abspielt, die Suche nach unbekannten Angriffspfaden.",
     ["pentest", "bas", "ptaas", "aev"]
   ),
   T("ctem", "CTEM", "methodology",
@@ -1001,19 +1001,12 @@ const TERMS = [
     "Ein von Gartner geprägtes Programm-Rahmenwerk mit fünf Phasen (Scoping, Discovery, Priorisierung, Validierung, Mobilisierung), um die ausnutzbare Angriffsfläche einer Organisation fortlaufend zu verringern. Ein Rahmenwerk, kein Produkt; Validierungswerkzeuge wie automatisiertes Pentesting liefern die vierte Phase.",
     ["aev", "exposure-validation", "automated-penetration-testing"]
   ),
-  T("assumed-breach-simulation", "Assumed Breach Simulation (ABS)", "engagement",
-    "Assumed Breach Simulation",
-    "Assumed Breach Simulation (interne Angriffssimulation)",
-    "An internal attack simulation that starts from an already compromised position (a workstation, a user account, a VPN session) and shows how far an attacker gets from there. The recurring, tool-driven form of an assumed-breach engagement.",
-    "Eine interne Angriffssimulation, die von einer bereits kompromittierten Position ausgeht (Arbeitsplatz, Benutzerkonto, VPN-Sitzung) und zeigt, wie weit ein Angreifer von dort kommt. Die wiederkehrende, werkzeuggestützte Form eines Assumed-Breach-Engagements.",
-    ["assumed-breach", "lateral-movement", "bas"]
-  ),
   T("bas", "BAS", "methodology",
     "Breach and Attack Simulation",
     "Breach and Attack Simulation (Angriffssimulation)",
-    "Software that replays a library of known attack techniques against an environment to check whether existing security controls detect and block them. Tests the controls, not the unknown attack path; complementary to a penetration test.",
-    "Software, die eine Bibliothek bekannter Angriffstechniken gegen eine Umgebung abspielt und prüft, ob vorhandene Schutzmaßnahmen sie erkennen und blockieren. Prüft die Kontrollen, nicht den unbekannten Angriffspfad; ergänzt einen Penetrationstest.",
-    ["automated-penetration-testing", "assumed-breach-simulation", "mitre-attack"]
+    "Software that simulates attacks inside an organization's environment. One form replays a library of known attack techniques against the existing security controls and checks whether they detect and block them. The other starts from an already compromised position (a workstation, a user account, a VPN session), works out the attack path and shows with evidence how far an attacker gets.",
+    "Software, die Angriffe in der Umgebung eines Unternehmens simuliert. Eine Form spielt eine Bibliothek bekannter Angriffstechniken gegen die vorhandenen Schutzmaßnahmen ab und prüft, ob sie diese erkennen und blockieren. Die andere geht von einer bereits kompromittierten Position aus (Arbeitsplatz, Benutzerkonto, VPN-Sitzung), erarbeitet den Angriffspfad und zeigt mit Nachweis, wie weit ein Angreifer kommt.",
+    ["automated-penetration-testing", "assumed-breach", "lateral-movement", "mitre-attack"]
   ),
   T("ptaas", "PTaaS", "engagement",
     "Pentest as a Service",

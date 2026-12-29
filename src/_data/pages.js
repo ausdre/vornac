@@ -45,8 +45,10 @@ const STATIC_PAGES = [
   { key: "security",                           en: `${EN}/security`,                           de: "/security" },
   // Vendor Assessment (on the German page: Lieferantenprüfung): rating and penetration test of suppliers and service providers.
   { key: "vendor-assessment",                  en: `${EN}/vendor-assessment`,                  de: "/vendor-assessment" },
-  // ABS (Assumed Breach Simulation): internal attack simulation over VPN or with the On-Premises Device on site.
-  { key: "abs",                                en: `${EN}/abs`,                                de: "/abs" },
+  // BAS (Breach and Attack Simulation): internal attack simulation over VPN or with the On-Premises Device on site.
+  // Until 2026-12-29 the offer was called ABS (Assumed Breach Simulation) and lived at /abs; vercel.json redirects.
+  // Styles, partials and scripts keep their abs- names.
+  { key: "bas",                                en: `${EN}/bas`,                                de: "/bas" },
   // VORNAC v7: the AI model behind the pentests, with its result in the AgentCyberRange benchmark.
   { key: "vornac-v7",                          en: `${EN}/vornac-v7`,                          de: "/vornac-v7" },
   // Wissen (German first; `en: null` until the English version exists).
@@ -55,7 +57,7 @@ const STATIC_PAGES = [
   { key: "wissen-automatisierte-penetrationstests", en: null,                                  de: "/wissen/automatisierte-penetrationstests" },
   { key: "wissen-nis2-anbieter",               en: null,                                       de: "/wissen/nis2-anbieter" },
   { key: "wissen-dora-resilienztests",         en: null,                                       de: "/wissen/dora-resilienztests" },
-  { key: "wissen-assumed-breach-simulation",   en: null,                                       de: "/wissen/assumed-breach-simulation" },
+  { key: "wissen-breach-and-attack-simulation", en: null,                                      de: "/wissen/breach-and-attack-simulation" },
   { key: "wissen-ctem-in-der-praxis",          en: null,                                       de: "/wissen/ctem-in-der-praxis" },
   // Vergleiche (German only): hub plus one page per competitor keyword.
   { key: "vergleich",                          en: null,                                       de: "/vergleich" },

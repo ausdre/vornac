@@ -81,6 +81,13 @@
 
     { "source": "/vergleich/vornac-vs-pentera", "destination": "/vergleich/pentera-alternative", "permanent": true },
 
+    { "source": "/abs",                                  "destination": "/bas",                                   "permanent": true },
+    { "source": "/abs.md",                               "destination": "/bas.md",                                "permanent": true },
+    { "source": "/en/abs",                               "destination": "/en/bas",                                "permanent": true },
+    { "source": "/en/abs.md",                            "destination": "/en/bas.md",                             "permanent": true },
+    { "source": "/wissen/assumed-breach-simulation",     "destination": "/wissen/breach-and-attack-simulation",    "permanent": true },
+    { "source": "/wissen/assumed-breach-simulation.md",  "destination": "/wissen/breach-and-attack-simulation.md", "permanent": true },
+
     { "source": "/de",          "destination": "/",        "permanent": true },
     { "source": "/de/:path*",   "destination": "/:path*",  "permanent": true },
 

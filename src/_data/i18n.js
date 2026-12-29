@@ -15,7 +15,7 @@ module.exports = {
       otPentesting: "OT Pentesting",
       ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
-      abs: "Assumed Breach",
+      bas: "Breach and Attack Simulation",
       v7: "Our AI model VORNAC v7",
       industries: "Industries",
       customers: "Customers",
@@ -63,7 +63,7 @@ module.exports = {
       { key: "ot-pentesting",     label: "OT Pentesting" },
       { key: "ctem",              label: "Exposure Management" },
       { key: "vendor-assessment", label: "Vendor Assessment" },
-      { key: "abs",               label: "Assumed Breach" }
+      { key: "bas",               label: "Breach and Attack Simulation" }
     ],
     navOverview: "All industries",
     navResearchHome: "Research index",
@@ -136,7 +136,7 @@ module.exports = {
       otPentesting: "OT Pentesting",
       ctem: "Exposure Management",
       vendorAssessment: "Vendor Assessment",
-      abs: "Assumed Breach",
+      bas: "Breach and Attack Simulation",
       v7: "Unser KI-Modell VORNAC v7",
       industries: "Industrien",
       customers: "Kunden",
@@ -174,7 +174,7 @@ module.exports = {
       { key: "ot-pentesting",     label: "OT Pentesting" },
       { key: "ctem",              label: "Exposure Management" },
       { key: "vendor-assessment", label: "Vendor Assessment" },
-      { key: "abs",               label: "Assumed Breach" }
+      { key: "bas",               label: "Breach and Attack Simulation" }
     ],
     navOverview: "Alle Industrien",
     navResearchHome: "Research-Übersicht",
