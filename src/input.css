@@ -32,6 +32,14 @@ body { overflow-x: clip; max-width: 100%; }
 
 /* Reserve scrollbar space so toggling overflow (mobile nav) does not shift layout */
 html { scrollbar-gutter: stable; }
+/* Where scrollbars take up room (Windows, Linux), the reserved gutter is
+   painted with the canvas, and that is white. While the page is locked, a
+   white strip stood at the right edge of the window: next to the dark
+   menu, and next to the page dimmed for the cookie dialog. The canvas takes
+   the tone of what lies beside it for as long as the lock lasts (since
+   2026-12-30). The grey is the dialog's scrim over white. */
+html:has(> body.nav-open) { background-color: var(--v-bg-dark); }
+html.v-consent-open { background-color: #7a7c7f; }
 
 @media (prefers-reduced-motion: reduce) {
     html.scroll-smooth { scroll-behavior: auto; }
@@ -477,12 +485,34 @@ img, video { max-width: 100%; }
 
 .v-footer {
     background-color: var(--v-bg-dark);
-    border-top: 1px solid var(--v-line-dark);
     font-family: var(--v-sans);
 }
-
-.v-footer-bar {
-    border-top: 1px solid var(--v-line-dark);
+/* Lists of the footer: every link is 32px high (a line of 20px plus 6px
+   above and below), so the pitch of the list is that of the 12px gaps it
+   had, and the whole pitch can be hit. The navigation runs in two columns
+   on a desktop; an entry never breaks across them. */
+.v-footer-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.v-footer-list li { break-inside: avoid; }
+.v-footer-list a,
+.v-footer-list button {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 0;
+}
+@media (min-width: 1024px) {
+    .v-footer-list--nav {
+        columns: 2;
+        column-gap: 56px;
+    }
+}
+.v-footer a:focus-visible,
+.v-footer button:focus-visible {
+    outline: 2px solid var(--v-amber);
+    outline-offset: 3px;
 }
 
 .v-footer a:hover {
@@ -686,6 +716,33 @@ img, video { max-width: 100%; }
 }
 
 /* ----------------------------------------
+ * Skip link (layouts/base.njk): the first stop of the keyboard on every
+ * page. Out of sight until it has the focus; it leads to the anchor that
+ * stands in front of the page's content.
+ * -------------------------------------- */
+.v-skip {
+    position: absolute;
+    top: 0;
+    left: 16px;
+    z-index: 9000;
+    padding: 12px 18px;
+    background: var(--v-ink);
+    color: #ffffff;
+    font-family: var(--v-sans);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transform: translateY(-120%);
+}
+.v-skip:focus {
+    transform: translateY(12px);
+    outline: 2px solid var(--v-amber);
+    outline-offset: 2px;
+}
+#content-start { outline: none; }
+
+/* ----------------------------------------
  * Top announcement bar (all pages via output.css)
  * Black band, amber NEU/NEW tag, dismissible via the trailing X button.
  * -------------------------------------- */
@@ -738,13 +795,14 @@ img, video { max-width: 100%; }
     outline-offset: 3px;
     border-radius: 2px;
 }
+/* A target of 44px around the 14px cross; its centre stays where it was. */
 .v-announcement-close {
     position: absolute;
     top: 50%;
-    right: 18px;
+    right: 10px;
     transform: translateY(-50%);
-    width: 28px;
-    height: 28px;
+    width: 44px;
+    height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -766,25 +824,32 @@ img, video { max-width: 100%; }
     .v-announcement { font-size: 12.5px; padding: 10px 0; }
     .v-announcement-inner { padding: 0 44px 0 20px; }
     .v-announcement-cta { display: inline-block; margin-left: 4px; }
-    .v-announcement-close { right: 10px; }
+    .v-announcement-close { right: 2px; }
 }
 
 /* ----------------------------------------
  * Cookie consent banner (all pages via consent-banner.njk)
- * Fixed dark card bottom-left, footer surface, amber accept button.
- * Sits above header/announcement (60) but below the thankyou overlay (9999).
+ * A dark card over a dimmed page, docked to the lower edge of the window.
+ * Footer surface, amber accept button.
+ * Sits above header/announcement (60) and above everything else on a page.
+ *
+ * Two things changed on 2026-12-30, both so that a first visit shows the
+ * page and not the dialog. The page behind is dimmed with ink, not blurred:
+ * a blur over the whole window is the most expensive thing a phone can be
+ * asked to paint in its first frame. And the card stands at the lower edge
+ * on every width (before, only on phones); centred, it lay across the
+ * headline of every page. It is still a blocking dialog: the page behind
+ * cannot be scrolled or used until one of the two buttons is chosen.
  * -------------------------------------- */
 .v-consent {
     position: fixed;
     inset: 0;
     z-index: 9500;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    padding: 20px;
-    background: rgba(28, 25, 23, 0.6);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
+    padding: 20px 20px 40px;
+    background: rgba(14, 17, 22, 0.55);
     font-family: var(--v-sans);
     transition: opacity 0.2s ease;
 }
@@ -873,9 +938,11 @@ html.v-consent-open { overflow: hidden; }
     color: #fff;
 }
 @media (max-width: 640px) {
-    .v-consent { padding: 12px; align-items: flex-end; }
+    .v-consent { padding: 12px; }
     .v-consent-card { padding: 18px; gap: 14px; }
     .v-consent-actions { flex-direction: column-reverse; }
+    /* Two targets of 44px, one above the other. */
+    .v-consent-btn { min-height: 44px; }
 }
 
 /* ----------------------------------------

@@ -45,10 +45,16 @@
        partials/consent-banner.njk cannot run, so the container would fire
        with no consent signal at all and no way for them to decline. #}
 
+    {# First stop of the keyboard: past bar and navigation, to the content. #}
+    <a class="v-skip" href="#content-start">{{ t.a11y.skip }}</a>
+
     {% block announcementBar %}{% include "partials/announcement-bar.njk" %}{% endblock %}
 
     {% block siteHeader %}{% include "partials/site-header.njk" %}{% endblock %}
 
+    {# Target of the skip link. An anchor of its own, not the <main> of a
+       page: not every template has one, and some bring their own. #}
+    <span id="content-start" tabindex="-1"></span>
     {% block content %}{% endblock %}
 
     {% include "partials/site-footer.njk" %}

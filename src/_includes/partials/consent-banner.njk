@@ -23,6 +23,14 @@
    the footer carries a "Cookie settings" control: any element with
    [data-consent-reopen] re-opens this modal, on every page including /legal.
 
+   Keyboard and screen reader (since 2026-12-30): the focus stays inside the
+   modal while it is open (Tab and Shift+Tab go round, a focus that lands
+   outside is brought back), and it returns to the control that re-opened the
+   modal. Escape closes the modal only when a choice is already stored, that
+   is after a re-opening; on a first visit there is no way past the choice.
+   The rest of the page is not made `inert`: the header reads the ground
+   under the logo with hit tests, and those do not see inert elements.
+
    Plausible is not gated here — it is cookieless and stores nothing on the
    device, so § 25 TDDDG does not bite. Leadfeeder is gated; it used not to be.
    HubSpot has been gated since it was added (partials/hubspot.njk). #}
@@ -45,22 +53,60 @@
     if (!banner) return;
     var KEY = 'vornac_consent_v1';
 
-    function open() {
+    var card = banner.querySelector('.v-consent-card');
+    var opener = null;
+
+    function isOpen() { return !banner.hidden && !banner.classList.contains('is-closing'); }
+    function hasChoice() {
+        try { return !!localStorage.getItem(KEY); } catch (e) { return false; }
+    }
+
+    // `from` is the control that asked for the modal (the footer button), or
+    // nothing when the page opens it itself on a first visit. In that case
+    // the focus moves with the next frame instead of right here: focusing
+    // inside this inline script made the browser lay out the whole page
+    // once more before its first paint.
+    function open(from) {
+        opener = from || null;
         banner.classList.remove('is-closing');
         banner.hidden = false;
         document.documentElement.classList.add('v-consent-open');
-        var card = banner.querySelector('.v-consent-card');
-        if (card) card.focus();
+        if (!card) return;
+        if (from) card.focus();
+        else requestAnimationFrame(function () { if (isOpen()) card.focus({ preventScroll: true }); });
     }
 
     function close() {
         banner.classList.add('is-closing');
+        var back = opener;
+        opener = null;
         setTimeout(function () {
             banner.hidden = true;
             banner.classList.remove('is-closing');
             document.documentElement.classList.remove('v-consent-open');
+            if (back && document.contains(back)) back.focus();
         }, 220);
     }
+
+    banner.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            if (hasChoice()) { e.preventDefault(); close(); }
+            return;
+        }
+        if (e.key !== 'Tab') return;
+        var stops = banner.querySelectorAll('a[href], button:not([disabled])');
+        if (!stops.length) return;
+        var first = stops[0];
+        var last = stops[stops.length - 1];
+        var at = document.activeElement;
+        if (e.shiftKey && (at === first || at === card)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    });
+    // A focus that lands outside the open modal (a click into the page's
+    // margin, a script) comes back to it.
+    document.addEventListener('focusin', function (e) {
+        if (isOpen() && card && !banner.contains(e.target)) card.focus();
+    });
 
     // gtag('consent','update',{...:'denied'}) stops Google from writing new
     // cookies, but it does not remove the ones an earlier "Accept all" already
@@ -120,7 +166,7 @@
         var trigger = e.target.closest ? e.target.closest('[data-consent-reopen]') : null;
         if (!trigger) return;
         e.preventDefault();
-        open();
+        open(trigger);
     });
 
     // The privacy policy must stay readable without a prior consent decision —

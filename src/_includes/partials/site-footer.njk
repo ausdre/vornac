@@ -2,8 +2,14 @@
 
    Language switcher: hidden when this page has no counterpart (single-locale).
    Sets ?lang=<target> + localStorage on click so future visits respect the choice.
+
+   The column heads are <h2>: the footer follows the sections of the page, a
+   level below would skip one. The lists are .v-footer-list (src/input.css):
+   every link is 32px high, and the navigation runs in two columns on a
+   desktop. No rules: whitespace separates the bar (AGENTS.md). On a phone
+   the footer starts 22px from the edge, on the line of the logo in the bar.
 #}
-<footer class="v-footer relative overflow-hidden pt-14 pb-10 px-4 sm:px-6">
+<footer class="v-footer relative overflow-hidden pt-16 lg:pt-24 pb-12 px-[22px] sm:px-6">
     {# Watermark: the V mark, oversized and nearly invisible, anchored to the
        right edge. Pure texture — no interaction, no motion.
        Styled INLINE on purpose: /output.css used to ship with a year-long
@@ -15,7 +21,7 @@
         <path fill="currentColor" fill-rule="evenodd" d="M0 0h50l67 126L187 0h49L114 208z"/>
     </svg>
     <div class="max-w-content mx-auto relative">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_auto_auto_auto] gap-10 items-start">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_auto_auto_auto] gap-10 lg:gap-x-16 items-start">
             <div class="space-y-4">
                 <img src="{{ site.logos.whiteSvg }}" alt="{{ site.brand }}" class="h-9 w-auto md:h-10">
                 <p class="max-w-md text-sm leading-relaxed text-stone-400">
@@ -23,8 +29,8 @@
                 </p>
             </div>
             <div>
-                <h4 class="text-white text-[13px] uppercase tracking-[0.22em] mb-5 font-display" style="font-weight: 900;">{{ t.footer.navHeading }}</h4>
-                <ul class="space-y-3 text-sm text-stone-400">
+                <h2 class="text-white text-[13px] uppercase tracking-[0.22em] mb-4 font-display" style="font-weight: 900;">{{ t.footer.navHeading }}</h2>
+                <ul class="v-footer-list v-footer-list--nav text-sm text-stone-400">
                     <li><a href="{{ pageUrls.index }}" class="hover:text-amber-500 transition-colors">{{ t.nav.home }}</a></li>
                     <li><a href="{{ pageUrls.pentesting }}" class="hover:text-amber-500 transition-colors">{{ t.nav.pentesting }}</a></li>
                     <li><a href="{{ pageUrls['ot-pentesting'] }}" class="hover:text-amber-500 transition-colors">{{ t.nav.otPentesting }}</a></li>
@@ -43,8 +49,8 @@
                 </ul>
             </div>
             <div>
-                <h4 class="text-white text-[13px] uppercase tracking-[0.22em] mb-5 font-display" style="font-weight: 900;">{{ t.footer.legalHeading }}</h4>
-                <ul class="space-y-3 text-sm text-stone-400">
+                <h2 class="text-white text-[13px] uppercase tracking-[0.22em] mb-4 font-display" style="font-weight: 900;">{{ t.footer.legalHeading }}</h2>
+                <ul class="v-footer-list text-sm text-stone-400">
                     <li><a href="{{ pageUrls.legal }}" class="hover:text-amber-500 transition-colors">{{ t.footer.legalLinks.privacy }}</a></li>
                     <li><a href="{{ pageUrls.legal }}" class="hover:text-amber-500 transition-colors">{{ t.footer.legalLinks.imprint }}</a></li>
                     <li><a href="{{ pageUrls.security }}" class="hover:text-amber-500 transition-colors">{{ t.footer.legalLinks.security }}</a></li>
@@ -54,8 +60,8 @@
                 </ul>
             </div>
             <div>
-                <h4 class="text-white text-[13px] uppercase tracking-[0.22em] mb-5 font-display" style="font-weight: 900;">{{ t.footer.socialsHeading }}</h4>
-                <ul class="space-y-3 text-sm text-stone-400">
+                <h2 class="text-white text-[13px] uppercase tracking-[0.22em] mb-4 font-display" style="font-weight: 900;">{{ t.footer.socialsHeading }}</h2>
+                <ul class="v-footer-list text-sm text-stone-400">
                     <li>
                         <a href="{{ site.contact.linkedin }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-amber-500 transition-colors">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -75,12 +81,12 @@
                 </ul>
             </div>
         </div>
-        <div class="mt-10 pt-6 border-t v-footer-bar flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-sm text-stone-500">{{ t.footer.copyright }}</p>
+        <div class="mt-14 v-footer-bar flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-sm text-stone-400">{{ t.footer.copyright }}</p>
 
             {# Lang switcher: only show when a counterpart exists. #}
             {% if counterpart %}
-                <div class="v-lang-switch flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-stone-500" role="navigation" aria-label="{{ t.a11y.langNav }}">
+                <div class="v-lang-switch flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-stone-400" role="navigation" aria-label="{{ t.a11y.langNavFooter }}">
                     {% if locale == 'en' %}
                         <a href="{{ counterpart }}?lang=de" hreflang="de" onclick="localStorage.setItem('vornac_lang', 'de')" class="hover:text-white transition-colors">DE</a>
                         <span class="text-stone-700" aria-hidden="true">|</span>

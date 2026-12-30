@@ -74,6 +74,7 @@ module.exports = {
       { key: "industries-enterprise",              label: "Enterprise",             fw: "NIS2" }
     ],
     announcement: {
+      label: "Announcement",
       tag: "New",
       body: "The 2026 Continuous Validation Methodology Paper is now available.",
       cta: "Read the paper →",
@@ -118,7 +119,12 @@ module.exports = {
     },
     a11y: {
       siteHome: "VORNAC home",
+      skip: "Skip to content",
+      mainNav: "Main navigation",
+      menu: "Menu",
       langNav: "Language",
+      langNavMenu: "Language (menu)",
+      langNavFooter: "Language (footer)",
       langSwitchTo: "Switch to German",
       menuLabel: "Site navigation",
       closeMenu: "Close menu",
@@ -182,6 +188,7 @@ module.exports = {
       { key: "industries-enterprise",              label: "Enterprise",              fw: "NIS2" }
     ],
     announcement: {
+      label: "Hinweis",
       tag: "Neu",
       body: "Das Whitepaper zur kontinuierlichen Sicherheitsvalidierung 2026 ist verfügbar.",
       cta: "Whitepaper lesen →",
@@ -226,7 +233,12 @@ module.exports = {
     },
     a11y: {
       siteHome: "VORNAC Startseite",
+      skip: "Zum Inhalt springen",
+      mainNav: "Hauptnavigation",
+      menu: "Menü",
       langNav: "Sprache",
+      langNavMenu: "Sprache (Menü)",
+      langNavFooter: "Sprache (Fußzeile)",
       langSwitchTo: "Auf Englisch wechseln",
       menuLabel: "Seiten-Navigation",
       closeMenu: "Menü schließen",
