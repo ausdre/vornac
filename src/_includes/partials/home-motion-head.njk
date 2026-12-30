@@ -1,13 +1,21 @@
-{# Arms the homepage motion layer BEFORE first paint, so reveal targets are
-   hidden without a flash — but only when motion is actually wanted. Reduced
-   motion (or no JS) leaves the page un-armed and fully visible. The matching
-   anime.js driver lives in partials/home-motion.njk. #}
+{# Arms the scroll reveals of the homepage BEFORE first paint, so reveal
+   targets are hidden without a flash — but only when motion is wanted and
+   the browser can observe intersections. Reduced motion or no JavaScript
+   leave the page un-armed and fully visible. The driver is
+   partials/home-motion.njk at the end of the body; if it has not started
+   after four seconds (a document that arrives slowly, a script error), the
+   watchdog un-arms and everything loaded so far simply stands there.
+
+   The hero does not take part: headline and subline are in the first paint,
+   the two rows below settle in with a CSS animation (index-styles.njk). #}
 <script>
     (function () {
         try {
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-                document.documentElement.classList.add('v-armed');
-            }
+            var d = document.documentElement;
+            if (!('IntersectionObserver' in window)) return;
+            if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+            d.classList.add('v-armed');
+            setTimeout(function () { if (!window.__vReveal) d.classList.remove('v-armed'); }, 4000);
         } catch (e) {}
     })();
 </script>

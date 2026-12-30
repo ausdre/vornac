@@ -89,7 +89,8 @@ module.exports = {
     },
     /** Inline "Book a demo" pill (partials/hero-demo-button.njk). */
     heroDemo: {
-      sent: "Request sent"
+      sent: "Request sent",
+      error: "That did not go through. Please try again, or write to {email}."
     },
     footer: {
       tagline: "Enterprise-grade autonomous security testing for continuous assurance and compliance.",
@@ -196,7 +197,8 @@ module.exports = {
     },
     /** Inline "Book a demo" pill (partials/hero-demo-button.njk). */
     heroDemo: {
-      sent: "Anfrage gesendet"
+      sent: "Anfrage gesendet",
+      error: "Das hat nicht geklappt. Bitte erneut versuchen oder an {email} schreiben."
     },
     footer: {
       tagline: "Autonome Sicherheitsvalidierung auf Enterprise-Niveau für kontinuierliche Absicherung und Compliance.",

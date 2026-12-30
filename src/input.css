@@ -565,20 +565,48 @@ img, video { max-width: 100%; }
 .v-hero-demo:focus-within {
     box-shadow: 0 0 0 3px rgba(255, 163, 23, 0.18);
 }
+/* Open: under the pointer, after a tap (.is-open), and whenever the keyboard
+   focus is in the field or on its send button, so the focus is never on
+   something that cannot be seen. */
 .v-hero-demo:hover,
-.v-hero-demo.is-open {
+.v-hero-demo.is-open,
+.v-hero-demo:has(.v-hero-demo-reveal :focus-visible) {
     width: 392px;
     background: #ffffff;
     border-color: var(--v-ink);
 }
 .v-hero-demo:hover .v-hero-demo-trigger,
-.v-hero-demo.is-open .v-hero-demo-trigger {
+.v-hero-demo.is-open .v-hero-demo-trigger,
+.v-hero-demo:has(.v-hero-demo-reveal :focus-visible) .v-hero-demo-trigger {
     opacity: 0;
     pointer-events: none;
 }
 .v-hero-demo:hover .v-hero-demo-reveal,
-.v-hero-demo.is-open .v-hero-demo-reveal {
+.v-hero-demo.is-open .v-hero-demo-reveal,
+.v-hero-demo:has(.v-hero-demo-reveal :focus-visible) .v-hero-demo-reveal {
     opacity: 1;
+}
+.v-hero-demo-submit:focus-visible {
+    outline: 2px solid var(--v-ink);
+    outline-offset: -4px;
+}
+/* The line that appears below the row of the pill when sending failed
+   (partials/hero-demo-script.njk). Ink on the ground of its section. */
+.v-hero-demo-error {
+    margin: 14px 0 0;
+    font-family: var(--v-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: inherit;
+}
+.v-hero-demo-error:empty { display: none; }
+.v-hero-demo-error a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--v-amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
 }
 .v-hero-demo-sent {
     position: absolute;
@@ -1082,6 +1110,109 @@ a.x-term:focus-visible {
 @media (max-width: 640px) {
     .v-meta-line .v-meta-sep { display: none; }
     .v-meta-line .v-meta-item { display: block; }
+}
+
+/* ----------------------------------------
+ * Wissen teaser (partials/wissen-teaser.njk)
+ *
+ * Three explainer pages above the closing block of the German homepage and
+ * of /pentesting, /ot-pentesting and /ctem. Set like a section of the service
+ * pages: centred headline, entries without frames, whitespace instead of
+ * rules. The homepage sets headline and paddings in its own scale
+ * (partials/index-styles.njk).
+ * -------------------------------------- */
+.v-wissen-teaser {
+    background: #ffffff;
+    font-family: var(--v-sans);
+    position: relative;
+    z-index: 1;
+}
+.v-wissen-teaser-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 100px 40px;
+}
+.v-wissen-teaser-headline {
+    font-family: var(--v-display);
+    font-size: clamp(34px, 4.4vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 900;
+    color: var(--v-ink);
+    text-align: center;
+    text-wrap: balance;
+    max-width: 26ch;
+    margin: 0 auto 64px;
+}
+.v-wissen-teaser-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 64px;
+}
+.v-wissen-teaser-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.v-wissen-teaser-tag {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--v-ink-2);
+}
+.v-wissen-teaser-title {
+    margin: 0 0 14px;
+    font-family: var(--v-display);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--v-ink);
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+.v-wissen-teaser-title a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 0.15s ease;
+}
+.v-wissen-teaser-title a:hover,
+.v-wissen-teaser-title a:focus-visible { text-decoration-color: var(--v-amber); }
+.v-wissen-teaser-title a:focus-visible {
+    outline: 2px solid var(--v-amber);
+    outline-offset: 3px;
+}
+.v-wissen-teaser-blurb {
+    flex: 1;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--v-ink-2);
+}
+.v-wissen-teaser-date {
+    margin: 18px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--v-ink-2);
+}
+.v-wissen-teaser-more {
+    margin: 64px 0 0;
+    text-align: center;
+    font-size: 15px;
+}
+@media (max-width: 1024px) {
+    .v-wissen-teaser-list { gap: 48px 40px; }
+}
+@media (max-width: 820px) {
+    .v-wissen-teaser-inner { padding: 72px 28px; }
+    .v-wissen-teaser-headline { font-size: clamp(25px, 7vw, 34px); margin-bottom: 44px; }
+    .v-wissen-teaser-list { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .v-wissen-teaser-title { font-size: 24px; }
+    .v-wissen-teaser-more { margin-top: 48px; }
 }
 
 /* ----------------------------------------

@@ -8,31 +8,35 @@
    Shows explainer pages only (wissen.explainers); the competitor comparisons
    under /vergleich have their own hub and would otherwise crowd these out.
 
-   German only: the registry has no English counterpart for /wissen yet. #}
+   German only: the registry has no English counterpart for /wissen yet.
+
+   Styles: src/input.css, "Wissen teaser" (set like a section of the service
+   pages; the homepage brings its own headline scale in index-styles.njk).
+   No line above the headline, no rule on top, no frames around the entries
+   (AGENTS.md). The titles stay links with their full wording. #}
 {% if locale == 'de' and pageUrls.wissen %}
-<section class="v-wissen-teaser bg-warm py-16 px-4 sm:px-6 border-t border-stone-200" aria-labelledby="wissen-teaser-heading" data-no-crosslink>
-    <div class="max-w-content mx-auto">
-        <p class="text-[15px] text-amber-700 font-semibold">Wissen</p>
-        <h2 id="wissen-teaser-heading" class="font-heading text-2xl sm:text-3xl font-bold text-stone-900 mt-2 max-w-3xl">
+<section class="v-wissen-teaser" aria-labelledby="wissen-teaser-heading" data-no-crosslink>
+    <div class="v-wissen-teaser-inner">
+        <h2 id="wissen-teaser-heading" class="v-wissen-teaser-headline">
             Was Regelwerke verlangen und wie automatisierte Penetrationstests den Nachweis liefern
         </h2>
-        <div class="grid gap-6 sm:grid-cols-3 mt-8">
+        <div class="v-wissen-teaser-list">
             {% for p in wissen.explainers.slice(0, 3) %}
             {% set teaserDates = dates.byKey[p.key] %}
-            <article class="flex flex-col rounded-lg2 border border-stone-200 bg-white p-6">
-                <p class="text-sm text-stone-600 font-semibold">{{ p.tag }}</p>
-                <h3 class="font-heading text-lg font-bold leading-snug mt-2">
-                    <a href="{{ pageUrls[p.key] }}" class="hover:text-amber-700 transition-colors">{{ p.title }}</a>
+            <article class="v-wissen-teaser-item">
+                <p class="v-wissen-teaser-tag">{{ p.tag }}</p>
+                <h3 class="v-wissen-teaser-title">
+                    <a href="{{ pageUrls[p.key] }}">{{ p.title }}</a>
                 </h3>
-                <p class="text-sm leading-relaxed text-stone-600 mt-3 flex-1">{{ p.blurb }}</p>
+                <p class="v-wissen-teaser-blurb">{{ p.blurb }}</p>
                 {% if teaserDates and teaserDates.de %}
-                <p class="text-xs text-stone-500 mt-4">{{ t.metaLine.updated }}: <time datetime="{{ teaserDates.de.modified }}">{{ teaserDates.de.modified | longDate(locale) }}</time></p>
+                <p class="v-wissen-teaser-date">{{ t.metaLine.updated }}: <time datetime="{{ teaserDates.de.modified }}">{{ teaserDates.de.modified | longDate(locale) }}</time></p>
                 {% endif %}
             </article>
             {% endfor %}
         </div>
-        <p class="mt-8">
-            <a href="{{ pageUrls.wissen }}" class="inline-flex items-center gap-2 text-[15px] font-semibold text-stone-900 hover:text-amber-700 transition-colors">Alle Erklärseiten im Wissensbereich <span aria-hidden="true">&rarr;</span></a>
+        <p class="v-wissen-teaser-more">
+            <a href="{{ pageUrls.wissen }}" class="v-arrow-link">Alle Erklärseiten im Wissensbereich</a>
         </p>
     </div>
 </section>

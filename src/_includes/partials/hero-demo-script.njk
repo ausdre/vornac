@@ -1,34 +1,94 @@
 {# Hero "Book a demo" email capture — wires up every `.v-hero-demo` form on
    the page (the homepage hero plus any inline `hero-demo-button.njk` partial
    instances in section CTAs). Each pill expands to an email field on hover
-   (desktop) or tap (mobile), and submits to Formspree via AJAX. Confirmation:
-   the page's `#thankyou-overlay` when present (homepages), otherwise the pill
-   itself settles into a "Request sent ✓" state (`.is-sent`). #}
+   (desktop) or tap (mobile), and submits to Formspree via AJAX.
+
+   Confirmation: the page's `#thankyou-overlay` when present (homepages; a
+   native <dialog>, so focus stays inside, Escape closes it and the focus
+   returns to the pill), otherwise the pill itself settles into a
+   "Request sent ✓" state (`.is-sent`).
+
+   Failure (no network, or an answer other than 2xx): the address stays in
+   the field, the pill stays open, and a line below the row of the pill says
+   what happened and names a second way (role="alert"). #}
 <script>
 (function () {
     var forms = document.querySelectorAll('.v-hero-demo');
     if (!forms.length) return;
     var overlay = document.getElementById('thankyou-overlay');
+    var errorText = {{ t.heroDemo.error | dump | safe }};
+    var contactMail = {{ site.contact.email | dump | safe }};
+    var lastTrigger = null;
+
+    if (overlay) {
+        // A click on the backdrop lands on the dialog element itself.
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay && overlay.close) overlay.close();
+        });
+        overlay.addEventListener('close', function () {
+            if (lastTrigger) lastTrigger.focus();
+        });
+    }
 
     forms.forEach(function (form) {
         var trigger = form.querySelector('.v-hero-demo-trigger');
         var input = form.querySelector('.v-hero-demo-input');
         var submit = form.querySelector('.v-hero-demo-submit');
+        var errorLine = null;
 
         var open = function () {
             form.classList.add('is-open');
             if (trigger) trigger.setAttribute('aria-expanded', 'true');
             if (input) requestAnimationFrame(function () { input.focus(); });
         };
+        var close = function () {
+            form.classList.remove('is-open');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        };
+        var showError = function () {
+            if (!errorLine) {
+                errorLine = document.createElement('p');
+                errorLine.className = 'v-hero-demo-error';
+                errorLine.setAttribute('role', 'alert');
+                // Below the row that holds the pill, so the row keeps its layout.
+                form.parentNode.insertAdjacentElement('afterend', errorLine);
+            }
+            // The address in the sentence is a link: "{email}" marks its place.
+            var parts = errorText.split('{email}');
+            errorLine.textContent = parts[0];
+            if (parts.length > 1) {
+                var mail = document.createElement('a');
+                mail.href = 'mailto:' + contactMail;
+                mail.textContent = contactMail;
+                errorLine.appendChild(mail);
+                errorLine.appendChild(document.createTextNode(parts[1]));
+            }
+            form.classList.add('is-open');
+            if (input) input.setAttribute('aria-invalid', 'true');
+        };
+        var clearError = function () {
+            if (errorLine) errorLine.textContent = '';
+            if (input) input.removeAttribute('aria-invalid');
+        };
 
         if (trigger) trigger.addEventListener('click', open);
         if (input) {
-            input.addEventListener('focus', function () { form.classList.add('is-open'); });
-            input.addEventListener('blur', function () {
-                if (!input.value) {
-                    form.classList.remove('is-open');
-                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
-                }
+            input.addEventListener('focus', function () {
+                form.classList.add('is-open');
+                if (trigger) trigger.setAttribute('aria-expanded', 'true');
+            });
+            // Leaving an empty field closes the pill, unless the focus only
+            // moves on to the send button next to it.
+            input.addEventListener('blur', function (e) {
+                if (e.relatedTarget === submit) return;
+                if (!input.value) close();
+            });
+            input.addEventListener('input', clearError);
+        }
+        if (submit) {
+            submit.addEventListener('blur', function (e) {
+                if (e.relatedTarget === input) return;
+                if (input && !input.value) close();
             });
         }
 
@@ -37,44 +97,46 @@
             var gotcha = form.querySelector('[name="_gotcha"]');
             if (gotcha && gotcha.value) return;
             if (submit) submit.disabled = true;
+            clearError();
             fetch(form.action, {
                 method: 'POST',
                 body: new FormData(form),
                 headers: { Accept: 'application/json' }
             }).then(function (res) {
-                if (res.ok) {
-                    if (typeof gtag === 'function') {
-                        // Enhanced conversions: gtag SHA-256-hashes the email
-                        // client-side; only used once enabled in the Ads UI.
-                        // Requires ad_user_data consent (consent-banner.njk) —
-                        // without it Google discards the user_data anyway.
-                        var consented = false;
-                        try { consented = localStorage.getItem('vornac_consent_v1') === 'granted'; } catch (err) {}
-                        if (consented && input && input.value) {
-                            gtag('set', 'user_data', { email: input.value });
-                        }
-                        gtag('event', 'generate_lead', {
-                            send_to: 'G-DHK749WPQ7',
-                            form_location: 'hero_demo'
-                        });
-                        // Google Ads "Termin vereinbaren" conversion
-                        gtag('event', 'conversion', {
-                            send_to: 'AW-18358463564/E8DRCLW1xtkcEMzY_7FE'
-                        });
+                if (!res.ok) { showError(); return; }
+                if (typeof gtag === 'function') {
+                    // Enhanced conversions: gtag SHA-256-hashes the email
+                    // client-side; only used once enabled in the Ads UI.
+                    // Requires ad_user_data consent (consent-banner.njk) —
+                    // without it Google discards the user_data anyway.
+                    var consented = false;
+                    try { consented = localStorage.getItem('vornac_consent_v1') === 'granted'; } catch (err) {}
+                    if (consented && input && input.value) {
+                        gtag('set', 'user_data', { email: input.value });
                     }
-                    form.reset();
-                    form.classList.remove('is-open');
-                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
-                    if (overlay) {
-                        overlay.classList.add('is-open');
-                    } else {
-                        form.classList.add('is-sent');
-                        if (input) input.disabled = true;
-                        if (trigger) trigger.disabled = true;
-                        var sentLabel = form.querySelector('.v-hero-demo-sent [role="status"]');
-                        if (sentLabel) sentLabel.textContent = form.getAttribute('data-sent-label') || 'Request sent';
-                    }
+                    gtag('event', 'generate_lead', {
+                        send_to: 'G-DHK749WPQ7',
+                        form_location: 'hero_demo'
+                    });
+                    // Google Ads "Termin vereinbaren" conversion
+                    gtag('event', 'conversion', {
+                        send_to: 'AW-18358463564/E8DRCLW1xtkcEMzY_7FE'
+                    });
                 }
+                form.reset();
+                close();
+                if (overlay && typeof overlay.showModal === 'function') {
+                    lastTrigger = trigger;
+                    if (!overlay.open) overlay.showModal();
+                } else {
+                    form.classList.add('is-sent');
+                    if (input) input.disabled = true;
+                    if (trigger) trigger.disabled = true;
+                    var sentLabel = form.querySelector('.v-hero-demo-sent [role="status"]');
+                    if (sentLabel) sentLabel.textContent = form.getAttribute('data-sent-label') || 'Request sent';
+                }
+            }).catch(function () {
+                showError();
             }).finally(function () {
                 if (submit) submit.disabled = form.classList.contains('is-sent');
             });
