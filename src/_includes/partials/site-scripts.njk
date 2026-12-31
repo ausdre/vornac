@@ -32,7 +32,15 @@ document.addEventListener('DOMContentLoaded', function() {
             setExpanded(false);
             const back = opener;
             opener = null;
-            if (restore !== false && back && back.getClientRects().length > 0) back.focus();
+            if (restore === false) return;
+            // Back to the burger that opened the menu. Each width has its
+            // own: when the window crossed 1200px while the menu was open,
+            // that burger is gone, and the focus goes to the one in use now
+            // (the sticky one only while it is shown), failing that to the
+            // logo link at the start of the header.
+            const usable = (b) => b && b.getClientRects().length > 0 && b.tabIndex >= 0;
+            const target = [back, ...toggleBtns].find(usable) || document.querySelector('.v-dv-logo');
+            if (target) target.focus();
         };
 
         const openMenu = (from) => {

@@ -123,6 +123,9 @@
                 <path class="v-logo-letter" style="--i:4" d="M1273.02 0L1448 0L1407.01 43L1271.02 43.48L1271.02 162L1275.02 164.82L1406.01 164.82L1448 207.74L1272.02 207.74L1227.49 164.82L1226.89 43.48Z"/>
             </g>
         </svg>
+        {# Where the link takes clicks, taps and its focus ring: a box around
+           the V (see .v-dv-logo-hit in the stylesheet below). #}
+        <span class="v-dv-logo-hit"></span>
     </a>
 
     <span class="v-dv-logo-spacer" aria-hidden="true"></span>
@@ -424,9 +427,34 @@
         width: clamp(150px, 20vw, 240px);
         color: #0E1116;
         will-change: top, left;
+        /* Only the mark reacts, see .v-dv-logo-hit. */
+        pointer-events: none;
     }
     body.v-home .v-dv-logo { color: #fff; }
     .nav-logo-svg { display: block; width: 100%; height: auto; }
+
+    /* The link is as wide as the whole wordmark, but at rest only the V
+       stands in it. Clicks and taps are taken where the mark is: on a box
+       around the V of at least 44px. Until 2026-12-31 the whole link took
+       them, six times the width of the V, so a tap on a heading or on a
+       control that scrolled through the strip beside the mark led to the
+       start page. The focus ring is drawn on the same box, in the colour of
+       the mark, which the script sets against the ground. */
+    .v-dv-logo-hit {
+        position: absolute;
+        left: calc(100% * 118 / 1448);
+        top: 50%;
+        width: max(44px, calc(100% * 236 / 1448 + 16px));
+        height: max(44px, calc(100% + 16px));
+        transform: translate(-50%, -50%);
+        pointer-events: auto;
+    }
+    .v-dv-logo:focus-visible { outline: none; }
+    .v-dv-logo:focus-visible .v-dv-logo-hit { outline: 2px solid currentColor; outline-offset: -3px; }
+    /* The open menu draws its own V. On the pages whose stylesheet lifts the
+       header above everything (about, press, industries) the page's logo
+       would otherwise lie on top of the menu, patch included. */
+    body.nav-open .v-dv-logo { visibility: hidden; }
 
     /* Ground behind the pinned mark and the menu buttons (since 2026-12-30).
        They stand over the page while it scrolls, and on a phone the page's
@@ -684,7 +712,9 @@
         cursor: pointer;
         display: inline-flex;
     }
-    .v-dv-burger:focus-visible { outline: 2px solid var(--v-amber); outline-offset: -4px; }
+    /* The ring takes the burger's own colour: the script sets it against the
+       ground (ink on light, white on dark). Amber on white is 2.0:1. */
+    .v-dv-burger:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
     .v-dv-burger svg rect { transition: transform .3s ease, opacity .2s ease; transform-box: fill-box; transform-origin: center; }
     .v-dv-burger--top { display: none; }
 
@@ -998,6 +1028,15 @@
         }
     }
 
+    /* A low window (a phone on its side, a desktop at 400 % zoom): head,
+       list and foot scroll as one column. With head and foot held in place
+       the list had a strip of 56px left at 320 by 256. */
+    @media (max-height: 420px) {
+        .v-dv-menu { overflow-y: auto; }
+        .v-dv-menu-shell { height: auto; min-height: 100%; }
+        .v-dv-menu-nav { overflow-y: visible; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .v-dv-menu:not(.hidden) { animation: none; }
         .v-dv-msub { transition: none; }
@@ -1106,7 +1145,9 @@
 
         // Nav chrome is taken out of hit-testing while sampling so we read the
         // section *behind* it, not the (transparent) logo/bar over the body.
-        var chrome = [logo, sticky, topBurger, document.getElementById('site-header')].filter(Boolean);
+        // The logo link itself takes no pointer events; its hit box does, so the
+        // box is on the list too.
+        var chrome = [logo, logo.querySelector('.v-dv-logo-hit'), sticky, topBurger, document.getElementById('site-header')].filter(Boolean);
 
         // Layers that lie over the whole page, header included: the open phone
         // menu and the cookie dialog. They are not the ground the logo stands
@@ -1373,6 +1414,43 @@
             locks.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
             locks.observe(document.body, { attributes: true, attributeFilter: ['class'] });
         }
+
+        // Keyboard focus does not stay under the pinned mark or menu button.
+        // When the browser has to scroll for a control, it brings it into view
+        // with room to spare (scroll-padding-top on html, src/input.css). A
+        // control that already stands in the window is left where it is, and
+        // that can be right under the mark: then the page moves by the few
+        // pixels that are missing (since 2026-12-31). Not for a pointer (a
+        // click does not match :focus-visible on links and buttons), and not
+        // for controls that are pinned themselves (the filter bars of
+        // /glossary and /research): the page would move and they would not.
+        // Only for a control whose upper edge stands in the strip of the
+        // mark. One that begins above the window is the browser's to bring
+        // into view, and the page itself (the body takes the focus after the
+        // cookie dialog) must never pull the window back to the top.
+        document.addEventListener('focusin', function (e) {
+            var t = e.target;
+            if (!t || t.nodeType !== 1 || t === document.body || t === document.documentElement) return;
+            if (document.body.classList.contains('nav-open')) return;
+            try { if (!t.matches(':focus-visible')) return; } catch (err) { return; }
+            var r = t.getBoundingClientRect();
+            if (r.top < 0 || r.top >= 72) return;
+            for (var n = t; n && n.nodeType === 1; n = n.parentElement) {
+                var pos = getComputedStyle(n).position;
+                if (pos === 'fixed' || pos === 'sticky') return;
+            }
+            var marks = [logo.querySelector('.v-dv-logo-hit')];
+            if (compact.matches) marks.push(topBurger);
+            else if (showSticky) marks.push(stickyBtn);
+            var need = 0;
+            for (var i = 0; i < marks.length; i++) {
+                if (!marks[i]) continue;
+                var q = marks[i].getBoundingClientRect();
+                if (!q.width || r.right <= q.left || r.left >= q.right || r.bottom <= q.top || r.top >= q.bottom) continue;
+                need = Math.max(need, q.bottom + 8 - r.top);
+            }
+            if (need > 0) window.scrollBy(0, -Math.ceil(need));
+        });
 
         update();
     })();

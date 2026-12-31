@@ -11,7 +11,8 @@
 /*     organizations on white, suppliers on ink */
 /* ============================================ */
 
-.va-anchor { scroll-margin-top: 96px; }
+/* Plus the 72px of scroll-padding-top on html (src/input.css): 96px. */
+.va-anchor { scroll-margin-top: 24px; }
 
 /* ============================================ */
 /* Hero (white, centered)                       */

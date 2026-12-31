@@ -83,6 +83,15 @@
 /* Sticky control bar — category + A-Z          */
 /* ============================================ */
 
+/* This page keeps its own distances for jump targets (the scroll margins of
+   the sections and entries below) and does not take the scroll padding that
+   every other page has for the pinned logo (src/input.css). With the
+   padding, a chip or letter in the pinned bar counts as "not in view" for
+   the browser as soon as it has the keyboard focus, because the bar stands
+   inside the padded strip: the page jumped by a third of the window with
+   every Tab. */
+html:has(.gl-controls) { scroll-padding-top: 0; }
+
 .gl-controls {
     background: rgba(255, 255, 255, 0.92);
     position: sticky;

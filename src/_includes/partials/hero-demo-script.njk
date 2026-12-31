@@ -9,8 +9,11 @@
    "Request sent ✓" state (`.is-sent`).
 
    Failure (no network, or an answer other than 2xx): the address stays in
-   the field, the pill stays open, and a line below the row of the pill says
-   what happened and names a second way (role="alert"). #}
+   the field, the pill stays open, and a line below the pill says what
+   happened and names a second way (role="alert"). The line takes white type
+   where its section is dark, and the field points to it (aria-describedby).
+   The field is marked as invalid only when the form service rejects the
+   address itself (answer 422), not when the network or the server failed. #}
 <script>
 (function () {
     var forms = document.querySelectorAll('.v-hero-demo');
@@ -30,6 +33,26 @@
         });
     }
 
+    // Is the first ground behind an element dark? Walks up to the first
+    // background colour that is not see-through. Every section of the site
+    // sets its ground as a plain background-color, so this is enough to give
+    // the error line a colour that can be read (it inherits ink otherwise,
+    // also inside sections that colour their children one by one).
+    var onDarkGround = function (el) {
+        for (var node = el; node && node.nodeType === 1; node = node.parentElement) {
+            var m = getComputedStyle(node).backgroundColor.match(/rgba?\(([^)]+)\)/);
+            if (!m) continue;
+            var c = m[1].split(/[\s,\/]+/).map(parseFloat);
+            if (c.length > 3 && c[3] < 0.5) continue;
+            var lin = c.slice(0, 3).map(function (v) {
+                v /= 255;
+                return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] < 0.3;
+        }
+        return false;
+    };
+
     forms.forEach(function (form) {
         var trigger = form.querySelector('.v-hero-demo-trigger');
         var input = form.querySelector('.v-hero-demo-input');
@@ -45,13 +68,21 @@
             form.classList.remove('is-open');
             if (trigger) trigger.setAttribute('aria-expanded', 'false');
         };
-        var showError = function () {
+        var showError = function (status) {
             if (!errorLine) {
                 errorLine = document.createElement('p');
                 errorLine.className = 'v-hero-demo-error';
                 errorLine.setAttribute('role', 'alert');
-                // Below the row that holds the pill, so the row keeps its layout.
-                form.parentNode.insertAdjacentElement('afterend', errorLine);
+                if (input && input.id) errorLine.id = input.id + '-error';
+                // A pill that stands in a row of buttons: the line goes below
+                // the row, so the row keeps its layout. Anywhere else (a
+                // block, a column, a grid) it follows the pill inside the
+                // same container and takes that container's alignment.
+                var row = form.parentNode;
+                var rowStyle = getComputedStyle(row);
+                var inRow = rowStyle.display.indexOf('flex') !== -1 && rowStyle.flexDirection.indexOf('row') === 0;
+                (inRow ? row : form).insertAdjacentElement('afterend', errorLine);
+                if (onDarkGround(errorLine)) errorLine.classList.add('v-hero-demo-error--on-dark');
             }
             // The address in the sentence is a link: "{email}" marks its place.
             var parts = errorText.split('{email}');
@@ -64,11 +95,17 @@
                 errorLine.appendChild(document.createTextNode(parts[1]));
             }
             form.classList.add('is-open');
-            if (input) input.setAttribute('aria-invalid', 'true');
+            if (input) {
+                if (errorLine.id) input.setAttribute('aria-describedby', errorLine.id);
+                if (status === 422) input.setAttribute('aria-invalid', 'true');
+            }
         };
         var clearError = function () {
             if (errorLine) errorLine.textContent = '';
-            if (input) input.removeAttribute('aria-invalid');
+            if (input) {
+                input.removeAttribute('aria-invalid');
+                input.removeAttribute('aria-describedby');
+            }
         };
 
         if (trigger) trigger.addEventListener('click', open);
@@ -103,7 +140,7 @@
                 body: new FormData(form),
                 headers: { Accept: 'application/json' }
             }).then(function (res) {
-                if (!res.ok) { showError(); return; }
+                if (!res.ok) { showError(res.status); return; }
                 if (typeof gtag === 'function') {
                     // Enhanced conversions: gtag SHA-256-hashes the email
                     // client-side; only used once enabled in the Ads UI.

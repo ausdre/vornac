@@ -159,12 +159,13 @@
     .hp-level--1 { --a: 0.85714; --b: 1; --hp-gap: 0px; }
 
     {# The scroll margin is the air a level keeps to the edge of the screen
-       when the script brings it into view: the floating header above, a
-       little room below. #}
+       when the script brings it into view: 88px above, with the 72px of
+       scroll-padding-top that html carries for the pinned logo
+       (src/input.css), and a little room below. #}
     .hp-level {
         display: block;
         margin: 0;
-        scroll-margin: 88px 0 24px;
+        scroll-margin: 16px 0 24px;
     }
 
     {# Volume. The pyramid is drawn as a solid seen from a little to the

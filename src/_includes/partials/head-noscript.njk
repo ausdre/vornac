@@ -1,0 +1,32 @@
+{# Without JavaScript nothing places the logo, opens the menu or closes the
+   announcement bar (partials/site-header.njk, site-scripts.njk). These rules
+   apply only then: the logo stands in the bar over its spacer and scrolls
+   away with it, the menu buttons are gone, and the links of the main
+   navigation stay in the bar at every width, as plain links to the landing
+   pages (below 1200px in a row of their own under the logo, without their
+   dropdown panels, which would leave the window; language switch and demo
+   button stand to the right of the logo). Before 2026-12-31 logo and menu
+   button lay on the announcement bar, and below 1200px the header offered
+   no navigation at all.
+
+   In the head, because a style element inside noscript is only valid there.
+   The header's own stylesheet comes later in the document, hence the ids. #}
+<noscript>
+<style>
+    #site-header .v-dv-logo { position: absolute; top: 22px; left: 32px; }
+    #site-header .v-dv-burger--top, #sticky-nav { display: none; }
+    #announcement-bar .v-announcement-close { display: none; }
+    @media (max-width: 1199px) {
+        #site-header { grid-template-columns: auto 1fr; align-items: start; }
+        #site-header .v-dv-nav { display: flex; grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; row-gap: 12px; }
+        #site-header .v-dv-utility { display: flex; grid-column: 2; grid-row: 1; justify-self: end; }
+        #site-header .v-dv-drop-panel, #site-header .v-dv-drop-trigger svg { display: none; }
+    }
+    @media (max-width: 1023px) {
+        #site-header .v-dv-logo { top: 18px; left: 22px; }
+    }
+    @media (max-width: 640px) {
+        #site-header .v-dv-cta { display: none; }
+    }
+</style>
+</noscript>

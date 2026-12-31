@@ -32,6 +32,19 @@ body { overflow-x: clip; max-width: 100%; }
 
 /* Reserve scrollbar space so toggling overflow (mobile nav) does not shift layout */
 html { scrollbar-gutter: stable; }
+/* The logo and the menu button stay pinned at the top of the window while
+   the page scrolls (partials/site-header.njk). Whatever the browser brings
+   into view, the target of a link or the control the Tab key lands on, keeps
+   clear of them: before 2026-12-31 a link that got the focus by Shift+Tab
+   stood under the logo, and only its last letters could be read. A scroll
+   margin on an element adds to this value: the pages that set one (pyramid,
+   /customers, /bas, /vendor-assessment) hold the remainder. Two pages opt
+   out, because they pin a bar of their own with controls in it at the top
+   of the window: /glossary and the index of /research (glossary.css,
+   research.css). What already stands in the window is not moved by the
+   browser; for that case the header's script moves the page (focusin in
+   partials/site-header.njk). */
+html { scroll-padding-top: 72px; }
 /* Where scrollbars take up room (Windows, Linux), the reserved gutter is
    painted with the canvas, and that is white. While the page is locked, a
    white strip stood at the right edge of the window: next to the dark
@@ -597,22 +610,42 @@ img, video { max-width: 100%; }
 }
 /* Open: under the pointer, after a tap (.is-open), and whenever the keyboard
    focus is in the field or on its send button, so the focus is never on
-   something that cannot be seen. */
+   something that cannot be seen. The keyboard case stands in rules of its
+   own: a browser that does not know :has() drops a whole selector list that
+   contains it, and the pill would then not open under the pointer either. */
 .v-hero-demo:hover,
-.v-hero-demo.is-open,
+.v-hero-demo.is-open {
+    width: 392px;
+    background: #ffffff;
+    border-color: var(--v-ink);
+}
 .v-hero-demo:has(.v-hero-demo-reveal :focus-visible) {
     width: 392px;
     background: #ffffff;
     border-color: var(--v-ink);
 }
 .v-hero-demo:hover .v-hero-demo-trigger,
-.v-hero-demo.is-open .v-hero-demo-trigger,
+.v-hero-demo.is-open .v-hero-demo-trigger {
+    opacity: 0;
+    pointer-events: none;
+}
 .v-hero-demo:has(.v-hero-demo-reveal :focus-visible) .v-hero-demo-trigger {
     opacity: 0;
     pointer-events: none;
 }
+/* While the pill is held open (.is-open: after a tap, with an address in the
+   field, after a failed send) the trigger also leaves the Tab order, once it
+   has faded: Shift+Tab from the field would otherwise land on a button nobody
+   can see. Not under the pointer alone, where a trigger that has the focus
+   would lose it. */
+.v-hero-demo.is-open .v-hero-demo-trigger {
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
 .v-hero-demo:hover .v-hero-demo-reveal,
-.v-hero-demo.is-open .v-hero-demo-reveal,
+.v-hero-demo.is-open .v-hero-demo-reveal {
+    opacity: 1;
+}
 .v-hero-demo:has(.v-hero-demo-reveal :focus-visible) .v-hero-demo-reveal {
     opacity: 1;
 }
@@ -620,9 +653,13 @@ img, video { max-width: 100%; }
     outline: 2px solid var(--v-ink);
     outline-offset: -4px;
 }
-/* The line that appears below the row of the pill when sending failed
-   (partials/hero-demo-script.njk). Ink on the ground of its section. */
+/* The line that appears below the pill when sending failed
+   (partials/hero-demo-script.njk). Ink on light and amber grounds; the
+   script adds --on-dark where the first ground behind the line is dark. In
+   a grid the line takes the last column, the one of the pill, without
+   widening it. */
 .v-hero-demo-error {
+    grid-column: -2 / -1;
     margin: 14px 0 0;
     font-family: var(--v-sans);
     font-size: 14px;
@@ -630,13 +667,26 @@ img, video { max-width: 100%; }
     line-height: 1.45;
     color: inherit;
 }
+.v-hero-demo-error--on-dark { color: #ffffff; }
 .v-hero-demo-error:empty { display: none; }
 .v-hero-demo-error a {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: var(--v-amber);
+    text-decoration-color: currentColor;
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
+}
+.v-hero-demo-error--on-dark a { text-decoration-color: var(--v-amber); }
+/* Call-to-action bands of glossary and research: a grid with the pill in the
+   second column. The line stands close below the pill (the grid's row gap is
+   48px, 28px on phones) and wraps inside the pill's column. */
+:is(.gl-cta-inner, .rs-cta-inner) > .v-hero-demo-error {
+    width: 0;
+    min-width: 100%;
+    margin-top: -34px;
+}
+@media (max-width: 820px) {
+    :is(.gl-cta-inner, .rs-cta-inner) > .v-hero-demo-error { margin-top: -14px; }
 }
 .v-hero-demo-sent {
     position: absolute;
@@ -673,9 +723,14 @@ img, video { max-width: 100%; }
     .v-hero-demo-reveal { transition: none; }
     .v-hero-demo-sent { transition: none; }
 }
+/* Phones: the open pill never grows past its container. The keyboard case
+   has the higher specificity above (a field that is being typed in matches
+   :focus-visible after a tap as well), so it is repeated here. */
 @media (max-width: 640px) {
     .v-hero-demo { width: 232px; height: 52px; }
+    .v-hero-demo:hover,
     .v-hero-demo.is-open { width: min(100%, 340px); }
+    .v-hero-demo:has(.v-hero-demo-reveal :focus-visible) { width: min(100%, 340px); }
 }
 
 /* On amber grounds (pentesting and OT heroes, glossary and research CTA
@@ -703,6 +758,11 @@ img, video { max-width: 100%; }
 :is(.pent-hero, .otp-hero, .gl-cta, .rs-cta) .v-hero-demo .v-hero-demo-submit:hover,
 .v-hero-demo--on-amber .v-hero-demo-submit:hover {
     background: #000;
+}
+/* An ink ring on an ink button cannot be seen: amber, as the arrow. */
+:is(.pent-hero, .otp-hero, .gl-cta, .rs-cta) .v-hero-demo .v-hero-demo-submit:focus-visible,
+.v-hero-demo--on-amber .v-hero-demo-submit:focus-visible {
+    outline-color: var(--v-amber);
 }
 :is(.pent-hero, .otp-hero, .gl-cta, .rs-cta) .v-hero-demo:hover,
 :is(.pent-hero, .otp-hero, .gl-cta, .rs-cta) .v-hero-demo.is-open,
@@ -764,6 +824,7 @@ img, video { max-width: 100%; }
     max-width: 1320px;
     margin: 0 auto;
     padding: 0 56px;
+    text-wrap: balance;
 }
 .v-announcement-body { color: rgba(255, 255, 255, 0.85); }
 .v-announcement-tag {
@@ -785,6 +846,9 @@ img, video { max-width: 100%; }
     padding-bottom: 1px;
     margin-left: 8px;
     font-weight: 600;
+    /* The link moves to the next line as a whole; its arrow never stands
+       alone there. */
+    white-space: nowrap;
 }
 .v-announcement-cta:hover {
     border-bottom-color: var(--v-amber);
@@ -870,6 +934,13 @@ html.v-consent-open { overflow: hidden; }
     border: 1px solid var(--v-line-dark);
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     outline: none;
+    /* A window lower than the card (a phone on its side, a desktop at 400 %
+       zoom): the card takes the height that is left and scrolls inside,
+       heading first. The page behind is locked and could not bring it into
+       view. */
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 .v-consent-title {
     color: #fff;
@@ -1249,8 +1320,9 @@ a.x-term:focus-visible {
 }
 .v-wissen-teaser-title a:hover,
 .v-wissen-teaser-title a:focus-visible { text-decoration-color: var(--v-amber); }
+/* Ink, not amber: the teaser stands on white, where amber reaches 2.0:1. */
 .v-wissen-teaser-title a:focus-visible {
-    outline: 2px solid var(--v-amber);
+    outline: 2px solid var(--v-ink);
     outline-offset: 3px;
 }
 .v-wissen-teaser-blurb {

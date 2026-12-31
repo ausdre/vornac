@@ -31,7 +31,14 @@
     if (btn) {
         btn.addEventListener('click', function () {
             bar.classList.add('is-closing');
-            setTimeout(function () { bar.style.display = 'none'; }, 220);
+            setTimeout(function () {
+                // The button goes with the bar. The focus it held moves on to
+                // the next stop, the logo link, instead of being dropped.
+                var held = bar.contains(document.activeElement);
+                bar.style.display = 'none';
+                var next = held ? document.querySelector('.v-dv-logo') : null;
+                if (next) next.focus({ preventScroll: true });
+            }, 220);
             try { localStorage.setItem(KEY, '1'); } catch (e) {}
         });
     }

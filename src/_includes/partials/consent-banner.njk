@@ -26,14 +26,20 @@
    Keyboard and screen reader (since 2026-12-30): the focus stays inside the
    modal while it is open (Tab and Shift+Tab go round, a focus that lands
    outside is brought back), and it returns to the control that re-opened the
-   modal. Escape closes the modal only when a choice is already stored, that
-   is after a re-opening; on a first visit there is no way past the choice.
+   modal. After the choice of a first visit, where no control opened it, the
+   focus goes to the start of the page, so the next Tab is the skip link (the
+   modal stands at the end of the document, and the browser would otherwise
+   go on from there and leave the page). Escape closes the modal only when a
+   choice is already stored, that is after a re-opening; on a first visit
+   there is no way past the choice.
    The rest of the page is not made `inert`: the header reads the ground
    under the logo with hit tests, and those do not see inert elements.
 
    Plausible is not gated here — it is cookieless and stores nothing on the
    device, so § 25 TDDDG does not bite. Leadfeeder is gated; it used not to be.
    HubSpot has been gated since it was added (partials/hubspot.njk). #}
+{% set legalPaths = [] %}
+{% for p in pages %}{% if p.key == "legal" %}{% set legalPaths = [p.de, p.en] %}{% endif %}{% endfor %}
 <div class="v-consent" id="consent-banner" role="dialog" aria-modal="true" aria-labelledby="consent-title" hidden>
     <div class="v-consent-card" tabindex="-1">
         <h2 class="v-consent-title" id="consent-title">{{ t.consent.title }}</h2>
@@ -84,7 +90,13 @@
             banner.hidden = true;
             banner.classList.remove('is-closing');
             document.documentElement.classList.remove('v-consent-open');
-            if (back && document.contains(back)) back.focus();
+            if (back && document.contains(back)) { back.focus(); return; }
+            if (back) return;
+            // First visit: hand the focus to the start of the page.
+            var start = document.body;
+            start.setAttribute('tabindex', '-1');
+            start.focus({ preventScroll: true });
+            start.removeAttribute('tabindex');
         }, 220);
     }
 
@@ -169,9 +181,13 @@
         open(trigger);
     });
 
-    // The privacy policy must stay readable without a prior consent decision —
-    // the modal links to it — so it never auto-opens there.
-    if (/^\/(de\/)?legal(\/|$)/.test(location.pathname)) return;
+    // The privacy policy must stay readable without a prior consent decision
+    // (the modal links to it), so the modal never opens by itself there. The
+    // two paths come from the registry: a pattern written by hand once missed
+    // the English page after it moved under /en.
+    var LEGAL_PATHS = {{ legalPaths | dump | safe }};
+    var here = location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    if (LEGAL_PATHS.indexOf(here) !== -1) return;
     try {
         if (localStorage.getItem(KEY)) return;
     } catch (e) {}
