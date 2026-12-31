@@ -75,7 +75,9 @@
     .v-sov-headline,
     .v-comp-headline,
     .v-wissen-teaser-headline,
-    .v-final-headline {
+    .v-final-headline,
+    .usp-headline,
+    .hp-headline {
         font-family: var(--v-display);
         font-size: clamp(40px, 5.4vw, 78px);
         line-height: 1.04;
@@ -104,7 +106,9 @@
         .v-sov-headline,
         .v-comp-headline,
         .v-wissen-teaser-headline,
-        .v-final-headline { font-size: clamp(34px, 9vw, 46px); }
+        .v-final-headline,
+        .usp-headline,
+        .hp-headline { font-size: clamp(34px, 9vw, 46px); }
         .v-stats-intro,
         .v-sov-subline,
         .v-comp-sub,
@@ -241,7 +245,9 @@
         .v-hero-headline { font-size: clamp(34px, 9vw, 56px); margin-bottom: 28px; }
         .v-hero-actions { gap: 12px 20px; }
         .v-hero-demo { width: 232px; height: 52px; }
+        .v-hero-demo:hover,
         .v-hero-demo.is-open { width: min(100%, 340px); }
+        .v-hero-demo:has(.v-hero-demo-reveal :focus-visible) { width: min(100%, 340px); }
         .v-hero-subline { font-size: 17px; margin-bottom: 40px; }
         .v-hero-trust { margin-top: clamp(40px, 6vh, 64px); gap: 10px 14px; font-size: 14px; }
         /* A touch target of 44px for the text link. */
@@ -272,11 +278,13 @@
     /* Intro sentence over a stats section. The texts of the Härtungspyramide
        are set like it (see its styles partial). */
     .v-stats-intro { margin-top: 0; margin-bottom: var(--v-head-to-content); }
-    .v-stats.is-dark .v-stats-intro { color: var(--v-on-dark-2); }
 
-    /* A figure with its label is a pair of a definition list: the label is
-       the term and comes first in the markup (screen readers and the Markdown
-       twin read "label: figure"), the figure is drawn above it. */
+    /* A figure with its label is a group of a definition list: the figure
+       is the term, the label and its explanation are two descriptions. The
+       markup has the order the eye reads (figure, label, explanation), so a
+       screen reader and the Markdown twin read the same. Several labels
+       continue their figure ("> 97 %" "der Angriffsfläche je Zyklus
+       geprüft") and make no sense in front of it. */
     .v-stats-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -285,8 +293,7 @@
     }
     .v-stat {
         display: flex;
-        flex-direction: column-reverse;
-        justify-content: flex-end;
+        flex-direction: column;
         text-align: center;
         min-width: 0;
     }
@@ -342,7 +349,6 @@
         color: var(--v-amber);
     }
     .v-stats.is-dark .v-stat-unit { font-size: 0.43em; margin-left: 0.1em; }
-    .v-stat-label { margin: 0; }
     .v-stat-label-title {
         display: block;
         font-family: var(--v-display);
@@ -513,30 +519,50 @@
         margin: 0 0 56px;
         padding: 0 var(--v-gutter);
     }
-    /* Stops and starts the two lanes. For keyboard users: it shows when it
-       has the focus. A pointer pauses a lane by resting on a logo. */
+    /* The switch that stops and starts the two lanes: a checkbox under the
+       lanes, drawn as a pause sign (a play sign while the band stands
+       still). The checkbox itself lies over the 44px box, invisible, and
+       takes pointer, touch and keyboard. No frame, ink at reduced strength:
+       it is a control, not part of the content. */
     .v-trust-toggle {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin: 16px auto 0;
+        color: var(--v-ink);
+    }
+    .v-trust-toggle input {
         position: absolute;
-        top: 16px;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 10px 16px;
-        border: 0;
-        background: var(--v-ink);
-        color: #fff;
-        font-family: var(--v-sans);
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
         opacity: 0;
+        cursor: pointer;
+    }
+    .v-trust-toggle svg {
+        grid-area: 1 / 1;
+        opacity: 0.55;
+        pointer-events: none;
+        transition: opacity 0.15s ease;
+    }
+    .v-trust-toggle input:hover ~ svg,
+    .v-trust-toggle input:focus-visible ~ svg { opacity: 1; }
+    .v-trust-toggle .v-trust-toggle-play,
+    .v-trust-toggle input:checked ~ .v-trust-toggle-pause { display: none; }
+    .v-trust-toggle input:checked ~ .v-trust-toggle-play { display: block; }
+    .v-trust-toggle-ring {
+        position: absolute;
+        inset: 4px;
         pointer-events: none;
     }
-    .v-trust-toggle:focus-visible {
-        opacity: 1;
-        pointer-events: auto;
-        outline: 2px solid var(--v-amber);
-        outline-offset: 3px;
-    }
+    .v-trust-toggle input:focus-visible ~ .v-trust-toggle-ring { outline: 2px solid var(--v-ink); }
+    /* The switch stands in the gap between the lanes and the voices; the
+       voices keep their distance to the lanes where the gap is wide enough
+       to hold it. */
+    .v-trust-toggle + .v-voices { margin-top: max(16px, calc(var(--v-head-to-content) - 60px)); }
     .v-trust-lanes {
         display: flex;
         flex-direction: column;
@@ -570,28 +596,36 @@
         0%   { transform: translateX(0); }
         100% { transform: translateX(calc(-50% - 44px)); }
     }
-    /* Only pause a lane while a logo itself is hovered — not on entering the
-       section or hovering the gaps between logos. */
-    .v-trust-track:has(img:hover),
+    /* Stopped by the switch (the class comes from the script, for browsers
+       without :has()), and a single lane while the pointer rests on one of
+       its logos: not on entering the section or over the gaps. Rules with
+       :has() stand alone, so that a browser without it drops only them. */
     .v-trust.is-paused .v-trust-track { animation-play-state: paused; }
-    /* Each logo is normalised into the same bounding box (height + width
-       capped) so wide wordmarks and square marks read as one visual size.
-       Heavy marks get a smaller box and less ink, see the modifiers. */
+    .v-trust:has(.v-trust-toggle input:checked) .v-trust-track { animation-play-state: paused; }
+    .v-trust-track:has(img:hover) { animation-play-state: paused; }
+    /* Each logo is normalised into the same bounding box so wide wordmarks
+       and square marks read as one visual size: a fixed height, the width
+       from the proportion of the file (its width and height attributes) up
+       to a cap, the mark drawn inside with object-fit. The height is fixed,
+       not a maximum: with both sides on auto an image that has not arrived
+       has no box at all, a lane grew with every logo that came in and the
+       logos in view jumped, and the two pictograms without a size of their
+       own (GitHub, OWASP) stayed at 0 by 0 for good. Heavy marks get a
+       smaller box and less ink, see the modifiers. */
     .v-trust-track img {
         display: block;
-        height: auto;
+        height: 44px;
         width: auto;
-        max-height: 44px;
         max-width: 150px;
         object-fit: contain;
         filter: grayscale(100%);
         opacity: 0.55;
         transition: opacity 0.2s ease, filter 0.2s ease;
     }
-    .v-trust-track img.is-heavy { max-height: 36px; opacity: 0.45; }
-    .v-trust-track img.is-tall { max-height: 40px; }
+    .v-trust-track img.is-heavy { height: 36px; opacity: 0.45; }
+    .v-trust-track img.is-tall { height: 40px; }
     /* Square brand marks (GitHub, OWASP). */
-    .v-trust-track img.v-trust-ico { max-height: 40px; max-width: 40px; }
+    .v-trust-track img.v-trust-ico { height: 40px; max-width: 40px; }
     .v-trust-track img:hover { opacity: 1; filter: grayscale(0%); }
     @media (max-width: 768px) {
         .v-trust-label { font-size: 14px; margin-bottom: 36px; }
@@ -605,10 +639,10 @@
             -webkit-mask-image: linear-gradient(to right, transparent 0, black 40px, black calc(100% - 40px), transparent 100%);
             mask-image: linear-gradient(to right, transparent 0, black 40px, black calc(100% - 40px), transparent 100%);
         }
-        .v-trust-track img { max-height: 36px; max-width: 112px; }
-        .v-trust-track img.is-heavy { max-height: 30px; }
+        .v-trust-track img { height: 36px; max-width: 112px; }
+        .v-trust-track img.is-heavy { height: 30px; }
         .v-trust-track img.is-tall,
-        .v-trust-track img.v-trust-ico { max-height: 32px; }
+        .v-trust-track img.v-trust-ico { height: 32px; }
         .v-trust-track img.v-trust-ico { max-width: 32px; }
     }
     /* Without motion the band is a still wall: every logo once, wrapped and
@@ -625,6 +659,7 @@
         }
         .v-trust-track .is-dup { display: none; }
         .v-trust-toggle { display: none; }
+        .v-trust-toggle + .v-voices { margin-top: var(--v-head-to-content); }
     }
 
     /* Two customer voices under the logos. Plain type on the white ground:
@@ -881,9 +916,51 @@
         color: rgba(255, 255, 255, 0.88);
         font-size: 14.5px;
     }
+    /* The wrapper is a stop for the Tab key only while it scrolls sideways
+       (the script in partials/home-comp-script.njk takes the tabindex away
+       otherwise). */
     .v-comp-table-wrap:focus-visible {
         outline: 2px solid var(--v-amber);
         outline-offset: 2px;
+    }
+    /* Between the phone layout and 1024px the table keeps its four columns
+       and fits the window: no minimum width, four columns of one width,
+       less padding and a slightly smaller face, so that the longest words
+       ("Angriffssimulation", "systemübergreifender") stand on a line whole.
+       Hyphenation only for words of twenty letters and more (the German
+       "Unterauftragsverarbeiter" is wider than a column below 800px); free
+       hyphenation divided every second line in columns this narrow. A word
+       that is wider than its column all the same (a larger text size set by
+       the visitor) breaks instead of leaving it.
+       Before 2026-12-31 the minimum of 920px held here too: the wrapper
+       scrolled sideways, and the column of VORNAC, the last one, stood cut
+       off at the edge of the screen. */
+    @media (min-width: 769px) and (max-width: 1023px) {
+        .v-comp-table { min-width: 0; table-layout: fixed; font-size: 14px; }
+        .v-comp-table thead th:first-child { min-width: 0; }
+        .v-comp-table thead th,
+        .v-comp-table tbody th,
+        .v-comp-table tbody td {
+            padding-left: 14px;
+            padding-right: 14px;
+            overflow-wrap: break-word;
+        }
+        .v-comp-table tbody th { font-size: 14px; }
+        .v-comp-status { font-size: 14px; }
+        .v-comp-detail {
+            -webkit-hyphens: auto;
+            hyphens: auto;
+            -webkit-hyphenate-limit-before: 6;
+            -webkit-hyphenate-limit-after: 6;
+            hyphenate-limit-chars: 20 6 6;
+        }
+        .v-comp-logo { height: 18px; }
+    }
+    /* Forced colours (Windows contrast themes). The logo in the head of the
+       table is a black file turned white by a filter, which a contrast theme
+       leaves as it is: on a light theme it would be white on white. */
+    @media (forced-colors: active) and (prefers-color-scheme: light) {
+        .v-comp-logo { filter: none; }
     }
     @media (max-width: 768px) {
         /* On a phone a criterion is a block: its name as a heading, below it
@@ -978,6 +1055,16 @@
             mask-size: min(100%, calc(round(1cap, 1px) * 6.9615)) auto;
         }
         .v-comp-more { margin-top: 48px; }
+    }
+    /* Forced colours drop background colours, and the label of the VORNAC
+       answer on a phone is a background behind a mask: it would be gone and
+       the answer would stand without a name. It keeps its fill, in the
+       text colour of the theme. */
+    @media (forced-colors: active) and (max-width: 768px) {
+        .v-comp-table tbody td.v-comp-col-vornac::before {
+            forced-color-adjust: none;
+            background-color: CanvasText;
+        }
     }
 
     /* ---------------------------------------------------------------
@@ -1089,7 +1176,7 @@
         transition: background 0.15s, color 0.15s;
     }
     .v-thanks-close:hover { background: var(--v-amber); color: var(--v-ink); }
-    .v-thanks-close:focus-visible { outline: 2px solid var(--v-amber); outline-offset: 3px; }
+    .v-thanks-close:focus-visible { outline: 2px solid var(--v-ink); outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
         .v-thanks[open] { animation: v-thanks-in 0.32s var(--v-ease-out); }
         .v-thanks[open]::backdrop { animation: v-thanks-fade 0.2s ease-out; }
@@ -1115,18 +1202,27 @@
         to   { opacity: 1; }
     }
 
-    /* Amber focus rings */
-    .v-btn-ghost:focus-visible,
-    a.v-sov-mark:focus-visible,
+    /* Focus rings. Amber stands on the dark grounds only (announcement bar,
+       footer, comparison). On white it reaches 2.0:1 and a ring needs 3:1,
+       so the controls on white carry the ring in ink (since 2026-12-31). */
     .v-lang-switch a:focus-visible,
     .v-announcement a:focus-visible {
         outline: 2px solid var(--v-amber);
         outline-offset: 3px;
         border-radius: 2px;
     }
-    .v-comp-more a:focus-visible,
-    .v-final-note a:focus-visible {
+    .v-btn-ghost:focus-visible,
+    a.v-sov-mark:focus-visible {
+        outline: 2px solid var(--v-ink);
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+    .v-comp-more a:focus-visible {
         outline: 2px solid var(--v-amber);
+        outline-offset: 2px;
+    }
+    .v-final-note a:focus-visible {
+        outline: 2px solid var(--v-ink);
         outline-offset: 2px;
     }
 
@@ -1158,7 +1254,6 @@
     html.v-armed .v-reveal[data-reveal-delay="1"].is-in:not(.is-done) { transition-delay: 0.08s; }
     html.v-armed .v-reveal[data-reveal-delay="2"].is-in:not(.is-done) { transition-delay: 0.16s; }
     html.v-armed .v-reveal[data-reveal-delay="3"].is-in:not(.is-done) { transition-delay: 0.24s; }
-    html.v-armed .v-reveal[data-reveal-delay="4"].is-in:not(.is-done) { transition-delay: 0.32s; }
     @media print {
         html.v-armed .v-reveal,
         html.v-armed .v-comp-table tbody tr { opacity: 1 !important; transform: none !important; }

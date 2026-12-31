@@ -86,35 +86,29 @@ permalink: /en/index.html
         </p>
         <dl class="v-stats-grid">
             <div class="v-stat v-reveal" data-reveal-delay="1">
-                <dt class="v-stat-label">
-                    <span class="v-stat-label-title">Less cyber risk</span>
-                    <span class="v-stat-label-sub">across the validated attack surface</span>
-                </dt>
-                <dd class="v-stat-number">
+                <dt class="v-stat-number">
                     <span class="v-stat-num">84</span><span class="v-stat-unit">%</span>
-                </dd>
+                </dt>
+                <dd class="v-stat-label-title">Less cyber risk</dd>
+                <dd class="v-stat-label-sub">across the validated attack surface</dd>
             </div>
 
             <div class="v-stat v-reveal" data-reveal-delay="2">
-                <dt class="v-stat-label">
-                    <span class="v-stat-label-title">Lower external penetration testing costs</span>
-                    <span class="v-stat-label-sub">vs. annual report-only engagements</span>
-                </dt>
-                <dd class="v-stat-number">
+                <dt class="v-stat-number">
                     <span class="v-stat-prefix">up to</span>
                     <span class="v-stat-num">75</span><span class="v-stat-unit">%</span>
-                </dd>
+                </dt>
+                <dd class="v-stat-label-title">Lower external penetration testing costs</dd>
+                <dd class="v-stat-label-sub">vs. annual report-only engagements</dd>
             </div>
 
             <div class="v-stat v-reveal" data-reveal-delay="3">
-                <dt class="v-stat-label">
-                    <span class="v-stat-label-title">Faster mean time to remediation (MTTR)</span>
-                    <span class="v-stat-label-sub">measured across the program</span>
-                </dt>
-                <dd class="v-stat-number">
+                <dt class="v-stat-number">
                     <span class="v-stat-prefix">&gt;</span>
                     <span class="v-stat-num">90</span><span class="v-stat-unit">%</span>
-                </dd>
+                </dt>
+                <dd class="v-stat-label-title">Faster mean time to remediation (MTTR)</dd>
+                <dd class="v-stat-label-sub">measured across the program</dd>
             </div>
         </dl>
     </div>
@@ -135,31 +129,14 @@ permalink: /en/index.html
             </p>
         </div>
 
-        <div class="v-sov-marks">
-            <a class="v-sov-mark v-reveal" data-reveal-delay="1" href="https://www.allianz-fuer-cybersicherheit.de/SiteGlobals/Forms/Webs/ACS/Suche/Teilnehmersuche_Formular.html?acstype_str=partner" target="_blank" rel="noopener noreferrer" aria-label="Partner, Allianz für Cyber-Sicherheit (directory of participants, opens in a new tab)">
-                <picture>
-                    <source type="image/webp" srcset="/allianz-fuer-cyber-sicherheit-partner.webp">
-                    <img src="/allianz-fuer-cyber-sicherheit-partner.png" width="1174" height="455" alt="" loading="lazy" decoding="async">
-                </picture>
-                <span class="v-sov-mark-meta">Partner, Allianz für Cyber-Sicherheit</span>
-            </a>
-
-            <a class="v-sov-mark v-reveal" data-reveal-delay="2" href="https://www.teletrust.de/ueber-teletrust/mitglieder/mitglied/vornac-gmbh/" target="_blank" rel="noopener noreferrer" aria-label="Member, TeleTrusT · IT Security Association Germany (directory of members, opens in a new tab)">
-                <picture>
-                    <source type="image/webp" srcset="/TeleTrusT-Mitgliedslogo.webp">
-                    <img src="/TeleTrusT-Mitgliedslogo.jpg" width="674" height="361" alt="" loading="lazy" decoding="async">
-                </picture>
-                <span class="v-sov-mark-meta">Member, TeleTrusT · IT Security Association Germany</span>
-            </a>
-
-            <a class="v-sov-mark v-reveal" data-reveal-delay="3" href="https://www.teletrust.de/itsmig/zeichentraeger/" target="_blank" rel="noopener noreferrer" aria-label="Awarded the “IT Security Made in Germany” seal (list of seal holders, opens in a new tab)">
-                <picture>
-                    <source type="image/webp" srcset="/it-security-made-in-germany-teletrust-seal.webp">
-                    <img src="/it-security-made-in-germany-teletrust-seal.png" width="697" height="400" alt="" loading="lazy" decoding="async">
-                </picture>
-                <span class="v-sov-mark-meta">Awarded the “IT Security Made in Germany” seal</span>
-            </a>
-        </div>
+        {# A list of three links. Each link is written without white space
+           inside: the Markdown twin then gives one list item per seal, where
+           the three links ran together in one line before. #}
+        <ul class="v-sov-marks">
+            <li><a class="v-sov-mark v-reveal" data-reveal-delay="1" href="https://www.allianz-fuer-cybersicherheit.de/SiteGlobals/Forms/Webs/ACS/Suche/Teilnehmersuche_Formular.html?acstype_str=partner" target="_blank" rel="noopener noreferrer" aria-label="Partner, Allianz für Cyber-Sicherheit (directory of participants, opens in a new tab)"><picture><source type="image/webp" srcset="/allianz-fuer-cyber-sicherheit-partner.webp"><img src="/allianz-fuer-cyber-sicherheit-partner.png" width="1174" height="455" alt="" loading="lazy" decoding="async"></picture><span class="v-sov-mark-meta">Partner, Allianz für Cyber-Sicherheit</span></a></li>
+            <li><a class="v-sov-mark v-reveal" data-reveal-delay="2" href="https://www.teletrust.de/ueber-teletrust/mitglieder/mitglied/vornac-gmbh/" target="_blank" rel="noopener noreferrer" aria-label="Member, TeleTrusT · IT Security Association Germany (directory of members, opens in a new tab)"><picture><source type="image/webp" srcset="/TeleTrusT-Mitgliedslogo.webp"><img src="/TeleTrusT-Mitgliedslogo.jpg" width="674" height="361" alt="" loading="lazy" decoding="async"></picture><span class="v-sov-mark-meta">Member, TeleTrusT · IT Security Association Germany</span></a></li>
+            <li><a class="v-sov-mark v-reveal" data-reveal-delay="3" href="https://www.teletrust.de/itsmig/zeichentraeger/" target="_blank" rel="noopener noreferrer" aria-label="Awarded the “IT Security Made in Germany” seal (list of seal holders, opens in a new tab)"><picture><source type="image/webp" srcset="/it-security-made-in-germany-teletrust-seal.webp"><img src="/it-security-made-in-germany-teletrust-seal.png" width="697" height="400" alt="" loading="lazy" decoding="async"></picture><span class="v-sov-mark-meta">Awarded the “IT Security Made in Germany” seal</span></a></li>
+        </ul>
     </div>
 </section>
 
@@ -171,34 +148,28 @@ permalink: /en/index.html
 
         <dl class="v-stats-hero-wrap">
             <div class="v-stat v-stat-hero v-reveal" data-reveal-delay="1">
-                <dt class="v-stat-label">
-                    <span class="v-stat-label-title">Of attack surface validated each cycle</span>
-                    <span class="v-stat-label-sub">Across cloud, on-premises, APIs, and behind-VPN systems. Continuous, not annual, coverage from day one of deployment.</span>
-                </dt>
-                <dd class="v-stat-number">
+                <dt class="v-stat-number">
                     <span class="v-stat-prefix">&gt;</span>
                     <span class="v-stat-num">97</span><span class="v-stat-unit">%</span>
-                </dd>
+                </dt>
+                <dd class="v-stat-label-title">Of attack surface validated each cycle</dd>
+                <dd class="v-stat-label-sub">Across cloud, on-premises, APIs, and behind-VPN systems. Continuous, not annual, coverage from day one of deployment.</dd>
             </div>
 
             <div class="v-stat v-stat-row v-reveal" data-reveal-delay="2">
-                <dt class="v-stat-label">
-                    <span class="v-stat-label-title">From trigger to actionable finding</span>
-                    <span class="v-stat-label-sub">No multi-week engagement window. Start your pentest via Web or API. All findings come exploitability-proven.</span>
-                </dt>
-                <dd class="v-stat-number">
+                <dt class="v-stat-number">
                     <span class="v-stat-num">2</span><span class="v-stat-range">-5</span> <span class="v-stat-unit">h</span>
-                </dd>
+                </dt>
+                <dd class="v-stat-label-title">From trigger to actionable finding</dd>
+                <dd class="v-stat-label-sub">No multi-week engagement window. Start your pentest via Web or API. All findings come exploitability-proven.</dd>
             </div>
 
             <div class="v-stat v-stat-row v-reveal" data-reveal-delay="3">
-                <dt class="v-stat-label">
-                    <span class="v-stat-label-title">Higher attack cost</span>
-                    <span class="v-stat-label-sub">Cost per Attack (CPA) for adversaries. Makes your systems economically unattractive as a target, and shifts attackers elsewhere.</span>
-                </dt>
-                <dd class="v-stat-number">
+                <dt class="v-stat-number">
                     <span class="v-stat-num">4</span><span class="v-stat-unit">x</span>
-                </dd>
+                </dt>
+                <dd class="v-stat-label-title">Higher attack cost</dd>
+                <dd class="v-stat-label-sub">Cost per Attack (CPA) for adversaries. Makes your systems economically unattractive as a target, and shifts attackers elsewhere.</dd>
             </div>
         </dl>
     </div>
@@ -213,7 +184,13 @@ permalink: /en/index.html
             <p class="v-comp-sub">Autonomous pentest depth at category-leader level, plus German sovereignty.</p>
         </header>
 
-        <div class="v-comp-table-wrap" tabindex="0" role="region" aria-label="Comparison table. Scroll horizontally to compare columns.">
+        {# The class v-comp-dim on the verdicts ("Yes", "No", "Varies") has
+           no style on purpose. It is a hook for the Markdown twin
+           (scripts/markdown-twins.js): a class that ends in -dim becomes a
+           label, so a cell reads "**Yes:** text" there instead of "Yestext".
+           The wrapper keeps tabindex="0" for a table that scrolls sideways;
+           partials/home-comp-script.njk takes it away while nothing scrolls. #}
+        <div class="v-comp-table-wrap" tabindex="0" role="region" aria-label="Comparison table">
             <table class="v-comp-table">
                 <caption>Feature comparison: classical VM and EASM tools vs. Pentera vs. VORNAC</caption>
                 <thead>
@@ -328,5 +305,6 @@ permalink: /en/index.html
 {% endblock %}
 
 {% block extraBodyEnd %}
+{% include "partials/home-comp-script.njk" %}
 {% include "partials/home-motion.njk" %}
 {% endblock %}

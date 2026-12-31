@@ -5,10 +5,21 @@
 
    The wording of the German label is a decision (Arthur 2026-12-26), and so
    is which logos stand here; this partial only draws them. One entry per
-   logo: file, optional WebP, the pixel size of the file (reserves the box),
-   alt text, and an optional class: is-heavy for dense marks that would
-   dominate, is-tall for marks with little width, v-trust-ico for square
-   pictograms.
+   logo: file, optional WebP, the pixel size of the file, alt text, and an
+   optional class: is-heavy for dense marks that would dominate, is-tall for
+   marks with little width, v-trust-ico for square pictograms. The pixel size
+   gives the image its proportion; together with the fixed height in the
+   stylesheet it reserves the logo's box before the file has arrived, so a
+   lane has its final width from the start and nothing jumps.
+
+   The logos are lazy (they cost nothing on the way to the first paint), and
+   the script below fetches the whole band when the section comes near: a
+   lazy image in a moving lane is otherwise only requested once it has
+   drifted into view and stands there as an empty box until it arrives.
+
+   Under the lanes stands the switch that stops them, for every kind of
+   input (a moving band needs one: WCAG 2.2.2). It is a checkbox: where the
+   browser knows :has() it works without the script.
 
    Under the logos stand two customer voices (since 2026-12-30). Their text
    comes word for word from src/_data/testimonials.js, the same source the
@@ -56,7 +67,6 @@
 {%- endmacro %}
 <section class="v-trust" aria-labelledby="trust-title">
     <h2 class="v-trust-label" id="trust-title">{{ trustLabel }}</h2>
-    <button type="button" class="v-trust-toggle" aria-pressed="false">{{ trustToggle }}</button>
     <div class="v-trust-lanes">
         {% for lane in trustLanes %}
         <div class="v-trust-marquee">
@@ -67,6 +77,12 @@
             </ul>
         </div>
         {% endfor %}
+    </div>
+    <div class="v-trust-toggle">
+        <input type="checkbox" aria-label="{{ trustToggle }}">
+        <span class="v-trust-toggle-ring"></span>
+        <svg class="v-trust-toggle-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+        <svg class="v-trust-toggle-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
     </div>
     <div class="v-voices">
         {% for id in trustVoices %}{% set voiceNo = loop.index %}{% for q in testimonials %}{% if q.id == id %}
@@ -84,11 +100,30 @@
 <script>
 (function () {
     var band = document.querySelector('.v-trust');
-    var toggle = band && band.querySelector('.v-trust-toggle');
-    if (!toggle) return;
-    toggle.addEventListener('click', function () {
-        var paused = band.classList.toggle('is-paused');
-        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    });
+    if (!band) return;
+
+    // The switch: the stylesheet reads the checkbox itself where the browser
+    // knows :has(); the class is for the others. A browser can bring the
+    // checkbox back checked when the visitor returns to the page.
+    var pause = band.querySelector('.v-trust-toggle input');
+    if (pause) {
+        var sync = function () { band.classList.toggle('is-paused', pause.checked); };
+        pause.addEventListener('change', sync);
+        window.addEventListener('pageshow', sync);
+        sync();
+    }
+
+    // Fetch the whole band when the section comes near.
+    var imgs = band.querySelectorAll('.v-trust-track img');
+    var load = function () {
+        for (var i = 0; i < imgs.length; i++) imgs[i].loading = 'eager';
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var near = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) { near.disconnect(); load(); return; }
+        }
+    }, { rootMargin: '1200px 0px' });
+    near.observe(band);
 })();
 </script>
