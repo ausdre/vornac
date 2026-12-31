@@ -627,6 +627,75 @@
         .v-trust-toggle { display: none; }
     }
 
+    /* Two customer voices under the logos. Plain type on the white ground:
+       no card, no rule, no mark above. The opening quotation mark hangs in
+       the margin, so the first line starts on the edge of the column. */
+    .v-voices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 72px 96px;
+        max-width: 1240px;
+        margin: var(--v-head-to-content) auto 0;
+        padding: 0 var(--v-gutter);
+    }
+    .v-voice { margin: 0; display: flex; flex-direction: column; }
+    .v-voice blockquote { margin: 0; quotes: "\201C" "\201D"; }
+    .v-voice blockquote:lang(de) { quotes: "\201E" "\201C"; }
+    .v-voice blockquote p {
+        position: relative;
+        margin: 0;
+        font-family: var(--v-sans);
+        font-size: clamp(19px, 1.5vw, 22px);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: -0.005em;
+        color: var(--v-ink);
+        text-wrap: pretty;
+    }
+    .v-voice blockquote p::before {
+        content: open-quote;
+        position: absolute;
+        right: 100%;
+        margin-right: 0.06em;
+    }
+    .v-voice blockquote p::after { content: close-quote; }
+    /* The names stand on one line, however long the quotes above them. */
+    .v-voice figcaption {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: auto;
+        padding-top: 28px;
+        font-family: var(--v-sans);
+        font-size: 15px;
+        line-height: 1.45;
+    }
+    .v-voice-name { font-weight: 700; color: var(--v-ink); }
+    .v-voice-role { color: var(--v-ink-2); }
+    .v-voices-more {
+        margin: 64px 0 0;
+        padding: 0 var(--v-gutter);
+        text-align: center;
+        font-family: var(--v-sans);
+        font-size: 16px;
+    }
+    @media (max-width: 900px) {
+        .v-voices { grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 640px; }
+        .v-voices-more { margin-top: 48px; }
+    }
+    /* A phone column holds about thirty characters; the long German
+       compounds of the quotes would leave half-empty lines. Only words of
+       twelve letters and more are divided. */
+    @media (max-width: 560px) {
+        .v-voice blockquote p {
+            -webkit-hyphens: auto;
+            hyphens: auto;
+            -webkit-hyphenate-limit-before: 5;
+            -webkit-hyphenate-limit-after: 5;
+            hyphenate-limit-chars: 12 5 5;
+        }
+    }
+
     /* ---------------------------------------------------------------
        Comparison table
        --------------------------------------------------------------- */

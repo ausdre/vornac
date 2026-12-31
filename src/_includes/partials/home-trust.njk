@@ -10,9 +10,19 @@
    dominate, is-tall for marks with little width, v-trust-ico for square
    pictograms.
 
+   Under the logos stand two customer voices (since 2026-12-30). Their text
+   comes word for word from src/_data/testimonials.js, the same source the
+   customers page and its Review markup use: never shorten or rephrase a
+   quote here, and take only quotes that stand on /customers. Which two is a
+   default of the implementation (the two shortest, one about the findings
+   in the ticket system, one about the flat fee); change `trustVoices` to
+   show others. The quotation marks are set by the stylesheet, per language.
+
    Styles: partials/index-styles.njk, "Proof band". #}
 {% set trustLabel = "Diese Unternehmen vertrauen VORNAC" if locale == "de" else "Trusted by" %}
 {% set trustToggle = "Logo-Band anhalten" if locale == "de" else "Pause the logo band" %}
+{% set trustVoices = ["instaffo", "ipcrew"] %}
+{% set trustMore = "Alle Kundenstimmen" if locale == "de" else "All customer quotes" %}
 {% set trustLanes = [
   [
     { src: "/client-1.png", webp: "/client-1.webp", w: 1500, h: 555, alt: "mbits GmbH" },
@@ -58,6 +68,18 @@
         </div>
         {% endfor %}
     </div>
+    <div class="v-voices">
+        {% for id in trustVoices %}{% set voiceNo = loop.index %}{% for q in testimonials %}{% if q.id == id %}
+        <figure class="v-voice v-reveal" data-reveal-delay="{{ voiceNo }}">
+            <blockquote><p>{{ q.body[locale] }}</p></blockquote>
+            <figcaption>
+                <span class="v-voice-name">{{ q.author }}</span><span class="sr-only">, </span>
+                <span class="v-voice-role">{{ q.jobTitle[locale] }}, {{ q.company }}</span>
+            </figcaption>
+        </figure>
+        {% endif %}{% endfor %}{% endfor %}
+    </div>
+    <p class="v-voices-more v-reveal"><a class="v-arrow-link" href="{{ pageUrls.customers }}">{{ trustMore }}</a></p>
 </section>
 <script>
 (function () {
