@@ -303,7 +303,11 @@ permalink: /en/index.html
             In 30 minutes we show you the platform and a sample report.
         </p>
         <div class="v-final-actions v-reveal" data-reveal-delay="2">
+            {# Same label as the button in the hero; the partial's default
+               reads "Book Demo". #}
+            {% set btnLabel = "Book a demo" %}
             {% include "partials/hero-demo-button.njk" %}
+            {% set btnLabel = undefined %}
             <a href="{{ pageUrls.pentesting }}" class="v-btn-ghost">How it works</a>
         </div>
         <p class="v-final-note v-reveal" data-reveal-delay="3" data-no-crosslink>We reply within 24 hours. Our <a href="{{ pageUrls.legal }}#privacy">privacy policy</a> applies.</p>
