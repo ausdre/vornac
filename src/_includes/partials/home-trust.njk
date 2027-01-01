@@ -5,52 +5,44 @@
 
    The wording of the German label is a decision (Arthur 2026-12-26), and so
    is which logos stand here; this partial only draws them. One entry per
-   logo: file, optional WebP, the pixel size of the file, alt text, and an
-   optional class: is-heavy for dense marks that would dominate, is-tall for
-   marks with little width, v-trust-ico for square pictograms. The pixel size
-   gives the image its proportion; together with the fixed height in the
-   stylesheet it reserves the logo's box before the file has arrived, so a
-   lane has its final width from the start and nothing jumps.
+   logo: file, optional WebP, the pixel size of the file, alt text, and the
+   class v-trust-ico for the two square pictograms. The pixel size gives the
+   image its proportion; together with the fixed height in the stylesheet it
+   reserves the logo's box before the file has arrived, so a lane has its
+   final width from the start and nothing jumps.
 
    The logos are lazy (they cost nothing on the way to the first paint), and
    the script below fetches the whole band when the section comes near: a
    lazy image in a moving lane is otherwise only requested once it has
    drifted into view and stands there as an empty box until it arrives.
 
-   Under the lanes stands the switch that stops them, for every kind of
-   input (a moving band needs one: WCAG 2.2.2). It is a checkbox: where the
-   browser knows :has() it works without the script.
-
-   Under the logos stand two customer voices (since 2026-12-30). Their text
-   comes word for word from src/_data/testimonials.js, the same source the
-   customers page and its Review markup use: never shorten or rephrase a
-   quote here, and take only quotes that stand on /customers. Which two is a
-   default of the implementation (the two shortest, one about the findings
-   in the ticket system, one about the flat fee); change `trustVoices` to
-   show others. The quotation marks are set by the stylesheet, per language.
+   Under the lanes stands one link to the customers page and nothing else
+   (decision André 2027-01-01, his wording: "Zu den Kundenstimmen"). The
+   overhaul of 2026-12-30 had put smaller logos, a pause sign and two quotes
+   here; he took all three out again. Do not bring them back, and show any
+   other change to this band as a picture before making it (CLAUDE.md,
+   "Startseite und gemeinsame Teile").
 
    Styles: partials/index-styles.njk, "Proof band". #}
 {% set trustLabel = "Diese Unternehmen vertrauen VORNAC" if locale == "de" else "Trusted by" %}
-{% set trustToggle = "Logo-Band anhalten" if locale == "de" else "Pause the logo band" %}
-{% set trustVoices = ["instaffo", "ipcrew"] %}
-{% set trustMore = "Alle Kundenstimmen" if locale == "de" else "All customer quotes" %}
+{% set trustMore = "Zu den Kundenstimmen" if locale == "de" else "Read the customer quotes" %}
 {% set trustLanes = [
   [
     { src: "/client-1.png", webp: "/client-1.webp", w: 1500, h: 555, alt: "mbits GmbH" },
-    { src: "/logo_cio.png", webp: "/logo_cio.webp", w: 438, h: 220, alt: "CIO Magazin", cls: "is-heavy" },
-    { src: "/client-zeiss.png", webp: "/client-zeiss.webp", w: 400, h: 400, alt: "Carl Zeiss", cls: "is-heavy" },
+    { src: "/logo_cio.png", webp: "/logo_cio.webp", w: 438, h: 220, alt: "CIO Magazin" },
+    { src: "/client-zeiss.png", webp: "/client-zeiss.webp", w: 400, h: 400, alt: "Carl Zeiss" },
     { src: "/partner-hetzner.png", webp: "/partner-hetzner.webp", w: 945, h: 284, alt: "Hetzner Online" },
     { src: "/client-2.png", w: 572, h: 200, alt: "Knooing" },
-    { src: "/logo_cw.svg", w: 1575, h: 500, alt: "Computerwoche", cls: "is-heavy" },
+    { src: "/logo_cw.svg", w: 1575, h: 500, alt: "Computerwoche" },
     { src: "/logo_ipcrew.png", webp: "/logo_ipcrew.webp", w: 1000, h: 262, alt: "IP-Crew GmbH" },
     { src: "/github.svg", w: 24, h: 24, alt: "GitHub", cls: "v-trust-ico" },
     { src: "/client-refundrebel.png", webp: "/client-refundrebel.webp", w: 1680, h: 320, alt: "RefundRebel" },
     { src: "/client-otris.png", webp: "/client-otris.webp", w: 260, h: 156, alt: "otris software" }
   ],
   [
-    { src: "/client-tkom.png", w: 330, h: 163, alt: "TKOM", cls: "is-tall" },
-    { src: "/logo_cso.png", w: 250, h: 118, alt: "CSO Online", cls: "is-tall" },
-    { src: "/client-penny.png", webp: "/client-penny.webp", w: 500, h: 159, alt: "Penny / REWE Group", cls: "is-heavy" },
+    { src: "/client-tkom.png", w: 330, h: 163, alt: "TKOM" },
+    { src: "/logo_cso.png", w: 250, h: 118, alt: "CSO Online" },
+    { src: "/client-penny.png", webp: "/client-penny.webp", w: 500, h: 159, alt: "Penny / REWE Group" },
     { src: "/partner-centron.png", webp: "/partner-centron.webp", w: 1772, h: 532, alt: "Centron" },
     { src: "/client-pfitzenmeier.png", webp: "/client-pfitzenmeier.webp", w: 598, h: 134, alt: "Pfitzenmeier" },
     { src: "/logo_rnz.png", webp: "/logo_rnz.webp", w: 1088, h: 263, alt: "Rhein-Neckar-Zeitung" },
@@ -78,40 +70,12 @@
         </div>
         {% endfor %}
     </div>
-    <div class="v-trust-toggle">
-        <input type="checkbox" aria-label="{{ trustToggle }}">
-        <span class="v-trust-toggle-ring"></span>
-        <svg class="v-trust-toggle-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
-        <svg class="v-trust-toggle-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
-    </div>
-    <div class="v-voices">
-        {% for id in trustVoices %}{% set voiceNo = loop.index %}{% for q in testimonials %}{% if q.id == id %}
-        <figure class="v-voice v-reveal" data-reveal-delay="{{ voiceNo }}">
-            <blockquote><p>{{ q.body[locale] }}</p></blockquote>
-            <figcaption>
-                <span class="v-voice-name">{{ q.author }}</span><span class="sr-only">, </span>
-                <span class="v-voice-role">{{ q.jobTitle[locale] }}, {{ q.company }}</span>
-            </figcaption>
-        </figure>
-        {% endif %}{% endfor %}{% endfor %}
-    </div>
-    <p class="v-voices-more v-reveal"><a class="v-arrow-link" href="{{ pageUrls.customers }}">{{ trustMore }}</a></p>
+    <p class="v-trust-more v-reveal"><a class="v-arrow-link" href="{{ pageUrls.customers }}">{{ trustMore }}</a></p>
 </section>
 <script>
 (function () {
     var band = document.querySelector('.v-trust');
     if (!band) return;
-
-    // The switch: the stylesheet reads the checkbox itself where the browser
-    // knows :has(); the class is for the others. A browser can bring the
-    // checkbox back checked when the visitor returns to the page.
-    var pause = band.querySelector('.v-trust-toggle input');
-    if (pause) {
-        var sync = function () { band.classList.toggle('is-paused', pause.checked); };
-        pause.addEventListener('change', sync);
-        window.addEventListener('pageshow', sync);
-        sync();
-    }
 
     // Fetch the whole band when the section comes near.
     var imgs = band.querySelectorAll('.v-trust-track img');

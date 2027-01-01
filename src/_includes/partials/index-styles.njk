@@ -496,11 +496,19 @@
 
     /* ---------------------------------------------------------------
        Proof band: who works with VORNAC (logo marquee)
+
+       Size, distance and tone of the logos are the ones the band had before
+       the overhaul of 2026-12-30. That overhaul had made the logos smaller
+       and put a pause sign and two quotes under them; the owner took all
+       three out again on 2027-01-01 and asked for more room above the band,
+       below it and between its label and the logos (CLAUDE.md, "Startseite
+       und gemeinsame Teile"). The three paddings and margins marked "room"
+       are that decision.
        --------------------------------------------------------------- */
     .v-trust {
         background: var(--v-bg);
         font-family: var(--v-sans);
-        padding: var(--v-section-y) 0;
+        padding: 168px 0;                /* room: above and below */
         overflow: hidden;
         position: relative;
         z-index: 1;
@@ -514,53 +522,9 @@
         font-weight: 700;
         line-height: 1.4;
         color: var(--v-ink-2);
-        margin: 0 0 56px;
+        margin: 0 0 80px;                /* room: label to logos */
         padding: 0 var(--v-gutter);
     }
-    /* The switch that stops and starts the two lanes: a checkbox under the
-       lanes, drawn as a pause sign (a play sign while the band stands
-       still). The checkbox itself lies over the 44px box, invisible, and
-       takes pointer, touch and keyboard. No frame, ink at reduced strength:
-       it is a control, not part of the content. */
-    .v-trust-toggle {
-        position: relative;
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        margin: 16px auto 0;
-        color: var(--v-ink);
-    }
-    .v-trust-toggle input {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        opacity: 0;
-        cursor: pointer;
-    }
-    .v-trust-toggle svg {
-        grid-area: 1 / 1;
-        opacity: 0.55;
-        pointer-events: none;
-        transition: opacity 0.15s ease;
-    }
-    .v-trust-toggle input:hover ~ svg,
-    .v-trust-toggle input:focus-visible ~ svg { opacity: 1; }
-    .v-trust-toggle .v-trust-toggle-play,
-    .v-trust-toggle input:checked ~ .v-trust-toggle-pause { display: none; }
-    .v-trust-toggle input:checked ~ .v-trust-toggle-play { display: block; }
-    .v-trust-toggle-ring {
-        position: absolute;
-        inset: 4px;
-        pointer-events: none;
-    }
-    .v-trust-toggle input:focus-visible ~ .v-trust-toggle-ring { outline: 2px solid var(--v-ink); }
-    /* The switch stands in the gap between the lanes and the voices; the
-       voices keep their distance to the lanes where the gap is wide enough
-       to hold it. */
-    .v-trust-toggle + .v-voices { margin-top: max(16px, calc(var(--v-head-to-content) - 60px)); }
     .v-trust-lanes {
         display: flex;
         flex-direction: column;
@@ -575,7 +539,7 @@
     .v-trust-track {
         display: flex;
         align-items: center;
-        gap: 88px;
+        gap: 96px;
         width: max-content;
         margin: 0;
         padding: 0;
@@ -589,59 +553,65 @@
         animation-direction: reverse;
         animation-duration: 72s;
     }
-    /* The track holds every logo twice; half its width is one full turn. */
+    /* The track holds every logo twice; one full turn is half its width
+       plus half a gap (the gap between the two sets). */
     @keyframes v-marquee {
         0%   { transform: translateX(0); }
-        100% { transform: translateX(calc(-50% - 44px)); }
+        100% { transform: translateX(calc(-50% - 48px)); }
     }
-    /* Stopped by the switch (the class comes from the script, for browsers
-       without :has()), and a single lane while the pointer rests on one of
-       its logos: not on entering the section or over the gaps. Rules with
-       :has() stand alone, so that a browser without it drops only them. */
-    .v-trust.is-paused .v-trust-track { animation-play-state: paused; }
-    .v-trust:has(.v-trust-toggle input:checked) .v-trust-track { animation-play-state: paused; }
+    /* A lane stops while the pointer rests on one of its logos: not on
+       entering the section or over the gaps. */
     .v-trust-track:has(img:hover) { animation-play-state: paused; }
     /* Each logo is normalised into the same bounding box so wide wordmarks
-       and square marks read as one visual size: a fixed height, the width
-       from the proportion of the file (its width and height attributes) up
-       to a cap, the mark drawn inside with object-fit. The height is fixed,
+       and square marks read as one visual size: 72px high, the width from
+       the proportion of the file (its width and height attributes) up to
+       168px, the mark drawn inside with object-fit. The height is fixed,
        not a maximum: with both sides on auto an image that has not arrived
-       has no box at all, a lane grew with every logo that came in and the
-       logos in view jumped, and the two pictograms without a size of their
-       own (GitHub, OWASP) stayed at 0 by 0 for good. Heavy marks get a
-       smaller box and less ink, see the modifiers. */
+       has no box at all, and a lane would grow with every logo that comes
+       in. What is drawn is the same as with a maximum of 72 by 168. */
     .v-trust-track img {
         display: block;
-        height: 44px;
+        height: 72px;
         width: auto;
-        max-width: 150px;
+        max-width: 168px;
         object-fit: contain;
         filter: grayscale(100%);
-        opacity: 0.55;
+        opacity: 0.6;
         transition: opacity 0.2s ease, filter 0.2s ease;
     }
-    .v-trust-track img.is-heavy { height: 36px; opacity: 0.45; }
-    .v-trust-track img.is-tall { height: 40px; }
-    /* Square brand marks (GitHub, OWASP). */
-    .v-trust-track img.v-trust-ico { height: 40px; max-width: 40px; }
+    /* Square brand marks (GitHub, OWASP) get a slightly smaller box so they
+       don't optically dominate the wordmarks. */
+    .v-trust-track img.v-trust-ico { height: 54px; max-width: 54px; }
     .v-trust-track img:hover { opacity: 1; filter: grayscale(0%); }
+    /* The one link under the lanes, to the customers page. */
+    .v-trust-more {
+        margin: 80px 0 0;
+        padding: 0 var(--v-gutter);
+        text-align: center;
+        font-family: var(--v-sans);
+        font-size: 16px;
+    }
+    @media (max-width: 1024px) {
+        .v-trust { padding: 136px 0; }
+        .v-trust-label { margin-bottom: 64px; }
+        .v-trust-more { margin-top: 64px; }
+    }
     @media (max-width: 768px) {
-        .v-trust-label { font-size: 14px; margin-bottom: 36px; }
+        .v-trust { padding: 120px 0; }
+        .v-trust-label { font-size: 10.5px; margin-bottom: 48px; }
         .v-trust-lanes { gap: 36px; }
-        .v-trust-track { gap: 56px; }
+        .v-trust-track { gap: 64px; }
         @keyframes v-marquee {
             0%   { transform: translateX(0); }
-            100% { transform: translateX(calc(-50% - 28px)); }
+            100% { transform: translateX(calc(-50% - 32px)); }
         }
         .v-trust-marquee {
             -webkit-mask-image: linear-gradient(to right, transparent 0, black 40px, black calc(100% - 40px), transparent 100%);
             mask-image: linear-gradient(to right, transparent 0, black 40px, black calc(100% - 40px), transparent 100%);
         }
-        .v-trust-track img { height: 36px; max-width: 112px; }
-        .v-trust-track img.is-heavy { height: 30px; }
-        .v-trust-track img.is-tall,
-        .v-trust-track img.v-trust-ico { height: 32px; }
-        .v-trust-track img.v-trust-ico { max-width: 32px; }
+        .v-trust-track img { height: 48px; max-width: 120px; }
+        .v-trust-track img.v-trust-ico { height: 38px; max-width: 38px; }
+        .v-trust-more { margin-top: 52px; }
     }
     /* Without motion the band is a still wall: every logo once, wrapped and
        centred. A stopped marquee would cut ten of them off. */
@@ -656,77 +626,6 @@
             padding: 0 var(--v-gutter);
         }
         .v-trust-track .is-dup { display: none; }
-        .v-trust-toggle { display: none; }
-        .v-trust-toggle + .v-voices { margin-top: var(--v-head-to-content); }
-    }
-
-    /* Two customer voices under the logos. Plain type on the white ground:
-       no card, no rule, no mark above. The opening quotation mark hangs in
-       the margin, so the first line starts on the edge of the column. */
-    .v-voices {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 72px 96px;
-        max-width: 1240px;
-        margin: var(--v-head-to-content) auto 0;
-        padding: 0 var(--v-gutter);
-    }
-    .v-voice { margin: 0; display: flex; flex-direction: column; }
-    .v-voice blockquote { margin: 0; quotes: "\201C" "\201D"; }
-    .v-voice blockquote:lang(de) { quotes: "\201E" "\201C"; }
-    .v-voice blockquote p {
-        position: relative;
-        margin: 0;
-        font-family: var(--v-sans);
-        font-size: clamp(19px, 1.5vw, 22px);
-        font-weight: 500;
-        line-height: 1.5;
-        letter-spacing: -0.005em;
-        color: var(--v-ink);
-        text-wrap: pretty;
-    }
-    .v-voice blockquote p::before {
-        content: open-quote;
-        position: absolute;
-        right: 100%;
-        margin-right: 0.06em;
-    }
-    .v-voice blockquote p::after { content: close-quote; }
-    /* The names stand on one line, however long the quotes above them. */
-    .v-voice figcaption {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        margin-top: auto;
-        padding-top: 28px;
-        font-family: var(--v-sans);
-        font-size: 15px;
-        line-height: 1.45;
-    }
-    .v-voice-name { font-weight: 700; color: var(--v-ink); }
-    .v-voice-role { color: var(--v-ink-2); }
-    .v-voices-more {
-        margin: 64px 0 0;
-        padding: 0 var(--v-gutter);
-        text-align: center;
-        font-family: var(--v-sans);
-        font-size: 16px;
-    }
-    @media (max-width: 900px) {
-        .v-voices { grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 640px; }
-        .v-voices-more { margin-top: 48px; }
-    }
-    /* A phone column holds about thirty characters; the long German
-       compounds of the quotes would leave half-empty lines. Only words of
-       twelve letters and more are divided. */
-    @media (max-width: 560px) {
-        .v-voice blockquote p {
-            -webkit-hyphens: auto;
-            hyphens: auto;
-            -webkit-hyphenate-limit-before: 5;
-            -webkit-hyphenate-limit-after: 5;
-            hyphenate-limit-chars: 12 5 5;
-        }
     }
 
     /* ---------------------------------------------------------------
