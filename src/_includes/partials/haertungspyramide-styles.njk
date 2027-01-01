@@ -9,8 +9,12 @@
   CSS to whoever edits it and stay out of the page.
 
   The band is built from what the homepage already has:
-    ground, headline, paddings   the dark stats bands (.v-stats.is-dark)
-    level names                  .v-stat-label
+    ground, paddings             the dark stats bands (.v-stats.is-dark)
+    headline                     the shared rule for section headlines at
+                                 the top of index-styles.njk, which names
+                                 .hp-headline; one exception for the
+                                 smallest phones, see "The title" below
+    level names                  .v-stat-label-title
     level texts                  .v-stats-intro
     colours                      --v-amber, --v-ink, --v-line-dark, white
     glossary links               the treatment of every dark section
@@ -71,14 +75,8 @@
         padding: 140px 48px;
     }
     .hp-headline {
-        font-family: var(--hp-display);
-        font-size: clamp(40px, 5.4vw, 78px);
-        line-height: 1.04;
-        letter-spacing: -0.018em;
-        font-weight: 500;
         color: #fff;
         margin: 0 auto;
-        text-align: center;
     }
 
     {# The page keeps every revealed element on a layer of its own
@@ -413,7 +411,7 @@
         );
         pointer-events: none;
     }
-    {# The names are set like the titles of the stats (.v-stat-label). Their
+    {# The names are set like the titles of the stats (.v-stat-label-title). Their
        size (--hp-label) follows the pyramid. #}
     .hp-tier-label {
         display: block;
@@ -612,11 +610,18 @@
             line-height: 26px;
         }
     }
-    {# The title is one long compound. Below 560px it scales with the screen,
-       so it keeps one line down to 320px. #}
     @media (max-width: 560px) {
-        .hp-headline { font-size: clamp(31px, 9.6vw, 40px); }
         .hp-stage { margin-top: 28px; }
+    }
+    {# The title. Its size is the one of every section headline of the page
+       (index-styles.njk). The one exception: on the narrowest phones the
+       shared size stops at 34px, and "The Hardening Pyramid" is then 269px
+       wide where the column has 264px. The title keeps one line, so that
+       the pyramid stands under one line in both languages: 32px below
+       340px. Until 2026-12-31 the title had a scale of its own below 560px
+       and was larger or smaller than its neighbours by up to 6px. #}
+    @media (max-width: 339px) {
+        .hp-headline { font-size: 32px; }
     }
     {# On the smallest phones the names are at their smallest size while the
        tip still narrows with the screen: its word moves down once more. #}

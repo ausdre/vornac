@@ -14,7 +14,19 @@ This script regenerates that local copy:
      cyrillic / greek / vietnamese would be dead weight),
   3. downloads every .woff2 into fonts/ and rewrites the @font-face `src`
      to the local /fonts/… path,
-  4. writes the result to fonts/fonts.css, which src/input.css @imports.
+  4. writes the result to fonts/fonts.css, which partials/head-fonts.njk
+     links.
+
+Google serves a variable family (Archivo) as ONE file per subset and lists it
+once per requested weight. Written out as it comes, that is six @font-face
+rules with six local copies of the same bytes, and a browser downloads a copy
+for every weight a page uses (five of them on the homepage, 175 KB for
+nothing, until 2026-12-30). Rules that point at the same remote file are
+therefore merged into one rule with a weight range (`font-weight: 400 900`)
+and one local file, named after the range.
+
+A changed set of files means new file names in partials/head-fonts.njk (the
+two preloads): fonts are cached for a year as immutable (vercel.json).
 
 Run it again only when the type stack changes:
 
@@ -66,7 +78,7 @@ def prop(block: str, name: str) -> str:
 
 def local_name(block: str, subset: str, url: str) -> str:
     family = prop(block, "font-family").lower().replace(" ", "-")
-    weight = prop(block, "font-weight") or "400"
+    weight = (prop(block, "font-weight") or "400").replace(" ", "-")
     style = prop(block, "font-style") or "normal"
     suffix = "" if style == "normal" else f"-{style}"
     extension = pathlib.Path(urllib.parse.urlparse(url).path).suffix or ".woff2"
@@ -86,7 +98,9 @@ def main() -> int:
     for stale in OUT_DIR.glob("*.woff2"):
         stale.unlink()
 
-    faces: list[str] = []
+    # One entry per remote file, in the order of the response. A file that
+    # is listed for several weights collects them.
+    files: dict[tuple[str, str], dict] = {}
     for match in BLOCK_RE.finditer(remote_css):
         subset = match.group("subset")
         if subset not in SUBSETS:
@@ -95,8 +109,20 @@ def main() -> int:
         src = SRC_RE.search(block)
         if not src:
             continue
-
         remote_url = src.group("url")
+        entry = files.setdefault(
+            (subset, remote_url),
+            {"subset": subset, "url": remote_url, "block": block, "weights": []},
+        )
+        entry["weights"].append(int(prop(block, "font-weight") or "400"))
+
+    faces: list[str] = []
+    for entry in files.values():
+        subset, remote_url, block = entry["subset"], entry["url"], entry["block"]
+        low, high = min(entry["weights"]), max(entry["weights"])
+        if low != high:
+            # A variable file: one rule for the whole range.
+            block = PROP_RE("font-weight").sub(f"font-weight: {low} {high};", block, count=1)
         filename = local_name(block, subset, remote_url)
         (OUT_DIR / filename).write_bytes(fetch(remote_url))
         print(f"  ✓ {filename}")

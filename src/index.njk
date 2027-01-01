@@ -13,10 +13,11 @@ permalink: /en/index.html
 {# Styles of the Härtungspyramide band, see partials/haertungspyramide.njk. #}
 {% include "partials/haertungspyramide-styles.njk" %}
 {% include "partials/usp-styles.njk" %}
-{# pentesting.css only feeds the final contact + thankyou-overlay block at the
-   bottom of the page. Load it asynchronously so it doesn't block first paint. #}
-<link rel="stylesheet" href="/pentesting.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/pentesting.css"></noscript>
+{# The page as a node of its own next to Organization and WebSite: an answer
+   engine gets name, description, language and both dates of the homepage. #}
+{% set schemaType = "WebPage" %}
+{% set schemaAboutOrg = true %}
+{% include "partials/page-schema.njk" %}
 
 {# The hero phrase (.v-amber-mark) is set as amber type on an ink plate, see
    "Amber on light grounds" in src/input.css. #}
@@ -25,16 +26,17 @@ permalink: /en/index.html
 {% endblock %}
 
 {% block content %}
+<main id="main">
 <section class="v-hero">
     <div class="v-hero-inner">
-        <h1 class="v-hero-headline uppercase v-reveal" data-reveal-delay="1">
+        <h1 class="v-hero-headline uppercase">
             <span class="v-hero-lead">Continuous</span><br>
             <span class="v-amber-mark">security validation.</span><br>
         </h1>
-        <p class="v-hero-subline v-reveal" data-reveal-delay="2">
+        <p class="v-hero-subline">
             The era of relying solely on periodic, manual penetration testing is sunsetting. By transitioning from static vulnerability reporting to dynamic, continuous exploitation modeling, organizations can achieve a mathematically rigorous standard of cyber resilience.
         </p>
-        <div class="v-hero-actions v-reveal" data-reveal-delay="3">
+        <div class="v-hero-actions">
             <form class="v-hero-demo" id="hero-demo-form" data-sent-label="{{ t.heroDemo.sent }}" action="https://formspree.io/f/meoyrzog" method="POST">
                 <input type="text" name="_gotcha" class="hidden" autocomplete="off" tabindex="-1" aria-hidden="true">
                 <input type="hidden" name="_subject" value="Hero demo request · vornac.com">
@@ -65,7 +67,7 @@ permalink: /en/index.html
             </form>
             <a href="{{ pageUrls.pentesting }}" class="v-btn-ghost">How it works</a>
         </div>
-        <p class="v-hero-trust v-reveal" data-reveal-delay="4">
+        <p class="v-hero-trust">
             <span class="v-hero-trust-label">Audit-ready for</span>
             <span class="v-hero-trust-list"><span class="v-hero-trust-name">NIS2</span> &middot; <span class="v-hero-trust-name">DORA</span> &middot; <span class="v-hero-trust-name">KRITIS</span> &middot; <span class="v-hero-trust-name">TISAX</span> &middot; <span class="v-hero-trust-name">ISO/IEC&nbsp;27001</span></span>
         </p>
@@ -82,42 +84,33 @@ permalink: /en/index.html
         <p class="v-stats-intro v-reveal">
             VORNAC simulates real attacks non-destructively. We surface your highest-impact vulnerabilities based on actual exploit data and accelerate remediation, taking cyber resilience to a new level.
         </p>
-        <div class="v-stats-grid">
+        <dl class="v-stats-grid">
             <div class="v-stat v-reveal" data-reveal-delay="1">
-                <div class="v-stat-number">
-                    <span class="v-stat-num" data-countup="84">84</span><span class="v-stat-unit">%</span>
-                </div>
-                <div class="v-stat-rule"></div>
-                <div class="v-stat-label">
-                    Less cyber risk
-                    <span class="v-stat-label-sub">across the validated attack surface</span>
-                </div>
+                <dt class="v-stat-number">
+                    <span class="v-stat-num">84</span><span class="v-stat-unit">%</span>
+                </dt>
+                <dd class="v-stat-label-title">Less cyber risk</dd>
+                <dd class="v-stat-label-sub">across the validated attack surface</dd>
             </div>
 
             <div class="v-stat v-reveal" data-reveal-delay="2">
-                <div class="v-stat-number">
+                <dt class="v-stat-number">
                     <span class="v-stat-prefix">up to</span>
-                    <span class="v-stat-num" data-countup="75">75</span><span class="v-stat-unit">%</span>
-                </div>
-                <div class="v-stat-rule"></div>
-                <div class="v-stat-label">
-                    Lower external penetration testing costs
-                    <span class="v-stat-label-sub">vs. annual report-only engagements</span>
-                </div>
+                    <span class="v-stat-num">75</span><span class="v-stat-unit">%</span>
+                </dt>
+                <dd class="v-stat-label-title">Lower external penetration testing costs</dd>
+                <dd class="v-stat-label-sub">vs. annual report-only engagements</dd>
             </div>
 
             <div class="v-stat v-reveal" data-reveal-delay="3">
-                <div class="v-stat-number">
+                <dt class="v-stat-number">
                     <span class="v-stat-prefix">&gt;</span>
-                    <span class="v-stat-num" data-countup="90">90</span><span class="v-stat-unit">%</span>
-                </div>
-                <div class="v-stat-rule"></div>
-                <div class="v-stat-label">
-                    Faster mean time to remediation (MTTR)
-                    <span class="v-stat-label-sub">measured across the program</span>
-                </div>
+                    <span class="v-stat-num">90</span><span class="v-stat-unit">%</span>
+                </dt>
+                <dd class="v-stat-label-title">Faster mean time to remediation (MTTR)</dd>
+                <dd class="v-stat-label-sub">measured across the program</dd>
             </div>
-        </div>
+        </dl>
     </div>
 </section>
 
@@ -136,34 +129,14 @@ permalink: /en/index.html
             </p>
         </div>
 
-        <div class="v-sov-marks">
-            <a class="v-sov-mark v-sov-mark--image v-reveal" data-reveal-delay="1" href="https://www.allianz-fuer-cybersicherheit.de/SiteGlobals/Forms/Webs/ACS/Suche/Teilnehmersuche_Formular.html?acstype_str=partner" target="_blank" rel="noopener noreferrer">
-                <span class="v-sov-mark-num" aria-hidden="true">1</span>
-                <picture>
-                    <source type="image/webp" srcset="/allianz-fuer-cyber-sicherheit-partner.webp">
-                    <img src="/allianz-fuer-cyber-sicherheit-partner.png" width="1174" height="455" alt="Allianz für Cyber-Sicherheit – Partner" loading="lazy" decoding="async">
-                </picture>
-                <div class="v-sov-mark-meta">Partner, Allianz für Cyber-Sicherheit</div>
-            </a>
-
-            <a class="v-sov-mark v-sov-mark--image v-reveal" data-reveal-delay="2" href="https://www.teletrust.de/ueber-teletrust/mitglieder/mitglied/vornac-gmbh/" target="_blank" rel="noopener noreferrer">
-                <span class="v-sov-mark-num" aria-hidden="true">2</span>
-                <picture>
-                    <source type="image/webp" srcset="/TeleTrusT-Mitgliedslogo.webp">
-                    <img src="/TeleTrusT-Mitgliedslogo.jpg" width="674" height="361" alt="TeleTrusT – Member of the IT Security Association Germany" loading="lazy" decoding="async">
-                </picture>
-                <div class="v-sov-mark-meta">Member, TeleTrusT · IT Security Association Germany</div>
-            </a>
-
-            <a class="v-sov-mark v-sov-mark--image v-reveal" data-reveal-delay="3" href="https://www.teletrust.de/itsmig/zeichentraeger/" target="_blank" rel="noopener noreferrer">
-                <span class="v-sov-mark-num" aria-hidden="true">3</span>
-                <picture>
-                    <source type="image/webp" srcset="/it-security-made-in-germany-teletrust-seal.webp">
-                    <img src="/it-security-made-in-germany-teletrust-seal.png" width="697" height="400" alt="IT Security Made in Germany · TeleTrusT seal" loading="lazy" decoding="async">
-                </picture>
-                <div class="v-sov-mark-meta">Awarded the “IT Security Made in Germany” seal</div>
-            </a>
-        </div>
+        {# A list of three links. Each link is written without white space
+           inside: the Markdown twin then gives one list item per seal, where
+           the three links ran together in one line before. #}
+        <ul class="v-sov-marks">
+            <li><a class="v-sov-mark v-reveal" data-reveal-delay="1" href="https://www.allianz-fuer-cybersicherheit.de/SiteGlobals/Forms/Webs/ACS/Suche/Teilnehmersuche_Formular.html?acstype_str=partner" target="_blank" rel="noopener noreferrer" aria-label="Partner, Allianz für Cyber-Sicherheit (directory of participants, opens in a new tab)"><picture><source type="image/webp" srcset="/allianz-fuer-cyber-sicherheit-partner.webp"><img src="/allianz-fuer-cyber-sicherheit-partner.png" width="1174" height="455" alt="" loading="lazy" decoding="async"></picture><span class="v-sov-mark-meta">Partner, Allianz für Cyber-Sicherheit</span></a></li>
+            <li><a class="v-sov-mark v-reveal" data-reveal-delay="2" href="https://www.teletrust.de/ueber-teletrust/mitglieder/mitglied/vornac-gmbh/" target="_blank" rel="noopener noreferrer" aria-label="Member, TeleTrusT · IT Security Association Germany (directory of members, opens in a new tab)"><picture><source type="image/webp" srcset="/TeleTrusT-Mitgliedslogo.webp"><img src="/TeleTrusT-Mitgliedslogo.jpg" width="674" height="361" alt="" loading="lazy" decoding="async"></picture><span class="v-sov-mark-meta">Member, TeleTrusT · IT Security Association Germany</span></a></li>
+            <li><a class="v-sov-mark v-reveal" data-reveal-delay="3" href="https://www.teletrust.de/itsmig/zeichentraeger/" target="_blank" rel="noopener noreferrer" aria-label="Awarded the “IT Security Made in Germany” seal (list of seal holders, opens in a new tab)"><picture><source type="image/webp" srcset="/it-security-made-in-germany-teletrust-seal.webp"><img src="/it-security-made-in-germany-teletrust-seal.png" width="697" height="400" alt="" loading="lazy" decoding="async"></picture><span class="v-sov-mark-meta">Awarded the “IT Security Made in Germany” seal</span></a></li>
+        </ul>
     </div>
 </section>
 
@@ -173,102 +146,36 @@ permalink: /en/index.html
                         Turning penetration testing into a predictable OPEX-based security capability.
         </h2>
 
-        <div class="v-stats-hero-wrap">
+        <dl class="v-stats-hero-wrap">
             <div class="v-stat v-stat-hero v-reveal" data-reveal-delay="1">
-                <div class="v-stat-number">
+                <dt class="v-stat-number">
                     <span class="v-stat-prefix">&gt;</span>
-                    <span class="v-stat-num" data-countup="97">97</span><span class="v-stat-unit">%</span>
-                </div>
-                <div class="v-stat-label">
-                    Of attack surface validated each cycle
-                    <span class="v-stat-label-sub">Across cloud, on-premises, APIs, and behind-VPN systems. Continuous, not annual, coverage from day one of deployment.</span>
-                </div>
+                    <span class="v-stat-num">97</span><span class="v-stat-unit">%</span>
+                </dt>
+                <dd class="v-stat-label-title">Of attack surface validated each cycle</dd>
+                <dd class="v-stat-label-sub">Across cloud, on-premises, APIs, and behind-VPN systems. Continuous, not annual, coverage from day one of deployment.</dd>
             </div>
 
-            <div class="v-stats-side-rows">
-                <div class="v-stat v-stat-row v-reveal" data-reveal-delay="2">
-                    <div class="v-stat-number">
-                        <span class="v-stat-num" data-countup="2">2</span><span class="v-stat-range">–5</span><span class="v-stat-unit">h</span>
-                    </div>
-                    <div class="v-stat-label">
-                        From trigger to actionable finding
-                        <span class="v-stat-label-sub">No multi-week engagement window. Start your pentest via Web or API. All findings come exploitability-proven.</span>
-                    </div>
-                </div>
-
-                <div class="v-stat v-stat-row v-reveal" data-reveal-delay="3">
-                    <div class="v-stat-number">
-                        <span class="v-stat-num" data-countup="4">4</span><span class="v-stat-unit">x</span>
-                    </div>
-                    <div class="v-stat-label">
-                        Higher attack cost
-                        <span class="v-stat-label-sub">Cost per Attack (CPA) for adversaries. Makes your systems economically unattractive as a target, and shifts attackers elsewhere.</span>
-                    </div>
-                </div>
+            <div class="v-stat v-stat-row v-reveal" data-reveal-delay="2">
+                <dt class="v-stat-number">
+                    <span class="v-stat-num">2</span><span class="v-stat-range">-5</span> <span class="v-stat-unit">h</span>
+                </dt>
+                <dd class="v-stat-label-title">From trigger to actionable finding</dd>
+                <dd class="v-stat-label-sub">No multi-week engagement window. Start your pentest via Web or API. All findings come exploitability-proven.</dd>
             </div>
-        </div>
+
+            <div class="v-stat v-stat-row v-reveal" data-reveal-delay="3">
+                <dt class="v-stat-number">
+                    <span class="v-stat-num">4</span><span class="v-stat-unit">x</span>
+                </dt>
+                <dd class="v-stat-label-title">Higher attack cost</dd>
+                <dd class="v-stat-label-sub">Cost per Attack (CPA) for adversaries. Makes your systems economically unattractive as a target, and shifts attackers elsewhere.</dd>
+            </div>
+        </dl>
     </div>
 </section>
 
-<section class="v-trust" aria-label="Trusted by">
-    <div class="v-trust-label">Trusted by</div>
-    <div class="v-trust-lanes">
-        <div class="v-trust-marquee">
-            <div class="v-trust-track">
-                <picture><source type="image/webp" srcset="/client-1.webp"><img src="/client-1.png" width="1500" height="555" alt="mbits GmbH"></picture>
-                <picture><source type="image/webp" srcset="/logo_cio.webp"><img src="/logo_cio.png" width="438" height="220" alt="CIO Magazin"></picture>
-                <picture><source type="image/webp" srcset="/client-zeiss.webp"><img src="/client-zeiss.png" width="400" height="400" alt="Carl Zeiss"></picture>
-                <picture><source type="image/webp" srcset="/partner-hetzner.webp"><img src="/partner-hetzner.png" width="945" height="284" alt="Hetzner Online"></picture>
-                <img src="/client-2.png" width="572" height="200" alt="Knooing">
-                <img src="/logo_cw.svg" alt="Computerwoche">
-                <picture><source type="image/webp" srcset="/logo_ipcrew.webp"><img src="/logo_ipcrew.png" width="1000" height="262" alt="IP-Crew GmbH"></picture>
-                <img src="/github.svg" alt="GitHub" class="v-trust-ico">
-                <picture><source type="image/webp" srcset="/client-refundrebel.webp"><img src="/client-refundrebel.png" width="1680" height="320" alt="RefundRebel"></picture>
-                <picture><source type="image/webp" srcset="/client-otris.webp"><img src="/client-otris.png" width="260" height="156" alt="otris software"></picture>
-
-                <picture><source type="image/webp" srcset="/client-1.webp"><img src="/client-1.png" width="1500" height="555" alt="" aria-hidden="true"></picture>
-                <picture><source type="image/webp" srcset="/logo_cio.webp"><img src="/logo_cio.png" width="438" height="220" alt="" aria-hidden="true"></picture>
-                <picture><source type="image/webp" srcset="/client-zeiss.webp"><img src="/client-zeiss.png" width="400" height="400" alt="" aria-hidden="true"></picture>
-                <picture><source type="image/webp" srcset="/partner-hetzner.webp"><img src="/partner-hetzner.png" width="945" height="284" alt="" aria-hidden="true"></picture>
-                <img src="/client-2.png" width="572" height="200" alt="" aria-hidden="true">
-                <img src="/logo_cw.svg" alt="" aria-hidden="true">
-                <picture><source type="image/webp" srcset="/logo_ipcrew.webp"><img src="/logo_ipcrew.png" width="1000" height="262" alt="" aria-hidden="true"></picture>
-                <img src="/github.svg" alt="" aria-hidden="true" class="v-trust-ico">
-                <picture><source type="image/webp" srcset="/client-refundrebel.webp"><img src="/client-refundrebel.png" width="1680" height="320" alt="" aria-hidden="true"></picture>
-                <picture><source type="image/webp" srcset="/client-otris.webp"><img src="/client-otris.png" width="260" height="156" alt="" aria-hidden="true"></picture>
-            </div>
-        </div>
-        <div class="v-trust-marquee">
-            <div class="v-trust-track v-trust-track--reverse">
-                <img src="/client-tkom.png" width="330" height="163" alt="TKOM">
-                <img src="/logo_cso.png" width="250" height="118" alt="CSO Online">
-                <picture><source type="image/webp" srcset="/client-penny.webp"><img src="/client-penny.png" width="500" height="159" alt="Penny / REWE Group"></picture>
-                <picture><source type="image/webp" srcset="/partner-centron.webp"><img src="/partner-centron.png" width="1772" height="532" alt="Centron"></picture>
-                <picture><source type="image/webp" srcset="/client-pfitzenmeier.webp"><img src="/client-pfitzenmeier.png" width="598" height="134" alt="Pfitzenmeier"></picture>
-                <picture><source type="image/webp" srcset="/logo_rnz.webp"><img src="/logo_rnz.png" width="1088" height="263" alt="Rhein-Neckar-Zeitung"></picture>
-                <img src="/client-3.png" width="512" height="145" alt="Instaffo GmbH">
-                <img src="/owasp.svg" alt="OWASP" class="v-trust-ico">
-                <img src="/client-5.png" width="171" height="100" alt="tilko GmbH">
-                <picture><source type="image/webp" srcset="/client-prominent.webp"><img src="/client-prominent.png" width="992" height="184" alt="ProMinent GmbH"></picture>
-                <img src="/client-hochwarth.png" width="250" height="88" alt="Hochwarth IT GmbH">
-                <picture><source type="image/webp" srcset="/client-realtyme.webp"><img src="/client-realtyme.png" width="1200" height="373" alt="RealTyme"></picture>
-
-                <img src="/client-tkom.png" width="330" height="163" alt="" aria-hidden="true">
-                <img src="/logo_cso.png" width="250" height="118" alt="" aria-hidden="true">
-                <picture><source type="image/webp" srcset="/client-penny.webp"><img src="/client-penny.png" width="500" height="159" alt="" aria-hidden="true"></picture>
-                <picture><source type="image/webp" srcset="/partner-centron.webp"><img src="/partner-centron.png" width="1772" height="532" alt="" aria-hidden="true"></picture>
-                <picture><source type="image/webp" srcset="/client-pfitzenmeier.webp"><img src="/client-pfitzenmeier.png" width="598" height="134" alt="" aria-hidden="true"></picture>
-                <picture><source type="image/webp" srcset="/logo_rnz.webp"><img src="/logo_rnz.png" width="1088" height="263" alt="" aria-hidden="true"></picture>
-                <img src="/client-3.png" width="512" height="145" alt="" aria-hidden="true">
-                <img src="/owasp.svg" alt="" aria-hidden="true" class="v-trust-ico">
-                <img src="/client-5.png" width="171" height="100" alt="" aria-hidden="true">
-                <picture><source type="image/webp" srcset="/client-prominent.webp"><img src="/client-prominent.png" width="992" height="184" alt="" aria-hidden="true"></picture>
-                <img src="/client-hochwarth.png" width="250" height="88" alt="" aria-hidden="true">
-                <picture><source type="image/webp" srcset="/client-realtyme.webp"><img src="/client-realtyme.png" width="1200" height="373" alt="" aria-hidden="true"></picture>
-            </div>
-        </div>
-    </div>
-</section>
+{% include "partials/home-trust.njk" %}
 
 <section class="v-comp" id="compare">
     <div class="v-comp-inner">
@@ -277,7 +184,13 @@ permalink: /en/index.html
             <p class="v-comp-sub">Autonomous pentest depth at category-leader level, plus German sovereignty.</p>
         </header>
 
-        <div class="v-comp-table-wrap" tabindex="0" role="region" aria-label="Comparison table. Scroll horizontally to compare columns.">
+        {# The class v-comp-dim on the verdicts ("Yes", "No", "Varies") has
+           no style on purpose. It is a hook for the Markdown twin
+           (scripts/markdown-twins.js): a class that ends in -dim becomes a
+           label, so a cell reads "**Yes:** text" there instead of "Yestext".
+           The wrapper keeps tabindex="0" for a table that scrolls sideways;
+           partials/home-comp-script.njk takes it away while nothing scrolls. #}
+        <div class="v-comp-table-wrap" tabindex="0" role="region" aria-label="Comparison table">
             <table class="v-comp-table">
                 <caption>Feature comparison: classical VM and EASM tools vs. Pentera vs. VORNAC</caption>
                 <thead>
@@ -286,68 +199,69 @@ permalink: /en/index.html
                         <th scope="col">Classical tools</th>
                         <th scope="col">Pentera</th>
                         <th scope="col" class="v-comp-col-vornac">
-                            <img src="/logo-vornac-black.svg" alt="VORNAC" class="v-comp-logo" width="139" height="20">
+                            <span class="sr-only" data-no-wordmark>VORNAC</span>
+                            <img src="/logo-vornac-black.svg" alt="" class="v-comp-logo" width="139" height="20">
                         </th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <th scope="row">Autonomous pentest &amp; real-world simulation</th>
-                        <td>
-                            <span class="v-comp-status v-comp-status--no">No</span>
+                        <td data-label="Classical tools">
+                            <span class="v-comp-status v-comp-status--no v-comp-dim">No</span>
                             <span class="v-comp-detail">Static scans or predefined playbooks only. No full adversarial simulation.</span>
                         </td>
-                        <td>
-                            <span class="v-comp-status v-comp-status--yes">Yes</span>
+                        <td data-label="Pentera">
+                            <span class="v-comp-status v-comp-status--yes v-comp-dim">Yes</span>
                             <span class="v-comp-detail">Simulates cognitive attacker workflows end to end.</span>
                         </td>
                         <td class="v-comp-col-vornac">
-                            <span class="v-comp-status v-comp-status--yes">Yes</span>
+                            <span class="v-comp-status v-comp-status--yes v-comp-dim">Yes</span>
                             <span class="v-comp-detail">Fully autonomous attacker simulation against your live estate.</span>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row">Safe-by-design exploits in production</th>
-                        <td>
-                            <span class="v-comp-status v-comp-status--no">No</span>
+                        <td data-label="Classical tools">
+                            <span class="v-comp-status v-comp-status--no v-comp-dim">No</span>
                             <span class="v-comp-detail">Crash risk, theory-only findings, or no exploitation at all.</span>
                         </td>
-                        <td>
-                            <span class="v-comp-status v-comp-status--yes">Yes</span>
+                        <td data-label="Pentera">
+                            <span class="v-comp-status v-comp-status--yes v-comp-dim">Yes</span>
                             <span class="v-comp-detail">Safe exploits in live environments.</span>
                         </td>
                         <td class="v-comp-col-vornac">
-                            <span class="v-comp-status v-comp-status--yes">Yes</span>
+                            <span class="v-comp-status v-comp-status--yes v-comp-dim">Yes</span>
                             <span class="v-comp-detail">Production-safe by design. Non-destructive, evidence-backed runs.</span>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row">Attack chaining</th>
-                        <td>
-                            <span class="v-comp-status v-comp-status--no">No</span>
+                        <td data-label="Classical tools">
+                            <span class="v-comp-status v-comp-status--no v-comp-dim">No</span>
                             <span class="v-comp-detail">Findings treated in isolation. No cross-system paths.</span>
                         </td>
-                        <td>
-                            <span class="v-comp-status v-comp-status--yes">Yes</span>
+                        <td data-label="Pentera">
+                            <span class="v-comp-status v-comp-status--yes v-comp-dim">Yes</span>
                             <span class="v-comp-detail">Links findings into multi-step attack chains.</span>
                         </td>
                         <td class="v-comp-col-vornac">
-                            <span class="v-comp-status v-comp-status--yes">Yes</span>
+                            <span class="v-comp-status v-comp-status--yes v-comp-dim">Yes</span>
                             <span class="v-comp-detail">Automated detection of cross-system attack paths.</span>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row">Digital sovereignty &amp; hosting (NIS2 / DORA)</th>
-                        <td>
-                            <span class="v-comp-status v-comp-status--partial">Varies</span>
+                        <td data-label="Classical tools">
+                            <span class="v-comp-status v-comp-status--partial v-comp-dim">Varies</span>
                             <span class="v-comp-detail">Often US-hosted SaaS and subprocessors outside EU jurisdiction.</span>
                         </td>
-                        <td>
-                            <span class="v-comp-status v-comp-status--no">No</span>
+                        <td data-label="Pentera">
+                            <span class="v-comp-status v-comp-status--no v-comp-dim">No</span>
                             <span class="v-comp-detail">Vendor from the USA and Israel. Pentera Surface runs on AWS in the EU, with subprocessors in the USA.</span>
                         </td>
                         <td class="v-comp-col-vornac">
-                            <span class="v-comp-status v-comp-status--yes">Yes</span>
+                            <span class="v-comp-status v-comp-status--yes v-comp-dim">Yes</span>
                             <span class="v-comp-detail">100% made &amp; hosted in Germany, proprietary AI stack, data residency in Germany for GDPR, NIS2 and DORA.</span>
                         </td>
                     </tr>
@@ -357,34 +271,39 @@ permalink: /en/index.html
     </div>
 </section>
 
-<section class="pent-contact pent-contact--final" id="contact">
-    <div class="pent-contact-inner">
-        <header class="pent-contact-header">
-            <h2 class="pent-contact-headline">
-                See your attack surface validated in <span class="pent-contact-headline-emph">2–5&nbsp;hours</span>.
-            </h2>
-            <p class="pent-contact-sub">
-                In 30 minutes we show you the platform and a sample report.
-            </p>
-            <div class="pent-contact-actions">
-                {% include "partials/hero-demo-button.njk" %}
-                <a href="{{ pageUrls.pentesting }}" class="v-btn-ghost">How it works</a>
-            </div>
-        </header>
+<section class="v-final" id="contact">
+    <div class="v-final-inner">
+        <h2 class="v-final-headline v-reveal">
+            See your attack surface validated in <span class="v-schild">2-5&nbsp;hours</span>.
+        </h2>
+        <p class="v-final-sub v-reveal" data-reveal-delay="1">
+            In 30 minutes we show you the platform and a sample report.
+        </p>
+        <div class="v-final-actions v-reveal" data-reveal-delay="2">
+            {# Same label as the button in the hero; the partial's default
+               reads "Book Demo". #}
+            {% set btnLabel = "Book a demo" %}
+            {% include "partials/hero-demo-button.njk" %}
+            {% set btnLabel = undefined %}
+            <a href="{{ pageUrls.pentesting }}" class="v-btn-ghost">How it works</a>
+        </div>
     </div>
 </section>
+</main>
 
-<div id="thankyou-overlay" class="pent-thankyou-overlay" role="dialog" aria-modal="true" aria-labelledby="thankyou-title">
-    <div class="pent-thankyou-modal">
-        <div class="pent-thankyou-icon" aria-hidden="true">&#10003;</div>
-        <h3 id="thankyou-title" class="pent-thankyou-title">Request sent.</h3>
-        <p class="pent-thankyou-text">Thank you. Your request has been received. Our team will get back to you within 24 hours.</p>
-        <button id="thankyou-close" type="button" class="pent-thankyou-close">Close</button>
+{# Confirmation after a demo request, opened by partials/hero-demo-script.njk.
+   Outside <main>: it is not part of the page's text (Markdown twin). #}
+<dialog id="thankyou-overlay" class="v-thanks" aria-labelledby="thankyou-title">
+    <div class="v-thanks-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
     </div>
-</div>
+    <p id="thankyou-title" class="v-thanks-title">Request sent.</p>
+    <p class="v-thanks-text">Thank you. Your request has been received. Our team will get back to you within 24 hours.</p>
+    <form method="dialog"><button id="thankyou-close" class="v-thanks-close">Close</button></form>
+</dialog>
 {% endblock %}
 
 {% block extraBodyEnd %}
-{% include "partials/contact-form-script.njk" %}
+{% include "partials/home-comp-script.njk" %}
 {% include "partials/home-motion.njk" %}
 {% endblock %}

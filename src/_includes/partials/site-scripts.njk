@@ -9,42 +9,80 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (toggleBtns.length && mobileMenu && backdrop) {
         const setExpanded = (state) => toggleBtns.forEach(b => b.setAttribute('aria-expanded', String(state)));
+        const isOpen = () => !mobileMenu.classList.contains('hidden');
+        const closeBtn = mobileMenu.querySelector('.v-dv-menu-close');
 
-        const closeMenu = () => {
+        // Keyboard and screen reader (since 2026-12-30). The burgers are taken
+        // out of the page while the menu is open (display: none), so the
+        // focus that stood on one was dropped to the start of the document
+        // and the next Tab left the open menu behind. The focus now moves
+        // into the menu, stays there (Tab and Shift+Tab go round) and comes
+        // back to the burger that opened the menu when it closes.
+        let opener = null;
+        const stops = () => Array.from(mobileMenu.querySelectorAll('a[href], button:not([disabled])'))
+            .filter(el => el.getClientRects().length > 0);
+
+        // `restore` is false where the focus has a better place to go than the
+        // burger: a link of the menu was followed, or the click went elsewhere.
+        const closeMenu = (restore) => {
+            if (!isOpen()) return;
             mobileMenu.classList.add('hidden');
             backdrop.classList.add('hidden');
             document.body.classList.remove('nav-open');
             setExpanded(false);
+            const back = opener;
+            opener = null;
+            if (restore === false) return;
+            // Back to the burger that opened the menu. Each width has its
+            // own: when the window crossed 1200px while the menu was open,
+            // that burger is gone, and the focus goes to the one in use now
+            // (the sticky one only while it is shown), failing that to the
+            // logo link at the start of the header.
+            const usable = (b) => b && b.getClientRects().length > 0 && b.tabIndex >= 0;
+            const target = [back, ...toggleBtns].find(usable) || document.querySelector('.v-dv-logo');
+            if (target) target.focus();
         };
 
-        const openMenu = () => {
+        const openMenu = (from) => {
+            opener = from || null;
             mobileMenu.classList.remove('hidden');
             backdrop.classList.remove('hidden');
             document.body.classList.add('nav-open');
             setExpanded(true);
+            if (closeBtn) closeBtn.focus();
         };
 
         toggleBtns.forEach(btn => btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            mobileMenu.classList.contains('hidden') ? openMenu() : closeMenu();
+            isOpen() ? closeMenu() : openMenu(btn);
         }));
 
-        backdrop.addEventListener('click', closeMenu);
+        backdrop.addEventListener('click', () => closeMenu(false));
 
         mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeMenu);
+            link.addEventListener('click', () => closeMenu(false));
         });
 
         document.addEventListener('click', (e) => {
             const insideMenu = mobileMenu.contains(e.target);
             const onButton = toggleBtns.some(b => b.contains(e.target));
-            if (!mobileMenu.classList.contains('hidden') && !insideMenu && !onButton) {
-                closeMenu();
+            if (isOpen() && !insideMenu && !onButton) {
+                closeMenu(false);
             }
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) closeMenu();
+            if (!isOpen()) return;
+            if (e.key === 'Escape') { closeMenu(); return; }
+            if (e.key !== 'Tab') return;
+            const list = stops();
+            if (!list.length) return;
+            const first = list[0];
+            const last = list[list.length - 1];
+            const at = document.activeElement;
+            if (!mobileMenu.contains(at)) { e.preventDefault(); first.focus(); }
+            else if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
         });
 
         // Collapsible groups inside the mobile menu (Industries, Research).

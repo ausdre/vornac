@@ -1,0 +1,31 @@
+{# Comparison table of the homepage, both languages. The wrapper scrolls
+   sideways when the table is wider than the window, and a region that
+   scrolls must be reachable by keyboard: the markup gives it tabindex="0".
+   Where the table fits (from 769px on since 2026-12-31, and in the phone
+   layout, which has no table grid at all) there is nothing to scroll, and
+   the wrapper would be a stop of the Tab key that does nothing. This script
+   sets tabindex="-1" while nothing scrolls and "0" when the table grows
+   wider than its wrapper (zoom, a larger text size, a narrow window).
+   "-1" and not "no attribute": Chromium makes a scroll container without a
+   tabindex a stop of the Tab key by itself, and an explicit value opts out.
+   Without JavaScript the stop stays, which is harmless. #}
+<script>
+(function () {
+    var wrap = document.querySelector('.v-comp-table-wrap');
+    if (!wrap) return;
+    var sync = function () {
+        // In the phone layout the wrapper does not clip at all (the tinted
+        // field of the VORNAC answer reaches into the gutter on purpose), so
+        // a wider content is no sign of scrolling there.
+        var scrolls = getComputedStyle(wrap).overflowX !== 'visible' && wrap.scrollWidth > wrap.clientWidth + 1;
+        if (scrolls) wrap.setAttribute('tabindex', '0');
+        // Not while it has the focus: taking the stop away then would drop
+        // the focus to the page. The blur below catches up.
+        else if (document.activeElement !== wrap) wrap.setAttribute('tabindex', '-1');
+    };
+    sync();
+    wrap.addEventListener('blur', sync);
+    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(wrap);
+    else window.addEventListener('resize', sync);
+})();
+</script>

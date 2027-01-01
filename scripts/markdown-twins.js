@@ -41,7 +41,7 @@ const ORIGIN = "https://www.vornac.com";
 const DROP_SELECTORS = [
   "script", "style", "noscript", "template", "svg", "canvas", "iframe",
   "video", "audio", "form", "button", "input", "select", "textarea", "dialog",
-  "#announcement-bar", "#site-header", "#sticky-nav", "#mobile-backdrop",
+  ".v-skip", "#announcement-bar", "#site-header", "#sticky-nav", "#mobile-backdrop",
   "#mobile-menu", "#consent-banner", "footer.v-footer", ".v-lang-switch",
   "[hidden]", "[aria-hidden=\"true\"]"
 ];

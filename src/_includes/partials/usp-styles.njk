@@ -3,9 +3,13 @@
 
    The band is night on ink, like the hero of /abs: one drawing in isometry
    (partials/usp-scene.njk, written by scripts/usp-scene.py) and the five
-   USPs beside it. The headline is set like the other section headlines of
-   the homepage (.v-stats-headline). The USPs carry no numbers (Arthur,
-   2026-12-25: the points have no order).
+   USPs beside it. The headline is one of the section headlines of the
+   homepage: face, size and line height come from the shared rule at the
+   top of index-styles.njk, which names .usp-headline, and the paddings of
+   the band from the rhythm of the page (--v-section-y, --v-gutter). Before
+   2026-12-31 the band carried its own copies, and they had stayed behind
+   below 1100px: a larger headline and other paddings than its neighbours.
+   The USPs carry no numbers (Arthur, 2026-12-25: the points have no order).
 
    How the drawing lights up: the figure carries data-active, the name of
    the part of the drawing that belongs to the open USP (1..5, see
@@ -32,17 +36,11 @@
     .usp-inner {
         max-width: 1440px;
         margin: 0 auto;
-        padding: 140px 40px 140px;
+        padding: var(--v-section-y, 140px) var(--v-gutter, 48px);
     }
     .usp-headline {
-        font-family: var(--v-display);
-        font-size: clamp(40px, 5.4vw, 78px);
-        line-height: 1.04;
-        letter-spacing: -0.018em;
-        font-weight: 500;
         color: #fff;
         margin: 0 auto 48px;
-        text-align: center;
     }
     .usp-stage {
         display: grid;
@@ -127,19 +125,33 @@
     .usp-panel a:hover,
     .usp-panel a:focus-visible { color: var(--v-amber); }
 
+    /* The figure has no margin of its own. This line stands before the
+       rule for phones below on purpose: a later rule of the same weight
+       would win over it (as it did until 2026-12-31, when the margin for
+       phones had no effect). */
+    .usp-scene { margin: 0; }
     @media (max-width: 1100px) {
-        .usp-inner { padding: 96px 32px 96px; }
         .usp-stage { grid-template-columns: 1fr; gap: 24px; max-width: 760px; margin: 0 auto; }
     }
     @media (max-width: 768px) {
-        .usp-inner { padding: 72px 20px 72px; }
         .usp-headline { margin-bottom: 28px; }
         .usp-stage { gap: 12px; }
-        .usp-scene { margin: 0 -12px; }
+        /* The drawing reaches 8px into the gutter of the page (28px here)
+           and keeps 20px to the edge of the screen, the size it had before
+           the band took the shared gutter. */
+        .usp-scene { margin: 0 -8px; }
         .usp-item summary { padding: 13px 0; }
         .usp-panel { padding: 0 8px 10px 0; }
         .usp-list.is-auto .usp-item[open]::after { right: 8px; }
         .usp-panel p { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+        /* Like the drawing, the list reaches 8px into the gutter of the
+           page and keeps the 20px to the edge of the screen it had before
+           the band took the shared gutter. With the 16px less, two titles
+           ("100 % deutsche Datensouveränität", "Von der Web-App bis zur
+           Firmware") broke into two lines on a phone of 390px. */
+        .usp-list { margin: 0 -8px; }
     }
 
     /* ============================================ */
@@ -148,7 +160,7 @@
     /* lit edge (f-e). The colour is amber; the red */
     /* of the flag on the plate is the only other.  */
     /* ============================================ */
-    .usp-scene { margin: 0; position: relative; }
+    .usp-scene { position: relative; }
     .usp-scene-svg { display: block; width: 100%; height: auto; overflow: visible; }
 
     .usp-scene[data-active="1"] .on-1,

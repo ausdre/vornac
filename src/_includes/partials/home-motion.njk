@@ -1,118 +1,56 @@
-{# Homepage motion layer — anime.js.
-   Choreographs a hero entrance on load, then scroll-reveals every section
-   (reusing the existing .v-reveal / data-reveal-delay / data-countup /
-   .v-comp-table hooks). Pairs with partials/home-motion-head.njk (the arm)
-   and the html.v-armed CSS in partials/index-styles.njk.
+{# Scroll reveals of the homepage: every .v-reveal and every row of the
+   comparison table enters once, when its upper edge has come a little way
+   into the window. No library; the movement itself is a CSS transition
+   (index-styles.njk, "Scroll reveals"). Pairs with home-motion-head.njk.
 
-   Robust by design:
-   - reduced motion / no JS  -> never armed, full page visible.
-   - anime.js fails to load   -> onerror un-arms, full page visible.
-   - counters always settle on their final value. #}
-<script src="/anime.min.js" defer
-        onerror="document.documentElement.classList.remove('v-armed')"></script>
+   - An element is revealed by its upper edge, not by a share of its area:
+     a tall element (the table on a phone, or any element at 400 % zoom) can
+     never fail to reach a share and stay hidden.
+   - What lies above the window when the page opens further down (anchor,
+     reload, back) is shown at once, without movement.
+   - Rows that enter together follow each other by 70 ms.
+   - After its transition an element gets .is-done and has its own
+     transitions back (hover on the seals, the pyramid, the USP band). #}
 <script>
 (function () {
-    var docEl = document.documentElement;
+    var d = document.documentElement;
+    if (!d.classList.contains('v-armed')) return;
+    var targets = document.querySelectorAll('.v-reveal, .v-comp-table tbody tr');
 
-    function settleCounters() {
-        document.querySelectorAll('[data-countup]').forEach(function (el) {
-            el.textContent = el.getAttribute('data-countup');
-        });
+    function settle(el) {
+        el.classList.add('is-done');
+        el.style.transitionDelay = '';
+    }
+    function show(el, order) {
+        if (order) el.style.transitionDelay = (order * 70) + 'ms';
+        var onEnd = function (e) {
+            if (e.target !== el || e.propertyName !== 'opacity') return;
+            el.removeEventListener('transitionend', onEnd);
+            settle(el);
+        };
+        el.addEventListener('transitionend', onEnd);
+        // A transition that never runs (tab in the background) must not
+        // leave the element without its own transitions.
+        setTimeout(function () { settle(el); }, 1600 + (order || 0) * 70);
+        el.classList.add('is-in');
     }
 
-    function init() {
-        // Motion not wanted (reduced-motion): nothing was armed — just make
-        // sure the counters read their final values.
-        if (!docEl.classList.contains('v-armed')) { settleCounters(); return; }
-
-        // anime.js unavailable (blocked CDN): un-arm so nothing stays hidden.
-        if (!window.anime) { docEl.classList.remove('v-armed'); settleCounters(); return; }
-
-        var anime = window.anime;
-
-        function countUp(el) {
-            if (el.dataset.cuDone) return;
-            el.dataset.cuDone = '1';
-            var target = parseInt(el.getAttribute('data-countup'), 10);
-            if (!isFinite(target)) { el.textContent = el.getAttribute('data-countup'); return; }
-            var obj = { v: 0 };
-            anime({
-                targets: obj, v: target, duration: 1300, easing: 'easeOutExpo',
-                update: function () { el.textContent = Math.round(obj.v); },
-                complete: function () { el.textContent = String(target); }
-            });
-        }
-
-        function revealEl(el) {
-            var d = parseInt(el.getAttribute('data-reveal-delay'), 10);
-            anime({
-                targets: el, opacity: [0, 1], translateY: [16, 0],
-                duration: 700, delay: (isFinite(d) ? d * 80 : 0),
-                easing: 'easeOutCubic'
-            });
-        }
-
-        // ---- Hero: choreographed entrance on load ----
-        var hero = document.querySelector('.v-hero');
-        if (hero) {
-            var tl = anime.timeline({ easing: 'easeOutExpo' });
-            var seq = [
-                ['.v-hero-headline', 26, 900],
-                ['.v-hero-subline', 20, 760],
-                ['.v-hero-actions', 18, 720],
-                ['.v-hero-trust', 14, 660]
-            ];
-            seq.forEach(function (s, i) {
-                var node = hero.querySelector(s[0]);
-                if (!node) return;
-                tl.add({ targets: node, opacity: [0, 1], translateY: [s[1], 0], duration: s[2] }, i === 0 ? 0 : '-=' + Math.round(s[2] * 0.78));
-            });
-        }
-
-        // ---- Scroll reveals for everything below the hero ----
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                var el = e.target;
-                if (el.classList.contains('v-comp-table')) {
-                    anime({
-                        targets: el.querySelectorAll('tbody tr'),
-                        opacity: [0, 1], translateY: [10, 0],
-                        duration: 620, delay: anime.stagger(80), easing: 'easeOutCubic'
-                    });
-                } else {
-                    revealEl(el);
-                }
+    var io = new IntersectionObserver(function (entries) {
+        var row = 0;
+        entries.forEach(function (e) {
+            var el = e.target;
+            if (e.isIntersecting) {
                 io.unobserve(el);
-            });
-        }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
-
-        document.querySelectorAll('.v-reveal').forEach(function (el) {
-            if (hero && hero.contains(el)) return; // hero plays on load
-            io.observe(el);
+                show(el, el.tagName === 'TR' ? row++ : 0);
+            } else if (e.boundingClientRect.bottom <= 0) {
+                io.unobserve(el);
+                el.classList.add('is-in');
+                settle(el);
+            }
         });
-        var comp = document.querySelector('.v-comp-table');
-        if (comp) io.observe(comp);
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
 
-        // ---- Count-up: fires as each stat scrolls into view ----
-        if ('IntersectionObserver' in window) {
-            var cio = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (!e.isIntersecting) return;
-                    countUp(e.target);
-                    cio.unobserve(e.target);
-                });
-            }, { threshold: 0.5 });
-            document.querySelectorAll('[data-countup]').forEach(function (el) { cio.observe(el); });
-        } else {
-            settleCounters();
-        }
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+    for (var i = 0; i < targets.length; i++) io.observe(targets[i]);
+    window.__vReveal = 1;
 })();
 </script>

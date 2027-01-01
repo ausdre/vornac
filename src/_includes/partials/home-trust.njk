@@ -1,0 +1,93 @@
+{# Logo band of the homepage, both languages. The two lanes run against each
+   other; every logo stands twice in its lane so the loop has no seam (the
+   second set is .is-dup, hidden from assistive technology and dropped when
+   the visitor prefers reduced motion: the band is then a still wall).
+
+   The wording of the German label is a decision (Arthur 2026-12-26), and so
+   is which logos stand here; this partial only draws them. One entry per
+   logo: file, optional WebP, the pixel size of the file, alt text, and the
+   class v-trust-ico for the two square pictograms. The pixel size gives the
+   image its proportion; together with the fixed height in the stylesheet it
+   reserves the logo's box before the file has arrived, so a lane has its
+   final width from the start and nothing jumps.
+
+   The logos are lazy (they cost nothing on the way to the first paint), and
+   the script below fetches the whole band when the section comes near: a
+   lazy image in a moving lane is otherwise only requested once it has
+   drifted into view and stands there as an empty box until it arrives.
+
+   Under the lanes stands one link to the customers page and nothing else
+   (decision André 2027-01-01, his wording: "Zu den Kundenstimmen"). The
+   overhaul of 2026-12-30 had put smaller logos, a pause sign and two quotes
+   here; he took all three out again. Do not bring them back, and show any
+   other change to this band as a picture before making it (CLAUDE.md,
+   "Startseite und gemeinsame Teile").
+
+   Styles: partials/index-styles.njk, "Proof band". #}
+{% set trustLabel = "Diese Unternehmen vertrauen VORNAC" if locale == "de" else "Trusted by" %}
+{% set trustMore = "Zu den Kundenstimmen" if locale == "de" else "Read the customer quotes" %}
+{% set trustLanes = [
+  [
+    { src: "/client-1.png", webp: "/client-1.webp", w: 1500, h: 555, alt: "mbits GmbH" },
+    { src: "/logo_cio.png", webp: "/logo_cio.webp", w: 438, h: 220, alt: "CIO Magazin" },
+    { src: "/client-zeiss.png", webp: "/client-zeiss.webp", w: 400, h: 400, alt: "Carl Zeiss" },
+    { src: "/partner-hetzner.png", webp: "/partner-hetzner.webp", w: 945, h: 284, alt: "Hetzner Online" },
+    { src: "/client-2.png", w: 572, h: 200, alt: "Knooing" },
+    { src: "/logo_cw.svg", w: 1575, h: 500, alt: "Computerwoche" },
+    { src: "/logo_ipcrew.png", webp: "/logo_ipcrew.webp", w: 1000, h: 262, alt: "IP-Crew GmbH" },
+    { src: "/github.svg", w: 24, h: 24, alt: "GitHub", cls: "v-trust-ico" },
+    { src: "/client-refundrebel.png", webp: "/client-refundrebel.webp", w: 1680, h: 320, alt: "RefundRebel" },
+    { src: "/client-otris.png", webp: "/client-otris.webp", w: 260, h: 156, alt: "otris software" }
+  ],
+  [
+    { src: "/client-tkom.png", w: 330, h: 163, alt: "TKOM" },
+    { src: "/logo_cso.png", w: 250, h: 118, alt: "CSO Online" },
+    { src: "/client-penny.png", webp: "/client-penny.webp", w: 500, h: 159, alt: "Penny / REWE Group" },
+    { src: "/partner-centron.png", webp: "/partner-centron.webp", w: 1772, h: 532, alt: "Centron" },
+    { src: "/client-pfitzenmeier.png", webp: "/client-pfitzenmeier.webp", w: 598, h: 134, alt: "Pfitzenmeier" },
+    { src: "/logo_rnz.png", webp: "/logo_rnz.webp", w: 1088, h: 263, alt: "Rhein-Neckar-Zeitung" },
+    { src: "/client-3.png", w: 512, h: 145, alt: "Instaffo GmbH" },
+    { src: "/owasp.svg", w: 24, h: 24, alt: "OWASP", cls: "v-trust-ico" },
+    { src: "/client-5.png", w: 171, h: 100, alt: "tilko GmbH" },
+    { src: "/client-prominent.png", webp: "/client-prominent.webp", w: 992, h: 184, alt: "ProMinent GmbH" },
+    { src: "/client-hochwarth.png", w: 250, h: 88, alt: "Hochwarth IT GmbH" },
+    { src: "/client-realtyme.png", webp: "/client-realtyme.webp", w: 1200, h: 373, alt: "RealTyme" }
+  ]
+] %}
+{% macro trustLogo(l, dup) %}
+<li{% if dup %} class="is-dup" aria-hidden="true"{% endif %}>{% if l.webp %}<picture><source type="image/webp" srcset="{{ l.webp }}">{% endif %}<img src="{{ l.src }}" width="{{ l.w }}" height="{{ l.h }}" alt="{{ '' if dup else l.alt }}" loading="lazy" decoding="async"{% if l.cls %} class="{{ l.cls }}"{% endif %}>{% if l.webp %}</picture>{% endif %}</li>
+{%- endmacro %}
+<section class="v-trust" aria-labelledby="trust-title">
+    <h2 class="v-trust-label" id="trust-title">{{ trustLabel }}</h2>
+    <div class="v-trust-lanes">
+        {% for lane in trustLanes %}
+        <div class="v-trust-marquee">
+            <ul class="v-trust-track{% if loop.index == 2 %} v-trust-track--reverse{% endif %}">
+                {% for l in lane %}{{ trustLogo(l, false) }}
+                {% endfor %}{% for l in lane %}{{ trustLogo(l, true) }}
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+    <p class="v-trust-more v-reveal"><a class="v-arrow-link" href="{{ pageUrls.customers }}">{{ trustMore }}</a></p>
+</section>
+<script>
+(function () {
+    var band = document.querySelector('.v-trust');
+    if (!band) return;
+
+    // Fetch the whole band when the section comes near.
+    var imgs = band.querySelectorAll('.v-trust-track img');
+    var load = function () {
+        for (var i = 0; i < imgs.length; i++) imgs[i].loading = 'eager';
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var near = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) { near.disconnect(); load(); return; }
+        }
+    }, { rootMargin: '1200px 0px' });
+    near.observe(band);
+})();
+</script>

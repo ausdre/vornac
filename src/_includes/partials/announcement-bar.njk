@@ -1,7 +1,9 @@
 {# Top announcement bar — black band with amber "Neu/New" tag and a dismiss
    button. The dismissal is persisted in localStorage so the bar stays
-   collapsed across pages and sessions once closed. #}
-<div class="v-announcement" id="announcement-bar" data-announcement>
+   collapsed across pages and sessions once closed. An <aside> with a name,
+   so the bar is a region of its own for a screen reader and not loose
+   content in front of the banner. #}
+<aside class="v-announcement" id="announcement-bar" data-announcement aria-label="{{ t.announcement.label }}">
     <div class="v-announcement-inner">
         <span class="v-announcement-tag">{{ t.announcement.tag }}</span>
         <span class="v-announcement-body">{{ t.announcement.body }}</span>
@@ -13,7 +15,7 @@
             <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
     </button>
-</div>
+</aside>
 <script>
 (function () {
     var bar = document.getElementById('announcement-bar');
@@ -29,7 +31,14 @@
     if (btn) {
         btn.addEventListener('click', function () {
             bar.classList.add('is-closing');
-            setTimeout(function () { bar.style.display = 'none'; }, 220);
+            setTimeout(function () {
+                // The button goes with the bar. The focus it held moves on to
+                // the next stop, the logo link, instead of being dropped.
+                var held = bar.contains(document.activeElement);
+                bar.style.display = 'none';
+                var next = held ? document.querySelector('.v-dv-logo') : null;
+                if (next) next.focus({ preventScroll: true });
+            }, 220);
             try { localStorage.setItem(KEY, '1'); } catch (e) {}
         });
     }

@@ -26,12 +26,18 @@
 <!DOCTYPE html>
 <html lang="{{ t.htmlLang }}" class="scroll-smooth">
 <head>
+    {# The encoding comes first: a browser only looks for it in the first
+       1024 bytes of a page, and the scripts below used to push it past
+       byte 5000. Vercel also sends it in the Content-Type header; this
+       line covers every other way the page is served or saved. #}
+    <meta charset="UTF-8">
     {% include "partials/lang-redirect.njk" %}
     {% include "partials/head-analytics.njk" %}
     {% include "partials/leadfeeder.njk" %}
     {% include "partials/google-tag.njk" %}
     {% include "partials/head-meta.njk" %}
     {% include "partials/head-fonts.njk" %}
+    {% include "partials/head-noscript.njk" %}
     {# Organization identity on every page (Peec check page.organization_schema):
        the full record and the WebSite node, see partials/organization-schema.njk. #}
     {% include "partials/organization-schema.njk" %}
@@ -45,15 +51,20 @@
        partials/consent-banner.njk cannot run, so the container would fire
        with no consent signal at all and no way for them to decline. #}
 
+    {# First stop of the keyboard: past bar and navigation, to the content. #}
+    <a class="v-skip" href="#content-start">{{ t.a11y.skip }}</a>
+
     {% block announcementBar %}{% include "partials/announcement-bar.njk" %}{% endblock %}
 
     {% block siteHeader %}{% include "partials/site-header.njk" %}{% endblock %}
 
+    {# Target of the skip link. An anchor of its own, not the <main> of a
+       page: not every template has one, and some bring their own. #}
+    <span id="content-start" tabindex="-1"></span>
     {% block content %}{% endblock %}
 
     {% include "partials/site-footer.njk" %}
 
-    {% include "partials/motion-script.njk" %}
     {% include "partials/site-scripts.njk" %}
     {% include "partials/hero-demo-script.njk" %}
     {% include "partials/consent-banner.njk" %}
