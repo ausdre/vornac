@@ -4,9 +4,11 @@
    Where the table fits (from 769px on since 2026-12-31, and in the phone
    layout, which has no table grid at all) there is nothing to scroll, and
    the wrapper would be a stop of the Tab key that does nothing. This script
-   takes the tabindex away while nothing scrolls and puts it back when the
-   table grows wider than its wrapper (zoom, a narrow window). Without
-   JavaScript the stop stays, which is harmless. #}
+   sets tabindex="-1" while nothing scrolls and "0" when the table grows
+   wider than its wrapper (zoom, a larger text size, a narrow window).
+   "-1" and not "no attribute": Chromium makes a scroll container without a
+   tabindex a stop of the Tab key by itself, and an explicit value opts out.
+   Without JavaScript the stop stays, which is harmless. #}
 <script>
 (function () {
     var wrap = document.querySelector('.v-comp-table-wrap');
@@ -17,9 +19,12 @@
         // a wider content is no sign of scrolling there.
         var scrolls = getComputedStyle(wrap).overflowX !== 'visible' && wrap.scrollWidth > wrap.clientWidth + 1;
         if (scrolls) wrap.setAttribute('tabindex', '0');
-        else if (document.activeElement !== wrap) wrap.removeAttribute('tabindex');
+        // Not while it has the focus: taking the stop away then would drop
+        // the focus to the page. The blur below catches up.
+        else if (document.activeElement !== wrap) wrap.setAttribute('tabindex', '-1');
     };
     sync();
+    wrap.addEventListener('blur', sync);
     if ('ResizeObserver' in window) new ResizeObserver(sync).observe(wrap);
     else window.addEventListener('resize', sync);
 })();

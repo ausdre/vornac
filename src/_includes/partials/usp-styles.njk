@@ -125,15 +125,21 @@
     .usp-panel a:hover,
     .usp-panel a:focus-visible { color: var(--v-amber); }
 
+    /* The figure has no margin of its own. This line stands before the
+       rule for phones below on purpose: a later rule of the same weight
+       would win over it (as it did until 2026-12-31, when the margin for
+       phones had no effect). */
+    .usp-scene { margin: 0; }
     @media (max-width: 1100px) {
         .usp-stage { grid-template-columns: 1fr; gap: 24px; max-width: 760px; margin: 0 auto; }
     }
     @media (max-width: 768px) {
         .usp-headline { margin-bottom: 28px; }
         .usp-stage { gap: 12px; }
-        /* The drawing reaches into the gutter of the page (28px here) and
-           keeps 8px to the edge of the screen. */
-        .usp-scene { margin: 0 -20px; }
+        /* The drawing reaches 8px into the gutter of the page (28px here)
+           and keeps 20px to the edge of the screen, the size it had before
+           the band took the shared gutter. */
+        .usp-scene { margin: 0 -8px; }
         .usp-item summary { padding: 13px 0; }
         .usp-panel { padding: 0 8px 10px 0; }
         .usp-list.is-auto .usp-item[open]::after { right: 8px; }
@@ -146,7 +152,7 @@
     /* lit edge (f-e). The colour is amber; the red */
     /* of the flag on the plate is the only other.  */
     /* ============================================ */
-    .usp-scene { margin: 0; position: relative; }
+    .usp-scene { position: relative; }
     .usp-scene-svg { display: block; width: 100%; height: auto; overflow: visible; }
 
     .usp-scene[data-active="1"] .on-1,

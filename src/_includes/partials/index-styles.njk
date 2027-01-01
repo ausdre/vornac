@@ -114,8 +114,6 @@
         .v-comp-sub,
         .v-final-sub { font-size: 16px; }
     }
-    /* The headlines of the two bands with their own partials wrap the same way. */
-    .usp-headline, .hp-headline { text-wrap: balance; }
     /* A headline of two sentences breaks between them first, and only then
        inside one of them. */
     .v-sentence { display: inline-block; }
@@ -772,15 +770,26 @@
         transition: text-decoration-color 0.15s;
     }
     .v-comp-more a:hover { text-decoration-color: var(--v-amber); }
+    /* The wrapper scrolls sideways only, and only where the table is wider
+       than the window. In height it clips: before their entrance the rows
+       stand 10px lower (the reveal further down), which would make the
+       wrapper overflow in height, and Chromium turns a scroll container
+       without a control inside into a stop of the Tab key by itself. The
+       table's height is its own, so nothing is cut at rest. */
     .v-comp-table-wrap {
         overflow-x: auto;
+        overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
         background: transparent;
         border-top: 1px solid var(--v-line-dark);
     }
+    /* The minimum holds from 1024px on (below that the table has none, see
+       further down). 900px and not 920px: in a window of 1025 to 1030px
+       with a scrollbar the wrapper is 912 to 919px wide, and the table
+       stood out of it by up to 6px and scrolled sideways for that. */
     .v-comp-table {
         width: 100%;
-        min-width: 920px;
+        min-width: 900px;
         border-collapse: collapse;
         font-size: 14.5px;
         line-height: 1.45;
@@ -917,7 +926,7 @@
         font-size: 14.5px;
     }
     /* The wrapper is a stop for the Tab key only while it scrolls sideways
-       (the script in partials/home-comp-script.njk takes the tabindex away
+       (the script in partials/home-comp-script.njk sets tabindex="-1"
        otherwise). */
     .v-comp-table-wrap:focus-visible {
         outline: 2px solid var(--v-amber);
@@ -925,13 +934,12 @@
     }
     /* Between the phone layout and 1024px the table keeps its four columns
        and fits the window: no minimum width, four columns of one width,
-       less padding and a slightly smaller face, so that the longest words
-       ("Angriffssimulation", "systemübergreifender") stand on a line whole.
-       Hyphenation only for words of twenty letters and more (the German
-       "Unterauftragsverarbeiter" is wider than a column below 800px); free
-       hyphenation divided every second line in columns this narrow. A word
-       that is wider than its column all the same (a larger text size set by
-       the visitor) breaks instead of leaving it.
+       less padding and a slightly smaller face. Every word of both
+       languages stands on a line whole, with one exception: below 810px the
+       German "Unterauftragsverarbeiter" (24 letters) is wider than its
+       column and is divided with a hyphen, see the next block. A word that
+       is wider than its column all the same (a larger text size set by the
+       visitor) breaks instead of leaving it.
        Before 2026-12-31 the minimum of 920px held here too: the wrapper
        scrolled sideways, and the column of VORNAC, the last one, stood cut
        off at the edge of the screen. */
@@ -947,14 +955,21 @@
         }
         .v-comp-table tbody th { font-size: 14px; }
         .v-comp-status { font-size: 14px; }
+        .v-comp-logo { height: 18px; }
+    }
+    /* Hyphenation only in the narrow range where one word does not fit, and
+       only for words of 24 letters and more. Over the whole range and from
+       20 letters on, the browser also divided words that fit their column
+       ("systemüber-greifender" at 900px), because it divides wherever a
+       part still fits the running line. */
+    @media (min-width: 769px) and (max-width: 809px) {
         .v-comp-detail {
             -webkit-hyphens: auto;
             hyphens: auto;
             -webkit-hyphenate-limit-before: 6;
             -webkit-hyphenate-limit-after: 6;
-            hyphenate-limit-chars: 20 6 6;
+            hyphenate-limit-chars: 24 6 6;
         }
-        .v-comp-logo { height: 18px; }
     }
     /* Forced colours (Windows contrast themes). The logo in the head of the
        table is a black file turned white by a filter, which a contrast theme
@@ -968,7 +983,7 @@
            the markup, so it follows the language) and its verdict on one
            line. No frames; thin rules separate the answers as in the table. */
         .v-comp-table-wrap {
-            overflow-x: visible;
+            overflow: visible;
             border-top: none;
         }
         .v-comp-table {
