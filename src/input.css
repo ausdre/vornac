@@ -33,18 +33,18 @@ body { overflow-x: clip; max-width: 100%; }
 /* Reserve scrollbar space so toggling overflow (mobile nav) does not shift layout */
 html { scrollbar-gutter: stable; }
 /* The logo and the menu button stay pinned at the top of the window while
-   the page scrolls (partials/site-header.njk). Whatever the browser brings
-   into view, the target of a link or the control the Tab key lands on, keeps
-   clear of them: before 2026-12-31 a link that got the focus by Shift+Tab
-   stood under the logo, and only its last letters could be read. A scroll
-   margin on an element adds to this value: the pages that set one (pyramid,
-   /customers, /bas, /vendor-assessment) hold the remainder. Two pages opt
-   out, because they pin a bar of their own with controls in it at the top
-   of the window: /glossary and the index of /research (glossary.css,
-   research.css). What already stands in the window is not moved by the
-   browser; for that case the header's script moves the page (focusin in
-   partials/site-header.njk). */
-html { scroll-padding-top: 72px; }
+   the page scrolls (partials/site-header.njk). The target of a link (#id)
+   keeps clear of them: it lands 72px below the upper edge. Without
+   specificity, so that a page's own scroll margin wins (pyramid, /customers,
+   /bas, /vendor-assessment, /glossary, /research). Not as scroll-padding-top
+   on html, which was tried on 2026-12-31: Chromium counts every control
+   that stands in the padded strip as out of view, wherever it is on the
+   line, and centres it when it takes the focus. The page jumped by half a
+   window on Tab, on a click on a select and when the browser's own form
+   validation focused a field. Keyboard focus under the marks is handled by
+   the header's script instead (focusin in partials/site-header.njk), which
+   moves the page only for a control that really stands under one of them. */
+:where(:target) { scroll-margin-top: 72px; }
 /* Where scrollbars take up room (Windows, Linux), the reserved gutter is
    painted with the canvas, and that is white. While the page is locked, a
    white strip stood at the right edge of the window: next to the dark

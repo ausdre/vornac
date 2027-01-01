@@ -133,13 +133,6 @@
 /* Filter strip (anchor index, tier toggles)    */
 /* ============================================ */
 
-/* The index page keeps its own distance for jump targets (.rs-domain below)
-   and does not take the scroll padding every other page has for the pinned
-   logo (src/input.css): a control in the pinned strip counts as "not in
-   view" for the browser while it stands inside the padded area, and the
-   page jumped with every Tab. */
-html:has(.rs-filter) { scroll-padding-top: 0; }
-
 .rs-filter {
     background: #ffffff;
     position: sticky;

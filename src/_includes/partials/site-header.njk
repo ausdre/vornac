@@ -453,42 +453,15 @@
     .v-dv-logo:focus-visible .v-dv-logo-hit { outline: 2px solid currentColor; outline-offset: -3px; }
     /* The open menu draws its own V. On the pages whose stylesheet lifts the
        header above everything (about, press, industries) the page's logo
-       would otherwise lie on top of the menu, patch included. */
+       would otherwise lie on top of the menu. */
     body.nav-open .v-dv-logo { visibility: hidden; }
 
-    /* Ground behind the pinned mark and the menu buttons (since 2026-12-30).
-       They stand over the page while it scrolls, and on a phone the page's
-       text runs right under them: the V lay across the first letters of
-       every heading that passed. Each now carries a small soft patch of the
-       ground's own tone (white or ink at 70 %, the script sets it with the
-       colour) that also blurs what is under it. Over a plain ground the
-       patch cannot be seen; over text, the text fades out under the mark.
-       The edge is feathered by a mask, so there is no visible shape. */
-    .v-dv-logo::before,
-    .v-dv-burger::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        pointer-events: none;
-        background: var(--v-dv-ground, transparent);
-        -webkit-backdrop-filter: blur(5px);
-        backdrop-filter: blur(5px);
-        -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent);
-        mask-image: radial-gradient(closest-side, #000 58%, transparent);
-        opacity: 0;
-        transition: opacity .25s ease;
-    }
-    /* The V is the first 236 of the box's 1448 units; the letters to its
-       right are only there during the intro. */
-    .v-dv-logo::before {
-        left: -15px;
-        top: -15px;
-        width: calc(100% * 236 / 1448 + 30px);
-        height: calc(100% + 30px);
-    }
-    .v-dv-burger::before { inset: -5px; }
-    .v-dv-logo.is-pinned::before,
-    .v-dv-sticky.is-visible .v-dv-burger::before { opacity: 1; }
+    /* Nothing lies behind the pinned mark and the menu buttons: no patch of
+       the ground's tone, no blur, no shadow, and nothing that fades in when
+       they pin. A soft patch with a fade stood here from 2026-12-30 to
+       2027-01-01 and was taken out again by the owner's decision (CLAUDE.md,
+       "Marke im Markup"). The marks take white or ink from the ground under
+       them, which the script below reads; that is all. */
 
     /* Logo glint: parked off-mark; one sweep per hover/focus, slanted to
        the brand cut's diagonal. */
@@ -764,8 +737,6 @@
             z-index: 75;
         }
 
-        .v-dv-burger--top.is-pinned::before { opacity: 1; }
-
         /* Sticky burger is desktop-only. Mobile uses the pinned topbar burger. */
         .v-dv-sticky { display: none !important; }
     }
@@ -780,7 +751,6 @@
 
     @media (prefers-reduced-motion: reduce) {
         .v-dv-sticky { transition: none; }
-        .v-dv-logo::before, .v-dv-burger::before { transition: none; }
     }
 
     /* ── Full-screen overlay menu ────────────────────────────────────────
@@ -1243,6 +1213,21 @@
             return median(MARK_POINTS.map(function (p) { return [m.left + p[0] * m.width, m.top + p[1] * m.height]; }));
         }
 
+        // The same for a menu button: the ground is read where its three
+        // lines are drawn, at both ends of the upper and the lower line and
+        // in the middle. Until 2027-01-01 the corners of the button's box
+        // were read. The box is 44px for the finger, twice the drawing, so
+        // at the edge of a dark block the corners stood on the white around
+        // it while the lines stood on the block: ink lines on ink.
+        var ICON_POINTS = [[0.2, 0.25], [0.8, 0.25], [0.5, 0.5], [0.2, 0.75], [0.8, 0.75]];
+        function bgLumUnderIcon(btn, rectOf) {
+            var icon = btn.querySelector('svg');
+            var r = icon ? rectOf(icon) : null;
+            if (!r || !r.width) return bgLumAround(rectOf(btn));
+            return median(ICON_POINTS.map(function (p) { return [r.left + p[0] * r.width, r.top + p[1] * r.height]; }));
+        }
+        function boxOf(el) { return el.getBoundingClientRect(); }
+
         // Runs fn with chrome and overlays taken out of hit-testing.
         function sampling(fn) {
             var layers = seeThrough();
@@ -1253,14 +1238,13 @@
             }
         }
 
-        // Colour of a mark and, with it, the tone of the patch of ground
-        // behind it (--v-dv-ground, see the stylesheet). Writes only on change.
+        // Colour of a mark: white on a dark ground, ink on a light one.
+        // Writes only on change.
         function paint(el, lum) {
             var dark = lum < 0.5;
             if (el.__vDark === dark) return;
             el.__vDark = dark;
             el.style.color = dark ? '#ffffff' : '#0E1116';
-            el.style.setProperty('--v-dv-ground', dark ? 'rgba(14, 17, 22, 0.7)' : 'rgba(255, 255, 255, 0.7)');
         }
 
         // Place and colour are two jobs. Placing is cheap and runs in every
@@ -1274,7 +1258,7 @@
         // scrolled at 43 instead of 58 frames a second.
         var compact = window.matchMedia('(max-width: 1199px)'); // as in the stylesheet above
         var header = document.getElementById('site-header');
-        var placed = { left: null, top: null, burger: null, show: null, pinned: null, burgerPinned: null };
+        var placed = { left: null, top: null, burger: null, show: null };
         var showSticky = false;
 
         function place() {
@@ -1302,18 +1286,10 @@
             // CSS). It shows as soon as the top bar has left the window.
             var show = !!(sticky && !isCompact && header && header.getBoundingClientRect().bottom <= 0);
 
-            // The patch of ground behind mark and burger (see the stylesheet)
-            // is for the time they stand over the scrolling page, not for
-            // their place in the bar at the top of a page.
-            var pinned = Math.round(r.top) < STICK_TOP;
-            var burgerPinned = isCompact && pinned;
-
             // All reads are done; now the writes, and only the changed ones.
             if (left !== placed.left) { logo.style.left = left + 'px'; placed.left = left; }
             if (top !== placed.top) { logo.style.top = top + 'px'; placed.top = top; }
-            if (pinned !== placed.pinned) { logo.classList.toggle('is-pinned', pinned); placed.pinned = pinned; }
             if (topBurger && burgerTop !== placed.burger) { topBurger.style.top = burgerTop; placed.burger = burgerTop; }
-            if (topBurger && burgerPinned !== placed.burgerPinned) { topBurger.classList.toggle('is-pinned', burgerPinned); placed.burgerPinned = burgerPinned; }
             if (sticky && show !== placed.show) {
                 sticky.classList.toggle('is-visible', show);
                 sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
@@ -1347,14 +1323,14 @@
                 paint(logo, bgLumUnderMark());
 
                 if (showSticky && stickyBtn && !navOpen) {
-                    paint(sticky, bgLumAround(restRect(stickyBtn)));
+                    paint(sticky, bgLumUnderIcon(stickyBtn, restRect));
                 }
 
                 // Compact bar: .v-dv-burger--top is pinned (position: fixed) and
                 // is the only burger. Re-colour it on scroll like the desktop
                 // sticky burger so it stays legible over light and dark sections.
                 if (isCompact && topBurger && !navOpen) {
-                    paint(topBurger, bgLumAround(topBurger.getBoundingClientRect()));
+                    paint(topBurger, bgLumUnderIcon(topBurger, boxOf));
                 }
             });
         }
@@ -1415,26 +1391,41 @@
             locks.observe(document.body, { attributes: true, attributeFilter: ['class'] });
         }
 
-        // Keyboard focus does not stay under the pinned mark or menu button.
-        // When the browser has to scroll for a control, it brings it into view
-        // with room to spare (scroll-padding-top on html, src/input.css). A
-        // control that already stands in the window is left where it is, and
-        // that can be right under the mark: then the page moves by the few
-        // pixels that are missing (since 2026-12-31). Not for a pointer (a
-        // click does not match :focus-visible on links and buttons), and not
-        // for controls that are pinned themselves (the filter bars of
-        // /glossary and /research): the page would move and they would not.
-        // Only for a control whose upper edge stands in the strip of the
-        // mark. One that begins above the window is the browser's to bring
-        // into view, and the page itself (the body takes the focus after the
-        // cookie dialog) must never pull the window back to the top.
-        document.addEventListener('focusin', function (e) {
-            var t = e.target;
-            if (!t || t.nodeType !== 1 || t === document.body || t === document.documentElement) return;
-            if (document.body.classList.contains('nav-open')) return;
-            try { if (!t.matches(':focus-visible')) return; } catch (err) { return; }
+        // Keyboard focus does not stay under the pinned mark or menu button
+        // (since 2026-12-31). A control that already stands in the window is
+        // not moved by the browser when it takes the focus, and that can be
+        // right under the V: then the page moves by the few pixels that are
+        // missing. Only that case:
+        // - only after a key press. A tap or click on a field must not move
+        //   the page under the finger (text fields match :focus-visible after
+        //   a pointer as well, so that test would not tell the two apart);
+        // - only for a control whose upper edge stands in the strip of the
+        //   marks and whose box meets one of them. A control that begins
+        //   above the window is the browser's to bring into view;
+        // - not for controls that are pinned themselves, and not for one that
+        //   a pinned bar of the page covers anyway (the filter bars of
+        //   /glossary and /research): the page would move for nothing;
+        // - not for a control that is painted above the marks (the skip
+        //   link), and never for the page itself (the body takes the focus
+        //   after the cookie dialog).
+        // The measurement runs at once, again when the page has come to
+        // rest (the page scrolls smoothly, and a browser may scroll for the
+        // control only after this event) and once more half a second later:
+        // the field of the demo pill takes the focus while the pill is still
+        // narrow and reaches under the V only when it has widened (0.42s).
+        var byKeyboard = false;
+        document.addEventListener('keydown', function () { byKeyboard = true; }, true);
+        ['pointerdown', 'mousedown', 'touchstart'].forEach(function (type) {
+            document.addEventListener(type, function () { byKeyboard = false; }, { capture: true, passive: true });
+        });
+
+        function clearOfMarks(t) {
+            if (document.activeElement !== t || document.body.classList.contains('nav-open')) return;
             var r = t.getBoundingClientRect();
-            if (r.top < 0 || r.top >= 72) return;
+            // From -1: the browser brings a control to the upper edge of the
+            // window on a fraction of a pixel (-0.4), which still is "at
+            // the edge" and not "begins above the window".
+            if (r.top < -1 || r.top >= 72 || !r.width) return;
             for (var n = t; n && n.nodeType === 1; n = n.parentElement) {
                 var pos = getComputedStyle(n).position;
                 if (pos === 'fixed' || pos === 'sticky') return;
@@ -1447,9 +1438,41 @@
                 if (!marks[i]) continue;
                 var q = marks[i].getBoundingClientRect();
                 if (!q.width || r.right <= q.left || r.left >= q.right || r.bottom <= q.top || r.top >= q.bottom) continue;
+                // A control that is painted above the mark (the skip link)
+                // is not hidden by it.
+                var above = document.elementFromPoint(
+                    (Math.max(r.left, q.left) + Math.min(r.right, q.right)) / 2,
+                    (Math.max(r.top, q.top) + Math.min(r.bottom, q.bottom)) / 2);
+                if (above && (above === t || t.contains(above))) continue;
                 need = Math.max(need, q.bottom + 8 - r.top);
             }
-            if (need > 0) window.scrollBy(0, -Math.ceil(need));
+            if (need <= 0) return;
+            // What lies on the control at its centre, the header's own parts
+            // set aside? Anything but the control itself or its surroundings
+            // is a pinned layer of the page that hides it in any case.
+            var cover = null;
+            var cx = Math.min(Math.max(r.left + r.width / 2, 0), window.innerWidth - 1);
+            var cy = Math.min(Math.max(r.top + r.height / 2, 0), window.innerHeight - 1);
+            sampling(function () { cover = document.elementFromPoint(cx, cy); });
+            if (cover && cover !== t && !t.contains(cover) && !cover.contains(t)) return;
+            window.scrollBy(0, -Math.ceil(need));
+        }
+
+        var focusWatch = 0;
+        document.addEventListener('focusin', function (e) {
+            var t = e.target;
+            if (!byKeyboard || !t || t.nodeType !== 1 || t === document.body || t === document.documentElement) return;
+            clearOfMarks(t);
+            var id = ++focusWatch, last = window.scrollY, still = 0, frames = 0;
+            setTimeout(function () { if (id === focusWatch) clearOfMarks(t); }, 500);
+            (function tick() {
+                if (id !== focusWatch || document.activeElement !== t || ++frames > 120) return;
+                var y = window.scrollY;
+                if (y === last) {
+                    if (++still >= 6) { clearOfMarks(t); return; }
+                } else { still = 0; last = y; }
+                requestAnimationFrame(tick);
+            })();
         });
 
         update();
