@@ -26,6 +26,11 @@
 <!DOCTYPE html>
 <html lang="{{ t.htmlLang }}" class="scroll-smooth">
 <head>
+    {# The encoding comes first: a browser only looks for it in the first
+       1024 bytes of a page, and the scripts below used to push it past
+       byte 5000. Vercel also sends it in the Content-Type header; this
+       line covers every other way the page is served or saved. #}
+    <meta charset="UTF-8">
     {% include "partials/lang-redirect.njk" %}
     {% include "partials/head-analytics.njk" %}
     {% include "partials/leadfeeder.njk" %}

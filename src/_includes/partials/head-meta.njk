@@ -6,8 +6,9 @@
      i18nKey:         optional, opts the page into bilingual hreflang from pages.js
      published:       optional override, YYYY-MM-DD (default: git history, see src.11tydata.js)
      updated:         optional override, YYYY-MM-DD (default: git history, see src.11tydata.js)
+   The encoding (<meta charset>) is the first line of <head> in
+   layouts/base.njk, not here.
 #}
-<meta charset="UTF-8">
 <title>{{ title }}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="{{ description }}">
