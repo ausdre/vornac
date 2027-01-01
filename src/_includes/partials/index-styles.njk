@@ -1013,8 +1013,12 @@
         margin: 0 auto var(--v-head-gap);
         max-width: 24ch;
     }
-    /* The figure never breaks apart from its unit. */
-    .v-final-headline .v-schild { white-space: nowrap; }
+    /* The figure never breaks apart from its unit, and stands in capitals
+       as it did before the overhaul of 2026-12-30. The wording of the
+       headline is the owners'; the overhaul had rewritten it and added a
+       line under the buttons, both taken back on 2027-01-01 (copy is not
+       part of a design pass). */
+    .v-final-headline .v-schild { white-space: nowrap; text-transform: uppercase; letter-spacing: -0.02em; }
     .v-final-sub { margin-top: 0; margin-bottom: 40px; }
     .v-final-actions {
         display: flex;
@@ -1022,20 +1026,6 @@
         align-items: center;
         justify-content: center;
         gap: 12px 28px;
-    }
-    .v-final-note {
-        margin: 28px auto 0;
-        font-size: 14px;
-        line-height: 1.5;
-        color: var(--v-ink-2);
-    }
-    .v-final-note a {
-        color: var(--v-ink);
-        font-weight: 600;
-        text-decoration: underline;
-        text-decoration-color: var(--v-amber);
-        text-decoration-thickness: 2px;
-        text-underline-offset: 3px;
     }
 
     /* The confirmation after a demo request: a native <dialog>, opened with
@@ -1133,10 +1123,6 @@
     }
     .v-comp-more a:focus-visible {
         outline: 2px solid var(--v-amber);
-        outline-offset: 2px;
-    }
-    .v-final-note a:focus-visible {
-        outline: 2px solid var(--v-ink);
         outline-offset: 2px;
     }
 

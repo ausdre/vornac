@@ -145,6 +145,14 @@
         .usp-list.is-auto .usp-item[open]::after { right: 8px; }
         .usp-panel p { font-size: 16px; }
     }
+    @media (max-width: 640px) {
+        /* Like the drawing, the list reaches 8px into the gutter of the
+           page and keeps the 20px to the edge of the screen it had before
+           the band took the shared gutter. With the 16px less, two titles
+           ("100 % deutsche Datensouveränität", "Von der Web-App bis zur
+           Firmware") broke into two lines on a phone of 390px. */
+        .usp-list { margin: 0 -8px; }
+    }
 
     /* ============================================ */
     /* The drawing. Every solid has a top (f-t), a  */
